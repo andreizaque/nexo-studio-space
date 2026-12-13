@@ -845,8 +845,255 @@ body.dark #menuOverlay .links button.on{background:#ffffff;color:#0a0a0a}
 body.dark #menuOverlay .menuFoot{border-top-color:rgba(255,255,255,.14)}
 body.dark #menuOverlay .menuFoot p{color:#b5b5b5}
 
+
+/* ===== Swiss Design (número 2) em branco e preto =====
+   Grade rígida · tipografia grande · filetes de 1px · cantos retos ·
+   branco principal, preto no destaque, cinza só apoio. Sem cor, sem
+   gradiente decorativo, sem blur pesado, sem sombra de elevação. */
+:root{--bg:#ffffff;--fg:#111111;--ink:#0a0a0a;--muted:#5a5a5a;--surface:#f7f7f7;--surface2:#ececec;
+ --card:#ffffff;--line:rgba(0,0,0,.16);--line-strong:#111111;--shadow:none;--radius:3px;
+ --ease-spring:cubic-bezier(.22,1,.36,1);--spring-dur:220ms;--dur:200ms}
+body.dark{--bg:#0a0a0a;--fg:#ffffff;--ink:#ffffff;--muted:#b5b5b5;--surface:#141414;--surface2:#222222;
+ --card:#0f0f0f;--line:rgba(255,255,255,.22);--line-strong:#ffffff;--shadow:none}
+body{background:var(--bg);line-height:1.5}
+.shell{max-width:76rem;padding-inline:1.25rem}
+@media(min-width:640px){.shell{padding-inline:2rem}}
+/* marca: quadrado preto, sem ornamento */
+.spark{font-size:0;line-height:0}
+.spark:before{content:"";display:inline-block;width:.52em;height:.52em;min-width:.5rem;min-height:.5rem;background:currentColor}
+.logo{letter-spacing:-.04em;text-transform:lowercase}
+/* cabeçalho chapado com filete */
+header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--line-strong)}
+.chip,#menuBtn{border:1px solid var(--line-strong);border-radius:2px;background:var(--card);box-shadow:none}
+.btnGhost{border:1px solid var(--line-strong);border-radius:2px;background:var(--card);box-shadow:none}
+.btnCreate{border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--bg);box-shadow:none}
+.btnCreate:active,.btnGhost:active{transform:none;filter:invert(1)}
+nav.tabs{gap:0;border-bottom:1px solid var(--line);padding-block:0}
+nav.tabs button{border-radius:0;padding:.8rem 1rem;text-transform:uppercase;font-size:.72rem;letter-spacing:.1em;font-weight:700}
+nav.tabs button.on{background:var(--ink);color:var(--bg);box-shadow:none}
+/* tipografia suíça */
+.eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow:before{content:none}
+.eyebrow.light{color:inherit;opacity:.65}
+h1{font-size:clamp(2.6rem,10vw,5rem);line-height:.98;letter-spacing:-.045em;font-weight:700;text-transform:lowercase}
+h2{font-size:clamp(2.4rem,9vw,4.2rem);line-height:1;letter-spacing:-.04em;font-weight:700;text-transform:lowercase}
+h3{font-size:1.15rem;letter-spacing:-.02em}
+section.view{padding-block:2rem 3.5rem;animation:rise .2s var(--ease-out)}
+section.view>h2{border-bottom:1px solid var(--line-strong);padding-bottom:1rem;margin-bottom:.4rem}
+.lead{color:var(--muted)}
+label{font-size:.68rem;letter-spacing:.12em}
+.big,.countBig,.statNum,.digit{font-variant-numeric:tabular-nums}
+.swissNum{font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.02em}
+/* superfícies: borda e espaço, não elevação */
+.card,.dashCard,.statCard,.dashAccount,.syncBanner,.accountBanner,.authCard{
+ background:var(--card);border:1px solid var(--line-strong);border-radius:3px;box-shadow:none}
+.card.soft{background:var(--surface);box-shadow:none}
+.card.black,.timerCard,.hero{background:#0a0a0a;color:#ffffff;border:1px solid #0a0a0a;border-radius:3px;box-shadow:none}
+body.dark .card.black,body.dark .timerCard,body.dark .hero{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+body.dark .card.black label,body.dark .timerCard label{color:rgba(0,0,0,.6)}
+.hero{padding:2rem 1.4rem}
+.heroWm{display:none}
+.heroStat{background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:2px}
+body.dark .heroStat{border-color:rgba(0,0,0,.35)}
+@media(hover:hover){.card:hover,.dashCard:hover,.statCard:hover{transform:none;box-shadow:none}
+ .dashRow:hover,.dashSide button:hover{background:var(--surface)}}
+/* botões retos, pressionado inverte */
+.pill,.btnPrimary,.btnWhite,.btnOutlineWhite,.btnBlackPill,.btnMainPill{
+ border-radius:2px;box-shadow:none;min-height:3.25rem}
+.pill{padding:.7rem .7rem .7rem 1.2rem}
+.pill.outline{padding:.8rem 1.3rem;border:1px solid var(--line-strong);background:var(--card)}
+.pill.light{background:var(--card);color:var(--fg);border:1px solid var(--line-strong)}
+.pill.dark,.pill.accent,.btnPrimary,.btnPrimary.accent,.btnMainPill,#tStart,#suggestBtn{
+ background:var(--ink);color:var(--bg);border:1px solid var(--ink);box-shadow:none}
+.btnWhite{background:#ffffff;color:#0a0a0a;border:1px solid #0a0a0a}
+.btnOutlineWhite{background:transparent;color:inherit;border:1px solid currentColor}
+.arrow{width:2rem;height:2rem;border-radius:2px;background:var(--bg);color:var(--ink)}
+.pill.light .arrow{background:var(--ink);color:var(--bg)}
+.pill:hover{transform:none}.pill .arrow{transition:transform .18s var(--ease-out)}
+.pill:active,.btnPrimary:active,.btnWhite:active,.btnOutlineWhite:active,.btnBlackPill:active,.btnMainPill:active{transform:none;filter:invert(1)}
+button:not(.showPass):active{transform:scale(.99)}
+/* chips, tags, segmentado, badges: outline reto */
+.tag,.chip,.statusPill,.badgePill,.streakChip{border-radius:2px;box-shadow:none}
+.tag{border:1px solid var(--line-strong);background:var(--card)}
+.segmented,.segPill{background:var(--card);border:1px solid var(--line-strong);border-radius:2px;padding:0;gap:0}
+.segmented button,.segPill button{border-radius:0;box-shadow:none}
+.segmented button.on,.segPill button.on{background:var(--ink);color:var(--bg);box-shadow:none}
+.badgePill{border:1px solid var(--line-strong)}
+.statusPill{border:1px solid var(--line-strong);background:var(--card)}
+.statusPill:before{border-radius:0;background:var(--ink)}
+/* inputs retos com foco preto */
+input,select,textarea{background:var(--card);border:1px solid var(--line-strong);border-radius:2px;box-shadow:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:none;outline:2px solid var(--ink);outline-offset:2px;background:var(--card)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.showPass{border-radius:2px;background:var(--surface2)}
+.authMsg{border-radius:2px}
+/* progresso: barra fina e reta */
+.bar,.miniBar{height:4px;background:var(--surface2);border-radius:0}
+.bar i,.miniBar i{background:var(--ink);border-radius:0;transition:width .25s var(--ease-out)}
+.subjBar i{background:var(--ink)}
+/* dashboard suíço: mesma estrutura, sem vidro nem gradiente */
+.dash{background:var(--bg);color:var(--fg);border:1px solid var(--line-strong);border-radius:3px;box-shadow:none;padding:1rem}
+.dashPanel{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;border-top:1px solid var(--line-strong);border-radius:0;box-shadow:none;padding:1.2rem 0 0}
+.dashLogo{color:var(--fg);text-transform:lowercase;letter-spacing:-.03em}
+.dashSearch input{background:var(--card);border:1px solid var(--line-strong);border-radius:2px;color:var(--fg);padding-left:2.5rem}
+.dashSearch input::placeholder{color:var(--muted)}
+.dashSearch input:focus{box-shadow:none;outline:2px solid var(--ink);outline-offset:2px}
+.dashSearch .mag{color:var(--muted)}
+.dashResults button{background:var(--card);color:var(--fg);border:1px solid var(--line-strong);border-radius:2px;box-shadow:none}
+.dashAvatar{background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:2px}
+.dashAvatar i{border-radius:0;border:1px solid var(--bg);background:#b5b5b5}
+.dashAvatar i.on{background:var(--bg);border-color:var(--ink)}
+.dashGreet h1{color:var(--fg)}
+.dashGreet .sub{color:var(--muted)}
+.streakChip{background:var(--card);border:1px solid var(--line-strong);color:var(--fg)}
+.dashHero{background:#0a0a0a;color:#ffffff;border:1px solid #0a0a0a}
+.dashHero .countBig{color:#ffffff}.dashHero .countBig small,.dashHero .muted{color:#cfcfcf}
+.dashHero .eyebrow{color:#d9d9d9}
+.dashHero .btnMainPill{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+.dashHero .btnBlackPill{background:transparent;color:#ffffff;border:1px solid #ffffff}
+body.dark .dashHero{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+body.dark .dashHero .countBig{color:#0a0a0a}
+body.dark .dashHero .countBig small,body.dark .dashHero .muted,body.dark .dashHero .eyebrow{color:#555555}
+body.dark .dashHero .btnMainPill{background:#0a0a0a;color:#ffffff;border-color:#0a0a0a}
+body.dark .dashHero .btnBlackPill{color:#0a0a0a;border-color:#0a0a0a}
+.dashCard h3{color:var(--fg)}.dashCard .muted,.statLbl{color:var(--muted)}
+.statIco{background:var(--ink);color:var(--bg);border-radius:2px;box-shadow:none}
+.statNum{color:var(--fg)}
+.barCol .bb{background:#d9d9d9;border-radius:0;animation-duration:.45s}
+body.dark .barCol .bb{background:#3d3d3d}
+.barCol.today .bb{background:var(--ink);box-shadow:none}
+.barCol .bv,.barCol .bl{color:var(--muted)}
+.barCol.today .bl{color:var(--fg)}
+.goalLine{border-top:1px dashed var(--ink)}
+.goalLine span{background:var(--bg);color:var(--fg);border:1px solid var(--line-strong);border-radius:2px}
+.donutCenter b{color:var(--fg)}.donutCenter span{color:var(--muted)}
+.legendRow{color:var(--fg)}.legendRow b{color:var(--fg)}
+.subjDot{border-radius:0;border:1px solid var(--line-strong)}
+/* listas em linhas com filete */
+.dashRow{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:.85rem 0;color:var(--fg);min-height:3.6rem}
+.dashRow .ric{background:transparent;border:1px solid var(--line-strong);border-radius:2px;color:var(--fg);box-shadow:none;font-variant-numeric:tabular-nums}
+.dashRow .rs{color:var(--muted)}
+.badgePill.urg0{background:#0a0a0a;color:#ffffff;border-color:#0a0a0a}
+.badgePill.urg1{background:#3d3d3d;color:#ffffff;border-color:#3d3d3d}
+.badgePill.urg2{background:#e8e8e8;color:#111111}
+.badgePill.urg3{background:#ffffff;color:#0a0a0a}
+.badgePill.gray{background:var(--surface);color:var(--muted)}
+body.dark .badgePill.urg0{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+body.dark .badgePill.urg1{background:#d9d9d9;color:#0a0a0a}
+body.dark .badgePill.urg2{background:#2e2e2e;color:#ffffff}
+body.dark .badgePill.urg3{background:transparent;color:#ffffff}
+.dashAccount.signup{background:var(--card);color:var(--fg);border:1px solid var(--line-strong);box-shadow:none}
+.dashAccount.signup p{color:var(--muted)}
+.dashAccount.signup .btnWhite{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dashAccount.signup .btnOutlineWhite{background:var(--card);color:var(--fg);border-color:var(--line-strong)}
+@media(min-width:1024px){
+ .dashSide{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;border-right:1px solid var(--line-strong);border-radius:0;box-shadow:none;color:var(--fg);padding:1rem 1rem 1rem 0}
+ .dashSide .sideLogo{color:var(--fg);text-transform:lowercase}
+ .dashSide button{border-radius:2px;color:var(--muted);text-transform:uppercase;font-size:.72rem;letter-spacing:.08em;font-weight:700}
+ .dashSide button:hover{background:var(--surface);color:var(--fg)}
+ .dashSide button.on{background:var(--ink);color:var(--bg);box-shadow:none}
+ .dashSide .sideFoot{border-top:1px solid var(--line-strong)}
+ .dashSide .sideFoot .miniBar{background:var(--surface2)}
+}
+/* floating nº 8: painel descolado, branco chapado, raio mínimo */
+#menuOverlay{border-radius:4px;color:var(--fg);background:var(--card);
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+ border:1px solid var(--line-strong);box-shadow:0 16px 40px rgba(0,0,0,.18)}
+body.dark #menuOverlay{color:#ffffff;background:#111111;border-color:#ffffff;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+#menuClose{border-radius:2px;background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+#menuOverlay .links button{border-radius:2px;text-transform:uppercase;font-size:.8rem;letter-spacing:.07em;font-weight:700}
+#menuOverlay .links button:hover{background:var(--surface)}
+body.dark #menuOverlay .links button:hover{background:#222222}
+#menuOverlay .links button.on{background:var(--ink);color:var(--bg);box-shadow:none}
+body.dark #menuOverlay .links button.on{background:#ffffff;color:#0a0a0a}
+#menuOverlay .menuFoot{border-top:1px solid var(--line-strong)}
+#menuOverlay .menuFoot p{color:var(--muted)}
+/* barra inferior chapada com filete superior */
+#bottomNav{left:0;right:0;bottom:0;border:none;border-top:1px solid var(--line-strong);border-radius:0;
+ background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;
+ padding:.35rem .5rem calc(.35rem + env(safe-area-inset-bottom));gap:0}
+#bottomNav button{color:var(--muted);border-radius:0;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;min-height:3.7rem;border-top:3px solid transparent}
+#bottomNav button.on{background:transparent;color:var(--fg);box-shadow:none;border-top:3px solid var(--ink);font-weight:800}
+#bottomNav button.on .ic{color:var(--fg);transform:none}
+body.dark #bottomNav{background:#0a0a0a;border-top-color:#ffffff}
+body.dark #bottomNav button{color:#b5b5b5}
+body.dark #bottomNav button.on{background:transparent;color:#ffffff;border-top-color:#ffffff}
+body.dark #bottomNav button.on .ic{color:#ffffff}
+main{padding-bottom:7rem}
+@media(min-width:861px){main{padding-bottom:3rem}}
+#calcBtn{border-radius:3px;background:var(--ink);color:var(--bg);box-shadow:none;border:1px solid var(--ink);bottom:calc(6.4rem + env(safe-area-inset-bottom))}
+#calcBtn svg{stroke:var(--bg)}
+@media(min-width:861px){#calcBtn{bottom:calc(1.4rem + env(safe-area-inset-bottom))}}
+.syncBar{bottom:calc(6.4rem + env(safe-area-inset-bottom))}
+.toast{bottom:calc(6.6rem + env(safe-area-inset-bottom))}
+@media(min-width:861px){.syncBar{bottom:1.4rem}.toast{bottom:1.6rem}}
+/* cronômetro, foco, flashcards: número enorme, contenção */
+.timerCard{text-align:left}
+.timerCard .row{justify-content:flex-start!important}
+.flip{justify-content:flex-start;gap:.35rem}
+.digit{background:transparent;color:inherit;border:1px solid currentColor;border-radius:2px;box-shadow:none;min-width:clamp(4.2rem,25vw,6.4rem)}
+.colon{color:inherit;opacity:.45}
+.timerCard select,.card.black select,.card.black input,.card.black textarea{background:transparent;color:inherit;border-color:currentColor}
+body.dark .timerCard select,body.dark .card.black select,body.dark .card.black input,body.dark .card.black textarea{border-color:rgba(0,0,0,.5)}
+.flash{border-radius:3px;box-shadow:none;text-align:left;place-items:center start}
+.flash:hover{box-shadow:none}
+/* cronograma, blocos, tabelas */
+.day{background:var(--card);border:1px solid var(--line-strong);border-radius:3px}
+.day>b{text-transform:uppercase;letter-spacing:.1em;font-size:.75rem}
+.block{background:#0a0a0a;color:#ffffff;border:1px solid #0a0a0a;border-radius:2px;box-shadow:none}
+body.dark .block{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+.block.breakBlock{background:var(--surface2)!important;color:var(--fg)!important;border-color:var(--line)}
+th{letter-spacing:.1em;font-size:.68rem}
+th,td{border-bottom:1px solid var(--line)}
+/* calculadora, toast, celebração, loader, rodapé */
+#calc{border:1px solid var(--line-strong);border-radius:3px;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.calcgrid button{background:var(--card);border:1px solid var(--line);border-radius:2px}
+.calcgrid button:hover{background:var(--surface2)}
+#calc input,#calc canvas,.diagramWrap,.diagramWrap svg{border-radius:2px}
+.diagramWrap{background:var(--surface);border:1px solid var(--line)}
+body.dark .diagramWrap{background:#1c1c1c}
+.toast,.syncBar{background:#0a0a0a;color:#ffffff;border:1px solid #0a0a0a;border-radius:3px;box-shadow:none}
+body.dark .toast,body.dark .syncBar{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+.syncBar button{border-radius:2px}
+#celebrate{background:rgba(0,0,0,.45);backdrop-filter:none}
+#celebrate .box{background:#0a0a0a;color:#ffffff;border:1px solid #0a0a0a;border-radius:3px;box-shadow:none;text-align:left}
+#celebrate .check{width:4.6rem;height:4.6rem;margin:0 0 1rem;border-radius:2px;background:#ffffff;box-shadow:none;animation:popBig .35s var(--ease-out)}
+#celebrate .check svg{stroke:#0a0a0a}
+body.dark #celebrate .box{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+body.dark #celebrate .box p{color:#555555}
+body.dark #celebrate .check{background:#0a0a0a}body.dark #celebrate .check svg{stroke:#ffffff}
+#loader{background:#ffffff;color:#0a0a0a;border-radius:0;align-items:flex-start;text-align:left}
+#loader .track{background:#e8e8e8;border-radius:0}
+#loader .fill{background:#0a0a0a}
+footer{background:#0a0a0a;color:#ffffff;border-radius:0}
+footer h2{text-transform:lowercase}
+footer .wm{color:rgba(255,255,255,.08);text-align:left}
+body.dark footer{background:#ffffff;color:#0a0a0a}
+body.dark footer .wm{color:rgba(0,0,0,.07)}
+.sr-only:focus{border-radius:2px}
+/* movimento mínimo e funcional */
+.view .card,.view .hero,.view .accountBanner,.view .syncBanner,.heroStat,.dashCard,.statCard,.dashAccount{
+ animation:cardIn .2s var(--ease-out) both;animation-delay:calc(var(--i,0)*30ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes popBig{0%{transform:scale(.92)}100%{transform:scale(1)}}
+@keyframes momentumSpring{0%{transform:scale(.99)}100%{transform:scale(1)}}
+.momentumPress{transform:scale(.99)!important}
+.flashBounce{animation:flashBounce .22s var(--ease-out)}
+@keyframes flashBounce{0%{transform:translateY(2px)}100%{transform:none}}
+#clipReveal{background:#0a0a0a;animation-duration:.35s}
+.flyDot{background:#0a0a0a;color:#ffffff;border-radius:2px;box-shadow:none}
+.swatch span{border-radius:2px}
+.swatch input:checked+span{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink);transform:none}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ #clipReveal{display:none!important}
+ .cylinderRow>*{transform:none!important}
+ .stackCard{position:static!important;transform:none!important}
+}
+
 </style></head><body>
-<div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> Nexo Studio Space</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
+<div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> nexo studio space.</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
 
 <header><div class="shell"><div class="hbar">
@@ -867,7 +1114,7 @@ body.dark #menuOverlay .menuFoot p{color:#b5b5b5}
 <p>Nexo Studio Space · FAAMA 2027</p></div></div>
 
 <a href="#app" class="sr-only">Pular para o conteúdo</a><main class="shell"><div class="watermark">NEXO</div><div id="app"></div></main>
-<footer><div class="shell"><h2>Estudar hoje.<br>Colher amanhã.</h2><p class="mt" style="color:rgba(255,255,255,.55)">Nexo Studio Space — feito para a rotina de estudos do André na FAAMA. Dados salvos neste navegador; banco na nuvem opcional em Configurações.</p><div class="wm">NSS</div></div></footer>
+<footer><div class="shell"><p class="eyebrow" style="color:rgba(255,255,255,.6)">nexo — faama 2027</p><h2 class="mt">estudar hoje.<br>colher amanhã.</h2><p class="mt" style="color:rgba(255,255,255,.55)">Nexo Studio Space — feito para a rotina de estudos do André na FAAMA. Dados salvos neste navegador; banco na nuvem opcional em Configurações.</p><div class="wm">NSS</div></div></footer>
 
 <nav id="bottomNav" aria-label="Navegação principal"></nav>
 <button id="calcBtn" aria-label="Abrir calculadora"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></button>
@@ -1253,9 +1500,9 @@ function vPainel(){
   </div>
   <div class="dashResults" id="dashResults" aria-live="polite"></div>
   <div class="dashPanel">
-   <div class="dashGreet"><h1>${greeting()}, ${name}</h1>
+   <div class="dashGreet"><span class="eyebrow">hoje — painel</span><h1>${greeting().toLowerCase()}, ${name}.</h1>
    <p class="sub">${dateStr.charAt(0).toUpperCase()+dateStr.slice(1)} · ${t.length?fmtMin(mins)+' estudados hoje':'nenhuma sessão hoje ainda'}</p>
-   <span class="streakChip">✦ ${st} ${st===1?'dia':'dias'} de sequência</span></div>
+   <span class="streakChip"><span class="swissNum">${String(st).padStart(2,'0')}</span> ${st===1?'dia':'dias'} de sequência</span></div>
    <div class="dashCard dashHero" style="margin-top:1rem">
     <div><span class="eyebrow">Próxima prova</span>
     ${next?`<div class="countBig" style="margin-top:.4rem"><span data-count="${daysUntil(next.date)}" data-fmt="days">${daysUntil(next.date)}</span> <small>${daysUntil(next.date)===1?'dia':'dias'}</small></div>
@@ -1298,16 +1545,16 @@ function vPainel(){
    </div>
    <div class="dashCols eq" style="margin-top:.9rem">
     <div class="dashCard"><h3>Metas</h3>
-     ${S.goals.length?`<div style="display:grid;gap:.6rem;margin-top:.8rem">${S.goals.slice(0,5).map(g=>`<button type="button" class="dashRow" data-go="provas" data-reveal>
-       <span class="ric" aria-hidden="true">${g.done?'✓':'○'}</span>
+     ${S.goals.length?`<div style="display:grid;gap:.6rem;margin-top:.8rem">${S.goals.slice(0,5).map((g,gi)=>`<button type="button" class="dashRow" data-go="provas" data-reveal>
+       <span class="ric" aria-hidden="true">${g.done?'✓':String(gi+1).padStart(2,'0')}</span>
        <span class="grow"><span class="rt">${esc(g.title)}</span><br><span class="rs">${esc(subjName(g.subjectId))}</span>
        <span class="miniBar" style="display:block"><i style="width:${g.done?100:0}%"></i></span></span>
        <span class="badgePill ${g.done?'urg3':'gray'}">${g.done?'Concluída':'Em andamento'}</span></button>`).join('')}</div>`
      :'<p class="muted" style="margin-top:.6rem">Nenhuma meta ainda.</p><button class="btnBlackPill" style="margin-top:.8rem" data-go="provas" data-reveal>Criar meta</button>'}
     </div>
     <div class="dashCard"><h3>Próximas provas</h3>
-     ${exams.length?`<div style="display:grid;gap:.6rem;margin-top:.8rem">${exams.slice(0,4).map(e=>{const[u,cls]=urgency(e.date);const su=subj(e.subjectId);return `<button type="button" class="dashRow" data-go="provas" data-reveal>
-       <span class="ric" aria-hidden="true">${su?`<span class="subjDot" style="${subjStyle(su)}"></span>`:'✎'}</span>
+     ${exams.length?`<div style="display:grid;gap:.6rem;margin-top:.8rem">${exams.slice(0,4).map((e,ei)=>{const[u,cls]=urgency(e.date);const su=subj(e.subjectId);return `<button type="button" class="dashRow" data-go="provas" data-reveal>
+       <span class="ric" aria-hidden="true">${String(ei+1).padStart(2,'0')}</span>
        <span class="grow"><span class="rt">${esc(e.title)}</span><br><span class="rs">${su?esc(su.name)+' · ':''}${new Date(e.date+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short'})}</span></span>
        <span class="badgePill ${cls}">${u}</span></button>`}).join('')}</div>`
      :'<p class="muted" style="margin-top:.6rem">Nenhuma prova futura cadastrada.</p><button class="btnBlackPill" style="margin-top:.8rem" data-go="provas" data-reveal>Cadastrar prova</button>'}
@@ -1342,7 +1589,7 @@ function drawTimer(){
 }
 function timerTick(){checkBonus();drawTimer()}
 function vEstudo(){
- return `<span class="eyebrow">Estudo</span><h2 class="mt">Cronômetro</h2>
+ return `<span class="eyebrow">01 — estudo</span><h2 class="mt">estudar.</h2>
  ${S.subjects.length?'':'<div class="card soft mt"><b>Primeiro cadastre uma matéria.</b><p class="muted">Sem matéria, o cronômetro de Estudo não inicia.</p><button class="pill dark mt" data-go="materias">Cadastrar matéria <span class="arrow">→</span></button></div>'}
  <div class="card timerCard mt">
   <div class="row" style="justify-content:center"><button class="pill ${T.mode==='pomodoro'?'dark':'light'}" id="modePom" data-momentum>Pomodoro ${S.settings.pomodoro}min</button><button class="pill ${T.mode==='flow'?'dark':'light'}" id="modeFlow" data-momentum>Flowtime</button></div>
@@ -1360,17 +1607,17 @@ function vEstudo(){
   <div><label>Questões</label><input name="questions" type="number" min="0" value="0"></div>
   <div><label>Categoria</label><input name="category" value="Teoria"></div></div>
   <button class="pill dark">Adicionar sessão <span class="arrow">→</span></button></form></div>
- <div class="card mt"><h3>Sessões recentes</h3>${[...S.sessions].slice(-8).reverse().map(s=>`<p class="mt">${s.date} · <b>${esc(subjName(s.subjectId))}</b> · ${fmtMin(s.minutes)} · ${s.questions||0} questões · ${esc(s.category||'')}</p>`).join('')||'<p class="muted mt">Nenhuma sessão ainda.</p>'}</div>`;
+ <div class="card mt"><h3>Sessões recentes</h3>${[...S.sessions].slice(-8).reverse().map((s,si)=>`<p class="mt"><span class="swissNum">${String(si+1).padStart(2,'0')}</span> &nbsp;${s.date} · <b>${esc(subjName(s.subjectId))}</b> · ${fmtMin(s.minutes)} · ${s.questions||0} questões · ${esc(s.category||'')}</p>`).join('')||'<p class="muted mt">Nenhuma sessão ainda.</p>'}</div>`;
 }
 function vMaterias(){
  const pri=['Fácil','Médio baixo','Médio alto','Difícil'];
- return `<span class="eyebrow">Matérias</span><h2 class="mt">Matérias e tópicos</h2>
+ return `<span class="eyebrow">02 — matérias</span><h2 class="mt">matérias.</h2>
  <div class="card mt"><form class="inline" id="subjForm"><div class="cols">
  <div><label>Nome</label><input name="name" required placeholder="Ex.: Matemática"></div>
  <div><label>Prioridade</label><select name="priority">${pri.map(p=>`<option>${p}</option>`).join('')}</select></div>
  <div><label id="subjColorLabel">Tom do marcador</label><div class="swatches" role="radiogroup" aria-labelledby="subjColorLabel">${SUBJECT_TONES.map(([t,n],i)=>`<label class="swatch" style="--tone:${t}"><input type="radio" name="colorTone" value="${t}" ${i===0?'checked':''} aria-label="${n}"><span aria-hidden="true">✓</span></label>`).join('')}</div></div></div>
  <button class="pill dark">Adicionar matéria <span class="arrow">→</span></button></form></div>
- <div class="stackList mt">${S.subjects.map(s=>`<div class="card stackCard subjCard" data-momentum><div class="row between"><h3><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> ${esc(s.name)}</h3><span class="tag subjTag" style="${subjStyle(s)}">${esc(s.priority)}</span></div>
+ <div class="stackList mt">${S.subjects.map((s,sidx)=>`<div class="card stackCard subjCard" data-momentum><div class="row between"><h3><span class="swissNum">${String(sidx+1).padStart(2,'0')}</span> &nbsp;<span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> ${esc(s.name)}</h3><span class="tag subjTag" style="${subjStyle(s)}">${esc(s.priority)}</span></div>
  <div class="mt">${(s.topics||[]).map(t=>`<p class="row between"><label style="text-transform:none;letter-spacing:0;font-size:1rem;color:inherit"><input type="checkbox" data-topic="${s.id}:${t.id}" ${t.done?'checked':''} style="width:auto"> ${esc(t.title)}</label><button data-deltopic="${s.id}:${t.id}" aria-label="Excluir tópico">✕</button></p>`).join('')||'<p class="muted">Sem tópicos.</p>'}</div>
  <form class="row mt topicForm" data-id="${s.id}"><input name="title" placeholder="Novo tópico" required style="flex:1"><button class="pill light">Adicionar</button></form>
  <div class="row mt"><button type="button" class="pill accent" data-study-subj="${s.id}">Estudar esta matéria <span class="arrow">→</span></button><button type="button" class="pill light" data-go="notas" data-reveal>Notas</button><button class="pill outline" data-delsubj="${s.id}">Excluir matéria</button></div></div>`).join('')||'<p class="muted">Nenhuma matéria ainda.</p>'}</div>`;
@@ -1378,7 +1625,7 @@ function vMaterias(){
 function gradeAvg(g){if(!g)return null;let b=g.bimestral;if(g.recuperacao!=null&&g.recuperacao!==''&&b!=null&&b!==''&&+g.recuperacao>+b)b=+g.recuperacao;
  const vals=[g.mensal,b,g.qualitativa].filter(v=>v!==null&&v!==undefined&&v!=='').map(Number);return vals.length?vals.reduce((a,v)=>a+v,0)/vals.length:null}
 function vNotas(){
- return `<span class="eyebrow">Notas</span><h2 class="mt">Notas e médias</h2><p class="muted mt">Média parcial usa só os tipos preenchidos. Vazio não conta como zero. Recuperação só substitui a bimestral se for maior. Aprovação: ${S.settings.approval}.</p>
+ return `<span class="eyebrow">03 — notas</span><h2 class="mt">notas.</h2><p class="muted mt">Média parcial usa só os tipos preenchidos. Vazio não conta como zero. Recuperação só substitui a bimestral se for maior. Aprovação: ${S.settings.approval}.</p>
  <div class="card mt tableWrap fadeX" aria-label="Tabela de notas, deslize para o lado para ver todas as colunas"><table><tr><th>Matéria</th><th>Mensal</th><th>Bimestral</th><th>Qualitativa</th><th>Recuperação</th><th>Média</th><th>Situação</th></tr>
  ${S.subjects.map(s=>{const g=S.grades[s.id]||{},a=gradeAvg(g);return `<tr><td><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> <b>${esc(s.name)}</b></td>${['mensal','bimestral','qualitativa','recuperacao'].map(k=>`<td><input type="number" min="0" max="10" step="0.1" data-grade="${s.id}:${k}" value="${g[k]??''}"></td>`).join('')}<td><b>${a==null?'—':a.toFixed(2)}</b></td><td>${a==null?'—':a>=S.settings.approval?'✓ Aprovado':'Abaixo de '+S.settings.approval}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">Cadastre uma matéria primeiro.</td></tr>'}</table></div>
  <div class="card mt"><h3>Calculadora de média ponderada</h3><form class="inline mt" id="wForm"><div class="cols"><div><label>Notas (separadas por vírgula)</label><input name="notes" placeholder="7, 8, 9"></div><div><label>Pesos</label><input name="weights" placeholder="1, 2, 3"></div></div><button class="pill dark">Calcular <span class="arrow">→</span></button><p id="wOut"></p></form></div>`;
@@ -1386,9 +1633,9 @@ function vNotas(){
 let flash={deck:null,idx:0,show:false};
 function vFlash(){
  const d=S.decks.find(x=>x.id===flash.deck)||S.decks[0]; if(d)flash.deck=d.id; if(d&&flash.idx>=d.cards.length)flash.idx=0; const card=d?.cards[flash.idx];
- return `<span class="eyebrow">Flashcards</span><h2 class="mt">Decks de revisão</h2>
+ return `<span class="eyebrow">04 — flashcards</span><h2 class="mt">revisar.</h2>
  <div class="card mt"><form class="row" id="deckForm"><input name="name" placeholder="Novo deck, ex.: Inglês — verbos" required style="flex:1"><button class="pill dark">Criar deck <span class="arrow">→</span></button></form>
- <div class="chipRow fadeX cylinderRow mt" aria-label="Baralhos, deslize para o lado">${S.decks.map(x=>`<button class="pill deckPill ${d&&x.id===d.id?'dark':'light'}" data-momentum data-deck="${x.id}">${esc(x.name)} (${x.cards.length})</button>`).join('')||'<span class="muted">Nenhum deck ainda.</span>'}</div></div>
+ <div class="chipRow fadeX cylinderRow mt" aria-label="Baralhos, deslize para o lado">${S.decks.map((x,xi)=>`<button class="pill deckPill ${d&&x.id===d.id?'dark':'light'}" data-momentum data-deck="${x.id}"><span class="swissNum">${String(xi+1).padStart(2,'0')}</span> ${esc(x.name)} (${x.cards.length})</button>`).join('')||'<span class="muted">Nenhum deck ainda.</span>'}</div></div>
  ${d?`<div class="card black mt flash ${flash.bounce?'flashBounce':''}" id="flashCard" role="button" tabindex="0" aria-label="Virar flashcard">${card?esc(flash.show?card.back:card.front):'Adicione um card abaixo.'}</div>
  <div class="row mt" style="justify-content:center"><button class="pill light" id="fPrev">← Anterior</button><button class="pill dark" id="fFlip">Virar <span class="arrow">→</span></button><button class="pill light" id="fNext">Próximo →</button><button class="pill outline" id="fShuffle">Embaralhar</button></div>
  <div class="card mt"><form class="inline" id="cardForm"><div class="cols"><div><label>Frente</label><input name="front" required></div><div><label>Verso</label><input name="back" required></div></div><button class="pill dark">Adicionar card <span class="arrow">→</span></button></form>
@@ -1396,7 +1643,7 @@ function vFlash(){
 }
 const DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 function vCron(){
- return `<span class="eyebrow">Cronograma</span><h2 class="mt">Grade semanal</h2><p class="muted mt">Arraste um bloco para outro dia. O cronograma inteligente (por regras) usa prioridade, notas, provas próximas, meta semanal e pausas. Blocos gerados são substituídos a cada geração; os manuais ficam.</p>
+ return `<span class="eyebrow">05 — cronograma</span><h2 class="mt">semana.</h2><p class="muted mt">Arraste um bloco para outro dia. O cronograma inteligente (por regras) usa prioridade, notas, provas próximas, meta semanal e pausas. Blocos gerados são substituídos a cada geração; os manuais ficam.</p>
  <div class="card soft mt"><h3>Preferências do cronograma</h3><form class="inline mt" id="schedPrefs"><div class="cols">
  <div><label>Meta diária (min)</label><input name="dailyGoalMin" type="number" min="10" value="${S.settings.dailyGoalMin||120}"></div>
  <div><label>Meta semanal (min)</label><input name="weeklyGoalMin" type="number" min="30" value="${S.settings.weeklyGoalMin||600}"></div>
@@ -1416,25 +1663,25 @@ function vCron(){
  <p class="scrollHint weekHint">Deslize para o lado para ver os outros dias →</p><div class="week fadeX mt" aria-label="Grade semanal, deslize para o lado">${DAYS.map((d,i)=>`<div class="day" data-day="${i}"><b>${d}</b>${S.schedule.filter(b=>b.day===i).sort((a,b)=>a.start.localeCompare(b.start)).map(b=>`<div class="block ${b.type==='break'?'breakBlock':''}" draggable="true" data-block="${b.id}" style="${b.type==='break'?'background:var(--surface2);color:var(--fg)':subjStyle(subj(b.subjectId))}"><b>${b.type==='break'?'Pausa':esc(subjName(b.subjectId))}</b><br><small>${b.start} · ${b.dur}min</small> <button data-delblock="${b.id}" aria-label="Excluir bloco" style="color:#fff;float:right">✕</button></div>`).join('')}</div>`).join('')}</div>`;
 }
 function vProvas(){
- return `<span class="eyebrow">Provas e Metas</span><h2 class="mt">Provas e metas</h2>
+ return `<span class="eyebrow">06 — provas e metas</span><h2 class="mt">provas.</h2>
  <div class="grid g2 mt"><div class="card"><h3>Nova prova</h3><form class="inline mt" id="examForm"><div><label>Título</label><input name="title" required></div><div class="cols"><div><label>Data</label><input name="date" type="date" required></div><div><label>Matéria</label><select name="subjectId"><option value="">—</option>${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div></div><button class="pill dark">Adicionar <span class="arrow">→</span></button></form>
- <div class="mt">${[...S.exams].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<p class="row between mt"><span><b>${esc(e.title)}</b> · ${e.date} · ${daysUntil(e.date)>=0?'faltam '+daysUntil(e.date)+' dias':'foi há '+Math.abs(daysUntil(e.date))+' dias'}</span><button data-delexam="${e.id}" aria-label="Excluir prova">✕</button></p>`).join('')||'<p class="muted">Nenhuma prova.</p>'}</div></div>
+ <div class="mt">${[...S.exams].sort((a,b)=>a.date.localeCompare(b.date)).map((e,ei)=>`<p class="row between mt" style="border-bottom:1px solid var(--line);padding-bottom:.7rem"><span><span class="swissNum">${String(ei+1).padStart(2,'0')}</span> &nbsp;<b>${esc(e.title)}</b> · ${e.date} · ${daysUntil(e.date)>=0?'faltam '+daysUntil(e.date)+' dias':'foi há '+Math.abs(daysUntil(e.date))+' dias'}</span><button data-delexam="${e.id}" aria-label="Excluir prova">✕</button></p>`).join('')||'<p class="muted">Nenhuma prova.</p>'}</div></div>
  <div class="card"><h3>Nova meta</h3><form class="inline mt" id="goalForm"><div><label>Meta</label><input name="title" required placeholder="Ex.: Fechar funções"></div><div><label>Matéria</label><select name="subjectId"><option value="">—</option>${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div><button class="pill dark">Adicionar <span class="arrow">→</span></button></form>
- <div class="mt">${S.goals.map(g=>`<p class="row between mt"><label style="text-transform:none;letter-spacing:0;font-size:1rem;color:inherit"><input type="checkbox" data-goal="${g.id}" ${g.done?'checked':''} style="width:auto"> ${esc(g.title)}</label><button data-delgoal="${g.id}" aria-label="Excluir meta">✕</button></p>`).join('')||'<p class="muted">Nenhuma meta.</p>'}</div></div></div>`;
+ <div class="mt">${S.goals.map((g,gi)=>`<p class="row between mt" style="border-bottom:1px solid var(--line);padding-bottom:.7rem"><span class="swissNum">${String(gi+1).padStart(2,'0')}</span><label style="text-transform:none;letter-spacing:0;font-size:1rem;color:inherit"><input type="checkbox" data-goal="${g.id}" ${g.done?'checked':''} style="width:auto"> ${esc(g.title)}</label><button data-delgoal="${g.id}" aria-label="Excluir meta">✕</button></p>`).join('')||'<p class="muted">Nenhuma meta.</p>'}</div></div></div>`;
 }
 let FT={running:false,acc:0,started:0,int:null,activityId:''};
 function vFoco(){
  const mins=id=>S.focusSessions.filter(s=>s.activityId===id).reduce((a,s)=>a+s.minutes,0);
- return `<span class="eyebrow">Foco</span><h2 class="mt">Foco fora do estudo</h2><p class="muted mt">Dados separados do Estudo.</p>
+ return `<span class="eyebrow">07 — foco</span><h2 class="mt">foco.</h2><p class="muted mt">Dados separados do Estudo.</p>
  <div class="card black mt" style="text-align:center"><div class="flip" id="focusDigits"></div>
  <div class="cols" style="text-align:left"><div><label style="color:rgba(255,255,255,.6)">Atividade</label><select id="fActivity">${S.focusActivities.map(a=>`<option value="${a.id}" ${FT.activityId===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div></div>
  <div class="row mt" style="justify-content:center"><button class="pill light" id="ftStart" data-momentum aria-pressed="${FT.running}"><span class="iconSwap swapIn" aria-hidden="true">${FT.running?ICONS.pause:ICONS.play}</span><span>${FT.running?'Pausar':'Iniciar / Retomar'}</span></button><button class="pill light" id="ftFinish" data-momentum>Encerrar e salvar</button></div></div>
  <div class="card mt"><form class="row" id="actForm"><input name="name" placeholder="Nova atividade" required style="flex:1"><input name="goalMin" type="number" min="0" placeholder="Meta min (opcional)" style="max-width:12rem"><button class="pill dark">Adicionar <span class="arrow">→</span></button></form></div>
- <div class="grid g3 mt">${S.focusActivities.map(a=>{const m=mins(a.id);return `<div class="card soft"><h3>${esc(a.name)}</h3><div class="big" style="font-size:2rem">${fmtMin(m)}</div>${a.goalMin?`<div class="bar"><i style="width:${Math.min(100,m/a.goalMin*100)}%"></i></div><p class="muted mt">Meta ${fmtMin(a.goalMin)}</p>`:''}<button class="pill outline mt" data-delact="${a.id}">Excluir</button></div>`}).join('')}</div>`;
+ <div class="grid g3 mt">${S.focusActivities.map((a,ai)=>{const m=mins(a.id);return `<div class="card soft"><p class="eyebrow">${String(ai+1).padStart(2,'0')}</p><h3 class="mt">${esc(a.name)}</h3><div class="big" style="font-size:2rem">${fmtMin(m)}</div>${a.goalMin?`<div class="bar"><i style="width:${Math.min(100,m/a.goalMin*100)}%"></i></div><p class="muted mt">Meta ${fmtMin(a.goalMin)}</p>`:''}<button class="pill outline mt" data-delact="${a.id}">Excluir</button></div>`}).join('')}</div>`;
 }
 function drawFocus(){const el=$('#focusDigits');if(!el)return;const sec=Math.floor(FT.acc+(FT.running?(Date.now()-FT.started)/1000:0));const h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');el.innerHTML=`<span class="digit" style="background:#fff;color:#0a0a0a">${h}</span><span class="colon">:</span><span class="digit" style="background:#fff;color:#0a0a0a">${m}</span><span class="colon">:</span><span class="digit" style="background:#fff;color:#0a0a0a">${s}</span>`}
 function vConfig(){
- return `<span class="eyebrow">Configurações</span><h2 class="mt">Ajustes</h2><div class="card mt"><form class="inline" id="cfgForm"><div class="cols">
+ return `<span class="eyebrow">08 — configurações</span><h2 class="mt">ajustes.</h2><div class="card mt"><form class="inline" id="cfgForm"><div class="cols">
  <div><label>Média de aprovação</label><input name="approval" type="number" step="0.1" min="0" max="10" value="${S.settings.approval}"></div>
  <div><label>Pomodoro (minutos)</label><input name="pomodoro" type="number" min="5" max="120" value="${S.settings.pomodoro}"></div>
  <div><label>Tema</label><select name="theme"><option value="light" ${S.settings.theme==='light'?'selected':''}>Claro (preto + branco)</option><option value="dark" ${S.settings.theme==='dark'?'selected':''}>Escuro</option></select></div></div>
@@ -1448,11 +1695,11 @@ function vConfig(){
 }
 function vConta(){
  const logged=!!cloudSession;
- return `<div style="text-align:center;max-width:34rem;margin-inline:auto">
- <span class="eyebrow">Conta e nuvem</span>
- <h2 class="mt">${logged?'Sua conta':'Salve seus estudos na nuvem'}</h2>
- <p class="lead mt" style="margin-inline:auto">${logged?'Seus dados sincronizam sozinhos. Os botões abaixo são só uma reserva manual.':'Crie a conta grátis com seu e-mail. Leva menos de um minuto e seus dados deste celular não são apagados.'}</p></div>
- <div class="card authCard mt">
+ return `<div style="max-width:34rem">
+ <span class="eyebrow">11 — conta e nuvem</span>
+ <h2 class="mt">${logged?'sua conta.':'salvar na nuvem.'}</h2>
+ <p class="lead mt">${logged?'Seus dados sincronizam sozinhos. Os botões abaixo são só uma reserva manual.':'Crie a conta grátis com seu e-mail. Leva menos de um minuto e seus dados deste celular não são apagados.'}</p></div>
+ <div class="card authCard mt" style="margin-inline:0">
  <p style="text-align:center"><span class="statusPill">${logged?'Conectado como '+esc(cloudSession.email||S.cloud.email||'sua conta'):'Banco conectado · você ainda não entrou'}</span></p>
  <p class="muted mt" id="cloudStatus" style="text-align:center">${esc(cloudStatus())}</p>
  ${logged?'':`<div class="segmented mt" role="tablist" aria-label="Criar conta ou entrar">
@@ -2031,7 +2278,7 @@ function assistantReply(qRaw){
 }
 function vAssistente(){
  const quick=['Plano de hoje','Qual minha matéria mais fraca?','Próxima prova','Revisão com flashcards','Como estou na semana?','Meu cronograma de hoje'];
- return `<span class="eyebrow">Assistente</span><h2 class="mt">Assistente de estudos</h2>
+ return `<span class="eyebrow">09 — assistente</span><h2 class="mt">perguntar.</h2>
  <p class="muted mt">Assistente local do NSS: responde com regras usando seus dados (matérias, notas, provas, sessões). Ainda não é uma IA externa — quando houver uma chave autorizada, ele pode ser ligado a uma.</p>
  <div class="chipRow fadeX mt" aria-label="Sugestões, deslize para o lado">${quick.map(q=>`<button class="pill light" data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>
  <div class="card mt"><div id="chatLog" style="display:grid;gap:.8rem">${S.assistantLog.length?S.assistantLog.slice(-20).map(m=>`<p style="${m.from==='user'?'text-align:right':''}"><span class="tag" style="${m.from==='user'?'background:#0a0a0a;color:#fff':''}">${esc(m.text)}</span></p>`).join(''):'<p class="muted">Pergunte algo ou toque numa sugestão acima.</p>'}</div>
@@ -2065,10 +2312,10 @@ function labDiagram(L){
 let labIdx=0;
 function vLab(){
  const L=LAB[labIdx],done=S.lab.done[L.id];
- return `<span class="eyebrow">Laboratório</span><h2 class="mt">Figuras não planas e volumes</h2>
+ return `<span class="eyebrow">10 — laboratório</span><h2 class="mt">volumes.</h2>
  <p class="muted mt">Aulas curtas com calculadora e exercício. Progresso: ${Object.keys(S.lab.done).length}/${LAB.length} figuras concluídas.</p>
- <div class="chipRow fadeX mt" aria-label="Figuras, deslize para o lado">${LAB.map((x,i)=>`<button class="pill ${i===labIdx?'dark':'light'}" data-lab="${i}">${S.lab.done[x.id]?'✓ ':''}${esc(x.name)}</button>`).join('')}</div>
- <div class="card black labCard mt"><p style="color:rgba(255,255,255,.55)">Aula ${labIdx+1} de ${LAB.length}</p>
+ <div class="chipRow fadeX mt" aria-label="Figuras, deslize para o lado">${LAB.map((x,i)=>`<button class="pill ${i===labIdx?'dark':'light'}" data-lab="${i}"><span class="swissNum">${String(i+1).padStart(2,'0')}</span> ${S.lab.done[x.id]?'✓ ':''}${esc(x.name)}</button>`).join('')}</div>
+ <div class="card black labCard mt"><p class="eyebrow light">aula ${String(labIdx+1).padStart(2,'0')} / ${String(LAB.length).padStart(2,'0')}</p>
  <h3 style="font-size:2rem" class="mt">${esc(L.name)}</h3><p class="mt" style="color:rgba(255,255,255,.75)">${esc(L.desc)}</p>
  <p class="mt"><span class="tag">${esc(L.formula)}</span></p>${labDiagram(L)}
  <div class="row mt"><button class="pill light" id="labPrev">← Anterior</button><button class="pill light" id="labNext">Próxima →</button></div></div>
