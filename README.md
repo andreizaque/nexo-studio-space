@@ -3,7 +3,7 @@
 App de estudos do André para a FAAMA (2027), construído do zero sem depender dos créditos do Lovable.
 Site: https://nexo-studio-space.vercel.app
 
-Visual inspirado no estilo que o André escolheu: fonte Onest, fundo branco, superfícies `#f1f0ee`, cards pretos `#0a0a0a`, acento laranja queimado `#b15f2c`, loader escuro 000→100, watermark NEXO, menu overlay e animações suaves. Sem marca, textos ou imagens do site de referência.
+Visual inspirado no estilo que o André escolheu, redesenhado mobile-first em 13/12/2026 depois que ele achou a primeira versão feia e não achou o botão de criar conta: fonte Onest, fundo quente `#f7f6f3`, superfícies `#f1f0ee`, cards pretos `#0a0a0a`, acento laranja queimado `#b15f2c`, hero preto com watermark NEXO, loader escuro 000→100, menu overlay, navegação inferior no celular e animações suaves. Sem marca, textos ou imagens do site de referência.
 
 ## O que funciona
 - Painel com horas de hoje, questões, streak, próxima prova, metas e horas por matéria
@@ -23,7 +23,7 @@ Visual inspirado no estilo que o André escolheu: fonte Onest, fundo branco, sup
 ## Dados e banco na nuvem
 Os dados ficam no navegador (`localStorage`) e podem ser copiados para a conta do André na nuvem. O projeto **Supabase** do NSS (São Paulo, plano Free) já está criado e configurado no código, com a tabela `nss_data` e Row Level Security por usuário: cada conta só lê e grava a própria linha.
 
-Para usar, o André só precisa, em **Configurações → Conta e banco na nuvem**:
+Para usar, o André toca em **Criar conta** no topo do site ou no banner da tela inicial (também há a aba **Conta** na navegação inferior do celular e o atalho em Configurações):
 
 1. Criar a conta com um e-mail dele e uma senha inventada para o NSS (mínimo 6 caracteres).
 2. Se o NSS pedir confirmação de e-mail, abrir o e-mail, tocar no link e voltar para **Entrar**.
