@@ -306,7 +306,6 @@ th,td{border-bottom:1px solid var(--line)}
 #celebrate .box{--pad:1.6rem;padding:2rem var(--pad);border-radius:calc(var(--pad) + 1rem)}
 .toast{border-radius:calc(1rem + .55rem)}
 .syncBar{border-radius:calc(1rem + .55rem)}
-.labCard{--pad:1.4rem;padding:var(--pad);border-radius:calc(var(--pad) + 1.35rem)}
 .diagramWrap{--pad:.8rem;padding:var(--pad);border-radius:calc(var(--pad) + .55rem);margin-top:1.1rem;background:linear-gradient(135deg,#2b2b2b,#000000);background:linear-gradient(135deg,#a3a3a3,#6b6b6b)}
 .diagramWrap svg,.diagramWrap canvas{display:block;width:100%;height:auto;border-radius:.55rem;background:#fff}
 /* 3 Tons de cinza da matéria: marcador neutro, rótulo textual manda */
@@ -1126,9 +1125,7 @@ body.dark footer .wm{color:rgba(0,0,0,.07)}
 <h3 class="mt">Histórico</h3><div id="calcHist" class="muted"></div></div>
 <div class="syncBar" id="syncBar" role="status" aria-live="polite"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="importmap">{"imports":{"lenis":"https://unpkg.com/lenis@1.3.23/dist/lenis.mjs"}}</script>
-<script type="module">
-try{const {default:Lenis}=await import('lenis');const lenis=new Lenis({smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);}catch(e){/* smooth scroll opcional */}
+<script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const uid=()=>Math.random().toString(36).slice(2,10);
 const fmtDate=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1140,24 +1137,71 @@ const fmtMin=m=>{m=Math.round(m);return m>=60?Math.floor(m/60)+'h '+String(m%60)
    é pública por desenho: quem protege os dados é o RLS por usuário.
    Nunca colocar aqui service_role/secret nem senha de ninguém. */
 const DEFAULT_CLOUD={url:'https://ebzhmcfxsrhdefnbdzuo.supabase.co',anonKey:'sb_publishable_JqQ_eHFSS4ru0rU4BcQ9NA_DU3ATVxz'};
+function validCloudUrl(v){try{const u=new URL(String(v||''));return u.protocol==='https:'&&/^[a-z0-9-]+\.supabase\.co$/i.test(u.hostname)&&!u.username&&!u.password}catch(e){return false}}
+function validPublicKey(v){const k=String(v||'');if(!k||k.length>500||/service_role|sb_secret/i.test(k))return false;
+ if(k.startsWith('sb_publishable_'))return true;
+ const parts=k.split('.');if(parts.length!==3)return false;
+ try{const p=JSON.parse(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/')));return p.role==='anon'}catch(e){return false}}
 function defaultState(){return {v:2,subjects:[],sessions:[],grades:{},decks:[],schedule:[],exams:[],goals:[],
 focusActivities:['Leitura','Exercício físico','Música','Desenho','Programação','Idiomas','Descanso ativo'].map(n=>({id:uid(),name:n,goalMin:0})),
-focusSessions:[],calcHistory:[],lab:{done:{},scores:{}},assistantLog:[],
+focusSessions:[],calcHistory:[],assistantLog:[],
 settings:{approval:6,theme:'light',pomodoro:25,dailyGoalMin:120,weeklyGoalMin:600,breakMin:10,studyStart:'15:00',studyEnd:'18:30'},
 cloud:{...DEFAULT_CLOUD,email:'',lastSync:''},profile:{name:'André'}}}
 function normalizeState(x){
  if(!x||typeof x!=='object'||Array.isArray(x))return null;
- const d=defaultState(),o={...d,...x};o.v=2;
- for(const k of ['subjects','sessions','decks','schedule','exams','goals','focusActivities','focusSessions','calcHistory','assistantLog'])if(!Array.isArray(o[k]))o[k]=d[k];
- if(!o.grades||typeof o.grades!=='object'||Array.isArray(o.grades))o.grades={};
- o.settings={...d.settings,...(x.settings||{})};o.cloud={...d.cloud,...(x.cloud||{})};o.profile={...d.profile,...(x.profile||{})};
- /* quem já usava o NSS tinha url/chave vazias salvas: completa com o projeto padrão,
-    sem apagar e-mail/última sincronização nem uma configuração própria já preenchida */
- if(!o.cloud.url)o.cloud.url=DEFAULT_CLOUD.url;
- if(!o.cloud.anonKey)o.cloud.anonKey=DEFAULT_CLOUD.anonKey;
- o.lab={done:{},scores:{},...(x.lab||{})};
- o.subjects=o.subjects.filter(a=>a&&a.id&&a.name).map(a=>({topics:[],priority:'Médio baixo',color:'#0a0a0a',...a,topics:Array.isArray(a.topics)?a.topics:[]}));
- o.decks=o.decks.filter(a=>a&&a.id&&a.name).map(a=>({...a,cards:Array.isArray(a.cards)?a.cards:[]}));
+ const d=defaultState(),o={...d};
+ const str=(v,max=300)=>typeof v==='string'?v.slice(0,max):v==null?'':String(v).slice(0,max);
+ const num=(v,fallback,min,max)=>{const n=Number(v);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback};
+ const arr=(v,max)=>Array.isArray(v)?v.slice(0,max):[];
+ const usedIds=new Set();
+ const safeId=v=>{let id=typeof v==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(v)&&v!=='__proto__'&&v!=='constructor'&&v!=='prototype'?v:uid();
+  while(usedIds.has(id))id=uid();usedIds.add(id);return id};
+ const dateOk=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(new Date(v+'T12:00:00'))?v:today();
+ const timeOk=(v,f)=>typeof v==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v)?v:f;
+ const subjMap=new Map();
+ o.subjects=arr(x.subjects,300).filter(a=>a&&typeof a==='object'&&str(a.name,120).trim()).map(a=>{
+  const id=safeId(a.id);if(typeof a.id==='string'&&!subjMap.has(a.id))subjMap.set(a.id,id);
+  const topics=arr(a.topics,500).filter(t=>t&&typeof t==='object'&&str(t.title,300).trim()).map(t=>({id:safeId(t.id),title:str(t.title,300),done:!!t.done}));
+  return {id,name:str(a.name,120),priority:['Fácil','Médio baixo','Médio alto','Difícil'].includes(a.priority)?a.priority:'Médio baixo',
+   color:/^#[0-9a-f]{6}$/i.test(a.color||'')?a.color:'#0a0a0a',
+   colorTone:/^#[0-9a-f]{6}$/i.test(a.colorTone||'')?a.colorTone:undefined,
+   colorHue:Number.isFinite(Number(a.colorHue))?Number(a.colorHue):undefined,topics}});
+ const mapSubj=id=>subjMap.get(id)||(o.subjects.some(a=>a.id===id)?id:'');
+ o.sessions=arr(x.sessions,10000).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(a.id),date:dateOk(a.date),subjectId:mapSubj(a.subjectId),
+  category:str(a.category||'Teoria',60),minutes:num(a.minutes,0,0,100000),questions:Math.round(num(a.questions,0,0,1000000)),
+  mode:str(a.mode||'manual',30),bonus:!!a.bonus})).filter(a=>a.minutes>0);
+ o.grades={};
+ if(x.grades&&typeof x.grades==='object'&&!Array.isArray(x.grades)){
+  for(const [rawId,g] of Object.entries(x.grades).slice(0,300)){
+   const id=mapSubj(rawId);if(!id||!g||typeof g!=='object'||Array.isArray(g))continue;
+   o.grades[id]={};
+   for(const k of ['mensal','bimestral','qualitativa','recuperacao'])
+    o.grades[id][k]=g[k]===null||g[k]===undefined||g[k]===''?null:num(g[k],null,0,10);
+  }}
+ o.decks=arr(x.decks,300).filter(a=>a&&typeof a==='object'&&str(a.name,160).trim()).map(a=>({id:safeId(a.id),name:str(a.name,160),
+  cards:arr(a.cards,2000).filter(c=>c&&typeof c==='object').map(c=>({id:safeId(c.id),front:str(c.front,2000),back:str(c.back,2000)}))}));
+ o.schedule=arr(x.schedule,2000).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(a.id),day:Math.round(num(a.day,0,0,6)),
+  start:timeOk(a.start,'15:00'),dur:num(a.dur,50,1,1440),subjectId:mapSubj(a.subjectId),
+  type:a.type==='break'?'break':'study',generated:!!a.generated}));
+ o.exams=arr(x.exams,1000).filter(a=>a&&typeof a==='object'&&str(a.title,200).trim()).map(a=>({id:safeId(a.id),title:str(a.title,200),date:dateOk(a.date),subjectId:mapSubj(a.subjectId)}));
+ o.goals=arr(x.goals,1000).filter(a=>a&&typeof a==='object'&&str(a.title,300).trim()).map(a=>({id:safeId(a.id),title:str(a.title,300),subjectId:mapSubj(a.subjectId),done:!!a.done}));
+ const acts=arr(x.focusActivities,200).filter(a=>a&&typeof a==='object'&&str(a.name,120).trim());
+ o.focusActivities=acts.length?acts.map(a=>({id:safeId(a.id),name:str(a.name,120),goalMin:num(a.goalMin,0,0,100000)})):d.focusActivities;
+ const actIds=new Set(o.focusActivities.map(a=>a.id));
+ o.focusSessions=arr(x.focusSessions,10000).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(a.id),date:dateOk(a.date),
+  activityId:actIds.has(a.activityId)?a.activityId:(o.focusActivities[0]?.id||''),minutes:num(a.minutes,0,0,100000)})).filter(a=>a.minutes>0);
+ o.calcHistory=arr(x.calcHistory,100).filter(a=>a&&typeof a==='object').map(a=>({expr:str(a.expr,200),result:str(a.result,80)}));
+ o.assistantLog=arr(x.assistantLog,100).filter(a=>a&&typeof a==='object').map(a=>({from:a.from==='user'?'user':'nss',text:str(a.text,4000)}));
+ const st=x.settings&&typeof x.settings==='object'?x.settings:{};
+ o.settings={approval:num(st.approval,6,0,10),theme:st.theme==='dark'?'dark':'light',pomodoro:num(st.pomodoro,25,5,120),
+  dailyGoalMin:num(st.dailyGoalMin,120,10,1440),weeklyGoalMin:num(st.weeklyGoalMin,600,30,10080),
+  breakMin:[5,10,15].includes(+st.breakMin)?+st.breakMin:10,studyStart:timeOk(st.studyStart,'15:00'),
+  studyEnd:timeOk(st.studyEnd,'18:30'),includeSaturday:!!st.includeSaturday};
+ const cl=x.cloud&&typeof x.cloud==='object'?x.cloud:{};
+ o.cloud={url:validCloudUrl(cl.url)?String(cl.url).replace(/\/+$/,''):DEFAULT_CLOUD.url,
+  anonKey:validPublicKey(cl.anonKey)?String(cl.anonKey):DEFAULT_CLOUD.anonKey,
+  email:str(cl.email,254),lastSync:str(cl.lastSync,80)};
+ o.profile={name:str(x.profile?.name||'André',80)||'André'};
  return o}
 let S; try{S=normalizeState(JSON.parse(localStorage.getItem('nss_v1')))}catch(e){}
 if(!S){S=defaultState()}
@@ -1181,8 +1225,7 @@ function syncIsEmpty(state){
  if(!state)return true;
  const arr=k=>Array.isArray(state[k])?state[k].length:0;
  const grades=state.grades&&typeof state.grades==='object'?Object.values(state.grades).some(g=>g&&Object.values(g).some(v=>v!==null&&v!==undefined&&v!=='')):false;
- const labDone=state.lab?.done?Object.keys(state.lab.done).length:0;
- return !(arr('subjects')||arr('sessions')||arr('decks')||arr('schedule')||arr('exams')||arr('goals')||arr('focusSessions')||arr('calcHistory')||arr('assistantLog')||grades||labDone);
+ return !(arr('subjects')||arr('sessions')||arr('decks')||arr('schedule')||arr('exams')||arr('goals')||arr('focusSessions')||arr('calcHistory')||arr('assistantLog')||grades);
 }
 function decideSyncAction(x){
  const {localHash,cloudHash,baseHash,localEmpty,cloudExists,cloudEmpty,accountMatches,localChangedOffline}=x;
@@ -1276,7 +1319,6 @@ const ICONS={
  provas:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg>',
  calculadora:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg>',
  foco:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4.5-2.6-7-6-7-10a7 7 0 0 1 14 0c0 4-2.5 7.4-7 10z"/><circle cx="12" cy="11" r="2.6"/></svg>',
- laboratorio:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4M10.5 3v5.2L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5.5-9.8V3"/><path d="M8 14.5h8"/></svg>',
  assistente:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.8 9 19.5 10.8 13.8 12.6 12 18 10.2 12.6 4.5 10.8 10.2 9z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
  config:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2 18 18M18 6l-1.8 1.8M7.8 16.2 6 18"/></svg>',
  copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'};
@@ -1315,11 +1357,11 @@ function tickClock(){const d=new Date();const t=d.toLocaleTimeString('pt-BR',{ho
 tickClock();setInterval(tickClock,1000);
 /* loader */
 (()=>{const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/700),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,n=Math.round(e*100);$('#loadFill').style.width=n+'%';$('#loadNum').textContent=String(n).padStart(3,'0');if(p<1)requestAnimationFrame(step);else setTimeout(()=>{$('#loader').classList.add('done');setTimeout(()=>$('#loader').remove(),420)},120)};requestAnimationFrame(step)})();
-const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['assistente','Assistente'],['laboratorio','Laboratório'],['foco','Foco'],['conta','Conta'],['config','Configurações']];
+const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['assistente','Assistente'],['foco','Foco'],['conta','Conta'],['config','Configurações']];
 let view='painel';
 let authMode='signup';
 $('#tabs').innerHTML=VIEWS.map(([k,n])=>`<button data-go="${k}">${n}</button>`).join('');
-const MENU=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['calculadora','Calculadora'],['foco','Foco'],['laboratorio','Laboratório'],['assistente','Assistente'],['conta','Conta'],['config','Configurações']];
+const MENU=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['calculadora','Calculadora'],['foco','Foco'],['assistente','Assistente'],['conta','Conta'],['config','Configurações']];
 $('#menuLinks').innerHTML=MENU.map(([k,n],i)=>k==='calculadora'
  ?`<button data-open-calc style="--i:${i}"><span class="ic" aria-hidden="true">${ICONS[k]}</span>${n}</button>`
  :`<button data-go="${k}" style="--i:${i}" ${['estudo','foco','provas'].includes(k)?'data-reveal':''}><span class="ic" aria-hidden="true">${ICONS[k]||''}</span>${n}</button>`).join('');
@@ -1399,7 +1441,7 @@ function closeMenu(returnFocus=true){
  const mb=$('#menuBtn');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menu');
  if(returnFocus)mb.focus({preventScroll:true});
 }
-function go(v,origin){if(origin&&origin.dataset.reveal!==undefined)clipReveal(origin);view=v;closeMenu(false);render();window.scrollTo({top:0,behavior:REDUCED?'auto':'instant'})}
+function go(v,origin){if(origin&&origin.dataset.reveal!==undefined)clipReveal(origin);view=VIEWS.some(([k])=>k===v)?v:'painel';closeMenu(false);render();window.scrollTo({top:0,behavior:REDUCED?'auto':'instant'})}
 $('#menuBtn').onclick=()=>menuOpen?closeMenu():openMenu();
 $('#menuClose').onclick=()=>closeMenu();
 $('#menuVeil').onclick=()=>closeMenu();
@@ -1430,7 +1472,8 @@ function render(){
  updateMenuState();
  const hs=$('#headerSignup'),hl=$('#headerLogin');
  if(hs&&hl){if(cloudSession){hs.textContent='Conta ✓';hl.style.display='none'}else{hs.textContent='Criar conta';hl.style.display=''}}
- const app=$('#app'); const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,provas:vProvas,assistente:vAssistente,laboratorio:vLab,foco:vFoco,conta:vConta,config:vConfig}[view];
+ const app=$('#app'); if(!VIEWS.some(([k])=>k===view))view='painel';
+ const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,provas:vProvas,assistente:vAssistente,foco:vFoco,conta:vConta,config:vConfig}[view];
  app.innerHTML=`<section class="view on">${fn()}</section>`;
  $$('#app .hero,#app .card,#app .accountBanner,#app .syncBanner,#app .heroStat,#app .dashCard,#app .statCard,#app .dashAccount').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,9)));
  $$('#app .stackCard').forEach((el,i)=>el.style.setProperty('--stack-i',Math.min(i,4)));
@@ -1526,9 +1569,7 @@ function vPainel(){
      <span class="segPill" role="group" aria-label="Período do gráfico">
       <button type="button" data-dash-range="semana" class="${dashRange==='semana'?'on':''}" aria-pressed="${dashRange==='semana'}">Semana</button>
       <button type="button" data-dash-range="mes" class="${dashRange==='mes'?'on':''}" aria-pressed="${dashRange==='mes'}">Mês</button></span></div>
-     <div class="bars" role="img" aria-label="Gráfico de barras: ${bars.map(b=>b.label+' '+fmtMin(b.mins)).join(', ')}">
       ${goalVal>0?`<div class="goalLine" style="bottom:calc(1.6rem + (100% - 3.4rem)*${goalPct/100})"><span>meta ${fmtMin(goalVal)}</span></div>`:''}
-      ${bars.map((b,i)=>`<div class="barCol ${b.today?'today':''}"><span class="bv">${b.mins?fmtMin(b.mins):''}</span><div class="bb" style="height:${Math.max(3,b.mins/barMax*100)}%;--i:${i}"></div><span class="bl">${b.label}</span></div>`).join('')}
      </div>
      ${bars.every(b=>!b.mins)?'<p class="muted" style="margin-top:.6rem">Nenhum estudo registrado neste período. Sua primeira sessão acende a barra de hoje.</p>':''}
     </div>
@@ -1623,7 +1664,7 @@ function vMaterias(){
  <div class="row mt"><button type="button" class="pill accent" data-study-subj="${s.id}">Estudar esta matéria <span class="arrow">→</span></button><button type="button" class="pill light" data-go="notas" data-reveal>Notas</button><button class="pill outline" data-delsubj="${s.id}">Excluir matéria</button></div></div>`).join('')||'<p class="muted">Nenhuma matéria ainda.</p>'}</div>`;
 }
 function gradeAvg(g){if(!g)return null;let b=g.bimestral;if(g.recuperacao!=null&&g.recuperacao!==''&&b!=null&&b!==''&&+g.recuperacao>+b)b=+g.recuperacao;
- const vals=[g.mensal,b,g.qualitativa].filter(v=>v!==null&&v!==undefined&&v!=='').map(Number);return vals.length?vals.reduce((a,v)=>a+v,0)/vals.length:null}
+ const vals=[g.mensal,b,g.qualitativa].filter(v=>v!==null&&v!==undefined&&v!=='').map(Number).filter(Number.isFinite).map(v=>Math.min(10,Math.max(0,v)));return vals.length?vals.reduce((a,v)=>a+v,0)/vals.length:null}
 function vNotas(){
  return `<span class="eyebrow">03 — notas</span><h2 class="mt">notas.</h2><p class="muted mt">Média parcial usa só os tipos preenchidos. Vazio não conta como zero. Recuperação só substitui a bimestral se for maior. Aprovação: ${S.settings.approval}.</p>
  <div class="card mt tableWrap fadeX" aria-label="Tabela de notas, deslize para o lado para ver todas as colunas"><table><tr><th>Matéria</th><th>Mensal</th><th>Bimestral</th><th>Qualitativa</th><th>Recuperação</th><th>Média</th><th>Situação</th></tr>
@@ -1696,7 +1737,7 @@ function vConfig(){
 function vConta(){
  const logged=!!cloudSession;
  return `<div style="max-width:34rem">
- <span class="eyebrow">11 — conta e nuvem</span>
+ <span class="eyebrow">10 — conta e nuvem</span>
  <h2 class="mt">${logged?'sua conta.':'salvar na nuvem.'}</h2>
  <p class="lead mt">${logged?'Seus dados sincronizam sozinhos. Os botões abaixo são só uma reserva manual.':'Crie a conta grátis com seu e-mail. Leva menos de um minuto e seus dados deste celular não são apagados.'}</p></div>
  <div class="card authCard mt" style="margin-inline:0">
@@ -1825,22 +1866,14 @@ function bind(){
  on('#actForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.focusActivities.push({id:uid(),name:f.get('name'),goalMin:+f.get('goalMin')||0});save();render()});
  $$('[data-delact]').forEach(b=>b.onclick=()=>{S.focusActivities=S.focusActivities.filter(x=>x.id!==b.dataset.delact);save();render()});
  on('#cfgForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.settings={...S.settings,approval:Math.min(10,Math.max(0,+f.get('approval')||6)),pomodoro:Math.min(120,Math.max(5,+f.get('pomodoro')||25)),theme:f.get('theme')};save();document.body.classList.toggle('dark',S.settings.theme==='dark');toast('Ajustes salvos');render()});
- on('#exportBtn','click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='nexo-studio-space.json';a.click()});
- on('#importFile','change',async e=>{try{const parsed=normalizeState(JSON.parse(await e.target.files[0].text()));if(!parsed)throw new Error('forma');const keepCloud=S.cloud;S=parsed;S.cloud=keepCloud;save();toast(cloudSession?'Dados importados. Sincronizando com a nuvem…':'Dados importados neste aparelho.');setTimeout(()=>location.reload(),cloudSession?1800:300)}catch(err){toast('Arquivo inválido: nada foi alterado')}});
+ on('#exportBtn','click',()=>{const safe={...S,cloud:{...S.cloud,anonKey:''}};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(safe,null,2)],{type:'application/json'}));a.download='nexo-studio-space.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+ on('#importFile','change',async e=>{try{const file=e.target.files[0];if(!file||file.size>2*1024*1024)throw new Error('tamanho');const parsed=normalizeState(JSON.parse(await file.text()));if(!parsed)throw new Error('forma');const keepCloud=S.cloud;S=parsed;S.cloud=keepCloud;save();toast(cloudSession?'Dados importados. Sincronizando com a nuvem…':'Dados importados neste aparelho.');setTimeout(()=>location.reload(),cloudSession?1800:300)}catch(err){toast('Arquivo inválido: nada foi alterado')}});
  $$('[data-ask]').forEach(b=>b.onclick=()=>askAssistant(b.dataset.ask));
  on('#askForm','submit',e=>{e.preventDefault();askAssistant(new FormData(e.target).get('q'))});
- $$('[data-lab]').forEach(b=>b.onclick=()=>{labIdx=+b.dataset.lab;render()});
- on('#labPrev','click',()=>{labIdx=(labIdx-1+LAB.length)%LAB.length;render()});
- on('#labNext','click',()=>{labIdx=(labIdx+1)%LAB.length;render()});
- on('#labCalc','submit',e=>{e.preventDefault();const f=new FormData(e.target),L=LAB[labIdx],d={};
-   for(const [k] of L.fields){d[k]=+f.get(k);if(!(d[k]>0)){$('#labOut').textContent='Informe valores maiores que zero.';return}}
-   $('#labOut').innerHTML='Volume: <b>'+L.vol(d).toFixed(2)+'</b> · Área total: <b>'+L.area(d).toFixed(2)+'</b>'});
- on('#labEx','submit',e=>{e.preventDefault();const L=LAB[labIdx],ans=+new FormData(e.target).get('ans');
-   const ok=Math.abs(ans-L.ex.a)<=Math.max(0.6,Math.abs(L.ex.a)*0.02);
-   if(ok){S.lab.done[L.id]=true;save();$('#labExOut').textContent='✓ Correto! Figura concluída.';celebrate('Você acertou!',L.name+' concluída no Laboratório. ')}
-   else $('#labExOut').textContent='Ainda não. Reveja a fórmula '+L.formula+' e tente de novo.'});
  on('#cloudCfgForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);
-   const url=String(f.get('url')||'').trim(),k=String(f.get('anonKey')||'').trim();
+   const url=String(f.get('url')||'').trim().replace(/\/+$/,''),k=String(f.get('anonKey')||'').trim();
+   if(!validCloudUrl(url)){toast('URL inválida: use https://seu-projeto.supabase.co');return}
+   if(k&&!validPublicKey(k)){toast('Chave recusada: cole só a chave pública anon/publishable, nunca service_role/secret.');return}
    if(url!==S.cloud.url||(k&&k!==S.cloud.anonKey)){cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:syncHash(S),localChangedAt:syncMeta.localChangedAt,pending:syncMeta.pending,lastSyncAt:''};saveSyncMeta()}
    S.cloud.url=url;if(k)S.cloud.anonKey=k;
    save({sync:false});toast(cloudReady()?'Configuração salva. Entre na conta deste projeto para sincronizar.':'Preencha URL e chave pública');render()});
@@ -2285,51 +2318,9 @@ function vAssistente(){
  <form class="row mt" id="askForm"><input name="q" placeholder="Ex.: o que estudo hoje?" required style="flex:1"><button class="pill dark">Perguntar <span class="arrow">→</span></button></form></div>`;
 }
 
-/* ===== Fase E: Laboratório — figuras não planas e volumes ===== */
-const LAB=[
- {id:'cubo',name:'Cubo',desc:'6 faces quadradas iguais. Todas as arestas medem a.',fields:[['a','Aresta a']],vol:d=>d.a**3,area:d=>6*d.a**2,formula:'V = a³ · A = 6a²',ex:{q:'Um cubo tem aresta 4 cm. Qual é o volume (cm³)?',a:64}},
- {id:'paralelepipedo',name:'Paralelepípedo',desc:'Caixa com comprimento, largura e altura.',fields:[['a','Comprimento'],['b','Largura'],['c','Altura']],vol:d=>d.a*d.b*d.c,area:d=>2*(d.a*d.b+d.a*d.c+d.b*d.c),formula:'V = a·b·c · A = 2(ab+ac+bc)',ex:{q:'Caixa de 5 × 3 × 2 cm. Volume (cm³)?',a:30}},
- {id:'cilindro',name:'Cilindro',desc:'Duas bases circulares e uma superfície lateral curva.',fields:[['r','Raio r'],['h','Altura h']],vol:d=>Math.PI*d.r**2*d.h,area:d=>2*Math.PI*d.r*(d.r+d.h),formula:'V = πr²h · A = 2πr(r+h)',ex:{q:'Cilindro com r = 3 e h = 5 (use π ≈ 3,14). Volume aproximado?',a:141.3}},
- {id:'cone',name:'Cone',desc:'Base circular e um vértice. Volume é 1/3 do cilindro de mesma base e altura.',fields:[['r','Raio r'],['h','Altura h']],vol:d=>Math.PI*d.r**2*d.h/3,area:d=>Math.PI*d.r*(d.r+Math.hypot(d.r,d.h)),formula:'V = πr²h/3 · A = πr(r+g), g = √(r²+h²)',ex:{q:'Cone com r = 3 e h = 4 (π ≈ 3,14). Volume aproximado?',a:37.68}},
- {id:'esfera',name:'Esfera',desc:'Todos os pontos da superfície estão à mesma distância r do centro.',fields:[['r','Raio r']],vol:d=>4/3*Math.PI*d.r**3,area:d=>4*Math.PI*d.r**2,formula:'V = 4πr³/3 · A = 4πr²',ex:{q:'Esfera de raio 3 (π ≈ 3,14). Volume aproximado?',a:113.04}},
- {id:'piramide',name:'Pirâmide de base quadrada',desc:'Base quadrada e faces triangulares que se encontram no vértice.',fields:[['a','Lado da base'],['h','Altura h']],vol:d=>d.a**2*d.h/3,area:d=>d.a**2+2*d.a*Math.hypot(d.a/2,d.h),formula:'V = a²h/3',ex:{q:'Pirâmide de base 6 × 6 e altura 4. Volume?',a:48}},
- {id:'prisma',name:'Prisma triangular',desc:'Duas bases triangulares iguais ligadas por retângulos. V = área da base × comprimento.',fields:[['b','Base do triângulo'],['h','Altura do triângulo'],['c','Comprimento']],vol:d=>d.b*d.h/2*d.c,area:d=>d.b*d.h+2*d.c*Math.hypot(d.b/2,d.h)+d.b*d.c,formula:'V = (b·h/2)·c',ex:{q:'Prisma com triângulo de base 4, altura 3 e comprimento 10. Volume?',a:60}},
-];
-
-/* 10 Diagrama de fundo branco sobre card colorido (multiply no claro) */
-function labDiagram(L){
- const st='fill:#fff;stroke:#141414;stroke-width:3;stroke-linejoin:round;stroke-linecap:round';
- const ac='fill:none;stroke:#6b6b6b;stroke-width:3;stroke-linecap:round';
- const shapes={
-  cubo:`<path d="M110 45 190 45 225 80 145 80Z" style="${st}"/><path d="M145 80 225 80 225 160 145 160Z" style="${st}"/><path d="M110 45 145 80 145 160 110 125Z" style="${st}"/><path d="M145 160h80" style="${ac}"/>`,
-  paralelepipedo:`<path d="M70 60 215 60 245 90 100 90Z" style="${st}"/><path d="M100 90 245 90 245 150 100 150Z" style="${st}"/><path d="M70 60 100 90 100 150 70 120Z" style="${st}"/><path d="M100 150h145" style="${ac}"/>`,
-  cilindro:`<ellipse cx="160" cy="52" rx="62" ry="20" style="${st}"/><path d="M98 52v96c0 11 28 20 62 20s62-9 62-20V52" style="${st}"/><path d="M160 52h62" style="${ac}"/>`,
-  cone:`<path d="M160 32 225 150c0 12-29 20-65 20s-65-8-65-20Z" style="${st}"/><ellipse cx="160" cy="150" rx="65" ry="20" style="${st}"/><path d="M160 150h65" style="${ac}"/>`,
-  esfera:`<circle cx="160" cy="100" r="68" style="${st}"/><ellipse cx="160" cy="100" rx="68" ry="24" style="${ac}"/><path d="M160 100h68" style="${ac}"/>`,
-  piramide:`<path d="M160 30 240 150 80 150Z" style="${st}"/><path d="M80 150 125 172 240 150M160 30 125 172" style="${ac}"/>`,
-  prisma:`<path d="M85 150 145 55 205 150Z" style="${st}"/><path d="M145 55 205 80 260 150 205 150M205 80v70" style="${st}"/><path d="M85 150h120" style="${ac}"/>`};
- return `<div class="diagramWrap"><svg class="multiplyArt" viewBox="0 0 320 200" role="img" aria-label="Diagrama de ${esc(L.name)}"><rect width="320" height="200" fill="#fff"/>${shapes[L.id]||shapes.cubo}</svg></div>`}
-let labIdx=0;
-function vLab(){
- const L=LAB[labIdx],done=S.lab.done[L.id];
- return `<span class="eyebrow">10 — laboratório</span><h2 class="mt">volumes.</h2>
- <p class="muted mt">Aulas curtas com calculadora e exercício. Progresso: ${Object.keys(S.lab.done).length}/${LAB.length} figuras concluídas.</p>
- <div class="chipRow fadeX mt" aria-label="Figuras, deslize para o lado">${LAB.map((x,i)=>`<button class="pill ${i===labIdx?'dark':'light'}" data-lab="${i}"><span class="swissNum">${String(i+1).padStart(2,'0')}</span> ${S.lab.done[x.id]?'✓ ':''}${esc(x.name)}</button>`).join('')}</div>
- <div class="card black labCard mt"><p class="eyebrow light">aula ${String(labIdx+1).padStart(2,'0')} / ${String(LAB.length).padStart(2,'0')}</p>
- <h3 style="font-size:2rem" class="mt">${esc(L.name)}</h3><p class="mt" style="color:rgba(255,255,255,.75)">${esc(L.desc)}</p>
- <p class="mt"><span class="tag">${esc(L.formula)}</span></p>${labDiagram(L)}
- <div class="row mt"><button class="pill light" id="labPrev">← Anterior</button><button class="pill light" id="labNext">Próxima →</button></div></div>
- <div class="grid g2 mt"><div class="card"><h3>Calculadora de volume e área</h3>
- <form class="inline mt" id="labCalc">${L.fields.map(([k,label])=>`<div><label>${esc(label)}</label><input name="${k}" type="number" step="any" min="0" required></div>`).join('')}
- <button class="pill dark">Calcular <span class="arrow">→</span></button><p id="labOut" aria-live="polite"></p></form></div>
- <div class="card soft"><h3>Exercício</h3><p class="mt">${esc(L.ex.q)}</p>
- <form class="row mt" id="labEx"><input name="ans" type="number" step="any" required placeholder="Sua resposta" style="flex:1">
- <button class="pill dark">Conferir <span class="arrow">→</span></button></form>
- <p id="labExOut" class="mt" aria-live="polite">${done?'✓ Você já acertou este exercício.':''}</p></div></div>`;
-}
-
 /* Calculadora */
 function calcEval(expr,x,deg=true){
+ if(String(expr).length>200)throw new Error('expressão longa demais');
  let e=String(expr).toLowerCase().replace(/,/g,'.').replace(/π/g,'pi').replace(/\s+/g,'');
  if(!e)throw new Error('expressão vazia');
  e=e.replace(/%/g,'/100').replace(/\^/g,'**');
@@ -2359,17 +2350,25 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* Volta do link de confirmação/recuperação do e-mail: o Supabase devolve
    a sessão no # da URL. Guarda a sessão, limpa o # e sincroniza. */
-(function consumeAuthHash(){
+(async function consumeAuthHash(){
+ const rawHash=location.hash;
+ if(!rawHash||rawHash.length>4096)return;
  try{
-  const h=new URLSearchParams(location.hash.replace(/^#/,''));
-  const at=h.get('access_token'),rt=h.get('refresh_token');
+  const h=new URLSearchParams(rawHash.replace(/^#/,''));
+  const at=h.get('access_token'),rt=h.get('refresh_token'),type=h.get('type')||'';
   if(!at)return;
-  let sub='',email='';
-  try{const payload=JSON.parse(atob(at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));sub=payload.sub||'';email=payload.email||''}catch(e){}
-  saveCloudSession({access_token:at,refresh_token:rt||'',expires_in:+h.get('expires_in')||3600,user:{id:sub,email}},email);
-  save({sync:false});
   history.replaceState(null,'',location.pathname+location.search);
+  if(!['signup','recovery','magiclink','invite','email_change'].includes(type))return;
+  /* Valida o token no servidor antes de guardar qualquer sessão:
+     link forjado/fixação de sessão não entra. */
+  const r=await fetch(S.cloud.url.replace(/\/+$/,'')+'/auth/v1/user',{headers:{apikey:S.cloud.anonKey,Authorization:'Bearer '+at}});
+  if(!r.ok)throw new Error('token inválido');
+  const user=await r.json();
+  if(!user?.id)throw new Error('usuário inválido');
+  saveCloudSession({access_token:at,refresh_token:rt||'',expires_in:Number(h.get('expires_in'))||3600,user},user.email||'');
+  save({sync:false});
   toast('Conta confirmada ✓ Sincronizando seus dados…');
+  render();reconcileSync('auth-link');
  }catch(e){/* link inválido: segue deslogado, dados locais intactos */}
 })();
 addEventListener('online',()=>{if(cloudSession)reconcileSync('online')});
