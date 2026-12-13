@@ -263,6 +263,140 @@ main{overscroll-behavior-y:contain}
 .bar i{transition:width .3s var(--ease-out)}
 .syncDot{transition:background .2s}
 @media(prefers-reduced-motion:reduce){#celebrate,.flyDot{display:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== 10 detalhes de design UI/CSS =====
+   1 raio concêntrico · 2 borda translúcida · 3 paleta OKLCH ·
+   4 gradiente OKLCH · 5 traço do ícone · 6 máscara com fade ·
+   7 blur na troca de ícone · 8 profundidade no dark · 9 dvh · 10 multiply */
+/* 2 Borda com transparência: mistura-se a qualquer fundo, claro e escuro */
+:root{--line:rgba(23,18,12,.11);--line-strong:rgba(23,18,12,.20);--elevated:#ffffff;--r-inner:.55rem}
+body.dark{--line:rgba(255,255,255,.13);--line-strong:rgba(255,255,255,.22)}
+.card,.chip,.btnGhost,.pill.light,.pill.outline,.tag,.statusPill,.segmented,.day,.syncBanner{border:1px solid var(--line)}
+input,select,textarea{border:1.5px solid var(--line-strong)}
+header{border-bottom:1px solid var(--line)}
+th,td{border-bottom:1px solid var(--line)}
+.card.black,.timerCard,.hero{border:1px solid rgba(255,255,255,.14)}
+.heroStat,.digit{border:1px solid rgba(255,255,255,.15)}
+.calcgrid button{border:1px solid var(--line)}
+#bottomNav{border:1px solid rgba(255,255,255,.16)}
+#calc{border:1px solid var(--line)}
+.toast,.syncBar{border:1px solid rgba(255,255,255,.18)}
+.authMsg.error{border-color:rgba(192,57,43,.35)}
+.authMsg.success{border-color:rgba(23,92,42,.35)}
+.authMsg.info{border-color:var(--line-strong)}
+.block{border:1px solid rgba(255,255,255,.16)}
+/* 1 Raio concêntrico: raio interno = raio externo − padding/gap */
+.card{--pad:1.4rem;padding:var(--pad);border-radius:calc(var(--pad) + var(--r-inner))}
+@media(min-width:640px){.card{--pad:1.7rem}}
+.hero{--pad:1.4rem;padding:var(--pad);border-radius:calc(var(--pad) + 1rem)}
+@media(min-width:640px){.hero{--pad:2.2rem}}
+.heroStat{border-radius:1rem}
+.accountBanner{--pad:1.5rem;padding:var(--pad);border-radius:calc(var(--pad) + 1rem)}
+.syncBanner{--pad:1.4rem;padding:var(--pad);border-radius:calc(var(--pad) + 1rem)}
+.timerCard{--pad:1.1rem;padding:1.6rem var(--pad);border-radius:calc(var(--pad) + 1.15rem)}
+.digit{border-radius:1.15rem}
+#bottomNav{--pad:.45rem;padding:var(--pad);border-radius:calc(var(--pad) + 1.15rem)}
+#bottomNav button{border-radius:1.15rem}
+.segmented{--pad:.35rem;padding:var(--pad)}
+.day{--pad:.8rem;padding:var(--pad);border-radius:calc(var(--pad) + 1.1rem)}
+.block{border-radius:1.1rem}
+#calc{--pad:1.4rem;padding:var(--pad);border-radius:calc(var(--pad) + .8rem)}
+#calc input,#calc canvas{border-radius:.8rem}
+.calcgrid button{border-radius:.8rem}
+#celebrate .box{--pad:1.6rem;padding:2rem var(--pad);border-radius:calc(var(--pad) + 1rem)}
+.toast{border-radius:calc(1rem + .55rem)}
+.syncBar{border-radius:calc(1rem + .55rem)}
+.labCard{--pad:1.4rem;padding:var(--pad);border-radius:calc(var(--pad) + 1.35rem)}
+.diagramWrap{--pad:.8rem;padding:var(--pad);border-radius:calc(var(--pad) + .55rem);margin-top:1.1rem;background:linear-gradient(135deg,#cf8047,#97501f);background:linear-gradient(135deg in oklch,oklch(68% .12 48),oklch(48% .12 40))}
+.diagramWrap svg,.diagramWrap canvas{display:block;width:100%;height:auto;border-radius:.55rem;background:#fff}
+/* 3 Paleta OKLCH: luminosidade e croma constantes, só o matiz muda */
+.subjDot{display:inline-block;width:.85rem;height:.85rem;border-radius:9999px;flex:none;background:#b15f2c;background:oklch(62% .14 var(--h,50));border:1px solid rgba(0,0,0,.14);vertical-align:-.08rem}
+.subjTag{color:#97501f;color:oklch(40% .11 var(--h,50));border-color:rgba(23,18,12,.14)}
+body.dark .subjTag{color:#e8a877;color:oklch(81% .10 var(--h,50));border-color:rgba(255,255,255,.18)}
+.block{border-left:.38rem solid #b15f2c;border-left:.38rem solid oklch(66% .14 var(--h,50))}
+.block.breakBlock{border-left-color:var(--line-strong)}
+.swatches{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;min-height:3.25rem}
+.swatch{position:relative;display:inline-flex;margin:0;text-transform:none;letter-spacing:0}
+.swatch input{position:absolute;opacity:0;width:2.9rem;height:2.9rem;min-height:2.9rem;margin:0;cursor:pointer}
+.swatch span{width:2.9rem;height:2.9rem;border-radius:9999px;display:grid;place-items:center;color:transparent;font-weight:800;background:#b15f2c;background:oklch(58% .14 var(--h));border:2px solid rgba(0,0,0,.16);transition:transform .18s var(--ease-spring),box-shadow .18s}
+.swatch input:checked+span{color:#fff;box-shadow:0 0 0 3px var(--card),0 0 0 6px oklch(52% .14 var(--h));transform:scale(1.06)}
+.swatch input:focus-visible+span{outline:3px solid rgba(207,128,71,.7);outline-offset:3px}
+/* 4 Gradiente em OKLCH, com fallback sólido/hex para navegador antigo */
+.bar i{background:linear-gradient(90deg,#cf8047,#b15f2c);background:linear-gradient(90deg in oklch,oklch(70% .13 50),oklch(54% .14 42))}
+.subjBar i{background:#b15f2c;background:linear-gradient(90deg in oklch,oklch(70% .13 var(--h,50)),oklch(52% .14 var(--h,50)))}
+.accountBanner{background:linear-gradient(135deg,#b15f2c,#97501f);background:linear-gradient(135deg in oklch,oklch(56% .13 46),oklch(44% .12 39))}
+.btnCreate,.pill.accent,.btnPrimary.accent,#tStart,#suggestBtn{background:#b15f2c;background:linear-gradient(135deg in oklch,oklch(57% .13 46),oklch(48% .13 41))}
+#loader .fill{background:linear-gradient(90deg,#cf8047,#b15f2c);background:linear-gradient(90deg in oklch,oklch(72% .13 52),oklch(56% .14 43))}
+#celebrate .check{background:#b15f2c;background:linear-gradient(145deg in oklch,oklch(66% .14 50),oklch(50% .14 41))}
+/* 5 Traço do ícone no peso da fonte: ativo mais grosso, como o rótulo */
+.ic{display:grid;place-items:center;line-height:0}
+.ic svg,.btnIcon svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke-width .18s var(--ease-out),transform .26s var(--ease-spring) .03s}
+#bottomNav button{font-weight:600}
+#bottomNav button.on{font-weight:800}
+#bottomNav button.on .ic svg{stroke-width:2.5}
+#menuBtn{font-weight:700}
+#menuBtn .btnIcon svg{width:1.25rem;height:1.25rem;stroke-width:2.3;vertical-align:-.28rem}
+#calcBtn{display:grid;place-items:center}
+#calcBtn svg{width:1.65rem;height:1.65rem;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#celebrate .check svg{width:2.7rem;height:2.7rem;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* 6 Máscara com fade nas bordas de listas horizontais (só com overflow) */
+.fadeX{scrollbar-width:none}
+.fadeX::-webkit-scrollbar{display:none}
+.chipRow{display:flex;gap:.7rem;flex-wrap:nowrap;overflow-x:auto;padding-block:.25rem;scroll-padding-inline:1rem;-webkit-overflow-scrolling:touch}
+.chipRow>*{flex:none}
+.fadeX.has-overflow[data-fade="right"]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.4rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.4rem),transparent)}
+.fadeX.has-overflow[data-fade="left"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.4rem);mask-image:linear-gradient(90deg,transparent,#000 2.4rem)}
+.fadeX.has-overflow[data-fade="both"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.4rem,#000 calc(100% - 2.4rem),transparent);mask-image:linear-gradient(90deg,transparent,#000 2.4rem,#000 calc(100% - 2.4rem),transparent)}
+.scrollHint{font-size:.85rem;color:var(--muted);font-weight:600;margin-top:.45rem}
+@media(min-width:1024px){.weekHint{display:none}}
+/* 7 Blur curto + crossfade na troca de ícone */
+.iconSwap{display:inline-grid;place-items:center;line-height:0;transition:filter .16s var(--ease-out),opacity .16s var(--ease-out),transform .16s var(--ease-out)}
+.iconSwap svg{width:1.3rem;height:1.3rem;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.iconSwap.swapping{filter:blur(6px);opacity:.25;transform:scale(.82)}
+.swapIn{animation:swapBlurIn .2s var(--ease-out)}
+@keyframes swapBlurIn{from{filter:blur(7px);opacity:.2;transform:scale(.8)}to{filter:blur(0);opacity:1;transform:none}}
+#celebrate .check{animation:popBig .5s var(--ease-spring),swapBlurIn .24s var(--ease-out)}
+/* 8 Profundidade no dark mode: superfícies clareiam conforme sobem */
+body.dark{--bg:#070707;--card:#161616;--surface:#1e1e1e;--surface2:#2a2a2a;--elevated:#232323;--muted:#b8b1a7;--shadow:0 18px 45px rgba(0,0,0,.5)}
+body.dark .card.soft{background:#1a1a1a}
+body.dark .card.black,body.dark .hero,body.dark .timerCard{background:#171717}
+body.dark .digit{background:#252525}
+body.dark .day{background:#1a1a1a}
+body.dark .block{background:#282828}
+body.dark .block.breakBlock{background:#1e1e1e}
+body.dark header{background:color-mix(in srgb,#101010 82%,transparent)}
+body.dark #menuOverlay{background:#141414}
+body.dark #bottomNav{background:rgba(35,35,35,.96)}
+body.dark #bottomNav button.on{background:#f5f3ef}
+body.dark #calc,body.dark .toast,body.dark .syncBar{background:#262626;color:#f5f3ef}
+body.dark #celebrate .box{background:#262626}
+body.dark footer{background:#101010}
+body.dark input,body.dark select,body.dark textarea{background:#1e1e1e}
+body.dark input:focus,body.dark select:focus,body.dark textarea:focus{background:#232323}
+body.dark .calcgrid button{background:#262626}
+body.dark .calcgrid button:hover{background:#303030}
+body.dark .syncBanner{background:#1a1a1a}
+body.dark .segmented{background:#1e1e1e}
+/* 9 dvh no mobile: nada preso atrás da barra do navegador */
+html,body{min-height:100vh;min-height:100dvh}
+main{min-height:calc(100vh - 4.25rem);min-height:calc(100dvh - 4.25rem)}
+#loader{height:100vh;height:100dvh;padding:calc(1.5rem + env(safe-area-inset-top)) 1.5rem calc(1.5rem + env(safe-area-inset-bottom))}
+#menuOverlay{height:100vh;height:100dvh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#celebrate{height:100vh;height:100dvh;padding:calc(1.2rem + env(safe-area-inset-top)) 1.2rem calc(1.2rem + env(safe-area-inset-bottom))}
+#calc{max-height:72vh;max-height:min(72dvh,calc(100dvh - 12rem))}
+#bottomNav{left:max(.8rem,env(safe-area-inset-left));right:max(.8rem,env(safe-area-inset-right));bottom:calc(.8rem + env(safe-area-inset-bottom))}
+#calcBtn{right:max(1rem,env(safe-area-inset-right));bottom:calc(6.2rem + env(safe-area-inset-bottom))}
+@media(min-width:861px){#calcBtn{bottom:calc(1.4rem + env(safe-area-inset-bottom))}}
+header{padding-top:env(safe-area-inset-top)}
+footer{padding-bottom:calc(7.5rem + env(safe-area-inset-bottom))}
+@media(min-width:861px){footer{padding-bottom:calc(2.5rem + env(safe-area-inset-bottom))}}
+/* 10 Multiply: fundo branco some sobre card colorido (só no claro) */
+body:not(.dark) .multiplyArt{mix-blend-mode:multiply}
+body.dark .multiplyArt{mix-blend-mode:normal;background:#f5f3ef}
+.graphCanvas{background:#fff}
+body.dark .graphCanvas{background:#f5f3ef}
+.flash{padding:2rem}
+@media(prefers-reduced-motion:reduce){.iconSwap,.ic svg{transition:none}}
 </style></head><body>
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> Nexo Studio Space</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
@@ -274,8 +408,8 @@ main{overscroll-behavior-y:contain}
 <button class="btnGhost" data-go="conta" data-auth="login" id="headerLogin">Entrar</button>
 <button class="btnCreate" data-go="conta" data-auth="signup" id="headerSignup">Criar conta</button>
 </div>
-<button class="chip" id="menuBtn" aria-haspopup="true" aria-label="Abrir menu">☰<span class="menuWord"> Menu</span></button></div>
-<nav class="tabs" id="tabs"></nav></div></header>
+<button class="chip" id="menuBtn" aria-haspopup="true" aria-label="Abrir menu"><span class="btnIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><span class="menuWord"> Menu</span></button></div>
+<nav class="tabs fadeX" id="tabs" aria-label="Seções do Nexo"></nav></div></header>
 
 <div id="menuOverlay" role="dialog" aria-modal="true" aria-label="Menu"><div class="shell" style="width:100%"><div class="hbar"><div class="logo"><span class="spark">✦</span> Nexo</div><button class="chip" id="menuClose" style="background:transparent;color:#fff">✕ Fechar</button></div>
 <div class="links" id="menuLinks"></div><p style="color:rgba(255,255,255,.45);padding-bottom:2rem">Nexo Studio Space · FAAMA 2027</p></div></div>
@@ -284,12 +418,12 @@ main{overscroll-behavior-y:contain}
 <footer><div class="shell"><h2>Estudar hoje.<br>Colher amanhã.</h2><p class="mt" style="color:rgba(255,255,255,.55)">Nexo Studio Space — feito para a rotina de estudos do André na FAAMA. Dados salvos neste navegador; banco na nuvem opcional em Configurações.</p><div class="wm">NSS</div></div></footer>
 
 <nav id="bottomNav" aria-label="Navegação principal"></nav>
-<button id="calcBtn" aria-label="Abrir calculadora">÷</button>
+<button id="calcBtn" aria-label="Abrir calculadora"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></button>
 <div id="calc" class="card"><div class="row between"><h3>Calculadora</h3><button id="calcClose" aria-label="Fechar calculadora">✕</button></div>
 <input id="calcExpr" class="mt" placeholder="Ex.: 2+3*4, sin(30) em graus, sqrt(144), 50%" aria-label="Expressão">
 <div class="big" id="calcOut" style="font-size:2rem;min-height:2.6rem">0</div><div class="calcgrid" id="calcKeys"></div>
 <div class="mt"><label>Equação linear ax+b=c</label><div class="cols"><input id="eqA" type="number" placeholder="a"><input id="eqB" type="number" placeholder="b"><input id="eqC" type="number" placeholder="c"></div><button class="pill light mt" id="eqBtn">Resolver</button> <span id="eqOut"></span></div>
-<div class="mt"><label>Gráfico f(x)</label><input id="graphExpr" placeholder="Ex.: x^2-2*x"><button class="pill light mt" id="graphBtn">Desenhar</button><canvas id="graph" width="320" height="180" style="width:100%;margin-top:.6rem;background:var(--surface);border-radius:1rem"></canvas></div>
+<div class="mt"><label>Gráfico f(x)</label><input id="graphExpr" placeholder="Ex.: x^2-2*x"><button class="pill light mt" id="graphBtn">Desenhar</button><canvas id="graph" class="multiplyArt graphCanvas" width="320" height="180" style="width:100%;margin-top:.6rem" aria-label="Gráfico da função"></canvas></div>
 <h3 class="mt">Histórico</h3><div id="calcHist" class="muted"></div></div>
 <div class="syncBar" id="syncBar" role="status" aria-live="polite"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -421,11 +555,51 @@ function celebrate(title,msg){
  if(REDUCED){toast(title);return}
  document.getElementById('celebrate')?.remove();clearTimeout(celebrateTimer);
  const el=document.createElement('div');el.id='celebrate';el.setAttribute('role','status');
- el.innerHTML=`<div class="box"><div class="check" aria-hidden="true">✓</div><h3>${esc(title)}</h3><p>${esc(msg||'')}</p></div>`;
+ el.innerHTML=`<div class="box"><div class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></div><h3>${esc(title)}</h3><p>${esc(msg||'')}</p></div>`;
  el.onclick=()=>{clearTimeout(celebrateTimer);el.remove()};
  document.body.appendChild(el);
  celebrateTimer=setTimeout(()=>el.remove(),1900);
 }
+
+
+/* ===== 10 detalhes: helpers ===== */
+const ICONS={
+ painel:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/></svg>',
+ estudo:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.8M9.5 3h5"/></svg>',
+ materias:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg>',
+ notas:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9L19 7.5v13H6z"/><path d="m9.5 14.5 2 2 3.5-4"/></svg>',
+ conta:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8"/></svg>',
+ play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h3.4v13H7.5zM13.1 5.5h3.4v13h-3.4z"/></svg>',
+ check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>',
+ copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'};
+/* 3 Paleta OKLCH: mesmo L/C, só o matiz muda; cor antiga vira matiz */
+const SUBJECT_HUES=[[50,'Laranja'],[78,'Âmbar'],[145,'Verde'],[190,'Turquesa'],[235,'Azul'],[285,'Roxo'],[330,'Rosa']];
+function hexHue(hex){const m=/^#?([0-9a-f]{6})$/i.exec(String(hex||''));if(!m)return 50;
+ const n=parseInt(m[1],16),lin=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
+ const r=lin(n>>16&255),g=lin(n>>8&255),b=lin(n&255);
+ const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),
+  mm=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),
+  ss=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+ const a=1.9779984951*l-2.428592205*mm+.4505937099*ss,
+  bb=.0259040371*l+.7827717662*mm-.808675766*ss;
+ if(Math.hypot(a,bb)<.01)return 50;
+ return Math.round((Math.atan2(bb,a)*180/Math.PI+360)%360)}
+function subjHue(s){if(!s)return 50;const h=Number(s.colorHue);return Number.isFinite(h)&&s.colorHue!==undefined&&s.colorHue!==''?((h%360)+360)%360:hexHue(s.color)}
+const subjStyle=s=>'--h:'+subjHue(s);
+/* 7 Troca de ícone com blur curto (instantânea com reduced-motion) */
+function swapIcon(el,html){if(!el)return;if(REDUCED){el.innerHTML=html;return}
+ el.classList.add('swapping');setTimeout(()=>{el.innerHTML=html;el.classList.remove('swapping');el.classList.add('swapIn');setTimeout(()=>el.classList.remove('swapIn'),230)},110)}
+/* 6 Fade só quando há overflow; lado conforme a rolagem */
+function updateFade(el){if(!el)return;const over=el.scrollWidth>el.clientWidth+2;
+ el.classList.toggle('has-overflow',over);
+ if(!over){el.removeAttribute('data-fade');return}
+ const x=el.scrollLeft,max=el.scrollWidth-el.clientWidth;
+ el.dataset.fade=x<=2?'right':x>=max-2?'left':'both'}
+function enhanceScrollFades(root=document){root.querySelectorAll('.fadeX').forEach(el=>{
+ if(!el.dataset.fadeBound){el.dataset.fadeBound='1';el.addEventListener('scroll',()=>updateFade(el),{passive:true})}
+ requestAnimationFrame(()=>updateFade(el))})}
+addEventListener('resize',()=>enhanceScrollFades());
 
 document.body.classList.toggle('dark',S.settings.theme==='dark');
 /* relógio */
@@ -438,8 +612,8 @@ let view='painel';
 let authMode='signup';
 $('#tabs').innerHTML=VIEWS.map(([k,n])=>`<button data-go="${k}">${n}</button>`).join('');
 $('#menuLinks').innerHTML=VIEWS.map(([k,n],i)=>`<button data-go="${k}"><small style="font-size:1rem;color:#cf8047">${String(i+1).padStart(2,'0')}</small> ${n}</button>`).join('');
-const BOTTOM=[['painel','⌂','Início'],['estudo','◷','Estudo'],['materias','▦','Matérias'],['notas','✓','Notas'],['conta','○','Conta']];
-$('#bottomNav').innerHTML=BOTTOM.map(([k,ic,n])=>`<button data-go="${k}"><span class="ic" aria-hidden="true">${ic}</span>${n}</button>`).join('');
+const BOTTOM=[['painel','Início'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['conta','Conta']];
+$('#bottomNav').innerHTML=BOTTOM.map(([k,n])=>`<button data-go="${k}"><span class="ic" aria-hidden="true">${ICONS[k]}</span>${n}</button>`).join('');enhanceScrollFades();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.auth)authMode=b.dataset.auth;go(b.dataset.go)}});
 document.addEventListener('pointerdown',e=>{const d=e.target.closest('[data-delsubj],[data-deltopic],[data-delgoal],[data-delexam],[data-delblock],[data-delact],[data-deldeck]');
  if(d&&!REDUCED){d.classList.add('anticipate');setTimeout(()=>d.classList.remove('anticipate'),220)}});
@@ -482,7 +656,7 @@ function vPainel(){
  <h3 class="mt">Salve seus estudos na nuvem</h3>
  <p>Sem conta, seus dados ficam só neste celular. Crie a conta em menos de um minuto e acesse de qualquer aparelho, sem perder nada.</p>
  <div class="accountCtas"><button class="btnWhite" data-go="conta" data-auth="signup">Criar conta grátis →</button><button class="btnOutlineWhite" data-go="conta" data-auth="login">Entrar</button></div></div>`}
- <div class="card mt"><h3>Horas por matéria</h3>${S.subjects.length?S.subjects.map(s=>`<div class="mt"><div class="row between"><span>${esc(s.name)}</span><b>${fmtMin(bySub[s.id]||0)}</b></div><div class="bar"><i style="width:${(bySub[s.id]||0)/max*100}%"></i></div></div>`).join(''):'<p class="muted mt">Nenhuma matéria ainda.</p>'}</div>
+ <div class="card mt"><h3>Horas por matéria</h3>${S.subjects.length?S.subjects.map(s=>`<div class="mt"><div class="row between"><span><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> ${esc(s.name)}</span><b>${fmtMin(bySub[s.id]||0)}</b></div><div class="bar subjBar" style="${subjStyle(s)}"><i style="width:${(bySub[s.id]||0)/max*100}%"></i></div></div>`).join(''):'<p class="muted mt">Nenhuma matéria ainda.</p>'}</div>
  <div class="card mt"><h3>Metas</h3>${S.goals.length?S.goals.map(g=>`<p class="mt">${g.done?'✓':'○'} ${esc(g.title)} <span class="muted">${esc(subjName(g.subjectId))}</span></p>`).join(''):'<p class="muted mt">Nenhuma meta ainda.</p>'}</div>`;
 }
 /* Cronômetro */
@@ -510,7 +684,7 @@ function vEstudo(){
   <div class="cols mt" style="text-align:left"><div><label>Matéria</label><select id="tSubject">${S.subjects.map(s=>`<option value="${s.id}" ${T.subjectId===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
   <div><label>Categoria</label><select id="tCat">${['Teoria','Questões','Revisão','Leitura'].map(c=>`<option ${T.category===c?'selected':''}>${c}</option>`).join('')}</select></div></div>
   <div class="row mt" style="justify-content:center">
-   <button class="pill dark" id="tStart">${T.running?'Pausar':'Iniciar / Retomar'} <span class="arrow">→</span></button>
+   <button class="pill dark" id="tStart" aria-pressed="${T.running}"><span class="iconSwap swapIn" aria-hidden="true">${T.running?ICONS.pause:ICONS.play}</span><span>${T.running?'Pausar':'Iniciar / Retomar'}</span> <span class="arrow">→</span></button>
    <button class="pill light" id="tQ">+ Questão (<span id="qCount">0</span>)</button>
    <button class="pill light" id="tFinish">Encerrar e salvar</button><button class="pill outline" id="tReset">Zerar</button></div>
  </div>
@@ -528,9 +702,9 @@ function vMaterias(){
  <div class="card mt"><form class="inline" id="subjForm"><div class="cols">
  <div><label>Nome</label><input name="name" required placeholder="Ex.: Matemática"></div>
  <div><label>Prioridade</label><select name="priority">${pri.map(p=>`<option>${p}</option>`).join('')}</select></div>
- <div><label>Cor</label><input name="color" type="color" value="#b15f2c"></div></div>
+ <div><label id="subjColorLabel">Cor da matéria</label><div class="swatches" role="radiogroup" aria-labelledby="subjColorLabel">${SUBJECT_HUES.map(([h,n],i)=>`<label class="swatch" style="--h:${h}"><input type="radio" name="colorHue" value="${h}" ${i===0?'checked':''} aria-label="${n}"><span aria-hidden="true">✓</span></label>`).join('')}</div></div></div>
  <button class="pill dark">Adicionar matéria <span class="arrow">→</span></button></form></div>
- <div class="grid g2 mt">${S.subjects.map(s=>`<div class="card"><div class="row between"><h3><span style="color:${esc(s.color||'#b15f2c')}">●</span> ${esc(s.name)}</h3><span class="tag">${esc(s.priority)}</span></div>
+ <div class="grid g2 mt">${S.subjects.map(s=>`<div class="card"><div class="row between"><h3><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> ${esc(s.name)}</h3><span class="tag subjTag" style="${subjStyle(s)}">${esc(s.priority)}</span></div>
  <div class="mt">${(s.topics||[]).map(t=>`<p class="row between"><label style="text-transform:none;letter-spacing:0;font-size:1rem;color:inherit"><input type="checkbox" data-topic="${s.id}:${t.id}" ${t.done?'checked':''} style="width:auto"> ${esc(t.title)}</label><button data-deltopic="${s.id}:${t.id}" aria-label="Excluir tópico">✕</button></p>`).join('')||'<p class="muted">Sem tópicos.</p>'}</div>
  <form class="row mt topicForm" data-id="${s.id}"><input name="title" placeholder="Novo tópico" required style="flex:1"><button class="pill light">Adicionar</button></form>
  <button class="pill outline mt" data-delsubj="${s.id}">Excluir matéria</button></div>`).join('')||'<p class="muted">Nenhuma matéria ainda.</p>'}</div>`;
@@ -539,8 +713,8 @@ function gradeAvg(g){if(!g)return null;let b=g.bimestral;if(g.recuperacao!=null&
  const vals=[g.mensal,b,g.qualitativa].filter(v=>v!==null&&v!==undefined&&v!=='').map(Number);return vals.length?vals.reduce((a,v)=>a+v,0)/vals.length:null}
 function vNotas(){
  return `<span class="eyebrow">Notas</span><h2 class="mt">Notas e médias</h2><p class="muted mt">Média parcial usa só os tipos preenchidos. Vazio não conta como zero. Recuperação só substitui a bimestral se for maior. Aprovação: ${S.settings.approval}.</p>
- <div class="card mt tableWrap"><table><tr><th>Matéria</th><th>Mensal</th><th>Bimestral</th><th>Qualitativa</th><th>Recuperação</th><th>Média</th><th>Situação</th></tr>
- ${S.subjects.map(s=>{const g=S.grades[s.id]||{},a=gradeAvg(g);return `<tr><td><b>${esc(s.name)}</b></td>${['mensal','bimestral','qualitativa','recuperacao'].map(k=>`<td><input type="number" min="0" max="10" step="0.1" data-grade="${s.id}:${k}" value="${g[k]??''}"></td>`).join('')}<td><b>${a==null?'—':a.toFixed(2)}</b></td><td>${a==null?'—':a>=S.settings.approval?'✓ Aprovado':'Abaixo de '+S.settings.approval}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">Cadastre uma matéria primeiro.</td></tr>'}</table></div>
+ <div class="card mt tableWrap fadeX" aria-label="Tabela de notas, deslize para o lado para ver todas as colunas"><table><tr><th>Matéria</th><th>Mensal</th><th>Bimestral</th><th>Qualitativa</th><th>Recuperação</th><th>Média</th><th>Situação</th></tr>
+ ${S.subjects.map(s=>{const g=S.grades[s.id]||{},a=gradeAvg(g);return `<tr><td><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> <b>${esc(s.name)}</b></td>${['mensal','bimestral','qualitativa','recuperacao'].map(k=>`<td><input type="number" min="0" max="10" step="0.1" data-grade="${s.id}:${k}" value="${g[k]??''}"></td>`).join('')}<td><b>${a==null?'—':a.toFixed(2)}</b></td><td>${a==null?'—':a>=S.settings.approval?'✓ Aprovado':'Abaixo de '+S.settings.approval}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">Cadastre uma matéria primeiro.</td></tr>'}</table></div>
  <div class="card mt"><h3>Calculadora de média ponderada</h3><form class="inline mt" id="wForm"><div class="cols"><div><label>Notas (separadas por vírgula)</label><input name="notes" placeholder="7, 8, 9"></div><div><label>Pesos</label><input name="weights" placeholder="1, 2, 3"></div></div><button class="pill dark">Calcular <span class="arrow">→</span></button><p id="wOut"></p></form></div>`;
 }
 let flash={deck:null,idx:0,show:false};
@@ -548,7 +722,7 @@ function vFlash(){
  const d=S.decks.find(x=>x.id===flash.deck)||S.decks[0]; if(d)flash.deck=d.id; if(d&&flash.idx>=d.cards.length)flash.idx=0; const card=d?.cards[flash.idx];
  return `<span class="eyebrow">Flashcards</span><h2 class="mt">Decks de revisão</h2>
  <div class="card mt"><form class="row" id="deckForm"><input name="name" placeholder="Novo deck, ex.: Inglês — verbos" required style="flex:1"><button class="pill dark">Criar deck <span class="arrow">→</span></button></form>
- <div class="row mt">${S.decks.map(x=>`<button class="pill ${d&&x.id===d.id?'dark':'light'}" data-deck="${x.id}">${esc(x.name)} (${x.cards.length})</button>`).join('')||'<span class="muted">Nenhum deck ainda.</span>'}</div></div>
+ <div class="chipRow fadeX mt" aria-label="Decks, deslize para o lado">${S.decks.map(x=>`<button class="pill ${d&&x.id===d.id?'dark':'light'}" data-deck="${x.id}">${esc(x.name)} (${x.cards.length})</button>`).join('')||'<span class="muted">Nenhum deck ainda.</span>'}</div></div>
  ${d?`<div class="card black mt flash" id="flashCard" role="button" tabindex="0" aria-label="Virar flashcard">${card?esc(flash.show?card.back:card.front):'Adicione um card abaixo.'}</div>
  <div class="row mt" style="justify-content:center"><button class="pill light" id="fPrev">← Anterior</button><button class="pill dark" id="fFlip">Virar <span class="arrow">→</span></button><button class="pill light" id="fNext">Próximo →</button><button class="pill outline" id="fShuffle">Embaralhar</button></div>
  <div class="card mt"><form class="inline" id="cardForm"><div class="cols"><div><label>Frente</label><input name="front" required></div><div><label>Verso</label><input name="back" required></div></div><button class="pill dark">Adicionar card <span class="arrow">→</span></button></form>
@@ -573,7 +747,7 @@ function vCron(){
  <div><label>Duração (min)</label><input name="dur" type="number" value="50" min="10"></div>
  <div><label>Matéria</label><select name="subjectId">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div></div>
  <div class="row"><button class="pill dark">Adicionar bloco <span class="arrow">→</span></button><button type="button" class="pill light" id="suggestBtn">Gerar cronograma inteligente</button></div></form></div>
- <div class="week mt">${DAYS.map((d,i)=>`<div class="day" data-day="${i}"><b>${d}</b>${S.schedule.filter(b=>b.day===i).sort((a,b)=>a.start.localeCompare(b.start)).map(b=>`<div class="block" draggable="true" data-block="${b.id}" style="${b.type==='break'?'background:var(--surface2);color:var(--fg)':''}"><b>${b.type==='break'?'Pausa':esc(subjName(b.subjectId))}</b><br><small>${b.start} · ${b.dur}min</small> <button data-delblock="${b.id}" aria-label="Excluir bloco" style="color:#fff;float:right">✕</button></div>`).join('')}</div>`).join('')}</div>`;
+ <p class="scrollHint weekHint">Deslize para o lado para ver os outros dias →</p><div class="week fadeX mt" aria-label="Grade semanal, deslize para o lado">${DAYS.map((d,i)=>`<div class="day" data-day="${i}"><b>${d}</b>${S.schedule.filter(b=>b.day===i).sort((a,b)=>a.start.localeCompare(b.start)).map(b=>`<div class="block ${b.type==='break'?'breakBlock':''}" draggable="true" data-block="${b.id}" style="${b.type==='break'?'background:var(--surface2);color:var(--fg)':subjStyle(subj(b.subjectId))}"><b>${b.type==='break'?'Pausa':esc(subjName(b.subjectId))}</b><br><small>${b.start} · ${b.dur}min</small> <button data-delblock="${b.id}" aria-label="Excluir bloco" style="color:#fff;float:right">✕</button></div>`).join('')}</div>`).join('')}</div>`;
 }
 function vProvas(){
  return `<span class="eyebrow">Provas e Metas</span><h2 class="mt">Provas e metas</h2>
@@ -588,7 +762,7 @@ function vFoco(){
  return `<span class="eyebrow">Foco</span><h2 class="mt">Foco fora do estudo</h2><p class="muted mt">Dados separados do Estudo.</p>
  <div class="card black mt" style="text-align:center"><div class="flip" id="focusDigits"></div>
  <div class="cols" style="text-align:left"><div><label style="color:rgba(255,255,255,.6)">Atividade</label><select id="fActivity">${S.focusActivities.map(a=>`<option value="${a.id}" ${FT.activityId===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div></div>
- <div class="row mt" style="justify-content:center"><button class="pill light" id="ftStart">${FT.running?'Pausar':'Iniciar / Retomar'}</button><button class="pill light" id="ftFinish">Encerrar e salvar</button></div></div>
+ <div class="row mt" style="justify-content:center"><button class="pill light" id="ftStart" aria-pressed="${FT.running}"><span class="iconSwap swapIn" aria-hidden="true">${FT.running?ICONS.pause:ICONS.play}</span><span>${FT.running?'Pausar':'Iniciar / Retomar'}</span></button><button class="pill light" id="ftFinish">Encerrar e salvar</button></div></div>
  <div class="card mt"><form class="row" id="actForm"><input name="name" placeholder="Nova atividade" required style="flex:1"><input name="goalMin" type="number" min="0" placeholder="Meta min (opcional)" style="max-width:12rem"><button class="pill dark">Adicionar <span class="arrow">→</span></button></form></div>
  <div class="grid g3 mt">${S.focusActivities.map(a=>{const m=mins(a.id);return `<div class="card soft"><h3>${esc(a.name)}</h3><div class="big" style="font-size:2rem">${fmtMin(m)}</div>${a.goalMin?`<div class="bar"><i style="width:${Math.min(100,m/a.goalMin*100)}%"></i></div><p class="muted mt">Meta ${fmtMin(a.goalMin)}</p>`:''}<button class="pill outline mt" data-delact="${a.id}">Excluir</button></div>`}).join('')}</div>`;
 }
@@ -648,7 +822,7 @@ function vConta(){
  <button type="button" class="pill outline" id="cloudResetCfgBtn">Voltar ao projeto padrão do Nexo</button></div></form>
  <details class="mt"><summary style="cursor:pointer;font-weight:700">SQL da tabela (já rodado no projeto padrão)</summary>
  <pre style="white-space:pre-wrap;background:var(--surface);padding:1rem;border-radius:1rem;margin-top:.8rem;font-size:.8rem">${esc(CLOUD_SQL)}</pre>
- <button class="pill light mt" id="copySqlBtn" type="button">Copiar SQL</button></details></details></div>`;
+ <button class="pill light mt" id="copySqlBtn" type="button" aria-live="polite"><span class="iconSwap" aria-hidden="true"></span><span>Copiar SQL</span></button></details></details></div>`;
 }
 function showAuthMsg(text,type='info'){
  const el=$('#authMsg');if(!el){toast(text);return}
@@ -665,7 +839,7 @@ function setAuthMode(mode){
 }
 
 function bind(){
- drawTimer();drawFocus();
+ drawTimer();drawFocus();enhanceScrollFades();
  const on=(id,ev,fn)=>{const e=$(id);if(e)e.addEventListener(ev,fn)};
  on('#modePom','click',()=>{T.mode='pomodoro';render()});on('#modeFlow','click',()=>{T.mode='flow';T.bonus=false;render()});
  on('#tSubject','change',e=>T.subjectId=e.target.value);on('#tCat','change',e=>T.category=e.target.value);
@@ -678,7 +852,7 @@ function bind(){
    S.sessions.push({id:uid(),date:today(),subjectId:T.subjectId||$('#tSubject')?.value,category:T.category||$('#tCat')?.value,minutes:Math.round(sec/60*10)/10,questions:T.questions,mode:T.mode,bonus:T.bonus});save();
    const doneMin=Math.round(sec/60*10)/10,qDone=T.questions;T={mode:T.mode,running:false,acc:0,started:0,questions:0,bonus:false,int:null,subjectId:T.subjectId,category:T.category};render();celebrate('Sessão concluída!',fmtMin(doneMin)+' de estudo'+(qDone?' e '+qDone+' questões':'')+' salvos'+(cloudSession?'. Sincronizando com a nuvem…':'.'))});
  on('#manualForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);if(!f.get('subjectId')){toast('Cadastre uma matéria primeiro');return}if(!( +f.get('minutes')>0)){toast('Informe minutos válidos');return}S.sessions.push({id:uid(),date:today(),subjectId:f.get('subjectId'),category:f.get('category'),minutes:+f.get('minutes'),questions:+f.get('questions')||0,mode:'manual'});save();render();celebrate('Sessão adicionada','Seu estudo foi registrado'+(cloudSession?' e está sincronizando.':'.'))});
- on('#subjForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.subjects.push({id:uid(),name:f.get('name'),priority:f.get('priority'),color:f.get('color'),topics:[]});save();render();toast('Matéria criada ✓ Agora adicione os tópicos dela.')});
+ on('#subjForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.subjects.push({id:uid(),name:f.get('name'),priority:f.get('priority'),colorHue:+f.get('colorHue')||50,color:'oklch(62% .14 '+(+f.get('colorHue')||50)+')',topics:[]});save();render();toast('Matéria criada ✓ Agora adicione os tópicos dela.')});
  $$('.topicForm').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const s=subj(f.dataset.id);s.topics.push({id:uid(),title:new FormData(f).get('title'),done:false});save();render()}));
  $$('[data-topic]').forEach(c=>c.addEventListener('change',()=>{const [sid,tid]=c.dataset.topic.split(':');const t=subj(sid).topics.find(x=>x.id===tid);t.done=c.checked;save();if(c.checked){popEl(c.closest('p'));toast('Tópico concluído ✓')}}));
  $$('[data-deltopic]').forEach(b=>b.onclick=()=>{const [sid,tid]=b.dataset.deltopic.split(':');const s=subj(sid);s.topics=s.topics.filter(x=>x.id!==tid);save();render()});
@@ -788,7 +962,8 @@ function bind(){
     if(!confirm('Ainda há alterações neste aparelho que não foram para a nuvem. Sair mesmo assim? Elas continuam salvas aqui e nada já salvo na nuvem é apagado.'))return;
    }
    await cloudLogout();toast('Você saiu da conta. Os dados continuam neste navegador.');render()});
- on('#copySqlBtn','click',async()=>{try{await navigator.clipboard.writeText(CLOUD_SQL);toast('SQL copiado')}catch(e){toast('Selecione e copie o SQL manualmente')}});
+ (()=>{const b=$('#copySqlBtn');if(b)b.querySelector('.iconSwap').innerHTML=ICONS.copy})();
+ on('#copySqlBtn','click',async e=>{const b=e.currentTarget,ic=b.querySelector('.iconSwap'),lb=b.querySelector('span:last-child');try{await navigator.clipboard.writeText(CLOUD_SQL);swapIcon(ic,ICONS.check);lb.textContent='Copiado';toast('SQL copiado');setTimeout(()=>{swapIcon(ic,ICONS.copy);lb.textContent='Copiar SQL'},1900)}catch(err){toast('Selecione e copie o SQL manualmente')}});
  on('#resetBtn','click',()=>{if(confirm('Apagar todos os dados do NSS neste navegador e sair da conta aqui? O que já está salvo na nuvem NÃO é apagado.')){localStorage.removeItem('nss_v1');localStorage.removeItem('nss_cloud_session');localStorage.removeItem('nss_sync_meta');sessionStorage.removeItem('nss_cloud_session');location.reload()}});
 }
 /* ===== Conta e banco na nuvem (Supabase) =====
@@ -1180,7 +1355,7 @@ function vAssistente(){
  const quick=['Plano de hoje','Qual minha matéria mais fraca?','Próxima prova','Revisão com flashcards','Como estou na semana?','Meu cronograma de hoje'];
  return `<span class="eyebrow">Assistente</span><h2 class="mt">Assistente de estudos</h2>
  <p class="muted mt">Assistente local do NSS: responde com regras usando seus dados (matérias, notas, provas, sessões). Ainda não é uma IA externa — quando houver uma chave autorizada, ele pode ser ligado a uma.</p>
- <div class="row mt">${quick.map(q=>`<button class="pill light" data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+ <div class="chipRow fadeX mt" aria-label="Sugestões, deslize para o lado">${quick.map(q=>`<button class="pill light" data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>
  <div class="card mt"><div id="chatLog" style="display:grid;gap:.8rem">${S.assistantLog.length?S.assistantLog.slice(-20).map(m=>`<p style="${m.from==='user'?'text-align:right':''}"><span class="tag" style="${m.from==='user'?'background:#0a0a0a;color:#fff':''}">${esc(m.text)}</span></p>`).join(''):'<p class="muted">Pergunte algo ou toque numa sugestão acima.</p>'}</div>
  <form class="row mt" id="askForm"><input name="q" placeholder="Ex.: o que estudo hoje?" required style="flex:1"><button class="pill dark">Perguntar <span class="arrow">→</span></button></form></div>`;
 }
@@ -1195,15 +1370,29 @@ const LAB=[
  {id:'piramide',name:'Pirâmide de base quadrada',desc:'Base quadrada e faces triangulares que se encontram no vértice.',fields:[['a','Lado da base'],['h','Altura h']],vol:d=>d.a**2*d.h/3,area:d=>d.a**2+2*d.a*Math.hypot(d.a/2,d.h),formula:'V = a²h/3',ex:{q:'Pirâmide de base 6 × 6 e altura 4. Volume?',a:48}},
  {id:'prisma',name:'Prisma triangular',desc:'Duas bases triangulares iguais ligadas por retângulos. V = área da base × comprimento.',fields:[['b','Base do triângulo'],['h','Altura do triângulo'],['c','Comprimento']],vol:d=>d.b*d.h/2*d.c,area:d=>d.b*d.h+2*d.c*Math.hypot(d.b/2,d.h)+d.b*d.c,formula:'V = (b·h/2)·c',ex:{q:'Prisma com triângulo de base 4, altura 3 e comprimento 10. Volume?',a:60}},
 ];
+
+/* 10 Diagrama de fundo branco sobre card colorido (multiply no claro) */
+function labDiagram(L){
+ const st='fill:#fff;stroke:#141414;stroke-width:3;stroke-linejoin:round;stroke-linecap:round';
+ const ac='fill:none;stroke:#b15f2c;stroke-width:3;stroke-linecap:round';
+ const shapes={
+  cubo:`<path d="M110 45 190 45 225 80 145 80Z" style="${st}"/><path d="M145 80 225 80 225 160 145 160Z" style="${st}"/><path d="M110 45 145 80 145 160 110 125Z" style="${st}"/><path d="M145 160h80" style="${ac}"/>`,
+  paralelepipedo:`<path d="M70 60 215 60 245 90 100 90Z" style="${st}"/><path d="M100 90 245 90 245 150 100 150Z" style="${st}"/><path d="M70 60 100 90 100 150 70 120Z" style="${st}"/><path d="M100 150h145" style="${ac}"/>`,
+  cilindro:`<ellipse cx="160" cy="52" rx="62" ry="20" style="${st}"/><path d="M98 52v96c0 11 28 20 62 20s62-9 62-20V52" style="${st}"/><path d="M160 52h62" style="${ac}"/>`,
+  cone:`<path d="M160 32 225 150c0 12-29 20-65 20s-65-8-65-20Z" style="${st}"/><ellipse cx="160" cy="150" rx="65" ry="20" style="${st}"/><path d="M160 150h65" style="${ac}"/>`,
+  esfera:`<circle cx="160" cy="100" r="68" style="${st}"/><ellipse cx="160" cy="100" rx="68" ry="24" style="${ac}"/><path d="M160 100h68" style="${ac}"/>`,
+  piramide:`<path d="M160 30 240 150 80 150Z" style="${st}"/><path d="M80 150 125 172 240 150M160 30 125 172" style="${ac}"/>`,
+  prisma:`<path d="M85 150 145 55 205 150Z" style="${st}"/><path d="M145 55 205 80 260 150 205 150M205 80v70" style="${st}"/><path d="M85 150h120" style="${ac}"/>`};
+ return `<div class="diagramWrap"><svg class="multiplyArt" viewBox="0 0 320 200" role="img" aria-label="Diagrama de ${esc(L.name)}"><rect width="320" height="200" fill="#fff"/>${shapes[L.id]||shapes.cubo}</svg></div>`}
 let labIdx=0;
 function vLab(){
  const L=LAB[labIdx],done=S.lab.done[L.id];
  return `<span class="eyebrow">Laboratório</span><h2 class="mt">Figuras não planas e volumes</h2>
  <p class="muted mt">Aulas curtas com calculadora e exercício. Progresso: ${Object.keys(S.lab.done).length}/${LAB.length} figuras concluídas.</p>
- <div class="row mt">${LAB.map((x,i)=>`<button class="pill ${i===labIdx?'dark':'light'}" data-lab="${i}">${S.lab.done[x.id]?'✓ ':''}${esc(x.name)}</button>`).join('')}</div>
- <div class="card black mt"><p style="color:rgba(255,255,255,.55)">Aula ${labIdx+1} de ${LAB.length}</p>
+ <div class="chipRow fadeX mt" aria-label="Figuras, deslize para o lado">${LAB.map((x,i)=>`<button class="pill ${i===labIdx?'dark':'light'}" data-lab="${i}">${S.lab.done[x.id]?'✓ ':''}${esc(x.name)}</button>`).join('')}</div>
+ <div class="card black labCard mt"><p style="color:rgba(255,255,255,.55)">Aula ${labIdx+1} de ${LAB.length}</p>
  <h3 style="font-size:2rem" class="mt">${esc(L.name)}</h3><p class="mt" style="color:rgba(255,255,255,.75)">${esc(L.desc)}</p>
- <p class="mt"><span class="tag">${esc(L.formula)}</span></p>
+ <p class="mt"><span class="tag">${esc(L.formula)}</span></p>${labDiagram(L)}
  <div class="row mt"><button class="pill light" id="labPrev">← Anterior</button><button class="pill light" id="labNext">Próxima →</button></div></div>
  <div class="grid g2 mt"><div class="card"><h3>Calculadora de volume e área</h3>
  <form class="inline mt" id="labCalc">${L.fields.map(([k,label])=>`<div><label>${esc(label)}</label><input name="${k}" type="number" step="any" min="0" required></div>`).join('')}
