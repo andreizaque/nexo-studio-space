@@ -397,6 +397,47 @@ body.dark .multiplyArt{mix-blend-mode:normal;background:#f5f3ef}
 body.dark .graphCanvas{background:#f5f3ef}
 .flash{padding:2rem}
 @media(prefers-reduced-motion:reduce){.iconSwap,.ic svg{transition:none}}
+
+/* ===== 4 efeitos escolhidos do reel de efeitos =====
+   1 clip-path reveal · 2 momentum/spring · 3 cylinder carousel contido ·
+   4 genie simplificado (pilha sticky). Só transform, opacity e clip-path. */
+/* 2 Token spring tátil padronizado (250–350ms, overshoot curto) */
+:root{--ease-spring:cubic-bezier(.34,1.45,.64,1);--spring-dur:300ms}
+.pill,.btnPrimary,.btnWhite,.btnOutlineWhite,.btnCreate,.btnGhost,.chip{transition:transform var(--spring-dur) var(--ease-spring),box-shadow .2s,background .18s}
+.card{transition:transform var(--spring-dur) var(--ease-spring),box-shadow .24s var(--ease-out)}
+/* cardIn sem fill forwards, para não travar transform da pilha/momentum */
+.view .card,.view .hero,.view .accountBanner,.view .syncBanner,.heroStat{animation-fill-mode:backwards}
+.momentumPress{transform:scale(.97)!important}
+.momentumSpring{animation:momentumSpring var(--spring-dur) var(--ease-spring)}
+@keyframes momentumSpring{0%{transform:scale(.97)}45%{transform:scale(1.018)}72%{transform:scale(.996)}100%{transform:scale(1)}}
+.flashBounce{animation:flashBounce .32s var(--ease-spring)}
+@keyframes flashBounce{0%{transform:scale(.98) translateY(2px)}50%{transform:scale(1.02) translateY(-3px)}100%{transform:scale(1) translateY(0)}}
+/* 1 Clip-path reveal: painel laranja abre do toque e some sem travar a tela */
+#clipReveal{position:fixed;inset:0;z-index:145;pointer-events:none;opacity:1;
+ background:#b15f2c;background:linear-gradient(135deg in oklch,oklch(60% .14 48),oklch(46% .13 40));
+ clip-path:circle(0 at var(--rx,50%) var(--ry,50%));animation:clipOpen .45s var(--ease-out) forwards}
+#clipReveal.leaving{transition:opacity .2s var(--ease-out);opacity:0}
+@keyframes clipOpen{to{clip-path:circle(150% at var(--rx,50%) var(--ry,50%))}}
+/* 3 Cylinder carousel contido: só baralhos e fileira de matérias */
+.cylinderRow{perspective:700px;scroll-snap-type:x proximity;padding-block:.45rem}
+.cylinderRow>*{scroll-snap-align:center;transform-style:preserve-3d;will-change:transform}
+.deckPill{min-height:3.4rem;padding-inline:1.4rem;font-size:1rem}
+.subjChip{min-height:3.2rem}
+/* 4 Genie simplificado: pilha sticky no celular (Painel e Matérias) */
+.stackList{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:700px){.stackList{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+ .stackCard{position:sticky;top:calc(5.1rem + var(--stack-i,0)*.55rem);z-index:calc(3 + var(--stack-i,0))}
+}
+.heroStatBtn{text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer}
+.goalRowBtn{display:flex;width:100%;text-align:left;align-items:center;gap:.5rem;min-height:2.9rem;font:inherit;color:inherit}
+@media(prefers-reduced-motion:reduce){
+ #clipReveal{clip-path:none!important;animation:none!important;transition:opacity .16s linear!important}
+ .cylinderRow{scroll-snap-type:none}
+ .cylinderRow>*{transform:none!important;opacity:1!important}
+ .stackCard{position:static!important;transform:none!important;opacity:1!important}
+ .momentumPress{transform:none!important}
+}
 </style></head><body>
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> Nexo Studio Space</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
@@ -611,13 +652,62 @@ const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['
 let view='painel';
 let authMode='signup';
 $('#tabs').innerHTML=VIEWS.map(([k,n])=>`<button data-go="${k}">${n}</button>`).join('');
-$('#menuLinks').innerHTML=VIEWS.map(([k,n],i)=>`<button data-go="${k}"><small style="font-size:1rem;color:#cf8047">${String(i+1).padStart(2,'0')}</small> ${n}</button>`).join('');
+$('#menuLinks').innerHTML=VIEWS.map(([k,n],i)=>`<button data-go="${k}" ${['estudo','foco','provas'].includes(k)?'data-reveal':''}><small style="font-size:1rem;color:#cf8047">${String(i+1).padStart(2,'0')}</small> ${n}</button>`).join('');
 const BOTTOM=[['painel','Início'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['conta','Conta']];
 $('#bottomNav').innerHTML=BOTTOM.map(([k,n])=>`<button data-go="${k}"><span class="ic" aria-hidden="true">${ICONS[k]}</span>${n}</button>`).join('');enhanceScrollFades();
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.auth)authMode=b.dataset.auth;go(b.dataset.go)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.auth)authMode=b.dataset.auth;go(b.dataset.go,b)}});
+/* 1 Clip-path reveal a partir do elemento tocado; navegação não espera */
+function clipReveal(el){
+ if(!el)return;document.getElementById('clipReveal')?.remove();
+ const r=el.getBoundingClientRect(),d=document.createElement('div');d.id='clipReveal';d.setAttribute('aria-hidden','true');
+ d.style.setProperty('--rx',(r.left+r.width/2)+'px');d.style.setProperty('--ry',(r.top+r.height/2)+'px');
+ document.body.appendChild(d);
+ if(REDUCED){d.style.opacity='0';requestAnimationFrame(()=>{d.style.opacity='.9';setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),180)},170)});return}
+ setTimeout(()=>d.classList.add('leaving'),430);setTimeout(()=>d.remove(),660);
+}
+/* 2 Momentum: aperta com o dedo e assenta com spring ao soltar */
+document.addEventListener('pointerdown',e=>{
+ const el=e.target.closest('[data-momentum]');if(!el||REDUCED)return;
+ if(el.classList.contains('subjCard')&&e.target.closest('button,input,select,textarea,label,a'))return;
+ el.classList.remove('momentumSpring');el.classList.add('momentumPress');
+ const release=()=>{el.classList.remove('momentumPress');el.classList.add('momentumSpring');
+  el.addEventListener('animationend',()=>el.classList.remove('momentumSpring'),{once:true})};
+ addEventListener('pointerup',release,{once:true});addEventListener('pointercancel',release,{once:true});
+});
+/* 3 Cylinder carousel: rotateY conforme a posição no scroll horizontal */
+function updateCylinder(row){
+ const box=row.getBoundingClientRect(),cx=box.left+box.width/2;
+ [...row.children].forEach(el=>{const r=el.getBoundingClientRect();
+  if(r.right<box.left||r.left>box.right){el.style.transform='';el.style.opacity='';return}
+  const off=Math.max(-1,Math.min(1,(r.left+r.width/2-cx)/(box.width/2||1))),a=Math.abs(off);
+  el.style.transform=`rotateY(${(-off*26).toFixed(1)}deg) scale(${(1-a*.06).toFixed(3)})`;
+  el.style.opacity=(1-a*.25).toFixed(2)});
+}
+function enhanceCylinders(){
+ $$('.cylinderRow').forEach(row=>{
+  if(REDUCED){[...row.children].forEach(el=>{el.style.transform='';el.style.opacity=''});return}
+  if(!row.dataset.cylBound){row.dataset.cylBound='1';let tick=false;
+   row.addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;updateCylinder(row)})},{passive:true})}
+  requestAnimationFrame(()=>updateCylinder(row))});
+}
+addEventListener('resize',()=>enhanceCylinders());
+/* 4 Genie simplificado: card anterior encolhe quando o próximo cobre */
+let stackTick=false;
+function updateStack(){
+ stackTick=false;const cards=$$('.stackCard');
+ if(REDUCED||innerWidth>860){cards.forEach(c=>{c.style.transform='';c.style.opacity='';c.style.boxShadow=''});return}
+ cards.forEach((c,i)=>{const next=cards[i+1];if(!next){c.style.transform='';c.style.opacity='';return}
+  const r=c.getBoundingClientRect(),n=next.getBoundingClientRect();
+  if(r.bottom<0||r.top>innerHeight){c.style.transform='';c.style.opacity='';return}
+  const p=Math.max(0,Math.min(1,(r.bottom-n.top)/(r.height||1)));
+  c.style.transform=p?`scale(${(1-p*.045).toFixed(3)}) translateY(${(-10*p).toFixed(1)}px)`:'';
+  c.style.opacity=p?(1-p*.18).toFixed(2):'';
+  c.style.boxShadow=p?`0 ${18+p*14}px ${45+p*25}px rgba(20,16,10,${.08+p*.1})`:''});
+}
+addEventListener('scroll',()=>{if(stackTick)return;stackTick=true;requestAnimationFrame(updateStack)},{passive:true});
 document.addEventListener('pointerdown',e=>{const d=e.target.closest('[data-delsubj],[data-deltopic],[data-delgoal],[data-delexam],[data-delblock],[data-delact],[data-deldeck]');
  if(d&&!REDUCED){d.classList.add('anticipate');setTimeout(()=>d.classList.remove('anticipate'),220)}});
-function go(v){view=v;$('#menuOverlay').classList.remove('open');render();window.scrollTo({top:0,behavior:REDUCED?'auto':'instant'})}
+function go(v,origin){if(origin&&origin.dataset.reveal!==undefined)clipReveal(origin);view=v;$('#menuOverlay').classList.remove('open');render();window.scrollTo({top:0,behavior:REDUCED?'auto':'instant'})}
 $('#menuBtn').onclick=e=>{setOrigin($('#menuOverlay'),e);$$('#menuOverlay .links button').forEach((b,i)=>b.style.setProperty('--i',Math.min(i,10)));$('#menuOverlay').classList.add('open')};$('#menuClose').onclick=()=>$('#menuOverlay').classList.remove('open');
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('#menuOverlay').classList.remove('open');$('#calc').classList.remove('open')}});
 const subj=id=>S.subjects.find(x=>x.id===id), subjName=id=>subj(id)?.name||'Sem matéria';
@@ -630,7 +720,8 @@ function render(){
  const app=$('#app'); const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,provas:vProvas,assistente:vAssistente,laboratorio:vLab,foco:vFoco,conta:vConta,config:vConfig}[view];
  app.innerHTML=`<section class="view on">${fn()}</section>`;
  $$('#app .hero,#app .card,#app .accountBanner,#app .syncBanner,#app .heroStat').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,9)));
- bind(); updateSyncUi();
+ $$('#app .stackCard').forEach((el,i)=>el.style.setProperty('--stack-i',Math.min(i,4)));
+ bind(); updateSyncUi(); enhanceCylinders(); requestAnimationFrame(updateStack);
 }
 function vPainel(){
  const t=S.sessions.filter(s=>s.date===today()), mins=t.reduce((a,s)=>a+s.minutes,0), qs=t.reduce((a,s)=>a+(s.questions||0),0);
@@ -641,23 +732,23 @@ function vPainel(){
  <span class="eyebrow light">Nexo Studio Space</span>
  <h1 class="mt">Estudar com calma e constância.</h1>
  <p class="lead mt">Seu espaço de estudos para a FAAMA: cronômetro, matérias, notas, flashcards e cronograma em um só lugar.</p>
- <div class="row mt" style="position:relative"><button class="pill accent" data-go="estudo">Estudar agora <span class="arrow">→</span></button><button class="pill light" data-go="materias">Matérias</button></div>
+ <div class="row mt" style="position:relative"><button class="pill accent" data-go="estudo" data-reveal>Estudar agora <span class="arrow">→</span></button><button class="pill light" data-go="materias">Matérias</button></div>
  <div class="heroStats">
   <div class="heroStat"><small>Hoje</small><b>${fmtMin(mins)}</b><span>${qs} questões · ${t.length} sessões</span></div>
   <div class="heroStat ${streak()>0?'streakOn':''}"><small>Sequência</small><b>${streak()} dias</b><span>de estudo registrado</span></div>
-  <div class="heroStat"><small>Próxima prova</small><b>${next?daysUntil(next.date)+' dias':'—'}</b><span>${next?esc(next.title):'Cadastre em Provas e Metas'}</span></div>
+  <button type="button" class="heroStat heroStatBtn" data-go="provas" data-reveal aria-label="Abrir provas e metas"><small>Próxima prova</small><b>${next?daysUntil(next.date)+' dias':'—'}</b><span>${next?esc(next.title):'Cadastre em Provas e Metas'}</span></button>
  </div></div>
- ${logged?`<div class="syncBanner"><span class="statusPill">Conta conectada</span>
+ ${logged?`<div class="syncBanner stackCard"><span class="statusPill">Conta conectada</span>
  <h3 class="mt">${esc(cloudSession.email||S.cloud.email||'Sua conta')}</h3>
  <p class="muted mt" data-sync-status>${esc(syncStatusText())}</p>
  <p class="muted">A sincronização é automática: alterou aqui, salva na sua conta sozinho.</p>
  <div class="accountCtas"><button class="btnPrimary accent" id="painelPushBtn">Sincronizar agora →</button><button class="pill outline" data-go="conta">Minha conta</button></div></div>`
- :`<div class="accountBanner"><span class="eyebrow light">Conta gratuita</span>
+ :`<div class="accountBanner stackCard"><span class="eyebrow light">Conta gratuita</span>
  <h3 class="mt">Salve seus estudos na nuvem</h3>
  <p>Sem conta, seus dados ficam só neste celular. Crie a conta em menos de um minuto e acesse de qualquer aparelho, sem perder nada.</p>
  <div class="accountCtas"><button class="btnWhite" data-go="conta" data-auth="signup">Criar conta grátis →</button><button class="btnOutlineWhite" data-go="conta" data-auth="login">Entrar</button></div></div>`}
- <div class="card mt"><h3>Horas por matéria</h3>${S.subjects.length?S.subjects.map(s=>`<div class="mt"><div class="row between"><span><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> ${esc(s.name)}</span><b>${fmtMin(bySub[s.id]||0)}</b></div><div class="bar subjBar" style="${subjStyle(s)}"><i style="width:${(bySub[s.id]||0)/max*100}%"></i></div></div>`).join(''):'<p class="muted mt">Nenhuma matéria ainda.</p>'}</div>
- <div class="card mt"><h3>Metas</h3>${S.goals.length?S.goals.map(g=>`<p class="mt">${g.done?'✓':'○'} ${esc(g.title)} <span class="muted">${esc(subjName(g.subjectId))}</span></p>`).join(''):'<p class="muted mt">Nenhuma meta ainda.</p>'}</div>`;
+ <div class="card mt stackCard"><h3>Horas por matéria</h3>${S.subjects.length?`<div class="chipRow fadeX cylinderRow mt" aria-label="Matérias, deslize para o lado e toque para estudar">${S.subjects.map(s=>`<button type="button" class="pill light subjChip" data-momentum data-study-subj="${s.id}"><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> ${esc(s.name)}</button>`).join('')}</div>`:''}${S.subjects.length?S.subjects.map(s=>`<div class="mt"><div class="row between"><span><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> ${esc(s.name)}</span><b>${fmtMin(bySub[s.id]||0)}</b></div><div class="bar subjBar" style="${subjStyle(s)}"><i style="width:${(bySub[s.id]||0)/max*100}%"></i></div></div>`).join(''):'<p class="muted mt">Nenhuma matéria ainda.</p>'}</div>
+ <div class="card mt stackCard"><h3>Metas</h3>${S.goals.length?S.goals.map(g=>`<button type="button" class="goalRowBtn mt" data-go="provas" data-reveal><span>${g.done?'✓':'○'} ${esc(g.title)}</span> <span class="muted">${esc(subjName(g.subjectId))}</span></button>`).join(''):'<p class="muted mt">Nenhuma meta ainda.</p>'}</div>`;
 }
 /* Cronômetro */
 let T={mode:'pomodoro',running:false,acc:0,started:0,questions:0,bonus:false,int:null,subjectId:'',category:'Teoria'};
@@ -679,14 +770,14 @@ function vEstudo(){
  return `<span class="eyebrow">Estudo</span><h2 class="mt">Cronômetro</h2>
  ${S.subjects.length?'':'<div class="card soft mt"><b>Primeiro cadastre uma matéria.</b><p class="muted">Sem matéria, o cronômetro de Estudo não inicia.</p><button class="pill dark mt" data-go="materias">Cadastrar matéria <span class="arrow">→</span></button></div>'}
  <div class="card timerCard mt">
-  <div class="row" style="justify-content:center"><button class="pill ${T.mode==='pomodoro'?'dark':'light'}" id="modePom">Pomodoro ${S.settings.pomodoro}min</button><button class="pill ${T.mode==='flow'?'dark':'light'}" id="modeFlow">Flowtime</button></div>
+  <div class="row" style="justify-content:center"><button class="pill ${T.mode==='pomodoro'?'dark':'light'}" id="modePom" data-momentum>Pomodoro ${S.settings.pomodoro}min</button><button class="pill ${T.mode==='flow'?'dark':'light'}" id="modeFlow" data-momentum>Flowtime</button></div>
   <div class="flip" id="timerDigits"></div><p id="timerState" style="color:rgba(255,255,255,.65);font-weight:600"></p>
   <div class="cols mt" style="text-align:left"><div><label>Matéria</label><select id="tSubject">${S.subjects.map(s=>`<option value="${s.id}" ${T.subjectId===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
   <div><label>Categoria</label><select id="tCat">${['Teoria','Questões','Revisão','Leitura'].map(c=>`<option ${T.category===c?'selected':''}>${c}</option>`).join('')}</select></div></div>
   <div class="row mt" style="justify-content:center">
-   <button class="pill dark" id="tStart" aria-pressed="${T.running}"><span class="iconSwap swapIn" aria-hidden="true">${T.running?ICONS.pause:ICONS.play}</span><span>${T.running?'Pausar':'Iniciar / Retomar'}</span> <span class="arrow">→</span></button>
-   <button class="pill light" id="tQ">+ Questão (<span id="qCount">0</span>)</button>
-   <button class="pill light" id="tFinish">Encerrar e salvar</button><button class="pill outline" id="tReset">Zerar</button></div>
+   <button class="pill dark" id="tStart" data-momentum aria-pressed="${T.running}"><span class="iconSwap swapIn" aria-hidden="true">${T.running?ICONS.pause:ICONS.play}</span><span>${T.running?'Pausar':'Iniciar / Retomar'}</span> <span class="arrow">→</span></button>
+   <button class="pill light" id="tQ" data-momentum>+ Questão (<span id="qCount">0</span>)</button>
+   <button class="pill light" id="tFinish" data-momentum>Encerrar e salvar</button><button class="pill outline" id="tReset" data-momentum>Zerar</button></div>
  </div>
  <div class="card mt"><h3>Sessão manual</h3><form class="inline mt" id="manualForm"><div class="cols">
   <div><label>Matéria</label><select name="subjectId">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
@@ -704,10 +795,10 @@ function vMaterias(){
  <div><label>Prioridade</label><select name="priority">${pri.map(p=>`<option>${p}</option>`).join('')}</select></div>
  <div><label id="subjColorLabel">Cor da matéria</label><div class="swatches" role="radiogroup" aria-labelledby="subjColorLabel">${SUBJECT_HUES.map(([h,n],i)=>`<label class="swatch" style="--h:${h}"><input type="radio" name="colorHue" value="${h}" ${i===0?'checked':''} aria-label="${n}"><span aria-hidden="true">✓</span></label>`).join('')}</div></div></div>
  <button class="pill dark">Adicionar matéria <span class="arrow">→</span></button></form></div>
- <div class="grid g2 mt">${S.subjects.map(s=>`<div class="card"><div class="row between"><h3><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> ${esc(s.name)}</h3><span class="tag subjTag" style="${subjStyle(s)}">${esc(s.priority)}</span></div>
+ <div class="stackList mt">${S.subjects.map(s=>`<div class="card stackCard subjCard" data-momentum><div class="row between"><h3><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> ${esc(s.name)}</h3><span class="tag subjTag" style="${subjStyle(s)}">${esc(s.priority)}</span></div>
  <div class="mt">${(s.topics||[]).map(t=>`<p class="row between"><label style="text-transform:none;letter-spacing:0;font-size:1rem;color:inherit"><input type="checkbox" data-topic="${s.id}:${t.id}" ${t.done?'checked':''} style="width:auto"> ${esc(t.title)}</label><button data-deltopic="${s.id}:${t.id}" aria-label="Excluir tópico">✕</button></p>`).join('')||'<p class="muted">Sem tópicos.</p>'}</div>
  <form class="row mt topicForm" data-id="${s.id}"><input name="title" placeholder="Novo tópico" required style="flex:1"><button class="pill light">Adicionar</button></form>
- <button class="pill outline mt" data-delsubj="${s.id}">Excluir matéria</button></div>`).join('')||'<p class="muted">Nenhuma matéria ainda.</p>'}</div>`;
+ <div class="row mt"><button type="button" class="pill accent" data-study-subj="${s.id}">Estudar esta matéria <span class="arrow">→</span></button><button type="button" class="pill light" data-go="notas" data-reveal>Notas</button><button class="pill outline" data-delsubj="${s.id}">Excluir matéria</button></div></div>`).join('')||'<p class="muted">Nenhuma matéria ainda.</p>'}</div>`;
 }
 function gradeAvg(g){if(!g)return null;let b=g.bimestral;if(g.recuperacao!=null&&g.recuperacao!==''&&b!=null&&b!==''&&+g.recuperacao>+b)b=+g.recuperacao;
  const vals=[g.mensal,b,g.qualitativa].filter(v=>v!==null&&v!==undefined&&v!=='').map(Number);return vals.length?vals.reduce((a,v)=>a+v,0)/vals.length:null}
@@ -722,8 +813,8 @@ function vFlash(){
  const d=S.decks.find(x=>x.id===flash.deck)||S.decks[0]; if(d)flash.deck=d.id; if(d&&flash.idx>=d.cards.length)flash.idx=0; const card=d?.cards[flash.idx];
  return `<span class="eyebrow">Flashcards</span><h2 class="mt">Decks de revisão</h2>
  <div class="card mt"><form class="row" id="deckForm"><input name="name" placeholder="Novo deck, ex.: Inglês — verbos" required style="flex:1"><button class="pill dark">Criar deck <span class="arrow">→</span></button></form>
- <div class="chipRow fadeX mt" aria-label="Decks, deslize para o lado">${S.decks.map(x=>`<button class="pill ${d&&x.id===d.id?'dark':'light'}" data-deck="${x.id}">${esc(x.name)} (${x.cards.length})</button>`).join('')||'<span class="muted">Nenhum deck ainda.</span>'}</div></div>
- ${d?`<div class="card black mt flash" id="flashCard" role="button" tabindex="0" aria-label="Virar flashcard">${card?esc(flash.show?card.back:card.front):'Adicione um card abaixo.'}</div>
+ <div class="chipRow fadeX cylinderRow mt" aria-label="Baralhos, deslize para o lado">${S.decks.map(x=>`<button class="pill deckPill ${d&&x.id===d.id?'dark':'light'}" data-momentum data-deck="${x.id}">${esc(x.name)} (${x.cards.length})</button>`).join('')||'<span class="muted">Nenhum deck ainda.</span>'}</div></div>
+ ${d?`<div class="card black mt flash ${flash.bounce?'flashBounce':''}" id="flashCard" role="button" tabindex="0" aria-label="Virar flashcard">${card?esc(flash.show?card.back:card.front):'Adicione um card abaixo.'}</div>
  <div class="row mt" style="justify-content:center"><button class="pill light" id="fPrev">← Anterior</button><button class="pill dark" id="fFlip">Virar <span class="arrow">→</span></button><button class="pill light" id="fNext">Próximo →</button><button class="pill outline" id="fShuffle">Embaralhar</button></div>
  <div class="card mt"><form class="inline" id="cardForm"><div class="cols"><div><label>Frente</label><input name="front" required></div><div><label>Verso</label><input name="back" required></div></div><button class="pill dark">Adicionar card <span class="arrow">→</span></button></form>
  <button class="pill outline mt" data-deldeck="${d.id}">Excluir deck</button></div>`:''}`;
@@ -762,7 +853,7 @@ function vFoco(){
  return `<span class="eyebrow">Foco</span><h2 class="mt">Foco fora do estudo</h2><p class="muted mt">Dados separados do Estudo.</p>
  <div class="card black mt" style="text-align:center"><div class="flip" id="focusDigits"></div>
  <div class="cols" style="text-align:left"><div><label style="color:rgba(255,255,255,.6)">Atividade</label><select id="fActivity">${S.focusActivities.map(a=>`<option value="${a.id}" ${FT.activityId===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div></div>
- <div class="row mt" style="justify-content:center"><button class="pill light" id="ftStart" aria-pressed="${FT.running}"><span class="iconSwap swapIn" aria-hidden="true">${FT.running?ICONS.pause:ICONS.play}</span><span>${FT.running?'Pausar':'Iniciar / Retomar'}</span></button><button class="pill light" id="ftFinish">Encerrar e salvar</button></div></div>
+ <div class="row mt" style="justify-content:center"><button class="pill light" id="ftStart" data-momentum aria-pressed="${FT.running}"><span class="iconSwap swapIn" aria-hidden="true">${FT.running?ICONS.pause:ICONS.play}</span><span>${FT.running?'Pausar':'Iniciar / Retomar'}</span></button><button class="pill light" id="ftFinish" data-momentum>Encerrar e salvar</button></div></div>
  <div class="card mt"><form class="row" id="actForm"><input name="name" placeholder="Nova atividade" required style="flex:1"><input name="goalMin" type="number" min="0" placeholder="Meta min (opcional)" style="max-width:12rem"><button class="pill dark">Adicionar <span class="arrow">→</span></button></form></div>
  <div class="grid g3 mt">${S.focusActivities.map(a=>{const m=mins(a.id);return `<div class="card soft"><h3>${esc(a.name)}</h3><div class="big" style="font-size:2rem">${fmtMin(m)}</div>${a.goalMin?`<div class="bar"><i style="width:${Math.min(100,m/a.goalMin*100)}%"></i></div><p class="muted mt">Meta ${fmtMin(a.goalMin)}</p>`:''}<button class="pill outline mt" data-delact="${a.id}">Excluir</button></div>`}).join('')}</div>`;
 }
@@ -839,11 +930,11 @@ function setAuthMode(mode){
 }
 
 function bind(){
- drawTimer();drawFocus();enhanceScrollFades();
+ drawTimer();drawFocus();enhanceScrollFades();flash.bounce=false;
  const on=(id,ev,fn)=>{const e=$(id);if(e)e.addEventListener(ev,fn)};
  on('#modePom','click',()=>{T.mode='pomodoro';render()});on('#modeFlow','click',()=>{T.mode='flow';T.bonus=false;render()});
  on('#tSubject','change',e=>T.subjectId=e.target.value);on('#tCat','change',e=>T.category=e.target.value);
- on('#tStart','click',()=>{if(!S.subjects.length){toast('Cadastre uma matéria primeiro');return}
+ on('#tStart','click',e=>{if(!S.subjects.length){toast('Cadastre uma matéria primeiro');return}if(!T.running&&T.acc===0)clipReveal(e.currentTarget);
    T.subjectId=$('#tSubject')?.value||T.subjectId;T.category=$('#tCat')?.value||T.category;
    if(T.running){T.acc=elapsed();T.running=false;clearInterval(T.int)}else{T.running=true;T.started=Date.now();clearInterval(T.int);T.int=setInterval(timerTick,250)}render()});
  on('#tQ','click',e=>{T.questions++;drawTimer();flyArc(e.currentTarget,$('#qCount'),'+1')});
@@ -861,14 +952,16 @@ function bind(){
  on('#wForm','submit',e=>{e.preventDefault();const f=new FormData(e.target),ns=f.get('notes').split(',').map(x=>Number(x.trim().replace(',','.'))).filter(Number.isFinite),ws=f.get('weights').split(',').map(x=>Number(x.trim())).filter(Number.isFinite);
    const den=ws.reduce((a,b)=>a+b,0);$('#wOut').textContent=den?'Média ponderada: '+(ns.reduce((a,n,i)=>a+n*(ws[i]||0),0)/den).toFixed(2):'Confira notas e pesos.'});
  on('#deckForm','submit',e=>{e.preventDefault();const d={id:uid(),name:new FormData(e.target).get('name'),cards:[]};S.decks.push(d);flash={deck:d.id,idx:0,show:false};save();render()});
+ $$('[data-study-subj]').forEach(b=>b.onclick=()=>{T.subjectId=b.dataset.studySubj;clipReveal(b.closest('.subjCard')||b);view='estudo';render();window.scrollTo({top:0,behavior:'instant'})});
  $$('[data-deck]').forEach(b=>b.onclick=()=>{flash={deck:b.dataset.deck,idx:0,show:false};render()});
  on('#cardForm','submit',e=>{e.preventDefault();const f=new FormData(e.target),d=S.decks.find(x=>x.id===flash.deck);d.cards.push({id:uid(),front:f.get('front'),back:f.get('back')});save();render()});
  const flipCard=()=>{const el=$('#flashCard'),d=S.decks.find(x=>x.id===flash.deck),card=d?.cards[flash.idx];if(!el||!card)return;
    if(REDUCED){flash.show=!flash.show;el.textContent=flash.show?card.back:card.front;return}
    el.classList.add('flipping');
-   setTimeout(()=>{flash.show=!flash.show;el.textContent=flash.show?card.back:card.front;el.classList.remove('flipping')},130)};
+   setTimeout(()=>{flash.show=!flash.show;el.textContent=flash.show?card.back:card.front;el.classList.remove('flipping');
+    el.classList.remove('flashBounce');void el.offsetWidth;el.classList.add('flashBounce')},130)};
  on('#flashCard','click',flipCard);on('#flashCard','keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flipCard()}});on('#fFlip','click',flipCard);
- const step=d=>{const deck=S.decks.find(x=>x.id===flash.deck);if(!deck||!deck.cards.length)return;flash.idx=(flash.idx+d+deck.cards.length)%deck.cards.length;flash.show=false;render()};
+ const step=d=>{const deck=S.decks.find(x=>x.id===flash.deck);if(!deck||!deck.cards.length)return;flash.idx=(flash.idx+d+deck.cards.length)%deck.cards.length;flash.show=false;flash.bounce=!REDUCED;render()};
  on('#fNext','click',()=>step(1));on('#fPrev','click',()=>step(-1));
  on('#fShuffle','click',()=>{const d=S.decks.find(x=>x.id===flash.deck);d.cards.sort(()=>Math.random()-.5);flash.idx=0;save();render()});
  $$('[data-deldeck]').forEach(b=>b.onclick=()=>{S.decks=S.decks.filter(x=>x.id!==b.dataset.deldeck);flash.deck=null;save();render()});
@@ -894,7 +987,7 @@ function bind(){
  $$('[data-goal]').forEach(c=>c.addEventListener('change',()=>{const g=S.goals.find(x=>x.id===c.dataset.goal);g.done=c.checked;save();if(c.checked)celebrate('Meta batida!',g.title)}));
  $$('[data-delgoal]').forEach(b=>b.onclick=()=>{S.goals=S.goals.filter(x=>x.id!==b.dataset.delgoal);save();render()});
  on('#fActivity','change',e=>FT.activityId=e.target.value);
- on('#ftStart','click',()=>{FT.activityId=$('#fActivity')?.value||FT.activityId;if(FT.running){FT.acc+=(Date.now()-FT.started)/1000;FT.running=false;clearInterval(FT.int)}else{FT.running=true;FT.started=Date.now();clearInterval(FT.int);FT.int=setInterval(drawFocus,250)}render()});
+ on('#ftStart','click',e=>{if(!FT.running&&FT.acc===0)clipReveal(e.currentTarget);FT.activityId=$('#fActivity')?.value||FT.activityId;if(FT.running){FT.acc+=(Date.now()-FT.started)/1000;FT.running=false;clearInterval(FT.int)}else{FT.running=true;FT.started=Date.now();clearInterval(FT.int);FT.int=setInterval(drawFocus,250)}render()});
  on('#ftFinish','click',()=>{const sec=FT.acc+(FT.running?(Date.now()-FT.started)/1000:0);if(sec<10){toast('Muito curto para salvar');return}
    S.focusSessions.push({id:uid(),date:today(),activityId:FT.activityId||$('#fActivity')?.value,minutes:Math.round(sec/60*10)/10});save();FT={running:false,acc:0,started:0,int:null,activityId:FT.activityId};render();celebrate('Foco concluído!','Sua sessão de foco foi salva.')});
  on('#actForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.focusActivities.push({id:uid(),name:f.get('name'),goalMin:+f.get('goalMin')||0});save();render()});
