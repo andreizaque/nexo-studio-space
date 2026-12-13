@@ -19,6 +19,7 @@ Visual inspirado no estilo que o André escolheu, redesenhado mobile-first em 13
 - Foco separado do Estudo, com 7 atividades de exemplo e metas opcionais
 - Configurações: tema claro/escuro, Pomodoro, exportar/importar JSON validado, reset
 - PWA instalável com offline básico (`manifest.json` + `sw.js`)
+- **19 princípios de UX e animação** (inspirados num reel que o André mandou, sem copiar tela/textos/marca): stagger nos cards, menu/calculadora/flashcard crescendo a partir do toque, squash ao tocar, feedback imediato (<400ms), botões grandes perto do polegar, um único laranja para a ação principal, animações de 150–260ms interrompíveis, contador de questões voando em arco e celebração com check laranja ao concluir sessão/meta/exercício. Respeita `prefers-reduced-motion`
 
 ## Dados e banco na nuvem
 Os dados ficam no navegador (`localStorage`) e podem ser copiados para a conta do André na nuvem. O projeto **Supabase** do NSS (São Paulo, plano Free) já está criado e configurado no código, com a tabela `nss_data` e Row Level Security por usuário: cada conta só lê e grava a própria linha.
