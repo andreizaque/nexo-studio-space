@@ -183,6 +183,13 @@ footer{background:#0a0a0a;color:#fff;border-radius:2rem 2rem 0 0;padding:3rem 0 
 footer .wm{font-size:clamp(5rem,20vw,9rem);font-weight:700;color:rgba(255,255,255,.05);text-align:center;line-height:1;letter-spacing:-.04em}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sr-only:focus{position:fixed;left:1rem;top:1rem;width:auto;height:auto;clip:auto;background:#0a0a0a;color:#fff;padding:.7rem 1rem;border-radius:.875rem;z-index:140}
+.syncBar{position:fixed;left:1rem;bottom:calc(6.2rem + env(safe-area-inset-bottom));z-index:86;display:none;max-width:min(26rem,calc(100vw - 7rem));align-items:center;gap:.7rem;background:#0a0a0a;color:#fff;padding:.8rem 1rem;border-radius:1.25rem;box-shadow:0 20px 45px rgba(0,0,0,.32);font-weight:650;line-height:1.4;font-size:.92rem}
+.syncBar.show{display:flex}.syncBar.conflict{max-width:min(30rem,calc(100vw - 2rem));flex-direction:column;align-items:stretch;padding:1.1rem}
+.syncBar .syncActions{display:flex;gap:.6rem;flex-wrap:wrap}.syncBar button{min-height:2.9rem;padding:.65rem 1rem;border-radius:9999px;background:#fff;color:#0a0a0a;font-weight:800}
+.syncBar button.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.syncDot{width:.65rem;height:.65rem;border-radius:99px;background:#2e9e57;flex:none}.syncBar.busy .syncDot{background:var(--accent2);animation:pulse 1s infinite alternate}.syncBar.warn .syncDot{background:#e8a13a}.syncBar.error .syncDot{background:#e05a3a}
+@keyframes pulse{from{opacity:.35}to{opacity:1}}
+@media(min-width:861px){.syncBar{bottom:1.4rem;max-width:min(28rem,calc(100vw - 8rem))}.syncBar.conflict{max-width:30rem}}
 .toast{position:fixed;left:50%;bottom:calc(6.4rem + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100vw - 2rem);max-width:32rem;text-align:center;background:#0a0a0a;color:#fff;padding:1rem 1.3rem;border-radius:1.3rem;z-index:130;display:none;box-shadow:0 22px 50px rgba(0,0,0,.35);font-weight:600;line-height:1.45}
 @media(min-width:861px){.toast{bottom:1.6rem}}
 details summary{min-height:2.75rem;display:flex;align-items:center}
@@ -215,6 +222,7 @@ details summary{min-height:2.75rem;display:flex;align-items:center}
 <div class="mt"><label>Equação linear ax+b=c</label><div class="cols"><input id="eqA" type="number" placeholder="a"><input id="eqB" type="number" placeholder="b"><input id="eqC" type="number" placeholder="c"></div><button class="pill light mt" id="eqBtn">Resolver</button> <span id="eqOut"></span></div>
 <div class="mt"><label>Gráfico f(x)</label><input id="graphExpr" placeholder="Ex.: x^2-2*x"><button class="pill light mt" id="graphBtn">Desenhar</button><canvas id="graph" width="320" height="180" style="width:100%;margin-top:.6rem;background:var(--surface);border-radius:1rem"></canvas></div>
 <h3 class="mt">Histórico</h3><div id="calcHist" class="muted"></div></div>
+<div class="syncBar" id="syncBar" role="status" aria-live="polite"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="importmap">{"imports":{"lenis":"https://unpkg.com/lenis@1.3.23/dist/lenis.mjs"}}</script>
 <script type="module">
@@ -251,7 +259,67 @@ function normalizeState(x){
  return o}
 let S; try{S=normalizeState(JSON.parse(localStorage.getItem('nss_v1')))}catch(e){}
 if(!S){S=defaultState()}
-function save(){try{localStorage.setItem('nss_v1',JSON.stringify(S))}catch(e){toast('Não foi possível salvar neste navegador (armazenamento cheio ou bloqueado). Exporte seus dados.')}}
+/* SYNC_PURE_START — decisão de sincronização (testável sem DOM/rede).
+   Compara o conteúdo local e o da nuvem com a última base conhecida
+   (hash do último estado reconciliado nesta conta). Relógio sozinho não
+   decide: se os dois lados mudaram desde a base, é conflito e quem
+   escolhe é o André. Nada é sobrescrito em silêncio. */
+function syncCanonical(v){
+ if(Array.isArray(v))return '['+v.map(syncCanonical).join(',')+']';
+ if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+syncCanonical(v[k])).join(',')+'}';
+ return JSON.stringify(v)??'null';
+}
+function syncContent(state){const o={...(state||{})};delete o.cloud;return o}
+function syncHash(state){
+ const str=syncCanonical(syncContent(state));let h1=0x811c9dc5,h2=0x01000193;
+ for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,0x01000193);h2=Math.imul(h2+c,0x85ebca6b)}
+ return (h1>>>0).toString(36)+'-'+(h2>>>0).toString(36)+'-'+str.length;
+}
+function syncIsEmpty(state){
+ if(!state)return true;
+ const arr=k=>Array.isArray(state[k])?state[k].length:0;
+ const grades=state.grades&&typeof state.grades==='object'?Object.values(state.grades).some(g=>g&&Object.values(g).some(v=>v!==null&&v!==undefined&&v!=='')):false;
+ const labDone=state.lab?.done?Object.keys(state.lab.done).length:0;
+ return !(arr('subjects')||arr('sessions')||arr('decks')||arr('schedule')||arr('exams')||arr('goals')||arr('focusSessions')||arr('calcHistory')||arr('assistantLog')||grades||labDone);
+}
+function decideSyncAction(x){
+ const {localHash,cloudHash,baseHash,localEmpty,cloudExists,cloudEmpty,accountMatches,localChangedOffline}=x;
+ if(cloudExists&&localHash===cloudHash)return 'synced';
+ if(!cloudExists){
+  if(localChangedOffline&&!accountMatches)return 'conflict';
+  return localEmpty?'synced':'push';
+ }
+ if(baseHash&&accountMatches){
+  const localChanged=localHash!==baseHash,cloudChanged=cloudHash!==baseHash;
+  if(localChanged&&cloudChanged)return 'conflict';
+  if(cloudChanged)return 'pull';
+  if(localChanged)return 'push';
+  return 'synced';
+ }
+ if(localEmpty)return 'pull';
+ if(cloudEmpty){
+  if(localChangedOffline&&!accountMatches)return 'conflict';
+  return 'push';
+ }
+ return 'conflict';
+}
+/* SYNC_PURE_END */
+/* Metadados de sincronização ficam fora dos dados sincronizados:
+   base conhecida, pendência offline e última sincronização. Sem senha,
+   sem token e sem chave secreta aqui. */
+let syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:'',localChangedAt:'',pending:false,lastSyncAt:''};
+try{syncMeta={...syncMeta,...JSON.parse(localStorage.getItem('nss_sync_meta')||'{}')}}catch(e){}
+function saveSyncMeta(){try{localStorage.setItem('nss_sync_meta',JSON.stringify(syncMeta))}catch(e){}}
+if(!syncMeta.localHash){syncMeta.localHash=syncHash(S);saveSyncMeta()}
+function save(opts={}){
+ try{localStorage.setItem('nss_v1',JSON.stringify(S))}catch(e){toast('Não foi possível salvar neste navegador (armazenamento cheio ou bloqueado). Exporte seus dados.')}
+ if(opts.sync===false)return;
+ const h=syncHash(S);
+ if(h!==syncMeta.localHash){
+  syncMeta.localHash=h;syncMeta.localChangedAt=new Date().toISOString();syncMeta.pending=true;saveSyncMeta();
+  if(typeof cloudSession!=='undefined'&&cloudSession)scheduleAutoSync();
+ }else if(syncMeta.pending&&typeof cloudSession!=='undefined'&&cloudSession)scheduleAutoSync();
+}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',5200)}
 document.body.classList.toggle('dark',S.settings.theme==='dark');
 /* relógio */
@@ -278,7 +346,7 @@ function render(){
  const hs=$('#headerSignup'),hl=$('#headerLogin');
  if(hs&&hl){if(cloudSession){hs.textContent='Conta ✓';hl.style.display='none'}else{hs.textContent='Criar conta';hl.style.display=''}}
  const app=$('#app'); const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,provas:vProvas,assistente:vAssistente,laboratorio:vLab,foco:vFoco,conta:vConta,config:vConfig}[view];
- app.innerHTML=`<section class="view on">${fn()}</section>`; bind();
+ app.innerHTML=`<section class="view on">${fn()}</section>`; bind(); updateSyncUi();
 }
 function vPainel(){
  const t=S.sessions.filter(s=>s.date===today()), mins=t.reduce((a,s)=>a+s.minutes,0), qs=t.reduce((a,s)=>a+(s.questions||0),0);
@@ -297,8 +365,9 @@ function vPainel(){
  </div></div>
  ${logged?`<div class="syncBanner"><span class="statusPill">Conta conectada</span>
  <h3 class="mt">${esc(cloudSession.email||S.cloud.email||'Sua conta')}</h3>
- <p class="muted mt">${S.cloud.lastSync?'Última sincronização: '+esc(S.cloud.lastSync)+'.':'Você ainda não enviou seus dados para a nuvem.'} Toque em enviar para salvar uma cópia na sua conta.</p>
- <div class="accountCtas"><button class="btnPrimary accent" id="painelPushBtn">Enviar para a nuvem →</button><button class="pill outline" data-go="conta">Minha conta</button></div></div>`
+ <p class="muted mt" data-sync-status>${esc(syncStatusText())}</p>
+ <p class="muted">A sincronização é automática: alterou aqui, salva na sua conta sozinho.</p>
+ <div class="accountCtas"><button class="btnPrimary accent" id="painelPushBtn">Sincronizar agora →</button><button class="pill outline" data-go="conta">Minha conta</button></div></div>`
  :`<div class="accountBanner"><span class="eyebrow light">Conta gratuita</span>
  <h3 class="mt">Salve seus estudos na nuvem</h3>
  <p>Sem conta, seus dados ficam só neste celular. Crie a conta em menos de um minuto e acesse de qualquer aparelho, sem perder nada.</p>
@@ -424,7 +493,7 @@ function vConfig(){
  <p class="muted mt" id="cloudStatus">${esc(cloudStatus())}</p>
  <div class="accountCtas"><button class="btnPrimary accent" data-go="conta" data-auth="signup">${cloudSession?'Abrir minha conta':'Criar conta grátis'} →</button>
  <button class="pill outline" data-go="conta" data-auth="login">${cloudSession?'Enviar / baixar dados':'Entrar'}</button></div></div>
- <div class="card mt"><h3>Dados</h3><p class="muted mt">Os dados ficam salvos neste navegador e, quando você envia, também na sua conta na nuvem. Exporte um JSON de vez em quando para ter uma cópia sua.</p>
+ <div class="card mt"><h3>Dados</h3><p class="muted mt">Os dados ficam salvos neste navegador e, estando na sua conta, sincronizam automaticamente com a nuvem. Exporte um JSON de vez em quando para ter uma cópia sua.</p>
  <div class="row mt"><button class="pill light" id="exportBtn">Exportar JSON</button><label class="pill light" style="text-transform:none;letter-spacing:0">Importar JSON<input id="importFile" type="file" accept="application/json" hidden></label><button class="pill outline" id="resetBtn">Apagar tudo e recomeçar</button></div></div>`;
 }
 function vConta(){
@@ -432,7 +501,7 @@ function vConta(){
  return `<div style="text-align:center;max-width:34rem;margin-inline:auto">
  <span class="eyebrow">Conta e nuvem</span>
  <h2 class="mt">${logged?'Sua conta':'Salve seus estudos na nuvem'}</h2>
- <p class="lead mt" style="margin-inline:auto">${logged?'Envie seus dados para a nuvem ou baixe em outro aparelho.':'Crie a conta grátis com seu e-mail. Leva menos de um minuto e seus dados deste celular não são apagados.'}</p></div>
+ <p class="lead mt" style="margin-inline:auto">${logged?'Seus dados sincronizam sozinhos. Os botões abaixo são só uma reserva manual.':'Crie a conta grátis com seu e-mail. Leva menos de um minuto e seus dados deste celular não são apagados.'}</p></div>
  <div class="card authCard mt">
  <p style="text-align:center"><span class="statusPill">${logged?'Conectado como '+esc(cloudSession.email||S.cloud.email||'sua conta'):'Banco conectado · você ainda não entrou'}</span></p>
  <p class="muted mt" id="cloudStatus" style="text-align:center">${esc(cloudStatus())}</p>
@@ -456,7 +525,9 @@ function vConta(){
   <button type="button" class="btnPrimary accent" id="cloudPushBtn">Enviar para a nuvem ↑</button>
   <button type="button" class="pill outline" id="cloudPullBtn" style="width:100%">Baixar da nuvem ↓</button>
  </div>
- <p class="muted mt"><b>Enviar</b> copia os dados deste celular para a sua conta. <b>Baixar</b> substitui os dados deste celular pelos da nuvem, com confirmação antes. Entrar na conta, sozinho, não apaga nada.</p>
+ <p class="muted mt" data-sync-status>${esc(syncStatusText())}</p>
+ <p class="muted mt"><b>Sincronização automática ligada:</b> ao entrar e ao abrir o site, o Nexo compara este aparelho com a nuvem; ao alterar algo, envia sozinho. Sem internet, guarda a pendência e envia quando voltar. Se este aparelho e a nuvem mudarem ao mesmo tempo, ele pergunta antes de sobrescrever qualquer lado.</p>
+ <p class="muted mt">Reserva manual: <b>Enviar</b> copia os dados deste celular para a sua conta. <b>Baixar</b> substitui os dados deste celular pelos da nuvem, com confirmação antes.</p>
  ${logged?'<button type="button" class="pill outline mt" id="cloudOutBtn" style="width:100%">Sair da conta</button>':''}
  <details class="mt"><summary style="cursor:pointer;font-weight:700">Avançado: trocar o projeto Supabase</summary>
  <p class="muted mt">O Nexo já vem conectado ao projeto certo. Só mexa aqui se um dia quiser usar outro projeto seu. Nunca cole service_role/secret, só a chave pública anon/publishable.</p>
@@ -542,7 +613,7 @@ function bind(){
  $$('[data-delact]').forEach(b=>b.onclick=()=>{S.focusActivities=S.focusActivities.filter(x=>x.id!==b.dataset.delact);save();render()});
  on('#cfgForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.settings={...S.settings,approval:Math.min(10,Math.max(0,+f.get('approval')||6)),pomodoro:Math.min(120,Math.max(5,+f.get('pomodoro')||25)),theme:f.get('theme')};save();document.body.classList.toggle('dark',S.settings.theme==='dark');toast('Ajustes salvos');render()});
  on('#exportBtn','click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='nexo-studio-space.json';a.click()});
- on('#importFile','change',async e=>{try{const parsed=normalizeState(JSON.parse(await e.target.files[0].text()));if(!parsed)throw new Error('forma');S=parsed;save();location.reload()}catch(err){toast('Arquivo inválido: nada foi alterado')}});
+ on('#importFile','change',async e=>{try{const parsed=normalizeState(JSON.parse(await e.target.files[0].text()));if(!parsed)throw new Error('forma');const keepCloud=S.cloud;S=parsed;S.cloud=keepCloud;save();toast(cloudSession?'Dados importados. Sincronizando com a nuvem…':'Dados importados neste aparelho.');setTimeout(()=>location.reload(),cloudSession?1800:300)}catch(err){toast('Arquivo inválido: nada foi alterado')}});
  $$('[data-ask]').forEach(b=>b.onclick=()=>askAssistant(b.dataset.ask));
  on('#askForm','submit',e=>{e.preventDefault();askAssistant(new FormData(e.target).get('q'))});
  $$('[data-lab]').forEach(b=>b.onclick=()=>{labIdx=+b.dataset.lab;render()});
@@ -556,10 +627,12 @@ function bind(){
    if(ok){S.lab.done[L.id]=true;save();$('#labExOut').textContent='✓ Correto! Figura concluída.'}
    else $('#labExOut').textContent='Ainda não. Reveja a fórmula '+L.formula+' e tente de novo.'});
  on('#cloudCfgForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);
-   S.cloud.url=String(f.get('url')||'').trim();const k=String(f.get('anonKey')||'').trim();if(k)S.cloud.anonKey=k;
-   save();toast(cloudReady()?'Configuração salva neste navegador':'Preencha URL e chave pública');render()});
- on('#cloudResetCfgBtn','click',()=>{S.cloud={...S.cloud,...DEFAULT_CLOUD};save();toast('Projeto padrão do NSS restaurado');render()});
- on('#painelPushBtn','click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Enviando…';try{await cloudPush();toast('Dados enviados para a nuvem ✓');render()}catch(err){toast(err.message);b.disabled=false;b.textContent='Enviar para a nuvem →'}});
+   const url=String(f.get('url')||'').trim(),k=String(f.get('anonKey')||'').trim();
+   if(url!==S.cloud.url||(k&&k!==S.cloud.anonKey)){cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:syncHash(S),localChangedAt:syncMeta.localChangedAt,pending:syncMeta.pending,lastSyncAt:''};saveSyncMeta()}
+   S.cloud.url=url;if(k)S.cloud.anonKey=k;
+   save({sync:false});toast(cloudReady()?'Configuração salva. Entre na conta deste projeto para sincronizar.':'Preencha URL e chave pública');render()});
+ on('#cloudResetCfgBtn','click',()=>{if(!cloudIsDefault()){cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:syncHash(S),localChangedAt:syncMeta.localChangedAt,pending:syncMeta.pending,lastSyncAt:''};saveSyncMeta()}S.cloud={...S.cloud,...DEFAULT_CLOUD};save({sync:false});toast('Projeto padrão do NSS restaurado');render()});
+ on('#painelPushBtn','click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Sincronizando…';try{const r=await reconcileSync('manual');toast(r==='conflict'?'Há um conflito para você escolher abaixo.':'Sincronizado ✓');render()}catch(err){toast(err.message);b.disabled=false;b.textContent='Sincronizar agora →'}});
  $$('[data-authmode]').forEach(b=>b.onclick=()=>setAuthMode(b.dataset.authmode));
  on('#showPassBtn','click',e=>{const pass=$('#authPassword');const show=pass.type==='password';pass.type=show?'text':'password';e.currentTarget.textContent=show?'Ocultar':'Mostrar';pass.focus()});
  const authEmail=()=>String($('#authEmail')?.value||'').trim().toLowerCase();
@@ -571,7 +644,9 @@ function bind(){
    if(sub){sub.disabled=true;sub.innerHTML='<span class="spinner" aria-hidden="true"></span>'+(mode==='signup'?'Criando sua conta…':'Entrando…')}
    showAuthMsg(mode==='signup'?'Criando sua conta… não feche esta tela.':'Entrando na sua conta…','info');
    try{const r=await cloudAuth(mode,email,password);
-    if(r==='login'){render();showAuthMsg('Pronto, você entrou ✓ Agora toque em Enviar para a nuvem para salvar seus dados na sua conta.','success');toast('Você entrou ✓')}
+    if(r==='login'){const syncResult=await reconcileSync('login');render();
+     showAuthMsg(syncResult==='conflict'?'Você entrou, mas este aparelho e a nuvem mudaram ao mesmo tempo. Escolha abaixo qual versão manter — nada foi apagado.':'Pronto, você entrou ✓ A sincronização automática está ligada: seus dados já foram comparados com a nuvem e as próximas alterações salvam sozinhas.',syncResult==='conflict'?'info':'success');
+     toast('Você entrou ✓')}
     else{setAuthMode('login');const pass=$('#authPassword');if(pass)pass.value='';
      showAuthMsg('Conta criada ✓ Falta confirmar o e-mail: abra seu e-mail (olhe também o spam), toque no link de confirmação, volte aqui e toque em Entrar com o mesmo e-mail e senha. Se o e-mail não chegar em alguns minutos, toque em Reenviar confirmação.','success');
      toast('Conta criada. Confirme no seu e-mail.')}
@@ -588,14 +663,19 @@ function bind(){
    try{await cloudRecover(email);showAuthMsg('Se essa conta existir, enviamos um e-mail para '+email+' com o link para trocar a senha. Olhe também o spam.','success')}
    catch(err){showAuthMsg(err.message,'error')}});
  on('#cloudPushBtn','click',async e=>{const b=e.currentTarget;b.disabled=true;const old=b.textContent;b.textContent='Enviando…';
-   try{await cloudPush();toast('Dados enviados para a nuvem ✓');render();showAuthMsg('Dados enviados para a nuvem ✓ Eles estão salvos na sua conta.','success')}
+   try{await cloudPush({force:true});toast('Dados enviados para a nuvem ✓');render();showAuthMsg('Dados enviados para a nuvem ✓ Eles estão salvos na sua conta e a sincronização automática continua ligada.','success')}
    catch(err){showAuthMsg(err.message,'error');b.disabled=false;b.textContent=old}});
  on('#cloudPullBtn','click',async()=>{
    if(!confirm('Baixar da nuvem substitui os dados deste navegador pelos dados salvos na nuvem. Continuar?'))return;
-   try{await cloudPull();toast('Dados baixados da nuvem ✓');render();showAuthMsg('Dados baixados da nuvem ✓','success')}catch(err){showAuthMsg(err.message,'error')}});
- on('#cloudOutBtn','click',async()=>{await cloudLogout();toast('Você saiu da conta. Os dados continuam neste navegador.');render()});
+   try{await cloudPull({force:true});toast('Dados baixados da nuvem ✓');render();showAuthMsg('Dados baixados da nuvem ✓ A sincronização automática continua ligada.','success')}catch(err){showAuthMsg(err.message,'error')}});
+ on('#cloudOutBtn','click',async()=>{
+   if(syncMeta.pending&&!syncConflict){try{await reconcileSync('logout')}catch(e){}}
+   if(syncMeta.pending||syncConflict){
+    if(!confirm('Ainda há alterações neste aparelho que não foram para a nuvem. Sair mesmo assim? Elas continuam salvas aqui e nada já salvo na nuvem é apagado.'))return;
+   }
+   await cloudLogout();toast('Você saiu da conta. Os dados continuam neste navegador.');render()});
  on('#copySqlBtn','click',async()=>{try{await navigator.clipboard.writeText(CLOUD_SQL);toast('SQL copiado')}catch(e){toast('Selecione e copie o SQL manualmente')}});
- on('#resetBtn','click',()=>{if(confirm('Apagar todos os dados do NSS neste navegador?')){localStorage.removeItem('nss_v1');location.reload()}});
+ on('#resetBtn','click',()=>{if(confirm('Apagar todos os dados do NSS neste navegador e sair da conta aqui? O que já está salvo na nuvem NÃO é apagado.')){localStorage.removeItem('nss_v1');localStorage.removeItem('nss_cloud_session');localStorage.removeItem('nss_sync_meta');sessionStorage.removeItem('nss_cloud_session');location.reload()}});
 }
 /* ===== Conta e banco na nuvem (Supabase) =====
    Projeto padrão já ativado (São Paulo). A chave pública vai no cliente e
@@ -609,8 +689,8 @@ const cloudIsDefault=()=>S.cloud.url===DEFAULT_CLOUD.url;
 const cloudStatus=()=>{
  if(!cloudReady())return 'Banco na nuvem sem configuração — dados só neste navegador.';
  const where=cloudIsDefault()?'Banco na nuvem conectado ao projeto do NSS (Supabase, São Paulo).':'Banco na nuvem conectado ao projeto configurado abaixo.';
- if(!cloudSession)return where+' Você ainda não entrou na sua conta: crie a conta ou entre aqui embaixo. Seus dados locais continuam neste navegador até você enviar.';
- return where+' Você está na sua conta: '+(cloudSession.email||S.cloud.email||'usuário')+(S.cloud.lastSync?' · última sincronização '+S.cloud.lastSync:' · ainda não enviou dados')+'.';
+ if(!cloudSession)return where+' Você ainda não entrou na sua conta: crie a conta ou entre aqui embaixo. Seus dados locais continuam neste navegador.';
+ return where+' Você está na sua conta: '+(cloudSession.email||S.cloud.email||'usuário')+'. '+syncStatusText();
 };
 function cloudError(data,status){
  const code=data?.error_code||data?.code||'',msg=String(data?.msg||data?.message||data?.error_description||data?.error||'');
@@ -635,9 +715,9 @@ async function cloudFetch(path,opts={},auth=true){
  if(auth&&cloudSession?.access_token)headers.Authorization='Bearer '+cloudSession.access_token;
  let r;
  try{r=await fetch(base+path,{...opts,headers})}
- catch(e){throw new Error('Sem conexão com a nuvem. Confira a internet e tente de novo; seus dados locais estão a salvo.')}
+ catch(e){const err=new Error('Sem conexão com a nuvem. Confira a internet e tente de novo; seus dados locais estão a salvo.');err.offline=true;throw err}
  const txt=await r.text(); let data=null; try{data=txt?JSON.parse(txt):null}catch(e){data=txt}
- if(!r.ok)throw new Error(cloudError(data,r.status));
+ if(!r.ok){const err=new Error(cloudError(data,r.status));err.status=r.status;err.code=data?.error_code||data?.code||'';throw err}
  return data;
 }
 function saveCloudSession(data,email){
@@ -654,18 +734,18 @@ async function cloudEnsureSession(){
  if(!cloudSession.refresh_token)throw new Error('Sua sessão venceu. Saia e entre de novo na sua conta.');
  const data=await cloudFetch('/auth/v1/token?grant_type=refresh_token',
   {method:'POST',body:JSON.stringify({refresh_token:cloudSession.refresh_token})},false);
- saveCloudSession(data);save();
+ saveCloudSession(data);save({sync:false});
 }
 const AUTH_REDIRECT='https://nexo-studio-space.vercel.app';
 async function cloudAuth(mode,email,password){
  const data=await cloudFetch(mode==='signup'?'/auth/v1/signup?redirect_to='+encodeURIComponent(AUTH_REDIRECT):'/auth/v1/token?grant_type=password',
   {method:'POST',body:JSON.stringify({email,password})},false);
- if(data?.access_token){saveCloudSession(data,email);save();return 'login'}
+ if(data?.access_token){saveCloudSession(data,email);save({sync:false});return 'login'}
  /* cadastro sem sessão = confirmação de e-mail pendente (ou conta já existente,
     que o Supabase disfarça devolvendo um usuário sem identidades) */
  if(mode==='signup'&&data?.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)
   throw new Error('Essa conta já existe. Toque em Entrar com o mesmo e-mail e senha.');
- S.cloud.email=email;save();
+ S.cloud.email=email;save({sync:false});
  return 'confirm';
 }
 async function cloudResend(email){
@@ -677,23 +757,209 @@ async function cloudRecover(email){
   {method:'POST',body:JSON.stringify({email})},false);
 }
 async function cloudLogout(){
+ clearTimeout(syncTimer);syncConflict=null;
  try{if(cloudSession?.access_token)await cloudFetch('/auth/v1/logout',{method:'POST'})}catch(e){/* sair localmente mesmo sem rede */}
  cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');
+ setSyncUi('idle','');
 }
-async function cloudPush(){
- await cloudEnsureSession();
- const payload={user_id:cloudSession.user_id,data:{...S,cloud:{...S.cloud,anonKey:''}},updated_at:new Date().toISOString()};
- await cloudFetch('/rest/v1/nss_data?on_conflict=user_id',{method:'POST',
-  headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(payload)});
- S.cloud.lastSync=new Date().toLocaleString('pt-BR');save();
+/* ===== Sincronização automática =====
+   Ao abrir/entrar: compara local x nuvem x última base conhecida.
+   Ao alterar logado: salva local na hora e envia com debounce, com
+   escrita condicional (só grava se a nuvem não mudou desde a leitura).
+   Offline/sessão vencida: pendência persiste e nada local é apagado. */
+let syncTimer=null,syncInFlight=false,syncQueued=false,syncConflict=null;
+let syncUi={status:'idle',message:''};
+function fmtSyncTime(iso){
+ if(!iso)return '';
+ const d=new Date(iso);if(isNaN(d))return String(iso);
+ return d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 }
-async function cloudPull(){
+function syncStatusText(){
+ if(syncConflict)return 'Conflito de sincronização: este aparelho e a nuvem mudaram ao mesmo tempo. Escolha qual versão manter — nada foi apagado.';
+ if(!cloudSession)return syncMeta.pending?'Há alterações salvas neste aparelho ainda não enviadas. Entre na sua conta para sincronizar.':'Entre na sua conta para sincronizar automaticamente.';
+ if(syncUi.status==='syncing')return 'Sincronizando com a nuvem…';
+ if(syncUi.status==='offline')return 'Sem internet — salvo neste aparelho. Envia sozinho quando a internet voltar.';
+ if(syncUi.status==='error')return syncUi.message||'Erro ao sincronizar. Seus dados continuam salvos neste aparelho.';
+ if(syncMeta.pending)return 'Salvo neste aparelho · sincronizando em instantes…';
+ if(syncMeta.lastSyncAt)return 'Salvo na nuvem ✓ '+fmtSyncTime(syncMeta.lastSyncAt)+'. Alterações novas salvam sozinhas.';
+ return 'Sincronização automática ligada. A primeira cópia vai para a nuvem sozinha.';
+}
+let syncHideTimer=null;
+function setSyncUi(status,message=''){
+ syncUi={status,message};updateSyncUi();
+ clearTimeout(syncHideTimer);
+ if(status==='saved')syncHideTimer=setTimeout(()=>{if(syncUi.status==='saved'){syncUi={status:'idle',message:''};updateSyncUi()}},4500);
+}
+function updateSyncUi(){
+ const bar=$('#syncBar');
+ $$('[data-sync-status]').forEach(el=>el.textContent=syncStatusText());
+ if(!bar)return;
+ if(syncConflict){
+  bar.className='syncBar show conflict warn';
+  bar.innerHTML='<div><b>Este aparelho e a nuvem mudaram ao mesmo tempo.</b><br>'+
+   'Nada foi apagado. <b>Manter deste aparelho</b> envia esta versão para a sua conta e substitui a da nuvem. '+
+   '<b>Baixar da nuvem</b> substitui os dados deste aparelho pelos da nuvem.'+
+   (syncConflict.cloudUpdatedAt?'<br><span style="opacity:.75">Versão da nuvem: '+esc(fmtSyncTime(syncConflict.cloudUpdatedAt))+'.</span>':'')+'</div>'+
+   '<div class="syncActions"><button type="button" id="syncKeepLocal">Manter deste aparelho</button>'+
+   '<button type="button" class="alt" id="syncTakeCloud">Baixar da nuvem</button></div>';
+  const keep=$('#syncKeepLocal'),take=$('#syncTakeCloud');
+  if(keep)keep.onclick=async()=>{try{await resolveSyncConflict('local');toast('Versão deste aparelho salva na nuvem ✓');render()}catch(e){toast(e.message)}};
+  if(take)take.onclick=async()=>{try{await resolveSyncConflict('cloud');toast('Versão da nuvem baixada ✓');render()}catch(e){toast(e.message)}};
+  return;
+ }
+ if(!cloudSession||syncUi.status==='idle'){bar.className='syncBar';bar.innerHTML='';return}
+ const cls=syncUi.status==='syncing'||syncUi.status==='pending'?'busy':syncUi.status==='offline'?'warn':syncUi.status==='error'?'error':'';
+ bar.className='syncBar show '+cls;
+ const retry=(syncUi.status==='error'||syncUi.status==='offline')?'<button type="button" id="syncRetry">Tentar de novo</button>':'';
+ bar.innerHTML='<span class="syncDot" aria-hidden="true"></span><span>'+esc(syncStatusText())+'</span>'+retry;
+ const r=$('#syncRetry');if(r)r.onclick=()=>reconcileSync('retry');
+}
+function scheduleAutoSync(delay=1200){
+ if(!cloudSession||syncConflict)return;
+ if(syncUi.status!=='offline')setSyncUi('pending');
+ clearTimeout(syncTimer);
+ syncTimer=setTimeout(()=>{reconcileSync('auto')},delay);
+}
+async function fetchCloudRow(){
  await cloudEnsureSession();
  const rows=await cloudFetch('/rest/v1/nss_data?select=data,updated_at&user_id=eq.'+encodeURIComponent(cloudSession.user_id));
- if(!rows?.length)throw new Error('Ainda não há dados na nuvem para esta conta. Toque em Enviar para a nuvem primeiro.');
- const keepCloud=S.cloud, parsed=normalizeState(rows[0].data);
+ return rows?.length?rows[0]:null;
+}
+function markSynced(hash,cloudAt){
+ syncMeta.userId=cloudSession?.user_id||syncMeta.userId;
+ syncMeta.baseHash=hash;syncMeta.baseCloudAt=cloudAt||syncMeta.baseCloudAt;
+ syncMeta.localHash=syncHash(S);syncMeta.pending=syncMeta.localHash!==hash;
+ syncMeta.lastSyncAt=new Date().toISOString();
+ S.cloud.lastSync=fmtSyncTime(syncMeta.lastSyncAt);
+ saveSyncMeta();save({sync:false});
+ setSyncUi(syncMeta.pending?'pending':'saved');
+ if(syncMeta.pending)scheduleAutoSync();
+}
+function applyCloudRow(row){
+ const keepCloud=S.cloud,parsed=normalizeState(row.data);
  if(!parsed)throw new Error('Dados da nuvem inválidos; nada foi alterado.');
- S=parsed;S.cloud=keepCloud;S.cloud.lastSync=new Date().toLocaleString('pt-BR');save();
+ S=parsed;S.cloud=keepCloud;
+ document.body.classList.toggle('dark',S.settings?.theme==='dark');
+ syncConflict=null;
+ markSynced(syncHash(S),row.updated_at);
+}
+async function pushCloudRow(row,{force=false}={}){
+ await cloudEnsureSession();
+ const pushedHash=syncHash(S),nowIso=new Date().toISOString();
+ const payload={user_id:cloudSession.user_id,data:{...S,cloud:{...S.cloud,anonKey:''}},updated_at:nowIso};
+ let result;
+ if(force){
+  result=await cloudFetch('/rest/v1/nss_data?on_conflict=user_id',{method:'POST',
+   headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify(payload)});
+ }else if(row){
+  /* Escrita condicional: só grava se a linha continua na versão lida.
+     Se outro aparelho gravou no meio, retorna vazio e viramos conflito
+     em vez de sobrescrever. */
+  result=await cloudFetch('/rest/v1/nss_data?user_id=eq.'+encodeURIComponent(cloudSession.user_id)+
+   '&updated_at=eq.'+encodeURIComponent(row.updated_at),{method:'PATCH',
+   headers:{Prefer:'return=representation'},body:JSON.stringify({data:payload.data,updated_at:nowIso})});
+  if(!result?.length){
+   const fresh=await fetchCloudRow();
+   if(fresh&&syncHash(normalizeState(fresh.data)||{})!==pushedHash){
+    syncConflict={cloudData:fresh.data,cloudUpdatedAt:fresh.updated_at};
+    syncMeta.pending=true;saveSyncMeta();setSyncUi('conflict');
+    return 'conflict';
+   }
+   if(fresh){markSynced(pushedHash,fresh.updated_at);return 'synced'}
+   return pushCloudRow(null,{force:false});
+  }
+ }else{
+  try{
+   result=await cloudFetch('/rest/v1/nss_data',{method:'POST',
+    headers:{Prefer:'return=representation'},body:JSON.stringify(payload)});
+  }catch(err){
+   if(err.status!==409)throw err;
+   const fresh=await fetchCloudRow();
+   if(fresh&&syncHash(normalizeState(fresh.data)||{})===pushedHash){markSynced(pushedHash,fresh.updated_at);return 'synced'}
+   syncConflict={cloudData:fresh?fresh.data:null,cloudUpdatedAt:fresh?fresh.updated_at:''};
+   syncMeta.pending=true;saveSyncMeta();setSyncUi('conflict');return 'conflict';
+  }
+ }
+ const savedAt=result?.[0]?.updated_at||nowIso;
+ syncConflict=null;
+ markSynced(pushedHash,savedAt);
+ return 'pushed';
+}
+async function reconcileSync(reason='auto'){
+ if(!cloudSession){setSyncUi('idle','');return 'logged-out'}
+ if(syncConflict){updateSyncUi();return 'conflict'}
+ if(syncInFlight){syncQueued=true;return 'queued'}
+ if(typeof navigator!=='undefined'&&navigator.onLine===false){
+  if(syncMeta.pending||syncHash(S)!==syncMeta.baseHash){syncMeta.pending=true;saveSyncMeta()}
+  setSyncUi('offline');return 'offline';
+ }
+ syncInFlight=true;setSyncUi('syncing');
+ try{
+  const row=await fetchCloudRow();
+  const cloudState=row?normalizeState(row.data):null;
+  if(row&&!cloudState)throw new Error('Dados da nuvem inválidos; nada foi alterado.');
+  const localHash=syncHash(S),cloudHash=cloudState?syncHash(cloudState):'';
+  const accountMatches=!!syncMeta.userId&&syncMeta.userId===cloudSession.user_id;
+  const localChangedOffline=syncMeta.pending&&localHash!==syncMeta.baseHash;
+  const action=decideSyncAction({
+   localHash,cloudHash,baseHash:accountMatches?syncMeta.baseHash:'',
+   localEmpty:syncIsEmpty(S),cloudExists:!!row,cloudEmpty:cloudState?syncIsEmpty(cloudState):true,
+   accountMatches,localChangedOffline});
+  if(action==='synced'){
+   if(row)markSynced(localHash,row.updated_at);
+   else{syncMeta.userId=cloudSession.user_id;syncMeta.pending=false;syncMeta.localHash=localHash;syncMeta.lastSyncAt=new Date().toISOString();saveSyncMeta();setSyncUi('saved')}
+   return 'synced';
+  }
+  if(action==='pull'){applyCloudRow(row);render();return 'pulled'}
+  if(action==='push'){const r=await pushCloudRow(row);if(r!=='conflict')render();return r}
+  syncConflict={cloudData:row?row.data:null,cloudUpdatedAt:row?row.updated_at:''};
+  syncMeta.pending=true;saveSyncMeta();setSyncUi('conflict');render();
+  return 'conflict';
+ }catch(err){
+  if(err.offline||(typeof navigator!=='undefined'&&navigator.onLine===false)){
+   syncMeta.pending=syncMeta.pending||syncHash(S)!==syncMeta.baseHash;saveSyncMeta();
+   setSyncUi('offline');return 'offline';
+  }
+  if(err.status===401||err.status===403||/sessão venceu/i.test(err.message)){
+   cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');
+   syncMeta.pending=true;saveSyncMeta();
+   setSyncUi('error','Sua sessão venceu. Entre de novo na sua conta — seus dados continuam salvos neste aparelho.');
+   render();return 'session-expired';
+  }
+  syncMeta.pending=true;saveSyncMeta();
+  setSyncUi('error','Erro ao sincronizar: '+err.message+' Seus dados continuam salvos neste aparelho.');
+  return 'error';
+ }finally{
+  syncInFlight=false;
+  if(syncQueued){syncQueued=false;scheduleAutoSync(300)}
+ }
+}
+async function resolveSyncConflict(choice){
+ if(!syncConflict)throw new Error('Não há conflito para resolver.');
+ if(choice==='cloud'){
+  if(!syncConflict.cloudData){
+   /* nuvem vazia e ele escolheu a nuvem: mantém o local, só adota a
+      conta como base para não perguntar de novo a cada abertura */
+   syncMeta.userId=cloudSession.user_id;syncMeta.baseHash='';syncMeta.pending=true;saveSyncMeta();
+   syncConflict=null;setSyncUi('pending');scheduleAutoSync(300);return 'kept-local-pending';
+  }
+  applyCloudRow({data:syncConflict.cloudData,updated_at:syncConflict.cloudUpdatedAt});
+  return 'pulled';
+ }
+ const r=await pushCloudRow(null,{force:true});
+ return r;
+}
+async function cloudPush(opts={}){
+ if(opts.force){const r=await pushCloudRow(null,{force:true});return r}
+ return reconcileSync('manual');
+}
+async function cloudPull(opts={}){
+ if(opts.force){
+  const row=await fetchCloudRow();
+  if(!row)throw new Error('Ainda não há dados na nuvem para esta conta. Toque em Enviar para a nuvem primeiro.');
+  applyCloudRow(row);return 'pulled';
+ }
+ return reconcileSync('manual');
 }
 const CLOUD_SQL=`create table if not exists public.nss_data (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -863,7 +1129,28 @@ function askAssistant(q){if(!q)return;S.assistantLog.push({from:'user',text:Stri
  S.assistantLog=S.assistantLog.slice(-40);save();if(view!=='assistente')view='assistente';render()}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
  navigator.serviceWorker.register('sw.js').catch(()=>{})}
+/* Volta do link de confirmação/recuperação do e-mail: o Supabase devolve
+   a sessão no # da URL. Guarda a sessão, limpa o # e sincroniza. */
+(function consumeAuthHash(){
+ try{
+  const h=new URLSearchParams(location.hash.replace(/^#/,''));
+  const at=h.get('access_token'),rt=h.get('refresh_token');
+  if(!at)return;
+  let sub='',email='';
+  try{const payload=JSON.parse(atob(at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));sub=payload.sub||'';email=payload.email||''}catch(e){}
+  saveCloudSession({access_token:at,refresh_token:rt||'',expires_in:+h.get('expires_in')||3600,user:{id:sub,email}},email);
+  save({sync:false});
+  history.replaceState(null,'',location.pathname+location.search);
+  toast('Conta confirmada ✓ Sincronizando seus dados…');
+ }catch(e){/* link inválido: segue deslogado, dados locais intactos */}
+})();
+addEventListener('online',()=>{if(cloudSession)reconcileSync('online')});
+addEventListener('offline',()=>{if(cloudSession&&(syncMeta.pending||syncHash(S)!==syncMeta.baseHash)){syncMeta.pending=true;saveSyncMeta();setSyncUi('offline')}});
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible'&&cloudSession&&(syncMeta.pending||syncUi.status==='error'||syncUi.status==='offline'))reconcileSync('visible');
+});
 render();
+if(cloudSession)reconcileSync('open');
 
 </script>
 </body></html>

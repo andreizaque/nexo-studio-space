@@ -27,7 +27,7 @@ Para usar, o André toca em **Criar conta** no topo do site ou no banner da tela
 
 1. Criar a conta com um e-mail dele e uma senha inventada para o NSS (mínimo 6 caracteres).
 2. Se o NSS pedir confirmação de e-mail, abrir o e-mail, tocar no link e voltar para **Entrar**.
-3. Tocar em **Enviar para a nuvem** para copiar os dados deste navegador. Entrar na conta não apaga nada local; **Baixar da nuvem** substitui os dados locais pelos da nuvem (com confirmação antes).
+3. Pronto: a **sincronização é automática**. Ao entrar e ao abrir o site, o NSS compara este aparelho com a nuvem usando a última base conhecida; ao alterar qualquer dado logado, salva local na hora e envia sozinho com debounce curto. Sem internet, a pendência fica guardada e é enviada quando a conexão volta. Se este aparelho e a nuvem mudarem ao mesmo tempo, o NSS mostra um conflito e pergunta qual versão manter, sem sobrescrever nada em silêncio. Os botões **Enviar para a nuvem**/**Baixar da nuvem** continuam como reserva manual (baixar pede confirmação antes).
 
 A chave pública (anon/publishable) vai no código do cliente por desenho e é protegida pelo RLS; nunca usar `service_role`/secret no cliente e nunca enviar senha por chat. A senha nunca é salva; os tokens de sessão ficam no navegador para não precisar entrar toda vez, e **Sair** apaga a sessão local. Em **Avançado** dá para trocar o projeto Supabase ou voltar ao padrão.
 
