@@ -20,15 +20,16 @@ Visual inspirado no estilo que o André escolheu: fonte Onest, fundo branco, sup
 - Configurações: tema claro/escuro, Pomodoro, exportar/importar JSON validado, reset
 - PWA instalável com offline básico (`manifest.json` + `sw.js`)
 
-## Dados e banco na nuvem (opcional)
-Por padrão os dados ficam no navegador (`localStorage`). A integração com **Supabase** já está pronta no código, mas só ativa depois que o André:
+## Dados e banco na nuvem
+Os dados ficam no navegador (`localStorage`) e podem ser copiados para a conta do André na nuvem. O projeto **Supabase** do NSS (São Paulo, plano Free) já está criado e configurado no código, com a tabela `nss_data` e Row Level Security por usuário: cada conta só lê e grava a própria linha.
 
-1. Criar um projeto grátis em supabase.com.
-2. Rodar, no SQL Editor do Supabase, o SQL mostrado em **Configurações → Conta e banco na nuvem** no NSS (cria a tabela `nss_data` com Row Level Security por usuário).
-3. Colar no NSS, em Configurações, a URL do projeto e a chave **anon public** (nunca a `service_role`, nunca enviar chave ou senha por chat).
-4. Criar a conta / entrar no NSS e usar **Enviar para a nuvem** / **Baixar da nuvem**.
+Para usar, o André só precisa, em **Configurações → Conta e banco na nuvem**:
 
-A configuração e a chave anon ficam só no navegador; a senha nunca é salva e o token de sessão fica em `sessionStorage`. Sem essa ativação, nenhum dado sai do navegador.
+1. Criar a conta com um e-mail dele e uma senha inventada para o NSS (mínimo 6 caracteres).
+2. Se o NSS pedir confirmação de e-mail, abrir o e-mail, tocar no link e voltar para **Entrar**.
+3. Tocar em **Enviar para a nuvem** para copiar os dados deste navegador. Entrar na conta não apaga nada local; **Baixar da nuvem** substitui os dados locais pelos da nuvem (com confirmação antes).
+
+A chave pública (anon/publishable) vai no código do cliente por desenho e é protegida pelo RLS; nunca usar `service_role`/secret no cliente e nunca enviar senha por chat. A senha nunca é salva; os tokens de sessão ficam no navegador para não precisar entrar toda vez, e **Sair** apaga a sessão local. Em **Avançado** dá para trocar o projeto Supabase ou voltar ao padrão.
 
 ## Rodar localmente
 Sirva a pasta com qualquer servidor estático (ex.: `python3 -m http.server`) e abra no navegador. Abrir `index.html` direto também funciona, exceto o offline do PWA, que exige http(s).

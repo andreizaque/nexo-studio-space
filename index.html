@@ -82,17 +82,25 @@ const today=()=>fmtDate(new Date());
 const daysUntil=ds=>Math.round((new Date(ds+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtMin=m=>{m=Math.round(m);return m>=60?Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'min':m+'min'};
+/* Projeto Supabase do NSS (São Paulo), já ativado. A chave publishable/anon
+   é pública por desenho: quem protege os dados é o RLS por usuário.
+   Nunca colocar aqui service_role/secret nem senha de ninguém. */
+const DEFAULT_CLOUD={url:'https://ebzhmcfxsrhdefnbdzuo.supabase.co',anonKey:'sb_publishable_JqQ_eHFSS4ru0rU4BcQ9NA_DU3ATVxz'};
 function defaultState(){return {v:2,subjects:[],sessions:[],grades:{},decks:[],schedule:[],exams:[],goals:[],
 focusActivities:['Leitura','Exercício físico','Música','Desenho','Programação','Idiomas','Descanso ativo'].map(n=>({id:uid(),name:n,goalMin:0})),
 focusSessions:[],calcHistory:[],lab:{done:{},scores:{}},assistantLog:[],
 settings:{approval:6,theme:'light',pomodoro:25,dailyGoalMin:120,weeklyGoalMin:600,breakMin:10,studyStart:'15:00',studyEnd:'18:30'},
-cloud:{url:'',anonKey:'',email:'',lastSync:''},profile:{name:'André'}}}
+cloud:{...DEFAULT_CLOUD,email:'',lastSync:''},profile:{name:'André'}}}
 function normalizeState(x){
  if(!x||typeof x!=='object'||Array.isArray(x))return null;
  const d=defaultState(),o={...d,...x};o.v=2;
  for(const k of ['subjects','sessions','decks','schedule','exams','goals','focusActivities','focusSessions','calcHistory','assistantLog'])if(!Array.isArray(o[k]))o[k]=d[k];
  if(!o.grades||typeof o.grades!=='object'||Array.isArray(o.grades))o.grades={};
  o.settings={...d.settings,...(x.settings||{})};o.cloud={...d.cloud,...(x.cloud||{})};o.profile={...d.profile,...(x.profile||{})};
+ /* quem já usava o NSS tinha url/chave vazias salvas: completa com o projeto padrão,
+    sem apagar e-mail/última sincronização nem uma configuração própria já preenchida */
+ if(!o.cloud.url)o.cloud.url=DEFAULT_CLOUD.url;
+ if(!o.cloud.anonKey)o.cloud.anonKey=DEFAULT_CLOUD.anonKey;
  o.lab={done:{},scores:{},...(x.lab||{})};
  o.subjects=o.subjects.filter(a=>a&&a.id&&a.name).map(a=>({topics:[],priority:'Médio baixo',color:'#b15f2c',...a,topics:Array.isArray(a.topics)?a.topics:[]}));
  o.decks=o.decks.filter(a=>a&&a.id&&a.name).map(a=>({...a,cards:Array.isArray(a.cards)?a.cards:[]}));
@@ -251,25 +259,29 @@ function vConfig(){
  <div><label>Pomodoro (minutos)</label><input name="pomodoro" type="number" min="5" max="120" value="${S.settings.pomodoro}"></div>
  <div><label>Tema</label><select name="theme"><option value="light" ${S.settings.theme==='light'?'selected':''}>Claro (preto + branco)</option><option value="dark" ${S.settings.theme==='dark'?'selected':''}>Escuro</option></select></div></div>
  <button class="pill dark">Salvar <span class="arrow">→</span></button></form></div>
- <div class="card mt"><h3>Conta e banco na nuvem (opcional)</h3>
+ <div class="card mt"><h3>Conta e banco na nuvem</h3>
  <p class="muted mt" id="cloudStatus">${esc(cloudStatus())}</p>
- <p class="muted mt">Para ativar: crie um projeto grátis no Supabase, rode o SQL abaixo no SQL Editor dele e cole aqui a URL do projeto e a chave <b>anon public</b> (nunca a service_role, nunca mande chave ou senha no chat). A configuração fica só neste navegador.</p>
- <form class="inline mt" id="cloudCfgForm"><div class="cols">
- <div><label>URL do projeto Supabase</label><input name="url" placeholder="https://xxxx.supabase.co" value="${esc(S.cloud.url||'')}"></div>
- <div><label>Chave anon public</label><input name="anonKey" type="password" autocomplete="off" placeholder="${S.cloud.anonKey?'•••••••• (salva neste navegador)':'cole aqui'}"></div></div>
- <button class="pill light">Salvar configuração</button></form>
+ <p class="muted mt">O banco já está pronto e conectado. Você só precisa criar a sua conta aqui embaixo, com um e-mail seu e uma senha que você inventar para o NSS. <b>Entrar na conta não apaga nada</b> do que já está neste navegador: depois de entrar, toque em <b>Enviar para a nuvem</b> para copiar seus dados para lá. <b>Baixar da nuvem</b> faz o caminho contrário e substitui os dados deste navegador pelos que estão na nuvem.</p>
  <form class="inline mt" id="cloudAuthForm"><div class="cols">
- <div><label>E-mail</label><input name="email" type="email" autocomplete="email" value="${esc(S.cloud.email||'')}"></div>
- <div><label>Senha</label><input name="password" type="password" autocomplete="current-password"></div></div>
+ <div><label>E-mail</label><input name="email" type="email" autocomplete="email" required value="${esc(S.cloud.email||'')}"></div>
+ <div><label>Senha do NSS (mínimo 6 letras/números)</label><input name="password" type="password" autocomplete="current-password" required></div></div>
  <div class="row"><button class="pill dark" name="mode" value="login">Entrar <span class="arrow">→</span></button>
  <button class="pill outline" name="mode" value="signup">Criar conta</button>
  <button type="button" class="pill light" id="cloudPushBtn">Enviar para a nuvem</button>
  <button type="button" class="pill light" id="cloudPullBtn">Baixar da nuvem</button>
- <button type="button" class="pill outline" id="cloudOutBtn">Sair</button></div></form>
- <details class="mt"><summary style="cursor:pointer;font-weight:600">SQL para rodar no Supabase (cria a tabela com segurança por usuário)</summary>
+ <button type="button" class="pill outline" id="cloudOutBtn">Sair</button></div>
+ <p class="muted mt">Se ao criar a conta o NSS pedir para confirmar o e-mail: abra seu e-mail, toque no link de confirmação, volte aqui e toque em <b>Entrar</b> com o mesmo e-mail e senha. Nunca mande sua senha no chat.</p></form>
+ <details class="mt"><summary style="cursor:pointer;font-weight:600">Avançado: trocar o projeto Supabase</summary>
+ <p class="muted mt">O NSS já vem conectado ao projeto certo. Só mexa aqui se um dia quiser usar outro projeto seu (nunca cole service_role/secret, só a chave pública anon/publishable).</p>
+ <form class="inline mt" id="cloudCfgForm"><div class="cols">
+ <div><label>URL do projeto Supabase</label><input name="url" placeholder="https://xxxx.supabase.co" value="${esc(S.cloud.url||'')}"></div>
+ <div><label>Chave pública (anon/publishable)</label><input name="anonKey" type="password" autocomplete="off" placeholder="${S.cloud.anonKey?'•••••••• (já configurada)':'cole aqui'}"></div></div>
+ <div class="row"><button class="pill light">Salvar configuração</button>
+ <button type="button" class="pill outline" id="cloudResetCfgBtn">Voltar ao projeto padrão do NSS</button></div></form>
+ <details class="mt"><summary style="cursor:pointer;font-weight:600">SQL da tabela (já rodado no projeto padrão, só para referência)</summary>
  <pre style="white-space:pre-wrap;background:var(--surface);padding:1rem;border-radius:1rem;margin-top:.8rem;font-size:.8rem">${esc(CLOUD_SQL)}</pre>
- <button class="pill light mt" id="copySqlBtn" type="button">Copiar SQL</button></details></div>
- <div class="card mt"><h3>Dados</h3><p class="muted mt">Nesta versão os dados ficam salvos neste navegador (localStorage), estruturados e prontos para o banco na nuvem acima. Exporte para não perder.</p>
+ <button class="pill light mt" id="copySqlBtn" type="button">Copiar SQL</button></details></details></div>
+ <div class="card mt"><h3>Dados</h3><p class="muted mt">Os dados ficam salvos neste navegador e, quando você envia, também na sua conta na nuvem. Exporte um JSON de vez em quando para ter uma cópia sua.</p>
  <div class="row mt"><button class="pill light" id="exportBtn">Exportar JSON</button><label class="pill light" style="text-transform:none;letter-spacing:0">Importar JSON<input id="importFile" type="file" accept="application/json" hidden></label><button class="pill outline" id="resetBtn">Apagar tudo e recomeçar</button></div></div>`;
 }
 function bind(){
@@ -346,52 +358,103 @@ function bind(){
    else $('#labExOut').textContent='Ainda não. Reveja a fórmula '+L.formula+' e tente de novo.'});
  on('#cloudCfgForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);
    S.cloud.url=String(f.get('url')||'').trim();const k=String(f.get('anonKey')||'').trim();if(k)S.cloud.anonKey=k;
-   save();toast(cloudReady()?'Configuração salva neste navegador':'Preencha URL e chave anon');render()});
+   save();toast(cloudReady()?'Configuração salva neste navegador':'Preencha URL e chave pública');render()});
+ on('#cloudResetCfgBtn','click',()=>{S.cloud={...S.cloud,...DEFAULT_CLOUD};save();toast('Projeto padrão do NSS restaurado');render()});
  on('#cloudAuthForm','submit',async e=>{e.preventDefault();const f=new FormData(e.target),mode=e.submitter?.value||'login';
-   if(!cloudReady()){toast('Salve a URL e a chave anon primeiro');return}
-   try{const r=await cloudAuth(mode,f.get('email'),f.get('password'));
-    toast(r==='login'?'Login feito':'Conta criada — confirme o e-mail se o Supabase pedir, depois entre');render()}
-   catch(err){toast('Erro: '+err.message)}});
- on('#cloudPushBtn','click',async()=>{try{await cloudPush();toast('Dados enviados para a nuvem');render()}catch(err){toast('Erro: '+err.message)}});
- on('#cloudPullBtn','click',async()=>{try{await cloudPull();toast('Dados baixados da nuvem');render()}catch(err){toast('Erro: '+err.message)}});
- on('#cloudOutBtn','click',()=>{cloudSession=null;sessionStorage.removeItem('nss_cloud_session');toast('Você saiu da conta na nuvem');render()});
+   const email=String(f.get('email')||'').trim(),password=String(f.get('password')||'');
+   if(!email||!password){toast('Preencha e-mail e senha');return}
+   if(password.length<6){toast('A senha precisa ter pelo menos 6 letras/números');return}
+   try{const r=await cloudAuth(mode,email,password);
+    toast(r==='login'?'Você entrou. Nada foi apagado daqui: toque em Enviar para a nuvem para copiar seus dados.':'Conta criada. Abra seu e-mail, toque no link de confirmação, volte aqui e toque em Entrar.');render()}
+   catch(err){toast(err.message)}});
+ on('#cloudPushBtn','click',async()=>{try{await cloudPush();toast('Dados enviados para a nuvem');render()}catch(err){toast(err.message)}});
+ on('#cloudPullBtn','click',async()=>{
+   if(!confirm('Baixar da nuvem substitui os dados deste navegador pelos dados salvos na nuvem. Continuar?'))return;
+   try{await cloudPull();toast('Dados baixados da nuvem');render()}catch(err){toast(err.message)}});
+ on('#cloudOutBtn','click',async()=>{await cloudLogout();toast('Você saiu da conta. Os dados continuam neste navegador.');render()});
  on('#copySqlBtn','click',async()=>{try{await navigator.clipboard.writeText(CLOUD_SQL);toast('SQL copiado')}catch(e){toast('Selecione e copie o SQL manualmente')}});
  on('#resetBtn','click',()=>{if(confirm('Apagar todos os dados do NSS neste navegador?')){localStorage.removeItem('nss_v1');location.reload()}});
 }
-/* ===== Fase B: conta e banco na nuvem (Supabase, opcional) =====
-   Sem configuração, nada é enviado: os dados seguem neste navegador.
-   A chave anon é pública por desenho (protegida por RLS) e fica só no
-   navegador do André; a senha nunca é salva e o token fica na sessão. */
-let cloudSession=null; try{cloudSession=JSON.parse(sessionStorage.getItem('nss_cloud_session'))}catch(e){}
+/* ===== Conta e banco na nuvem (Supabase) =====
+   Projeto padrão já ativado (São Paulo). A chave pública vai no cliente e
+   quem protege os dados é o RLS: cada conta só lê/grava a própria linha.
+   A senha nunca é salva; a sessão (tokens) fica neste navegador para o
+   André não precisar entrar toda vez que abrir o NSS. */
+let cloudSession=null;
+try{cloudSession=JSON.parse(localStorage.getItem('nss_cloud_session')||sessionStorage.getItem('nss_cloud_session'))}catch(e){}
 const cloudReady=()=>!!(S.cloud.url&&S.cloud.anonKey);
-const cloudStatus=()=>!cloudReady()?'Não conectado — dados só neste navegador.':cloudSession?'Conectado como '+(cloudSession.email||S.cloud.email||'usuário')+(S.cloud.lastSync?' · última sincronização '+S.cloud.lastSync:''):'Configurado, aguardando login.';
+const cloudIsDefault=()=>S.cloud.url===DEFAULT_CLOUD.url;
+const cloudStatus=()=>{
+ if(!cloudReady())return 'Banco na nuvem sem configuração — dados só neste navegador.';
+ const where=cloudIsDefault()?'Banco na nuvem conectado ao projeto do NSS (Supabase, São Paulo).':'Banco na nuvem conectado ao projeto configurado abaixo.';
+ if(!cloudSession)return where+' Você ainda não entrou na sua conta: crie a conta ou entre aqui embaixo. Seus dados locais continuam neste navegador até você enviar.';
+ return where+' Você está na sua conta: '+(cloudSession.email||S.cloud.email||'usuário')+(S.cloud.lastSync?' · última sincronização '+S.cloud.lastSync:' · ainda não enviou dados')+'.';
+};
+function cloudError(data,status){
+ const code=data?.error_code||data?.code||'',msg=String(data?.msg||data?.message||data?.error_description||data?.error||'');
+ if(code==='invalid_credentials'||/invalid login credentials/i.test(msg))return 'E-mail ou senha incorretos. Se você ainda não tem conta, toque em Criar conta.';
+ if(code==='email_not_confirmed'||/email not confirmed/i.test(msg))return 'Falta confirmar o e-mail: abra seu e-mail, toque no link de confirmação e depois entre aqui.';
+ if(code==='user_already_exists'||/already registered|already exists/i.test(msg))return 'Essa conta já existe. Toque em Entrar com o mesmo e-mail e senha.';
+ if(/password should be at least/i.test(msg))return 'A senha precisa ter pelo menos 6 letras/números.';
+ if(code==='signup_disabled'||/signups? (are )?disabled/i.test(msg))return 'A criação de contas está desativada neste projeto. Avise o Muse.';
+ if(status===401||status===403)return 'Sua sessão venceu ou não tem permissão. Saia e entre de novo na sua conta.';
+ if(status>=500)return 'O banco na nuvem falhou agora. Tente de novo em alguns minutos; seus dados locais estão a salvo.';
+ return msg?('Erro: '+msg):('Erro '+status+' ao falar com a nuvem.');
+}
 async function cloudFetch(path,opts={},auth=true){
+ if(!cloudReady())throw new Error('Banco na nuvem sem configuração.');
  const base=S.cloud.url.replace(/\/+$/,'');
  const headers={'apikey':S.cloud.anonKey,'Content-Type':'application/json',...(opts.headers||{})};
  if(auth&&cloudSession?.access_token)headers.Authorization='Bearer '+cloudSession.access_token;
- const r=await fetch(base+path,{...opts,headers});
+ let r;
+ try{r=await fetch(base+path,{...opts,headers})}
+ catch(e){throw new Error('Sem conexão com a nuvem. Confira a internet e tente de novo; seus dados locais estão a salvo.')}
  const txt=await r.text(); let data=null; try{data=txt?JSON.parse(txt):null}catch(e){data=txt}
- if(!r.ok)throw new Error(data?.msg||data?.message||data?.error_description||('Erro '+r.status));
+ if(!r.ok)throw new Error(cloudError(data,r.status));
  return data;
+}
+function saveCloudSession(data,email){
+ cloudSession={access_token:data.access_token,refresh_token:data.refresh_token||'',
+  expires_at:data.expires_at||(Date.now()/1000+(data.expires_in||3600)),
+  user_id:data.user?.id||cloudSession?.user_id,email:email||data.user?.email||cloudSession?.email||S.cloud.email};
+ try{localStorage.setItem('nss_cloud_session',JSON.stringify(cloudSession))}catch(e){}
+ sessionStorage.removeItem('nss_cloud_session');
+ if(cloudSession.email)S.cloud.email=cloudSession.email;
+}
+async function cloudEnsureSession(){
+ if(!cloudSession?.access_token)throw new Error('Entre na sua conta primeiro, aqui em Configurações.');
+ if(cloudSession.expires_at&&cloudSession.expires_at>Date.now()/1000+60)return;
+ if(!cloudSession.refresh_token)throw new Error('Sua sessão venceu. Saia e entre de novo na sua conta.');
+ const data=await cloudFetch('/auth/v1/token?grant_type=refresh_token',
+  {method:'POST',body:JSON.stringify({refresh_token:cloudSession.refresh_token})},false);
+ saveCloudSession(data);save();
 }
 async function cloudAuth(mode,email,password){
  const data=await cloudFetch(mode==='signup'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',
   {method:'POST',body:JSON.stringify({email,password})},false);
- if(data?.access_token){cloudSession={access_token:data.access_token,user_id:data.user?.id,email};
-  sessionStorage.setItem('nss_cloud_session',JSON.stringify(cloudSession));S.cloud.email=email;save();return 'login'}
+ if(data?.access_token){saveCloudSession(data,email);save();return 'login'}
+ /* cadastro sem sessão = confirmação de e-mail pendente (ou conta já existente,
+    que o Supabase disfarça devolvendo um usuário sem identidades) */
+ if(mode==='signup'&&data?.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)
+  throw new Error('Essa conta já existe. Toque em Entrar com o mesmo e-mail e senha.');
+ S.cloud.email=email;save();
  return 'confirm';
 }
+async function cloudLogout(){
+ try{if(cloudSession?.access_token)await cloudFetch('/auth/v1/logout',{method:'POST'})}catch(e){/* sair localmente mesmo sem rede */}
+ cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');
+}
 async function cloudPush(){
- if(!cloudSession)throw new Error('Entre na sua conta primeiro.');
+ await cloudEnsureSession();
  const payload={user_id:cloudSession.user_id,data:{...S,cloud:{...S.cloud,anonKey:''}},updated_at:new Date().toISOString()};
  await cloudFetch('/rest/v1/nss_data?on_conflict=user_id',{method:'POST',
   headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(payload)});
  S.cloud.lastSync=new Date().toLocaleString('pt-BR');save();
 }
 async function cloudPull(){
- if(!cloudSession)throw new Error('Entre na sua conta primeiro.');
- const rows=await cloudFetch('/rest/v1/nss_data?select=data,updated_at&user_id=eq.'+cloudSession.user_id);
- if(!rows?.length)throw new Error('Ainda não há dados na nuvem para esta conta. Envie primeiro.');
+ await cloudEnsureSession();
+ const rows=await cloudFetch('/rest/v1/nss_data?select=data,updated_at&user_id=eq.'+encodeURIComponent(cloudSession.user_id));
+ if(!rows?.length)throw new Error('Ainda não há dados na nuvem para esta conta. Toque em Enviar para a nuvem primeiro.');
  const keepCloud=S.cloud, parsed=normalizeState(rows[0].data);
  if(!parsed)throw new Error('Dados da nuvem inválidos; nada foi alterado.');
  S=parsed;S.cloud=keepCloud;S.cloud.lastSync=new Date().toLocaleString('pt-BR');save();
