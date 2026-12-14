@@ -14,7 +14,7 @@ Visual inspirado no estilo que o André escolheu, redesenhado para celular em 13
 - Cronograma semanal arrastável + **cronograma inteligente por regras** (prioridade, notas, provas próximas, meta semanal, pausas de 5/10/15 min e janela de estudo editável)
 - Provas com countdown e metas
 - Assistente de estudos **local** (regras + dados do próprio NSS; ainda não é uma IA externa)
-- Calculadora científica flutuante com histórico, porcentagem, trigonometria em graus, equação linear e gráfico f(x)
+- Calculadora científica flutuante (arrastável no computador) com interpretador matemático próprio sem `eval`: histórico reutilizável, porcentagem, fatorial, trigonometria em graus e inversas, log/ln, equações linear e quadrática e gráfico f(x) com zoom. Testada em 50 passadas em 14/12/2026
 - Foco separado do Estudo, com 7 atividades de exemplo e metas opcionais
 - Configurações: tema claro/escuro, Pomodoro, exportar/importar JSON validado, reset
 - PWA instalável com offline básico (`manifest.json` + `sw.js`)

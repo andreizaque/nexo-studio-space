@@ -1234,6 +1234,22 @@ body.dark .liquidVeil{background:linear-gradient(100deg,rgba(10,10,10,.9) 0%,rgb
  .liquidBg{animation:none!important;transform:none!important}
  .liquidTitle span{transition:none!important}
 }
+/* calculadora 50x: foco, histórico reutilizável, gráfico legível */
+#calc{overscroll-behavior:contain}
+#calc .calcHead{cursor:default;user-select:none}
+@media(min-width:1024px){#calc .calcHead{cursor:grab}#calc.dragging{transition:none}#calc.dragging .calcHead{cursor:grabbing}}
+#calcOut{overflow-wrap:anywhere}
+#calcOut.calcError{font-size:1.15rem!important;line-height:1.35}
+.calcHints{font-size:.78rem;margin-top:.7rem}
+.calcHints kbd{font:inherit;font-weight:800;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:2px;padding:.02rem .35rem}
+.calcgrid button:active{transform:translateY(1px)}
+.calcgrid button:focus-visible,#calc button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#calcHist{display:grid;gap:.35rem;margin-top:.5rem}
+#calcHist .histItem{display:block;width:100%;text-align:left;background:transparent;border:1px solid var(--line);border-radius:2px;padding:.55rem .7rem;color:inherit;overflow-wrap:anywhere}
+#calcHist .histItem:hover{background:var(--surface2)}
+.graphCanvas{background:var(--card);border:1px solid var(--line);aspect-ratio:16/9}
+body.dark .graphCanvas{background:#111111}
+@media(max-width:640px){#calc{max-height:min(78dvh,calc(100dvh - 11rem))}.calcgrid{gap:.35rem}.calcgrid button{min-height:2.9rem;padding:.65rem .1rem}}
 </style></head><body>
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> nexo studio space.</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
@@ -1268,13 +1284,14 @@ body.dark .liquidVeil{background:linear-gradient(100deg,rgba(10,10,10,.9) 0%,rgb
 <footer><div class="shell"><p class="eyebrow" style="color:rgba(255,255,255,.6)">nexo — faama 2027</p><h2 class="mt">estudar hoje.<br>colher amanhã.</h2><p class="mt" style="color:rgba(255,255,255,.55)">Nexo Studio Space — feito para a rotina de estudos do André na FAAMA. Dados salvos neste navegador; banco na nuvem opcional em Configurações.</p><div class="wm">NSS</div></div></footer>
 
 <nav id="bottomNav" aria-label="Navegação principal"></nav>
-<button id="calcBtn" aria-label="Abrir calculadora"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></button>
-<div id="calc" class="card"><div class="row between"><h3>Calculadora</h3><button id="calcClose" aria-label="Fechar calculadora">✕</button></div>
-<input id="calcExpr" class="mt" placeholder="Ex.: 2+3*4, sin(30) em graus, sqrt(144), 50%" aria-label="Expressão">
-<div class="big" id="calcOut" style="font-size:2rem;min-height:2.6rem">0</div><div class="calcgrid" id="calcKeys"></div>
-<div class="mt"><label>Equação linear ax+b=c</label><div class="cols"><input id="eqA" type="number" placeholder="a"><input id="eqB" type="number" placeholder="b"><input id="eqC" type="number" placeholder="c"></div><button class="pill light mt" id="eqBtn">Resolver</button> <span id="eqOut"></span></div>
-<div class="mt"><label>Gráfico f(x)</label><input id="graphExpr" placeholder="Ex.: x^2-2*x"><button class="pill light mt" id="graphBtn">Desenhar</button><canvas id="graph" class="multiplyArt graphCanvas" width="320" height="180" style="width:100%;margin-top:.6rem" aria-label="Gráfico da função"></canvas></div>
-<h3 class="mt">Histórico</h3><div id="calcHist" class="muted"></div></div>
+<button id="calcBtn" aria-label="Abrir calculadora" aria-expanded="false" aria-controls="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></button>
+<div id="calc" class="card" role="dialog" aria-label="Calculadora" aria-hidden="true"><div class="row between calcHead" id="calcHead"><h3>Calculadora</h3><button id="calcClose" aria-label="Fechar calculadora">✕</button></div>
+<input id="calcExpr" class="mt" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Ex.: 2+3*4, sin(30) em graus, sqrt(144), 50%" aria-label="Expressão">
+<div class="big" id="calcOut" style="font-size:2rem;min-height:2.6rem" role="status" aria-live="polite">0</div><div class="calcgrid" id="calcKeys"></div>
+<p class="muted calcHints"><kbd>Enter</kbd> calcular · <kbd>Esc</kbd> fechar · arraste pelo título no computador</p>
+<div class="mt"><label for="eqType">Equação</label><select id="eqType"><option value="linear">Linear ax+b=c</option><option value="quad">Quadrática ax²+bx+c=0</option></select><div class="cols mt"><input id="eqA" type="text" inputmode="decimal" placeholder="a" aria-label="Coeficiente a"><input id="eqB" type="text" inputmode="decimal" placeholder="b" aria-label="Coeficiente b"><input id="eqC" type="text" inputmode="decimal" placeholder="c" aria-label="Coeficiente c"></div><button class="pill light mt" id="eqBtn">Resolver</button> <span id="eqOut" role="status" aria-live="polite"></span></div>
+<div class="mt"><label for="graphExpr">Gráfico f(x) — trigonometria em radianos</label><input id="graphExpr" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Ex.: x^2-2*x"><div class="row mt"><button class="pill light" id="graphBtn">Desenhar</button><button class="pill light" id="graphZoomOut" aria-label="Diminuir zoom do gráfico">− zoom</button><button class="pill light" id="graphZoomIn" aria-label="Aumentar zoom do gráfico">+ zoom</button></div><p class="muted" id="graphOut" role="status" aria-live="polite"></p><canvas id="graph" class="graphCanvas" width="640" height="360" style="width:100%;margin-top:.6rem" role="img" aria-label="Gráfico da função"></canvas></div>
+<div class="row between mt"><h3>Histórico</h3><button class="pill light" id="calcHistClear">Limpar</button></div><div id="calcHist" class="muted"></div></div>
 <div class="syncBar" id="syncBar" role="status" aria-live="polite"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -1521,7 +1538,7 @@ const BOTTOM=[['painel','Início'],['estudo','Estudo'],['materias','Matérias'],
 $('#deskNav').innerHTML=MENU.map(([k,n],i)=>k==='calculadora'
  ?`<button data-open-calc-desk title="Abrir calculadora"><span class="ic" aria-hidden="true">${ICONS[k]}</span>${n}<span class="sideNum">${String(i+1).padStart(2,'0')}</span></button>`
  :`<button data-go="${k}" title="Ir para ${n}"><span class="ic" aria-hidden="true">${ICONS[k]||''}</span>${n}<span class="sideNum">${String(i+1).padStart(2,'0')}</span></button>`).join('');
-$('#deskNav').addEventListener('click',e=>{if(e.target.closest('[data-open-calc-desk]')){setOrigin($('#calc'),e);$('#calc').classList.add('open');calcHist();$('#calcExpr').focus({preventScroll:true})}});
+$('#deskNav').addEventListener('click',e=>{const b=e.target.closest('[data-open-calc-desk]');if(b)openCalc(b)});
 $('#bottomNav').innerHTML=BOTTOM.map(([k,n])=>`<button data-go="${k}"><span class="ic" aria-hidden="true">${ICONS[k]}</span>${n}</button>`).join('');enhanceScrollFades();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.auth)authMode=b.dataset.auth;go(b.dataset.go,b)}});
 /* 1 Clip-path reveal a partir do elemento tocado; navegação não espera */
@@ -1612,7 +1629,7 @@ $('#menuBtn').onclick=()=>menuOpen?closeMenu():openMenu();
 $('#menuClose').onclick=()=>closeMenu();
 $('#menuVeil').onclick=()=>closeMenu();
 $('#menuLinks').addEventListener('click',e=>{
- if(e.target.closest('[data-open-calc]')){closeMenu(false);setOrigin($('#calc'),e);$('#calc').classList.add('open');calcHist();$('#calcExpr').focus({preventScroll:true})}
+ const cb=e.target.closest('[data-open-calc]');if(cb){closeMenu(false);openCalc(cb)}
 });
 /* swipe para a esquerda fecha, sem brigar com a rolagem vertical da lista */
 (()=>{const panel=$('#menuOverlay');let sx=0,sy=0,tracking=false;
@@ -1621,9 +1638,9 @@ $('#menuLinks').addEventListener('click',e=>{
   if(e.clientX-sx<-60&&Math.abs(e.clientY-sy)<50)closeMenu()},{passive:true});
  panel.addEventListener('pointercancel',()=>{tracking=false},{passive:true});})();
 addEventListener('keydown',e=>{
- if(e.key==='Escape'){if(menuOpen)closeMenu();$('#calc').classList.remove('open');return}
+ if(e.key==='Escape'){if(menuOpen)closeMenu();else closeCalc();return}
  const typing=e.target.closest('input,textarea,select,[contenteditable]');
- if(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!menuOpen){
+ if(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!menuOpen&&!$('#calc').classList.contains('open')){
   if(e.key===' '&&view==='estudo'&&!e.target.closest('button')){e.preventDefault();$('#tStart')?.click();return}
   if(e.key===' '&&view==='foco'&&!e.target.closest('button')){e.preventDefault();$('#ftStart')?.click();return}
   if((e.key.toLowerCase()==='q'||e.key==='+')&&view==='estudo'){e.preventDefault();$('#tQ')?.click();return}
@@ -2587,32 +2604,339 @@ function vAssistente(){
  <form class="row mt" id="askForm"><input name="q" placeholder="Ex.: o que estudo hoje?" required style="flex:1"><button class="pill dark">Perguntar <span class="arrow">→</span></button></form></div>`;
 }
 
-/* Calculadora */
-function calcEval(expr,x,deg=true){
- if(String(expr).length>200)throw new Error('expressão longa demais');
- let e=String(expr).toLowerCase().replace(/,/g,'.').replace(/π/g,'pi').replace(/\s+/g,'');
- if(!e)throw new Error('expressão vazia');
- e=e.replace(/%/g,'/100').replace(/\^/g,'**');
- e=e.replace(/(\d|\))(x|\(|pi|sqrt|sin|cos|tan|log|ln|abs)/g,'$1*$2');
- if(x!==undefined)e=e.replace(/\bx\b/g,'('+x+')');
- const rest=e.replace(/sqrt|sin|cos|tan|log|ln|abs|pi|e/g,'');
- if(!/^[0-9+\-*/().*]+$/.test(rest))throw new Error('expressão inválida');
- const D=deg?Math.PI/180:1;
- const v=Function('sqrt','sin','cos','tan','log','ln','abs','pi','e','"use strict";return('+e+')')(
-  Math.sqrt,a=>Math.sin(a*D),a=>Math.cos(a*D),a=>Math.tan(a*D),Math.log10,Math.log,Math.abs,Math.PI,Math.E);
- if(typeof v!=='number'||!isFinite(v))throw new Error('sem resultado');return v;
+/* Calculadora — interpretador matemático próprio, sem eval/Function.
+   A CSP publicada não permite unsafe-eval; além disso, expressão do
+   usuário nunca deve virar código. Só números, operadores e funções
+   da lista abaixo são aceitos. */
+const CALC_FUNCS=new Set(['sin','cos','tan','asin','acos','atan','sqrt','cbrt','log','ln','abs','exp']);
+function calcTokens(expr){
+ let e=String(expr??'').trim().toLowerCase().replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
+ if(e.length>200)throw new Error('Expressão longa demais (máx. 200 caracteres)');
+ if(!e)throw new Error('Digite uma expressão');
+ /* pt-BR: 1.000,50 vira 1000.50; 1,5 vira 1.5 */
+ if(e.includes(',')&&e.includes('.')&&e.lastIndexOf(',')>e.lastIndexOf('.'))e=e.replace(/\./g,'');
+ e=e.replace(/,/g,'.');
+ const toks=[];let i=0;
+ while(i<e.length){
+  const ch=e[i];
+  if(/\s/.test(ch)){i++;continue}
+  if(/[0-9.]/.test(ch)){
+   const m=e.slice(i).match(/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/);
+   if(!m)throw new Error('Caractere inválido: .');
+   toks.push({t:'num',v:Number(m[0])});i+=m[0].length;continue;
+  }
+  if(/[a-z]/.test(ch)){
+   const rest=e.slice(i);
+   const fn=[...CALC_FUNCS].sort((a,b)=>b.length-a.length).find(f=>rest.startsWith(f));
+   if(fn){toks.push({t:'fn',v:fn});i+=fn.length;continue}
+   if(rest.startsWith('pi')){toks.push({t:'const',v:'pi'});i+=2;continue}
+   if(ch==='e'||ch==='x'){toks.push({t:'const',v:ch});i++;continue}
+   const m=rest.match(/^[a-z]+/)[0];
+   throw new Error('Não reconheço “'+m+'”');
+  }
+  if('+-*/^%!()'.includes(ch)){toks.push({t:ch});i++;continue}
+  throw new Error('Caractere inválido: '+ch);
+ }
+ return toks;
 }
-function calcHist(){$('#calcHist').innerHTML=S.calcHistory.slice(-6).reverse().map(h=>`<p>${esc(h.expr)} = <b>${esc(h.result)}</b></p>`).join('')||'Sem histórico.'}
-$('#calcBtn').onclick=e=>{setOrigin($('#calc'),e);$('#calc').classList.toggle('open');calcHist()};$('#calcClose').onclick=()=>$('#calc').classList.remove('open');
-const keys=['7','8','9','/','(','4','5','6','*',')','1','2','3','-','sqrt(','0','.','%','+','sin(','cos(','tan(','log(','^','C','='];
-$('#calcKeys').innerHTML=keys.map(k=>`<button data-k="${k}">${k}</button>`).join('');
-$('#calcKeys').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;const inp=$('#calcExpr');
- if(k==='C'){inp.value='';$('#calcOut').textContent='0';return}
- if(k==='='){try{const r=calcEval(inp.value);$('#calcOut').textContent=Number(r.toFixed(10));S.calcHistory.push({expr:inp.value,result:String(Number(r.toFixed(10)))});save();calcHist()}catch(err){$('#calcOut').textContent='Erro'}return}
- inp.value+=k;inp.focus()});
-$('#eqBtn').onclick=()=>{const a=+$('#eqA').value,b=+$('#eqB').value,c=+$('#eqC').value;$('#eqOut').textContent=a?('x = '+((c-b)/a)):'a não pode ser zero'};
-$('#graphBtn').onclick=()=>{const cv=$('#graph'),ctx=cv.getContext('2d');ctx.clearRect(0,0,320,180);ctx.strokeStyle='#999';ctx.beginPath();ctx.moveTo(0,90);ctx.lineTo(320,90);ctx.moveTo(160,0);ctx.lineTo(160,180);ctx.stroke();ctx.strokeStyle='#0a0a0a';ctx.lineWidth=2;ctx.beginPath();let started=false;
- for(let px=0;px<320;px++){const x=(px-160)/32;try{const y=calcEval($('#graphExpr').value,x,false),py=90-y*32;if(py<-50||py>230){started=false;continue}started?ctx.lineTo(px,py):ctx.moveTo(px,py);started=true}catch(e){started=false}}ctx.stroke()};
+function calcFinite(v){
+ if(typeof v!=='number'||Number.isNaN(v))throw new Error('Sem resultado real');
+ if(!Number.isFinite(v))throw new Error('Resultado grande demais');
+ return v;
+}
+function calcFactorial(n){
+ if(!Number.isInteger(n)||n<0)throw new Error('Fatorial só para inteiro ≥ 0');
+ if(n>170)throw new Error('Fatorial grande demais');
+ let r=1;for(let k=2;k<=n;k++)r*=k;return calcFinite(r);
+}
+function calcApplyFn(name,a,deg){
+ const D=Math.PI/180;
+ switch(name){
+  case 'sin':return Math.sin(deg?a*D:a);
+  case 'cos':return Math.cos(deg?a*D:a);
+  case 'tan':{
+   const m=deg?((a%180)+180)%180:((a%Math.PI)+Math.PI)%Math.PI;
+   const alvo=deg?90:Math.PI/2;
+   if(Math.abs(m-alvo)<1e-10)throw new Error('tan não existe nesse ângulo');
+   return Math.tan(deg?a*D:a);
+  }
+  case 'asin':if(a<-1||a>1)throw new Error('asin só aceita de -1 a 1');return deg?Math.asin(a)/D:Math.asin(a);
+  case 'acos':if(a<-1||a>1)throw new Error('acos só aceita de -1 a 1');return deg?Math.acos(a)/D:Math.acos(a);
+  case 'atan':return deg?Math.atan(a)/D:Math.atan(a);
+  case 'sqrt':if(a<0)throw new Error('Raiz de número negativo não é real');return Math.sqrt(a);
+  case 'cbrt':return Math.cbrt(a);
+  case 'log':if(a<=0)throw new Error('log só aceita número positivo');return Math.log10(a);
+  case 'ln':if(a<=0)throw new Error('ln só aceita número positivo');return Math.log(a);
+  case 'abs':return Math.abs(a);
+  case 'exp':return Math.exp(a);
+ }
+ throw new Error('Função inválida');
+}
+function calcEval(expr,x,deg=true){
+ const toks=calcTokens(expr);let pos=0;
+ const peek=()=>toks[pos],next=()=>toks[pos++];
+ function parseExpr(){
+  let v=parseTerm();
+  while(peek()&&(peek().t==='+'||peek().t==='-')){const op=next().t,r=parseTerm();v=calcFinite(op==='+'?v+r:v-r)}
+  return v;
+ }
+ function startsValue(t){return t&&(t.t==='num'||t.t==='const'||t.t==='fn'||t.t==='(')}
+ function parseTerm(){
+  let v=parseUnary();
+  for(;;){
+   const t=peek();
+   if(t&&(t.t==='*'||t.t==='/')){
+    next();
+    if(t.t==='*'&&peek()&&peek().t==='*')throw new Error('Use ^ para potência');
+    const r=parseUnary();
+    if(t.t==='/'){if(r===0)throw new Error('Divisão por zero');v=calcFinite(v/r)}
+    else v=calcFinite(v*r);
+   }else if(startsValue(t)){v=calcFinite(v*parseUnary())}
+   else return v;
+  }
+ }
+ function parseUnary(){
+  const t=peek();
+  if(t&&t.t==='+'){next();return parseUnary()}
+  if(t&&t.t==='-'){next();return calcFinite(-parseUnary())}
+  return parsePower();
+ }
+ function parsePower(){
+  const base=parsePostfix();
+  if(peek()&&peek().t==='^'){
+   next();const ex=parseUnary();
+   if(base<0){
+    for(let q=1;q<=99;q+=2){
+     const pp=Math.round(ex*q);
+     if(Math.abs(ex-pp/q)<1e-12)return calcFinite((pp%2?-1:1)*Math.pow(-base,ex));
+    }
+    throw new Error('Sem resultado real');
+   }
+   return calcFinite(Math.pow(base,ex));
+  }
+  return base;
+ }
+ function parsePostfix(){
+  let v=parsePrimary();
+  for(;;){
+   const t=peek();
+   if(t&&t.t==='%'){next();v=calcFinite(v/100)}
+   else if(t&&t.t==='!'){next();v=calcFactorial(v)}
+   else return v;
+  }
+ }
+ function parsePrimary(){
+  const t=next();
+  if(!t)throw new Error('Expressão incompleta');
+  if(t.t==='num')return calcFinite(t.v);
+  if(t.t==='const'){
+   if(t.v==='pi')return Math.PI;
+   if(t.v==='e')return Math.E;
+   if(x===undefined)throw new Error('x só funciona no gráfico f(x)');
+   return calcFinite(x);
+  }
+  if(t.t==='fn'){
+   let a;
+   if(peek()&&peek().t==='('){
+    next();a=parseExpr();
+    if(!peek()||peek().t!==')')throw new Error('Feche o parêntese de '+t.v);
+    next();
+   }else a=parsePostfix();
+   return calcFinite(calcApplyFn(t.v,a,deg));
+  }
+  if(t.t==='('){
+   const v=parseExpr();
+   if(!peek()||peek().t!==')')throw new Error('Feche o parêntese');
+   next();return v;
+  }
+  throw new Error('Expressão inválida');
+ }
+ const v=parseExpr();
+ if(pos<toks.length)throw new Error('Expressão inválida');
+ return calcFinite(v);
+}
+function calcFormat(v){
+ if(!Number.isFinite(v))return 'Erro';
+ if(Object.is(v,-0)||Math.abs(v)<5e-13)return '0';
+ const a=Math.abs(v);
+ if(a>=1e12||a<1e-9){
+  const [m,ex]=v.toExponential(6).split('e');
+  return String(Number(m)).replace('.',',')+'×10^'+Number(ex);
+ }
+ const r=Number(v.toPrecision(12));
+ return r.toLocaleString('pt-BR',{maximumFractionDigits:10});
+}
+function calcParseInput(s){
+ const t=String(s??'').trim();
+ if(!t)return NaN;
+ return calcEval(t);
+}
+function calcHist(){
+ const el=$('#calcHist');if(!el)return;
+ el.innerHTML=S.calcHistory.slice(-6).reverse().map((h,i)=>`<button class="histItem" data-hist="${S.calcHistory.length-1-i}" title="Reutilizar esta expressão">${esc(h.expr)} = <b>${esc(h.result)}</b></button>`).join('')||'Sem histórico.';
+}
+let calcLastFocus=null;
+function openCalc(originEl){
+ calcLastFocus=document.activeElement&&document.activeElement!==document.body?document.activeElement:originEl||$('#calcBtn');
+ if(originEl)setOrigin($('#calc'),originEl);
+ $('#calc').classList.add('open');$('#calc').setAttribute('aria-hidden','false');
+ $('#calcBtn').setAttribute('aria-expanded','true');$('#calcBtn').setAttribute('aria-label','Fechar calculadora');
+ calcHist();$('#calcExpr').focus({preventScroll:true});$('#calcExpr').select();
+}
+function closeCalc(returnFocus=true){
+ if(!$('#calc').classList.contains('open'))return;
+ $('#calc').classList.remove('open');$('#calc').setAttribute('aria-hidden','true');
+ $('#calcBtn').setAttribute('aria-expanded','false');$('#calcBtn').setAttribute('aria-label','Abrir calculadora');
+ if(returnFocus&&(calcLastFocus&&document.contains(calcLastFocus)))calcLastFocus.focus({preventScroll:true});
+}
+function calcRun(record=true){
+ const inp=$('#calcExpr'),out=$('#calcOut');
+ try{
+  const r=calcEval(inp.value),txt=calcFormat(r);
+  out.textContent=txt;out.classList.remove('calcError');
+  if(record){
+   const expr=inp.value.trim();
+   if(!S.calcHistory.length||S.calcHistory[S.calcHistory.length-1].expr!==expr||S.calcHistory[S.calcHistory.length-1].result!==txt){
+    S.calcHistory.push({expr,result:txt});S.calcHistory=S.calcHistory.slice(-50);save();
+   }
+   calcHist();
+  }
+  return true;
+ }catch(err){
+  out.textContent='Erro: '+(err&&err.message?err.message:'expressão inválida');
+  out.classList.add('calcError');return false;
+ }
+}
+$('#calcBtn').onclick=e=>{$('#calc').classList.contains('open')?closeCalc():openCalc(e.currentTarget)};
+$('#calcClose').onclick=()=>closeCalc();
+document.addEventListener('pointerdown',e=>{
+ if(!$('#calc').classList.contains('open'))return;
+ if(e.target.closest('#calc,#calcBtn,[data-open-calc],[data-open-calc-desk]'))return;
+ closeCalc(false);
+});
+const keys=[['7','7'],['8','8'],['9','9'],['/','÷'],['⌫','⌫'],['4','4'],['5','5'],['6','6'],['*','×'],['(','('],['1','1'],['2','2'],['3','3'],['-','−'],[')',' )'],['0','0'],[',',','],['%','%'],['+','+'],['^','^'],['sin(','sin'],['cos(','cos'],['tan(','tan'],['sqrt(','√'],['pi','π'],['asin(','asin'],['acos(','acos'],['atan(','atan'],['log(','log'],['ln(','ln'],['abs(','|x|'],['e','e'],['!','!'],['C','C'],['=','=']];
+$('#calcKeys').innerHTML=keys.map(([k,label])=>`<button type="button" data-k="${esc(k)}" aria-label="${esc(k==='⌫'?'Apagar':k==='C'?'Limpar':k==='='?'Calcular':label.trim())}">${esc(label.trim())}</button>`).join('');
+function calcInsert(text){
+ const inp=$('#calcExpr');inp.focus({preventScroll:true});
+ const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??inp.value.length;
+ inp.value=(inp.value.slice(0,a)+text+inp.value.slice(b)).slice(0,200);
+ const p=Math.min(a+text.length,inp.value.length);inp.setSelectionRange(p,p);
+}
+$('#calcKeys').addEventListener('click',e=>{
+ const btn=e.target.closest('[data-k]');if(!btn)return;
+ const k=btn.dataset.k,inp=$('#calcExpr');
+ if(k==='C'){inp.value='';$('#calcOut').textContent='0';$('#calcOut').classList.remove('calcError');inp.focus({preventScroll:true});return}
+ if(k==='⌫'){
+  inp.focus({preventScroll:true});
+  const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??inp.value.length;
+  if(a!==b){inp.value=inp.value.slice(0,a)+inp.value.slice(b);inp.setSelectionRange(a,a)}
+  else if(a>0){inp.value=inp.value.slice(0,a-1)+inp.value.slice(a);inp.setSelectionRange(a-1,a-1)}
+  return;
+ }
+ if(k==='='){calcRun(true);return}
+ calcInsert(k);
+});
+$('#calcExpr').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){e.preventDefault();calcRun(true)}
+});
+$('#calcExpr').addEventListener('input',()=>{
+ const inp=$('#calcExpr'),out=$('#calcOut');
+ if(!inp.value.trim()){out.textContent='0';out.classList.remove('calcError');return}
+ try{out.textContent=calcFormat(calcEval(inp.value));out.classList.remove('calcError')}
+ catch(err){out.textContent='…';out.classList.remove('calcError')}
+});
+$('#calcHist').addEventListener('click',e=>{
+ const btn=e.target.closest('[data-hist]');if(!btn)return;
+ const h=S.calcHistory[Number(btn.dataset.hist)];if(!h)return;
+ $('#calcExpr').value=h.expr;calcRun(false);$('#calcExpr').focus({preventScroll:true});
+});
+$('#calcHistClear').onclick=()=>{S.calcHistory=[];save();calcHist();$('#calcExpr').focus({preventScroll:true})};
+function solveEquation(){
+ const out=$('#eqOut');
+ try{
+  const a=calcParseInput($('#eqA').value),b=calcParseInput($('#eqB').value),c=calcParseInput($('#eqC').value);
+  if([a,b,c].some(Number.isNaN))throw new Error('Preencha a, b e c');
+  if($('#eqType').value==='quad'){
+   if(a===0){
+    if(b===0){out.textContent=c===0?'Infinitas soluções':'Sem solução';return}
+    out.textContent='x = '+calcFormat(-c/b)+' (virou linear)';return;
+   }
+   const d=b*b-4*a*c;
+   if(d<0){out.textContent='Sem raízes reais (Δ = '+calcFormat(d)+')';return}
+   if(d===0){out.textContent='x = '+calcFormat(-b/(2*a))+' (raiz dupla)';return}
+   const r1=(-b-Math.sqrt(d))/(2*a),r2=(-b+Math.sqrt(d))/(2*a);
+   out.textContent='x₁ = '+calcFormat(r1)+' · x₂ = '+calcFormat(r2);return;
+  }
+  if(a===0){out.textContent=b===c?'Infinitas soluções':'Sem solução';return}
+  out.textContent='x = '+calcFormat((c-b)/a);
+ }catch(err){out.textContent='Erro: '+(err&&err.message?err.message:'coeficientes inválidos')}
+}
+$('#eqBtn').onclick=solveEquation;
+['eqA','eqB','eqC'].forEach(id=>$('#'+id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();solveEquation()}}));
+let graphScale=32;
+function drawGraph(){
+ const cv=$('#graph'),ctx=cv.getContext('2d'),out=$('#graphOut');
+ const W=cv.width,H=cv.height,cx=W/2,cy=H/2,s=graphScale*2;
+ const dark=document.body.classList.contains('dark');
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle=dark?'#111111':'#ffffff';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle=dark?'#333333':'#e3e3e3';ctx.lineWidth=1;ctx.beginPath();
+ for(let gx=cx%s;gx<W;gx+=s){ctx.moveTo(gx,0);ctx.lineTo(gx,H)}
+ for(let gy=cy%s;gy<H;gy+=s){ctx.moveTo(0,gy);ctx.lineTo(W,gy)}
+ ctx.stroke();
+ ctx.strokeStyle=dark?'#888888':'#999999';ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
+ ctx.fillStyle=dark?'#ffffff':'#111111';ctx.font='22px Onest, sans-serif';
+ ctx.fillText('0',cx+8,cy+26);
+ const unit=graphScale>=64?1:graphScale>=24?2:5;
+ for(let n=-10;n<=10;n+=unit){if(!n)continue;const px=cx+n*s;if(px>10&&px<W-24)ctx.fillText(String(n),px-6,cy+26);const py=cy-n*s;if(py>24&&py<H-8)ctx.fillText(String(n),cx+8,py+7)}
+ const expr=$('#graphExpr').value;
+ try{calcEval(expr,0,false)}catch(err){
+  /* x=0 pode estar fora do domínio (1/x, sqrt(x)); só é erro se falhar em vários pontos */
+  let ok=false;for(const xv of[-2,-1,-.5,.5,1,2]){try{calcEval(expr,xv,false);ok=true;break}catch(e){}}
+  if(!ok){out.textContent='Erro: '+(err&&err.message?err.message:'função inválida');return}
+ }
+ out.textContent='f(x) = '+expr.trim()+' · escala '+graphScale+' px/unidade';
+ ctx.strokeStyle=dark?'#ffffff':'#0a0a0a';ctx.lineWidth=3;ctx.beginPath();
+ let started=false,prevPy=null;
+ for(let px=0;px<W;px++){
+  const x=(px-cx)/s;
+  try{
+   const y=calcEval(expr,x,false),py=cy-y*s;
+   if(!Number.isFinite(py)||py<-80||py>H+80){started=false;prevPy=null;continue}
+   if(started&&prevPy!==null&&Math.abs(py-prevPy)>H*.55){ctx.moveTo(px,py)}
+   else if(started)ctx.lineTo(px,py);
+   else ctx.moveTo(px,py);
+   started=true;prevPy=py;
+  }catch(e){started=false;prevPy=null}
+ }
+ ctx.stroke();
+}
+$('#graphBtn').onclick=drawGraph;
+$('#graphExpr').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();drawGraph()}});
+$('#graphZoomIn').onclick=()=>{graphScale=Math.min(128,graphScale*1.5);drawGraph()};
+$('#graphZoomOut').onclick=()=>{graphScale=Math.max(8,graphScale/1.5);drawGraph()};
+/* arrastar a calculadora pelo título no computador */
+(()=>{
+ const panel=$('#calc'),head=$('#calcHead');let drag=null;
+ head.addEventListener('pointerdown',e=>{
+  if(innerWidth<1024||e.target.closest('button'))return;
+  const r=panel.getBoundingClientRect();
+  drag={dx:e.clientX-r.left,dy:e.clientY-r.top};
+  panel.classList.add('dragging');
+  panel.style.left=r.left+'px';panel.style.top=r.top+'px';panel.style.right='auto';panel.style.bottom='auto';
+  head.setPointerCapture(e.pointerId);
+ });
+ head.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const r=panel.getBoundingClientRect();
+  const left=Math.max(8,Math.min(innerWidth-r.width-8,e.clientX-drag.dx));
+  const top=Math.max(8,Math.min(innerHeight-80,e.clientY-drag.dy));
+  panel.style.left=left+'px';panel.style.top=top+'px';
+ });
+ const end=()=>{drag=null;panel.classList.remove('dragging')};
+ head.addEventListener('pointerup',end);head.addEventListener('pointercancel',end);
+})();
+
 function askAssistant(q){if(!q)return;S.assistantLog.push({from:'user',text:String(q)},{from:'nss',text:assistantReply(q)});
  S.assistantLog=S.assistantLog.slice(-40);save();if(view!=='assistente')view='assistente';render()}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
