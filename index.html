@@ -1379,6 +1379,77 @@ img,svg,canvas{max-width:100%}
  .skeleton:after{display:none}
  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
+
+/* ===== Botões: microinterações do reel, adaptadas (14/12/2026) =====
+   Liquid Fill reto no primário, Progress Morph + Success no próprio
+   botão, Text Roll discreto no secundário. Branco/preto, Swiss, sem
+   onda, sem mudar tamanho, sem esconder ação. */
+.btnPrimary,.btnCreate,.btnMainPill,.pill.dark,.pill.accent,#tStart,#suggestBtn,.sideAccount,.dashAccount.signup .btnWhite,.accountBanner .btnWhite{
+ background-color:#ffffff;color:#0a0a0a;border:1.5px solid #0a0a0a;
+ background-image:linear-gradient(#0a0a0a,#0a0a0a);background-repeat:no-repeat;
+ background-position:50% 100%;background-size:100% 0%;
+ transition:background-size 220ms var(--m-ease-enter),color 180ms var(--m-ease-standard),
+  transform var(--m-dur-micro) var(--m-ease-standard),border-color var(--m-dur-micro) var(--m-ease-standard),
+  opacity var(--m-dur-micro) var(--m-ease-standard)}
+.btnPrimary .arrow,.pill.dark .arrow,.pill.accent .arrow,#tStart .arrow{background:#0a0a0a;color:#ffffff;transition:transform var(--m-dur-fast) var(--m-ease-enter),background-color 180ms var(--m-ease-standard),color 180ms var(--m-ease-standard)}
+@media(hover:hover) and (pointer:fine){
+ .btnPrimary:hover:not(:disabled),.btnCreate:hover:not(:disabled),.btnMainPill:hover:not(:disabled),
+ .pill.dark:hover:not(:disabled),.pill.accent:hover:not(:disabled),#tStart:hover:not(:disabled),
+ #suggestBtn:hover:not(:disabled),.sideAccount:hover:not(:disabled),.dashAccount.signup .btnWhite:hover:not(:disabled),.accountBanner .btnWhite:hover:not(:disabled){
+  background-size:100% 100%;color:#ffffff;transform:none}
+ .btnPrimary:hover .arrow,.pill.dark:hover .arrow,.pill.accent:hover .arrow,#tStart:hover .arrow{background:#ffffff;color:#0a0a0a;transform:translateX(3px)}
+ .btnGhost:hover:not(:disabled),.btnOutlineWhite:hover:not(:disabled),.pill.light:hover:not(:disabled),
+ .pill.outline:hover:not(:disabled),.btnBlackPill:hover:not(:disabled){background:var(--surface);color:var(--fg)}
+ .pill.light:hover .arrow,.pill.outline:hover .arrow{transform:translateX(3px)}
+ .statCard:hover .statIco{transform:translateX(2px)}
+ .dashRow:hover .ric{transform:translateX(2px)}
+}
+.btnPrimary:focus-visible,.btnCreate:focus-visible,.btnMainPill:focus-visible,.pill.dark:focus-visible,
+.pill.accent:focus-visible,#tStart:focus-visible,#suggestBtn:focus-visible,.sideAccount:focus-visible,.dashAccount.signup .btnWhite:focus-visible,.accountBanner .btnWhite:focus-visible{
+ background-size:100% 100%;color:#ffffff}
+.btnPrimary:focus-visible .arrow,.pill.dark:focus-visible .arrow,.pill.accent:focus-visible .arrow,
+#tStart:focus-visible .arrow{background:#ffffff;color:#0a0a0a;transform:translateX(3px)}
+.btnPrimary:active:not(:disabled),.btnCreate:active:not(:disabled),.btnMainPill:active:not(:disabled),
+.pill.dark:active:not(:disabled),.pill.accent:active:not(:disabled),#tStart:active:not(:disabled),
+#suggestBtn:active:not(:disabled),.sideAccount:active:not(:disabled){
+ background-size:100% 100%;color:#ffffff;filter:none;transform:scale(var(--m-scale-press))}
+.btnPrimary:disabled,.btnCreate:disabled,.btnMainPill:disabled,.pill.dark:disabled,.pill.accent:disabled{
+ background-size:0% 0%;color:#0a0a0a}
+/* sobre superfícies pretas o contorno vira branco para o fill não sumir */
+.timerCard .pill.dark,.card.black .pill.dark,.dashHero .btnMainPill{border-color:#ffffff}
+body.dark .timerCard .pill.dark,body.dark .card.black .pill.dark{border-color:#0a0a0a}
+body.dark .dashHero .btnMainPill{border-color:#0a0a0a}
+/* Progress Morph + Success Transition: largura estável, sem layout shift */
+button.is-busy,button.is-success,button.is-error,label.is-busy,label.is-success,label.is-error{
+ background-color:#0a0a0a!important;background-image:none!important;color:#ffffff!important;
+ border-color:#0a0a0a!important;pointer-events:none;white-space:nowrap}
+button.is-busy .spinner,label.is-busy .spinner{width:.95rem;height:.95rem;border-width:2px;vertical-align:-.15rem;margin-right:.5rem}
+button.is-success,label.is-success{letter-spacing:.01em}
+button.is-error,label.is-error{background-color:#ffffff!important;color:#0a0a0a!important;border:1.5px dashed #0a0a0a!important}
+.syncBar button.is-busy,.syncBar button.is-success{background-color:#ffffff!important;color:#0a0a0a!important;border-color:#ffffff!important}
+.syncBar button.is-busy .spinner{border-color:rgba(0,0,0,.3);border-top-color:#0a0a0a}
+body.dark .syncBar button.is-busy,body.dark .syncBar button.is-success{background-color:#0a0a0a!important;color:#ffffff!important;border-color:#0a0a0a!important}
+body.dark .syncBar button.is-busy .spinner{border-color:rgba(255,255,255,.35);border-top-color:#ffffff}
+/* Text Roll discreto: mesmo rótulo rola, significado não muda */
+.btnRoll{display:inline-block;overflow:hidden;height:1.35em;line-height:1.35;vertical-align:middle;max-width:100%}
+.btnRollIn{display:flex;flex-direction:column;transition:transform var(--m-dur-fast) var(--m-ease-enter)}
+.btnRollLine{display:block;height:1.35em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(hover:hover) and (pointer:fine){
+ button:hover:not(:disabled)>.btnRoll .btnRollIn,button:hover:not(:disabled) .btnRollIn{transform:translateY(-1.35em)}
+}
+button:focus-visible .btnRollIn{transform:translateY(-1.35em)}
+.pill .arrow{transition:transform var(--m-dur-fast) var(--m-ease-enter),background-color 180ms var(--m-ease-standard),color 180ms var(--m-ease-standard)}
+.statIco,.dashRow .ric{transition:transform var(--m-dur-fast) var(--m-ease-enter)}
+.pill.light:not(:has(.arrow)),.pill.outline:not(:has(.arrow)){padding-inline:1.2rem}
+@media(prefers-reduced-motion:reduce){
+ .btnPrimary,.btnCreate,.btnMainPill,.pill.dark,.pill.accent,#tStart,#suggestBtn,.sideAccount,
+ .btnRollIn,.pill .arrow{transition-duration:.01ms!important}
+ button:hover .btnRollIn,button:focus-visible .btnRollIn{transform:none}
+}
+@media(forced-colors:active){
+ .btnPrimary,.btnCreate,.btnMainPill,.pill.dark,.pill.accent{border:1px solid ButtonText;background-image:none}
+ button.is-busy,button.is-success{border:1px solid Highlight}
+}
 </style></head><body>
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> nexo studio space.</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
@@ -1568,6 +1639,71 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');t.
  toastTimer=setTimeout(()=>{if(REDUCED){t.classList.remove('show');t.style.display='none';return}
   const a=t.animate([{opacity:1,transform:'translate(-50%,0) scale(1)'},{opacity:0,transform:'translate(-50%,8px) scale(.98)'}],{duration:160,easing:'cubic-bezier(.3,0,.8,.15)',fill:'forwards'});
   a.finished.catch(()=>{}).then(()=>{t.classList.remove('show');t.style.display='none';a.cancel()})},5200)}
+
+
+/* ===== Botões: Progress Morph + Success + Text Roll =====
+   Ação assíncrona real mostra estado no próprio botão, com largura
+   estável, aria-busy, sucesso com check por ~1,2s e erro sem travar.
+   Percentual só existiria com progresso real; aqui não há, então não
+   inventamos número. */
+function btnOriginal(el){return {html:el.innerHTML,width:el.getBoundingClientRect().width}}
+function setBtnState(el,state,label,orig){
+ if(!el)return;
+ el.classList.remove('is-busy','is-success','is-error');
+ if(state)el.classList.add('is-'+state);
+ if(orig&&orig.width)el.style.minWidth=Math.ceil(orig.width)+'px';
+ if(state==='busy'){el.setAttribute('aria-busy','true');if('disabled' in el)el.disabled=true;
+  el.innerHTML='<span class="spinner" aria-hidden="true"></span>'+esc(label)}
+ else if(state){el.removeAttribute('aria-busy');if('disabled' in el)el.disabled=true;el.textContent=label}
+ else{el.removeAttribute('aria-busy');if('disabled' in el)el.disabled=false;
+  if(orig)el.innerHTML=orig.html;el.style.minWidth=''}
+}
+function flashBtnState(el,state,label,restoreHtml,ms=1200){
+ if(!el)return;const orig={html:restoreHtml!=null?restoreHtml:el.innerHTML,width:el.getBoundingClientRect().width};
+ setBtnState(el,state,label,orig);
+ setTimeout(()=>{if(el.isConnected)setBtnState(el,null,null,orig)},ms);
+}
+async function runAsyncButton(el,opts,fn){
+ if(!el||el.classList.contains('is-busy'))return {ok:false,error:new Error('busy')};
+ const orig=btnOriginal(el);
+ setBtnState(el,'busy',opts.busy||'Salvando…',orig);
+ try{
+  const result=await fn();
+  const target=(opts.refind&&$(opts.refind))||el;
+  const successLabel=(typeof result==='string'&&result)||opts.success||'✓ Salvo';
+  if(target.isConnected){
+   const targetOrig=target===el?orig:btnOriginal(target);
+   setBtnState(target,'success',successLabel,{html:targetOrig.html,width:orig.width||targetOrig.width});
+   setTimeout(()=>{if(target.isConnected)setBtnState(target,null,null,targetOrig)},1200);
+  }
+  return {ok:true,result};
+ }catch(err){
+  const target=(opts.refind&&$(opts.refind))||el;
+  if(target.isConnected){
+   const targetOrig=target===el?orig:btnOriginal(target);
+   setBtnState(target,'error',opts.error||'Erro — tentar de novo',{html:targetOrig.html,width:orig.width||targetOrig.width});
+   setTimeout(()=>{if(target.isConnected)setBtnState(target,null,null,targetOrig)},1600);
+  }
+  return {ok:false,error:err};
+ }
+}
+/* Text Roll: duplica o rótulo só visualmente (aria-hidden), leitor de
+   tela continua ouvindo o texto original uma única vez. */
+function enhanceButtons(root=document){
+ root.querySelectorAll('.btnGhost,.btnOutlineWhite,.pill.light,.pill.outline,.btnBlackPill,.authLinks button,#deskSide nav button').forEach(b=>{
+  if(b.dataset.roll||b.classList.contains('is-busy')||b.querySelector('.iconSwap,.btnRoll,input'))return;
+  if(['cloudPullBtn','exportBtn','copySqlBtn','ftStart','tFinish','ftFinish'].includes(b.id))return;
+  const node=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim().length>1);
+  if(!node)return;
+  const label=node.textContent.trim();
+  const roll=document.createElement('span');roll.className='btnRoll';
+  const inner=document.createElement('span');inner.className='btnRollIn';
+  const l1=document.createElement('span');l1.className='btnRollLine';l1.textContent=label;
+  const l2=document.createElement('span');l2.className='btnRollLine';l2.setAttribute('aria-hidden','true');l2.textContent=label;
+  inner.append(l1,l2);roll.appendChild(inner);
+  node.replaceWith(roll);b.dataset.roll='1';
+ });
+}
 
 /* ===== 19 princípios: helpers de movimento ===== */
 const REDUCED_MQ=matchMedia('(prefers-reduced-motion: reduce)');
@@ -1812,7 +1948,7 @@ function render(){
  app.innerHTML=`<section class="view on">${fn()}</section>`;
  $$('#app .hero,#app .card,#app .accountBanner,#app .syncBanner,#app .heroStat,#app .dashCard,#app .statCard,#app .dashAccount').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,9)));
  $$('#app .stackCard').forEach((el,i)=>el.style.setProperty('--stack-i',Math.min(i,4)));
- bind(); updateSyncUi(); enhanceCylinders(); requestAnimationFrame(updateStack); if(view==='painel')countUpAll(); watchHeroMotion();
+ bind(); updateSyncUi(); enhanceButtons(); enhanceCylinders(); requestAnimationFrame(updateStack); if(view==='painel')countUpAll(); watchHeroMotion();
 }
 let dashRange='semana';
 function dashDays(n){const out=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);out.push(fmtDate(d))}return out}
@@ -2092,7 +2228,7 @@ function vCron(){
  <div><label>Início</label><input name="studyStart" type="time" value="${S.settings.studyStart||'15:00'}"></div>
  <div><label>Fim</label><input name="studyEnd" type="time" value="${S.settings.studyEnd||'18:30'}"></div>
  <div><label>Incluir sábado</label><select name="includeSaturday"><option value="">Não</option><option value="1" ${S.settings.includeSaturday?'selected':''}>Sim</option></select></div></div>
- <button class="pill dark">Salvar preferências <span class="arrow">→</span></button>
+ <button class="pill dark" id="schedPrefsSave">Salvar preferências <span class="arrow">→</span></button>
  <p class="muted mt">Modelo editável pensando na rotina futura da FAAMA (estudo à tarde), não é sua rotina atual.</p></form>
  <div id="schedReport"></div></div>
  <div class="card mt"><form class="inline" id="schedForm"><div class="cols">
@@ -2158,7 +2294,7 @@ function vConfig(){
  <div><label>Média de aprovação</label><input name="approval" type="number" step="0.1" min="0" max="10" value="${S.settings.approval}"></div>
  <div><label>Pomodoro (minutos)</label><input name="pomodoro" type="number" min="5" max="120" value="${S.settings.pomodoro}"></div>
  <div><label>Tema</label><select name="theme"><option value="light" ${S.settings.theme==='light'?'selected':''}>Claro (preto + branco)</option><option value="dark" ${S.settings.theme==='dark'?'selected':''}>Escuro</option></select></div></div>
- <button class="pill dark">Salvar <span class="arrow">→</span></button></form></div>
+ <button class="pill dark" id="cfgSaveBtn">Salvar <span class="arrow">→</span></button></form></div>
  <div class="card mt"><h3>Conta e banco na nuvem</h3>
  <p class="muted mt" id="cloudStatus">${esc(cloudStatus())}</p>
  <div class="accountCtas"><button class="btnPrimary accent" data-go="conta" data-auth="signup">${cloudSession?'Abrir minha conta':'Criar conta grátis'} →</button>
@@ -2204,7 +2340,7 @@ function vConta(){
  <form class="inline mt" id="cloudCfgForm"><div class="cols">
  <div><label>URL do projeto Supabase</label><input name="url" placeholder="https://xxxx.supabase.co" value="${esc(S.cloud.url||'')}"></div>
  <div><label>Chave pública (anon/publishable)</label><input name="anonKey" type="password" autocomplete="off" placeholder="${S.cloud.anonKey?'•••••••• (já configurada)':'cole aqui'}"></div></div>
- <div class="row"><button class="pill light">Salvar configuração</button>
+ <div class="row"><button class="pill light" id="cloudCfgSaveBtn">Salvar configuração</button>
  <button type="button" class="pill outline" id="cloudResetCfgBtn">Voltar ao projeto padrão do Nexo</button></div></form>
  <details class="mt"><summary style="cursor:pointer;font-weight:700">SQL da tabela (já rodado no projeto padrão)</summary>
  <pre style="white-space:pre-wrap;background:var(--surface);padding:1rem;border-radius:1rem;margin-top:.8rem;font-size:.8rem">${esc(CLOUD_SQL)}</pre>
@@ -2246,7 +2382,7 @@ function bind(){
  on('#tReset','click',()=>{clearInterval(T.int);timerRestored=false;T={mode:T.mode,running:false,acc:0,started:0,questions:0,bonus:false,int:null,subjectId:T.subjectId,category:T.category};persistTimer();render()});
  on('#tFinish','click',()=>{const sec=elapsed();if(sec<10){toast('Sessão muito curta para salvar');return}
    S.sessions.push({id:uid(),date:today(),subjectId:T.subjectId||$('#tSubject')?.value,category:T.category||$('#tCat')?.value,minutes:Math.round(sec/60*10)/10,questions:T.questions,mode:T.mode,bonus:T.bonus});save();
-   const doneMin=Math.round(sec/60*10)/10,qDone=T.questions;clearInterval(T.int);timerRestored=false;T={mode:T.mode,running:false,acc:0,started:0,questions:0,bonus:false,int:null,subjectId:T.subjectId,category:T.category};persistTimer();render();celebrate('Sessão concluída!',fmtMin(doneMin)+' de estudo'+(qDone?' e '+qDone+' questões':'')+' salvos'+(cloudSession?'. Sincronizando com a nuvem…':'.'))});
+   const doneMin=Math.round(sec/60*10)/10,qDone=T.questions;clearInterval(T.int);timerRestored=false;T={mode:T.mode,running:false,acc:0,started:0,questions:0,bonus:false,int:null,subjectId:T.subjectId,category:T.category};persistTimer();render();flashBtnState($('#tFinish'),'success','✓ Salvo','Encerrar e salvar');celebrate('Sessão concluída!',fmtMin(doneMin)+' de estudo'+(qDone?' e '+qDone+' questões':'')+' salvos'+(cloudSession?'. Sincronizando com a nuvem…':'.'))});
  on('#manualForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);if(!f.get('subjectId')){toast('Cadastre uma matéria primeiro');return}if(!( +f.get('minutes')>0)){toast('Informe minutos válidos');return}S.sessions.push({id:uid(),date:today(),subjectId:f.get('subjectId'),category:f.get('category'),minutes:+f.get('minutes'),questions:+f.get('questions')||0,mode:'manual'});save();render();celebrate('Sessão adicionada','Seu estudo foi registrado'+(cloudSession?' e está sincronizando.':'.'))});
  on('#subjForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.subjects.push({id:uid(),name:f.get('name'),priority:f.get('priority'),colorTone:f.get('colorTone')||'#0a0a0a',color:f.get('colorTone')||'#0a0a0a',topics:[]});save();render();toast('Matéria criada ✓ Agora adicione os tópicos dela.')});
  $$('.topicForm').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const s=subj(f.dataset.id);s.topics.push({id:uid(),title:new FormData(f).get('title'),done:false});save();render()}));
@@ -2275,7 +2411,7 @@ function bind(){
  on('#schedPrefs','submit',e=>{e.preventDefault();const f=new FormData(e.target);
    S.settings={...S.settings,dailyGoalMin:+f.get('dailyGoalMin')||120,weeklyGoalMin:+f.get('weeklyGoalMin')||600,
    breakMin:+f.get('breakMin')||10,studyStart:f.get('studyStart')||'15:00',studyEnd:f.get('studyEnd')||'18:30',
-   includeSaturday:!!f.get('includeSaturday')};save();toast('Preferências salvas');render()});
+   includeSaturday:!!f.get('includeSaturday')};save();toast('Preferências salvas');render();flashBtnState($('#schedPrefsSave'),'success','✓ Salvo','Salvar preferências <span class="arrow">→</span>')});
  on('#suggestBtn','click',()=>{
    if(!S.subjects.length){toast('Cadastre uma matéria primeiro');return}
    const {blocks,report,totalMin}=buildSmartSchedule();
@@ -2295,12 +2431,14 @@ function bind(){
  on('#ftStart','click',e=>{if(!FT.running&&FT.acc===0)clipReveal(e.currentTarget);FT.activityId=$('#fActivity')?.value||FT.activityId;focusRestored=false;if(FT.running){FT.acc=focusElapsed();FT.running=false;clearInterval(FT.int)}else{FT.running=true;FT.started=Date.now();clearInterval(FT.int);FT.int=setInterval(focusTick,250)}persistFocus();render()});
  on('#ftReset','click',()=>{clearInterval(FT.int);focusRestored=false;FT={running:false,acc:0,started:0,int:null,activityId:FT.activityId};persistFocus();render()});
  on('#ftFinish','click',()=>{const sec=focusElapsed();if(sec<10){toast('Muito curto para salvar');return}
-   S.focusSessions.push({id:uid(),date:today(),activityId:FT.activityId||$('#fActivity')?.value,minutes:Math.round(sec/60*10)/10});save();clearInterval(FT.int);focusRestored=false;FT={running:false,acc:0,started:0,int:null,activityId:FT.activityId};persistFocus();render();celebrate('Foco concluído!','Sua sessão de foco foi salva.')});
+   S.focusSessions.push({id:uid(),date:today(),activityId:FT.activityId||$('#fActivity')?.value,minutes:Math.round(sec/60*10)/10});save();clearInterval(FT.int);focusRestored=false;FT={running:false,acc:0,started:0,int:null,activityId:FT.activityId};persistFocus();render();flashBtnState($('#ftFinish'),'success','✓ Salvo','Encerrar e salvar');celebrate('Foco concluído!','Sua sessão de foco foi salva.')});
  on('#actForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.focusActivities.push({id:uid(),name:f.get('name'),goalMin:+f.get('goalMin')||0});save();render()});
  $$('[data-delact]').forEach(b=>b.onclick=()=>{S.focusActivities=S.focusActivities.filter(x=>x.id!==b.dataset.delact);save();render()});
- on('#cfgForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.settings={...S.settings,approval:Math.min(10,Math.max(0,+f.get('approval')||6)),pomodoro:Math.min(120,Math.max(5,+f.get('pomodoro')||25)),theme:f.get('theme')};save();document.body.classList.toggle('dark',S.settings.theme==='dark');toast('Ajustes salvos');render()});
- on('#exportBtn','click',()=>{const safe={...S,cloud:{...S.cloud,anonKey:''}};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(safe,null,2)],{type:'application/json'}));a.download='nexo-studio-space.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
- on('#importFile','change',async e=>{try{const file=e.target.files[0];if(!file||file.size>2*1024*1024)throw new Error('tamanho');const parsed=normalizeState(JSON.parse(await file.text()));if(!parsed)throw new Error('forma');const keepCloud=S.cloud;S=parsed;S.cloud=keepCloud;save();toast(cloudSession?'Dados importados. Sincronizando com a nuvem…':'Dados importados neste aparelho.');setTimeout(()=>location.reload(),cloudSession?1800:300)}catch(err){toast('Arquivo inválido: nada foi alterado')}});
+ on('#cfgForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.settings={...S.settings,approval:Math.min(10,Math.max(0,+f.get('approval')||6)),pomodoro:Math.min(120,Math.max(5,+f.get('pomodoro')||25)),theme:f.get('theme')};save();document.body.classList.toggle('dark',S.settings.theme==='dark');toast('Ajustes salvos');render();flashBtnState($('#cfgSaveBtn'),'success','✓ Salvo','Salvar <span class="arrow">→</span>')});
+ on('#exportBtn','click',async e=>{await runAsyncButton(e.currentTarget,{busy:'Exportando…',success:'✓ Exportado',error:'Erro ao exportar'},async()=>{const safe={...S,cloud:{...S.cloud,anonKey:''}};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(safe,null,2)],{type:'application/json'}));a.download='nexo-studio-space.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)})});
+ on('#importFile','change',async e=>{const label=e.target.closest('label');const orig=label?btnOriginal(label):null;if(label)setBtnState(label,'busy','Importando…',orig);
+   try{const file=e.target.files[0];if(!file||file.size>2*1024*1024)throw new Error('tamanho');const parsed=normalizeState(JSON.parse(await file.text()));if(!parsed)throw new Error('forma');const keepCloud=S.cloud;S=parsed;S.cloud=keepCloud;save();if(label)setBtnState(label,'success','✓ Importado',orig);toast(cloudSession?'Dados importados. Sincronizando com a nuvem…':'Dados importados neste aparelho.');setTimeout(()=>location.reload(),cloudSession?1800:300)}
+   catch(err){if(label)flashBtnState(label,'error','Arquivo inválido',orig?orig.html:null,1600);toast('Arquivo inválido: nada foi alterado')}});
  $$('[data-ask]').forEach(b=>b.onclick=()=>askAssistant(b.dataset.ask));
  on('#askForm','submit',e=>{e.preventDefault();askAssistant(new FormData(e.target).get('q'))});
  on('#cloudCfgForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);
@@ -2309,9 +2447,9 @@ function bind(){
    if(k&&!validPublicKey(k)){toast('Chave recusada: cole só a chave pública anon/publishable, nunca service_role/secret.');return}
    if(url!==S.cloud.url||(k&&k!==S.cloud.anonKey)){cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:syncHash(S),localChangedAt:syncMeta.localChangedAt,pending:syncMeta.pending,lastSyncAt:''};saveSyncMeta()}
    S.cloud.url=url;if(k)S.cloud.anonKey=k;
-   save({sync:false});toast(cloudReady()?'Configuração salva. Entre na conta deste projeto para sincronizar.':'Preencha URL e chave pública');render()});
+   save({sync:false});toast(cloudReady()?'Configuração salva. Entre na conta deste projeto para sincronizar.':'Preencha URL e chave pública');render();flashBtnState($('#cloudCfgSaveBtn'),'success','✓ Salvo','Salvar configuração')});
  on('#cloudResetCfgBtn','click',()=>{if(!cloudIsDefault()){cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:syncHash(S),localChangedAt:syncMeta.localChangedAt,pending:syncMeta.pending,lastSyncAt:''};saveSyncMeta()}S.cloud={...S.cloud,...DEFAULT_CLOUD};save({sync:false});toast('Projeto padrão do NSS restaurado');render()});
- on('#painelPushBtn','click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Sincronizando…';try{const r=await reconcileSync('manual');toast(r==='conflict'?'Há um conflito para você escolher abaixo.':'Sincronizado ✓');render()}catch(err){toast(err.message);b.disabled=false;b.textContent='Sincronizar agora →'}});
+ on('#painelPushBtn','click',async e=>{const out=await runAsyncButton(e.currentTarget,{busy:'Sincronizando…',success:'✓ Sincronizado',error:'Erro ao sincronizar',refind:'#painelPushBtn'},async()=>{const r=await reconcileSync('manual');toast(r==='conflict'?'Há um conflito para você escolher abaixo.':'Sincronizado ✓');render();return r==='conflict'?'Escolher versão abaixo':null});if(!out.ok&&out.error.message!=='busy')toast(out.error.message)});
  $$('[data-authmode]').forEach(b=>b.onclick=()=>setAuthMode(b.dataset.authmode));
  on('#showPassBtn','click',e=>{const pass=$('#authPassword');const show=pass.type==='password';pass.type=show?'text':'password';e.currentTarget.textContent=show?'Ocultar':'Mostrar';pass.focus()});
  const authEmail=()=>String($('#authEmail')?.value||'').trim().toLowerCase();
@@ -2320,33 +2458,35 @@ function bind(){
    const email=authEmail(),password=String($('#authPassword')?.value||''),mode=authMode,sub=$('#authSubmit');
    if(!validEmail(email)){showAuthMsg('Confira o e-mail: ele precisa ser um e-mail de verdade, tipo voce@email.com.','error');$('#authEmail')?.focus();return}
    if(password.length<6){showAuthMsg('A senha precisa ter pelo menos 6 letras ou números. Invente uma senha só para o Nexo.','error');$('#authPassword')?.focus();return}
-   if(sub){sub.disabled=true;sub.innerHTML='<span class="spinner" aria-hidden="true"></span>'+(mode==='signup'?'Criando sua conta…':'Entrando…')}
+   if(sub)setBtnState(sub,'busy',mode==='signup'?'Criando sua conta…':'Entrando…',btnOriginal(sub));
    showAuthMsg(mode==='signup'?'Criando sua conta… não feche esta tela.':'Entrando na sua conta…','info');
    try{const r=await cloudAuth(mode,email,password);
-    if(r==='login'){const syncResult=await reconcileSync('login');render();
+    if(r==='login'){const syncResult=await reconcileSync('login');render();flashBtnState($('#sideAccount'),'success','✓ Entrou','Minha conta ✓');
      showAuthMsg(syncResult==='conflict'?'Você entrou, mas este aparelho e a nuvem mudaram ao mesmo tempo. Escolha abaixo qual versão manter — nada foi apagado.':'Pronto, você entrou ✓ A sincronização automática está ligada: seus dados já foram comparados com a nuvem e as próximas alterações salvam sozinhas.',syncResult==='conflict'?'info':'success');
      toast('Você entrou ✓')}
     else{setAuthMode('login');const pass=$('#authPassword');if(pass)pass.value='';
      showAuthMsg('Conta criada ✓ Falta confirmar o e-mail: abra seu e-mail (olhe também o spam), toque no link de confirmação, volte aqui e toque em Entrar com o mesmo e-mail e senha. Se o e-mail não chegar em alguns minutos, toque em Reenviar confirmação.','success');
-     toast('Conta criada. Confirme no seu e-mail.')}
-   }catch(err){showAuthMsg(err.message,'error')}
-   finally{const b=$('#authSubmit');if(b){b.disabled=false;b.textContent=authMode==='signup'?'Criar conta grátis →':'Entrar →'}}});
- on('#resendBtn','click',async()=>{const email=authEmail();
+     toast('Conta criada. Confirme no seu e-mail.');flashBtnState($('#authSubmit'),'success','✓ Conta criada','Entrar →')}
+   }catch(err){showAuthMsg(err.message,'error');flashBtnState($('#authSubmit'),'error','Erro — conferir dados',authMode==='signup'?'Criar conta grátis →':'Entrar →',1600)}
+   finally{const b=$('#authSubmit');if(b&&!b.classList.contains('is-error')&&!b.classList.contains('is-success'))setBtnState(b,null,null,{html:authMode==='signup'?'Criar conta grátis →':'Entrar →',width:0})}});
+ on('#resendBtn','click',async e=>{const email=authEmail();
    if(!validEmail(email)){showAuthMsg('Primeiro escreva seu e-mail aqui em cima, depois toque em Reenviar confirmação.','error');return}
    showAuthMsg('Reenviando o e-mail de confirmação…','info');
-   try{await cloudResend(email);showAuthMsg('E-mail de confirmação reenviado para '+email+'. Abra o e-mail, toque no link e depois entre aqui. Olhe também a caixa de spam.','success')}
-   catch(err){showAuthMsg(err.message,'error')}});
- on('#recoverBtn','click',async()=>{const email=authEmail();
+   const out=await runAsyncButton(e.currentTarget,{busy:'Reenviando…',success:'✓ E-mail reenviado',error:'Erro ao reenviar'},async()=>{await cloudResend(email)});
+   if(out.ok)showAuthMsg('E-mail de confirmação reenviado para '+email+'. Abra o e-mail, toque no link e depois entre aqui. Olhe também a caixa de spam.','success');
+   else if(out.error.message!=='busy')showAuthMsg(out.error.message,'error')});
+ on('#recoverBtn','click',async e=>{const email=authEmail();
    if(!validEmail(email)){showAuthMsg('Primeiro escreva seu e-mail aqui em cima, depois toque em Esqueci minha senha.','error');return}
    showAuthMsg('Enviando o e-mail para trocar a senha…','info');
-   try{await cloudRecover(email);showAuthMsg('Se essa conta existir, enviamos um e-mail para '+email+' com o link para trocar a senha. Olhe também o spam.','success')}
-   catch(err){showAuthMsg(err.message,'error')}});
- on('#cloudPushBtn','click',async e=>{const b=e.currentTarget;b.disabled=true;const old=b.textContent;b.textContent='Enviando…';
-   try{await cloudPush({force:true});toast('Dados enviados para a nuvem ✓');render();showAuthMsg('Dados enviados para a nuvem ✓ Eles estão salvos na sua conta e a sincronização automática continua ligada.','success')}
-   catch(err){showAuthMsg(err.message,'error');b.disabled=false;b.textContent=old}});
- on('#cloudPullBtn','click',async()=>{
+   const out=await runAsyncButton(e.currentTarget,{busy:'Enviando…',success:'✓ E-mail enviado',error:'Erro ao enviar'},async()=>{await cloudRecover(email)});
+   if(out.ok)showAuthMsg('Se essa conta existir, enviamos um e-mail para '+email+' com o link para trocar a senha. Olhe também o spam.','success');
+   else if(out.error.message!=='busy')showAuthMsg(out.error.message,'error')});
+ on('#cloudPushBtn','click',async e=>{const out=await runAsyncButton(e.currentTarget,{busy:'Enviando…',success:'✓ Enviado',error:'Erro ao enviar',refind:'#cloudPushBtn'},async()=>{await cloudPush({force:true});toast('Dados enviados para a nuvem ✓');render();showAuthMsg('Dados enviados para a nuvem ✓ Eles estão salvos na sua conta e a sincronização automática continua ligada.','success')});
+   if(!out.ok&&out.error.message!=='busy')showAuthMsg(out.error.message,'error')});
+ on('#cloudPullBtn','click',async e=>{
    if(!confirm('Baixar da nuvem substitui os dados deste navegador pelos dados salvos na nuvem. Continuar?'))return;
-   try{await cloudPull({force:true});toast('Dados baixados da nuvem ✓');render();showAuthMsg('Dados baixados da nuvem ✓ A sincronização automática continua ligada.','success')}catch(err){showAuthMsg(err.message,'error')}});
+   const out=await runAsyncButton(e.currentTarget,{busy:'Baixando…',success:'✓ Baixado',error:'Erro ao baixar',refind:'#cloudPullBtn'},async()=>{await cloudPull({force:true});toast('Dados baixados da nuvem ✓');render();showAuthMsg('Dados baixados da nuvem ✓ A sincronização automática continua ligada.','success')});
+   if(!out.ok&&out.error.message!=='busy')showAuthMsg(out.error.message,'error')});
  on('#cloudOutBtn','click',async()=>{
    if(syncMeta.pending&&!syncConflict){try{await reconcileSync('logout')}catch(e){}}
    if(syncMeta.pending||syncConflict){
@@ -2483,8 +2623,8 @@ function updateSyncUi(){
    '<div class="syncActions"><button type="button" id="syncKeepLocal">Manter deste aparelho</button>'+
    '<button type="button" class="alt" id="syncTakeCloud">Baixar da nuvem</button></div>';
   const keep=$('#syncKeepLocal'),take=$('#syncTakeCloud');
-  if(keep)keep.onclick=async()=>{try{await resolveSyncConflict('local');toast('Versão deste aparelho salva na nuvem ✓');render()}catch(e){toast(e.message)}};
-  if(take)take.onclick=async()=>{try{await resolveSyncConflict('cloud');toast('Versão da nuvem baixada ✓');render()}catch(e){toast(e.message)}};
+  if(keep)keep.onclick=async()=>{const out=await runAsyncButton(keep,{busy:'Salvando…',success:'✓ Salvo na nuvem',error:'Erro ao salvar'},async()=>{await resolveSyncConflict('local');toast('Versão deste aparelho salva na nuvem ✓');render()});if(!out.ok&&out.error.message!=='busy')toast(out.error.message)};
+  if(take)take.onclick=async()=>{const out=await runAsyncButton(take,{busy:'Baixando…',success:'✓ Baixado',error:'Erro ao baixar'},async()=>{await resolveSyncConflict('cloud');toast('Versão da nuvem baixada ✓');render()});if(!out.ok&&out.error.message!=='busy')toast(out.error.message)};
   return;
  }
  if(!cloudSession||syncUi.status==='idle'){bar.className='syncBar';bar.innerHTML='';return}
@@ -2492,7 +2632,7 @@ function updateSyncUi(){
  bar.className='syncBar show '+cls;
  const retry=(syncUi.status==='error'||syncUi.status==='offline')?'<button type="button" id="syncRetry">Tentar de novo</button>':'';
  bar.innerHTML='<span class="syncDot" aria-hidden="true"></span><span>'+esc(syncStatusText())+'</span>'+retry;
- const r=$('#syncRetry');if(r)r.onclick=()=>reconcileSync('retry');
+ const r=$('#syncRetry');if(r)r.onclick=async()=>{const out=await runAsyncButton(r,{busy:'Sincronizando…',success:'✓ Sincronizado',error:'Erro ao sincronizar'},async()=>{await reconcileSync('retry')});if(!out.ok&&out.error.message!=='busy')toast(out.error.message)};
 }
 function scheduleAutoSync(delay=1200){
  if(!cloudSession||syncConflict)return;
