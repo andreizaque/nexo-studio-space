@@ -1687,6 +1687,207 @@ footer{background:rgba(10,10,10,.95)}body.dark footer{background:rgba(255,255,25
 body.dark .dashHero .btnBlackPill{background:#0a0a0a;color:#ffffff;border:1.5px solid #ffffff}
 body.dark .dashHero .btnBlackPill:hover:not(:disabled){background:#ffffff;color:#0a0a0a;border-color:#ffffff}
 body.dark .dashHero .btnBlackPill:focus-visible{outline-color:#ffffff}
+
+/* ===== Menos box ainda + gradiente até o fim (16/12/2026) =====
+   André: ainda tinha bastante box e, no final, uma parte toda preta
+   que não seguia o gradiente. Causa do final: o rodapé tinha fundo
+   preto sólido por cima das camadas. Agora o gradiente mora no
+   documento inteiro (body, altura total da página): branco no topo,
+   cinza no meio, preto só ganhando força na descida final, sem
+   faixa sólida. O rodapé é transparente e o texto dele é branco
+   sobre a parte escura do próprio gradiente. */
+html{background:#f4f4f4}
+html:has(body.dark){background:#050505}
+body{
+ background:linear-gradient(180deg,#ffffff 0%,#f7f7f7 42%,#e2e2e2 66%,#a8a8a8 82%,#4a4a4a 93%,#141414 100%);
+ background-repeat:no-repeat;background-size:100% 100%;min-height:100dvh}
+body.dark{
+ background:linear-gradient(180deg,#181818 0%,#101010 42%,#0a0a0a 68%,#050505 86%,#000000 100%);
+ background-repeat:no-repeat;background-size:100% 100%}
+/* Sombra da descida mais contida: escurece sem virar bloco preto. */
+#descentShade{
+ background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.10) 45%,rgba(0,0,0,.28) 78%,rgba(0,0,0,.46) 100%)}
+body.dark #descentShade{
+ background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.16) 48%,rgba(0,0,0,.42) 100%)}
+/* Véu de leitura sem folha nem borda: luz difusa no centro, some
+   antes das bordas e do rodapé. Nunca parece uma caixa gigante. */
+#readingVeil{opacity:calc(.14 + var(--descent-read,0)*.86);
+ background:radial-gradient(ellipse 96% 74% at 50% 42%,rgba(255,255,255,.52) 0%,rgba(255,255,255,.30) 46%,rgba(255,255,255,0) 76%)}
+body.dark #readingVeil{
+ background:radial-gradient(ellipse 96% 74% at 50% 42%,rgba(0,0,0,.52) 0%,rgba(0,0,0,.30) 46%,rgba(0,0,0,0) 76%)}
+/* Rodapé transparente: quem aparece atrás é o gradiente + fluido. */
+body>footer,body.dark>footer{background:transparent;border:0;border-radius:0;
+ box-shadow:none;color:#ffffff;margin-top:5rem;
+ padding:5.5rem 0 calc(4.5rem + env(safe-area-inset-bottom))}
+footer .eyebrow{color:rgba(255,255,255,.74)!important}
+footer p{color:rgba(255,255,255,.82)!important}
+footer h2{color:#ffffff}
+footer .wm{color:rgba(255,255,255,.10);text-align:left}
+@media(max-width:1023px){
+ #descentShade{opacity:calc(var(--descent,0)*.8)}
+ #readingVeil{background:radial-gradient(ellipse 110% 72% at 50% 40%,rgba(255,255,255,.58) 0%,rgba(255,255,255,.34) 48%,rgba(255,255,255,0) 78%)}
+ body.dark #readingVeil{background:radial-gradient(ellipse 110% 72% at 50% 40%,rgba(0,0,0,.58) 0%,rgba(0,0,0,.34) 48%,rgba(0,0,0,0) 78%)}
+ body>footer{margin-top:3.5rem;padding-top:4.5rem}
+}
+@media(forced-colors:active){
+ body,body.dark{background:Canvas;color:CanvasText}
+ body>footer,body.dark>footer{background:Canvas;color:CanvasText}
+ footer .eyebrow,footer p,footer h2{color:CanvasText!important}
+ footer .wm{color:CanvasText}
+}
+
+@media(min-width:1024px){
+ /* respiro maior antes da parte escura: conteúdo não encosta no preto */
+ body>main.shell{padding-bottom:7rem}
+ section.view{padding-block:2.8rem 5rem}
+ /* cabeçalho sem barra: texto e conta sobre o fundo, sem faixa */
+ body>header{position:relative;background:transparent;border:0;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+ .hbar{min-height:4.6rem;padding-block:.8rem}
+ #clock{background:transparent;border:0;box-shadow:none;padding-inline:0;
+  color:var(--muted);font-weight:700;letter-spacing:.08em}
+ .accountActions{gap:1.4rem}
+ /* lateral: só bolinhas flutuando, sem trilho-caixa atrás */
+ #deskSide{background:transparent;border:0;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+ body.dark #deskSide{background:transparent;border:0;box-shadow:none}
+ #deskSide nav button{background:rgba(255,255,255,.82);border-color:rgba(0,0,0,.16);
+  box-shadow:0 6px 18px rgba(0,0,0,.08)}
+ body.dark #deskSide nav button{background:rgba(18,18,18,.82);border-color:rgba(255,255,255,.24)}
+ #deskSide nav button.on{background:#0a0a0a;color:#ffffff;border-color:#0a0a0a}
+ body.dark #deskSide nav button.on{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+ /* seções sem caixa: nem fundo, nem moldura, nem filete em cada card.
+    Hierarquia por respiro, título e alinhamento. */
+ .dash,.dashPanel,.liquidHero,.dashHero,.dashCard,.statCard,.dashAccount,
+ .card:not(.timerCard):not(.black):not(#calc):not(.flash),
+ .card.soft:not(.timerCard),.syncBanner,.accountBanner,.authCard,.day,
+ .emptyState,.skeleton{
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+ body.dark .dash,body.dark .dashPanel,body.dark .liquidHero,body.dark .dashHero,
+ body.dark .dashCard,body.dark .statCard,body.dark .dashAccount,
+ body.dark .card:not(.timerCard):not(.black):not(#calc):not(.flash),
+ body.dark .syncBanner,body.dark .accountBanner,body.dark .authCard,body.dark .day{
+  background:transparent;border:0;box-shadow:none}
+ .card:not(.timerCard):not(.black):not(#calc):not(.flash),
+ .dashCard,.dashAccount,.syncBanner,.accountBanner,.authCard{
+  padding:2.2rem 0}
+ .dashHero{padding:2.6rem 0}
+ .statCard{padding:1.4rem 0;text-align:left}
+ .statGrid{gap:3rem}
+ .dashCols,.dashCols.eq{gap:4rem}
+ .grid{gap:0 4rem}
+ .stackList{gap:0 4rem}
+ .subjCard{padding-block:2.4rem}
+ .day{padding:1.2rem .9rem 1.2rem 0}
+ .day>b{display:block;padding-bottom:.8rem;border-bottom:1px solid var(--line-strong)}
+ .week{gap:1.6rem}
+ .authCard{max-width:42rem}
+ .card .card,.dashCard .dashCard,.card .dashCard{padding-block:1.4rem}
+ /* títulos de bloco sem moldura: só peso e respiro */
+ .dashCard>h3,.card>h3,.dashAccount>h3{font-size:1.3rem;letter-spacing:-.025em}
+ /* listas em linhas: número solto, sem quadrado em volta */
+ .dashRow{background:transparent;border:0;border-bottom:1px solid var(--line);
+  border-radius:0;padding:1rem 0;box-shadow:none}
+ .dashRow .ric{width:auto;height:auto;background:transparent;border:0;
+  border-radius:0;box-shadow:none;color:var(--muted);font-size:.85rem}
+ body.dark .dashRow .ric{background:transparent;color:var(--muted)}
+ .legendRow{padding-block:.45rem;border-bottom:1px solid var(--line)}
+ .legendRow:last-child{border-bottom:0}
+ /* gráfico como traços, não blocos */
+ .barCol .bb{width:.5rem;max-width:.5rem;border-radius:0;background:#bdbdbd;box-shadow:none}
+ body.dark .barCol .bb{background:#4a4a4a}
+ .barCol.today .bb{background:var(--ink);box-shadow:none}
+ .goalLine span{background:transparent;border:0;padding:0}
+ .donutBox svg circle{stroke-width:11}
+ .miniBar,.bar{height:3px;background:rgba(0,0,0,.16)}
+ body.dark .miniBar,body.dark .bar{background:rgba(255,255,255,.2)}
+ /* chips, tags, badges e segmentado: texto, não caixinha */
+ .tag,.chip,.statusPill,.badgePill,.streakChip{
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+  padding:.35rem 0;min-height:0;text-transform:uppercase;
+  font-size:.72rem;letter-spacing:.1em}
+ .tag{border-bottom:1px solid var(--line-strong)}
+ .statusPill:before{border-radius:99px}
+ .badgePill.urg0,.badgePill.urg1,.badgePill.urg2,.badgePill.urg3,.badgePill.gray{
+  background:transparent;color:var(--fg);border:0;border-bottom:2px solid var(--ink)}
+ body.dark .badgePill.urg0,body.dark .badgePill.urg1,body.dark .badgePill.urg2,
+ body.dark .badgePill.urg3,body.dark .badgePill.gray{
+  background:transparent;color:var(--fg);border-bottom-color:var(--ink)}
+ .segmented,.segPill{background:transparent;border:0;
+  border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+ .segmented button,.segPill button{background:transparent;border-radius:0;box-shadow:none}
+ .segmented button.on,.segPill button.on{background:transparent;color:var(--fg);
+  box-shadow:inset 0 -3px 0 var(--ink)}
+ /* botões secundários: palavra sublinhada, sem moldura completa.
+    Primário continua contido e reconhecível. */
+ .pill.light,.pill.outline,.btnGhost,.btnBlackPill,.btnOutlineWhite,
+ .dashResults button{
+  background:transparent;border:0;border-bottom:1.5px solid currentColor;
+  border-radius:0;box-shadow:none;padding-inline:.15rem;color:var(--fg)}
+ body.dark .pill.light,body.dark .pill.outline,body.dark .btnGhost,
+ body.dark .btnBlackPill,body.dark .btnOutlineWhite,body.dark .dashResults button{
+  background:transparent;color:var(--fg)}
+ .pill.light:hover:not(:disabled),.pill.outline:hover:not(:disabled),
+ .btnGhost:hover:not(:disabled),.btnBlackPill:hover:not(:disabled),
+ .btnOutlineWhite:hover:not(:disabled),.dashResults button:hover{
+  background:transparent;color:var(--fg);box-shadow:inset 0 -3px 0 currentColor}
+ .dashHero .btnBlackPill{background:transparent;color:#0a0a0a;
+  border:0;border-bottom:1.5px solid #0a0a0a}
+ .dashHero .btnBlackPill:hover:not(:disabled){background:transparent;color:#0a0a0a;
+  box-shadow:inset 0 -3px 0 #0a0a0a}
+ body.dark .dashHero .btnBlackPill{background:transparent;color:#ffffff;
+  border:0;border-bottom:1.5px solid #ffffff}
+ body.dark .dashHero .btnBlackPill:hover:not(:disabled){background:transparent;
+  color:#ffffff;box-shadow:inset 0 -3px 0 #ffffff}
+ .arrow{width:auto;height:auto;background:transparent;color:inherit;border-radius:0}
+ .pill.light .arrow,.pill.outline .arrow{background:transparent;color:inherit}
+ .btnPrimary .arrow,.pill.dark .arrow,.pill.accent .arrow,#tStart .arrow{
+  background:transparent;color:inherit}
+ .btnPrimary:hover .arrow,.pill.dark:hover .arrow,.pill.accent:hover .arrow,
+ #tStart:hover .arrow{background:transparent;color:inherit}
+ /* busca e avatar do Painel sem caixa */
+ .dashSearch input{background:transparent;border:0;
+  border-bottom:1.5px solid var(--line-strong);border-radius:0;
+  padding-left:2.2rem;color:var(--fg)}
+ body.dark .dashSearch input{background:transparent}
+ .dashSearch input:focus{background:transparent;box-shadow:inset 0 -3px 0 var(--ink)}
+ .dashAvatar{background:transparent;color:var(--fg);border:0;
+  border-bottom:2px solid var(--ink);border-radius:0;width:auto;height:auto;
+  min-width:2.75rem;min-height:2.75rem;padding-inline:.4rem}
+ body.dark .dashAvatar{background:transparent;color:var(--fg)}
+ .dashAvatar i{border:0;background:#9a9a9a}
+ .dashAvatar i.on{background:var(--ink)}
+ /* formulários: só sublinhado, sem retângulo translúcido */
+ input,select,textarea{background:transparent;border:0;
+  border-bottom:1.5px solid var(--line-strong);border-radius:0;
+  box-shadow:none;padding-inline:0}
+ body.dark input,body.dark select,body.dark textarea{background:transparent}
+ input:focus,select:focus,textarea:focus{background:transparent;
+  border-bottom-color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
+ td input{background:transparent;padding-inline:.2rem;text-align:center}
+ .showPass{background:transparent;border:0;border-bottom:1.5px solid currentColor;
+  border-radius:0;padding-inline:.15rem}
+ .authMsg.info{background:transparent;border:0;border-bottom:1.5px solid var(--line-strong)}
+ .authCard details pre{background:transparent!important;border:0;
+  border-left:2px solid var(--line-strong);border-radius:0!important}
+ .kbdHints kbd,.calcHints kbd{background:transparent;border:0;
+  border-bottom:2px solid var(--line-strong);border-radius:0;padding-inline:.1rem}
+ /* tabela só com filetes de linha */
+ th,td{border-bottom:1px solid var(--line);padding-inline:.4rem}
+ /* cronômetro, foco e flashcard continuam pretos e contidos,
+    mas sem moldura extra nem sombra */
+ .timerCard,.card.black,.flash{border:0;border-radius:0;box-shadow:none}
+ .digit{border:0;border-bottom:1px solid currentColor;border-radius:0;background:transparent}
+ /* bloco arrastável continua bloco; pausa vira linha tracejada */
+ .block{border:0;border-radius:0;box-shadow:none}
+ .block.breakBlock{background:transparent!important;color:var(--fg)!important;
+  border:1px dashed var(--line-strong)}
+ /* calculadora continua caixa funcional; botão dela vira bolinha */
+ #calcBtn{border-radius:9999px;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+ .card:hover,.dashCard:hover,.statCard:hover{outline:none;transform:none;box-shadow:none}
+}
+
 </style></head><body>
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> nexo studio space.</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
@@ -1719,7 +1920,7 @@ body.dark .dashHero .btnBlackPill:focus-visible{outline-color:#ffffff}
 <p>Nexo Studio Space · FAAMA 2027</p></div></div>
 
 <a href="#app" class="sr-only">Pular para o conteúdo</a><main class="shell"><div class="watermark">NEXO</div><div id="app"></div></main>
-<footer><div class="shell"><p class="eyebrow" style="color:rgba(255,255,255,.6)">nexo — faama 2027</p><h2 class="mt">estudar hoje.<br>colher amanhã.</h2><p class="mt" style="color:rgba(255,255,255,.55)">Nexo Studio Space — feito para a rotina de estudos do André na FAAMA. Dados salvos neste navegador; banco na nuvem opcional em Configurações.</p><div class="wm">NSS</div></div></footer>
+<footer><div class="shell"><p class="eyebrow">nexo — faama 2027</p><h2 class="mt">estudar hoje.<br>colher amanhã.</h2><p class="mt">Nexo Studio Space — feito para a rotina de estudos do André na FAAMA. Dados salvos neste navegador; banco na nuvem opcional em Configurações.</p><div class="wm">NSS</div></div></footer>
 
 <nav id="bottomNav" aria-label="Navegação principal"></nav>
 <button id="calcBtn" aria-label="Abrir calculadora" aria-expanded="false" aria-controls="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></button>
