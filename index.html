@@ -1637,6 +1637,31 @@ footer{background:rgba(10,10,10,.95)}body.dark footer{background:rgba(255,255,25
 @media(min-width:1920px){
  header .shell,main.shell,footer .shell{max-width:118rem}
 }
+
+/* ===== Correção screenshot 16/12/2026: lateral cobrindo conteúdo =====
+   Causa: header,main,footer{margin-left:var(--content-x)} perdia para
+   main.shell{margin-inline:0} (especificidade maior), zerando a reserva.
+   Correção com seletores de mesma/maior força, no fim da folha. */
+@media(min-width:1024px){
+ body>header,body>main.shell,body>footer{
+  margin-left:var(--content-x);margin-right:0;
+  width:calc(100% - var(--content-x));max-width:none}
+ body>header .shell,body>footer .shell{max-width:none;margin-inline:0;
+  padding-inline:clamp(1.5rem,3vw,3.5rem)}
+ body>main.shell{padding-inline:clamp(1.5rem,3vw,3.5rem)}
+ #deskSide .sideAccount.on{outline:3px solid var(--ink);outline-offset:3px}
+}
+@media(min-width:1920px){
+ body>header .shell,body>main.shell,body>footer .shell{max-width:118rem}
+}
+/* dashHero virou editorial transparente: botão secundário precisa
+   de contraste sobre fundo claro (antes era branco sobre branco). */
+.dashHero .btnBlackPill{background:#ffffff;color:#0a0a0a;border:1.5px solid #0a0a0a}
+.dashHero .btnBlackPill:hover:not(:disabled){background:#0a0a0a;color:#ffffff;border-color:#0a0a0a}
+.dashHero .btnBlackPill:focus-visible{outline:3px solid #0a0a0a;outline-offset:3px}
+body.dark .dashHero .btnBlackPill{background:#0a0a0a;color:#ffffff;border:1.5px solid #ffffff}
+body.dark .dashHero .btnBlackPill:hover:not(:disabled){background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+body.dark .dashHero .btnBlackPill:focus-visible{outline-color:#ffffff}
 </style></head><body>
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> nexo studio space.</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
@@ -1994,7 +2019,7 @@ $('#menuLinks').innerHTML=MENU.map(([k,n],i)=>k==='calculadora'
  ?`<button data-open-calc style="--i:${i}"><span class="ic" aria-hidden="true">${ICONS[k]}</span>${n}</button>`
  :`<button data-go="${k}" style="--i:${i}" ${['estudo','foco','provas'].includes(k)?'data-reveal':''}><span class="ic" aria-hidden="true">${ICONS[k]||''}</span>${n}</button>`).join('');
 const BOTTOM=[['painel','Início'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['conta','Conta']];
-$('#deskNav').innerHTML=MENU.map(([k,n])=>k==='calculadora'
+$('#deskNav').innerHTML=MENU.filter(([k])=>k!=='conta').map(([k,n])=>k==='calculadora'
  ?`<button data-open-calc-desk aria-label="Abrir calculadora" title="Calculadora"><span class="ic" aria-hidden="true">${ICONS[k]}</span><span class="sideTip" aria-hidden="true">${n}</span></button>`
  :`<button data-go="${k}" aria-label="Ir para ${n}" title="${n}"><span class="ic" aria-hidden="true">${ICONS[k]||''}</span><span class="sideTip" aria-hidden="true">${n}</span></button>`).join('');
 $('#deskNav').addEventListener('click',e=>{const b=e.target.closest('[data-open-calc-desk]');if(b)openCalc(b)});
@@ -2122,6 +2147,7 @@ function render(){
  $$('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.go===view);b.setAttribute('aria-current',b.dataset.go===view?'page':'false')});
  $$('#bottomNav button').forEach(b=>{b.classList.toggle('on',b.dataset.go===view);b.setAttribute('aria-current',b.dataset.go===view?'page':'false')});
  $$('#deskNav button[data-go]').forEach(b=>{b.classList.toggle('on',b.dataset.go===view);b.setAttribute('aria-current',b.dataset.go===view?'page':'false')});
+ {const sa=$('#sideAccount');if(sa){sa.classList.toggle('on',view==='conta');sa.setAttribute('aria-current',view==='conta'?'page':'false')}}
  {const wk=dashDays(7),wm=wk.reduce((a,d)=>a+dashMinsOn(d),0),wg=+S.settings.weeklyGoalMin||600,wp=wg>0?Math.min(100,Math.round(wm/wg*100)):0;
   const sw=$('#sideWho'),sm=$('#sideMeta'),sb=$('#sideMetaBar'),sa=$('#sideAccount');
   if(sw)sw.textContent=cloudSession?(cloudSession.email||S.cloud.email||'Sua conta'):(S.profile?.name||'André');
