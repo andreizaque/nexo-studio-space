@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nexo Studio Space</title><meta name="description" content="Nexo Studio Space: app de estudos do André. Cronômetro, matérias, notas, flashcards, cronograma, provas, metas, calculadora e foco.">
+<title>Nexo Studio Space</title><meta name="description" content="Nexo Studio Space: app de estudos. Cronômetro, matérias, notas, flashcards, cronograma, provas, metas, calculadora e foco.">
 <meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1973,6 +1973,31 @@ body.dark .timerCard .pill.dark,body.dark .card.black:not(.flash) .pill.dark{
  #timerState,#focusState{color:CanvasText!important}
 }
 
+
+/* Entrada login/cadastro: sem sessão, nada de painel nem nome pessoal.
+   Marca e formulário sobre o mesmo gradiente, sem caixa gigante. */
+body.authGate #deskSide,body.authGate>header,body.authGate>footer,body.authGate #bottomNav,
+body.authGate #calcBtn,body.authGate #calc,body.authGate #menuOverlay,body.authGate #menuVeil,
+body.authGate .watermark{display:none!important}
+body.authGate>main.shell{max-width:none!important;margin:0!important;padding:0!important}
+.entry{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(22rem,.85fr);
+ gap:clamp(2rem,6vw,7rem);align-items:center;padding:clamp(2rem,6vh,5rem) clamp(1.4rem,6vw,7rem)}
+.entryBrand .eyebrow{letter-spacing:.18em;text-transform:uppercase}
+.entryBrand h1{font-size:clamp(4.5rem,11vw,10rem);line-height:.82;letter-spacing:-.07em;margin:.35em 0 .25em;font-weight:800}
+.entryBrand h1 span{display:block}
+.entryBrand .lead{max-width:34rem;font-size:clamp(1.05rem,1.6vw,1.35rem);line-height:1.55}
+.entryPoints{display:flex;gap:2rem;flex-wrap:wrap;margin-top:2.2rem;font-weight:700}
+.entryPoints span{border-top:2px solid currentColor;padding-top:.55rem}
+.entryForm{max-width:34rem;width:100%;justify-self:end}
+.entryForm h2{font-size:clamp(2.4rem,5vw,4.5rem);line-height:.95;letter-spacing:-.05em;margin:.4rem 0}
+.entryForm .segmented{display:grid;grid-template-columns:1fr 1fr;margin:1.6rem 0 .4rem}
+.entryForm .field{margin-top:1.15rem}
+.entryForm #authSubmit{width:100%;margin-top:1.4rem}
+.entryGuest{display:block;margin:1.6rem auto 0;padding:.6rem;font-weight:700;text-decoration:underline;text-underline-offset:4px;opacity:.72}
+.entryGuest:hover,.entryGuest:focus-visible{opacity:1}
+.entryNote{margin-top:1rem;font-size:.92rem;line-height:1.5;opacity:.75}
+@media(max-width:860px){.entry{grid-template-columns:1fr;align-content:center;gap:2.4rem;padding:2rem 1.4rem 3rem}
+ .entryBrand h1{font-size:clamp(4rem,20vw,6.5rem)}.entryForm{justify-self:stretch}.entryPoints{display:none}}
 </style></head><body>
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> nexo studio space.</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
@@ -1982,7 +2007,7 @@ body.dark .timerCard .pill.dark,body.dark .card.black:not(.flash) .pill.dark{
 <button class="sideBrand" data-go="painel" aria-label="Nexo, ir para o início" title="Nexo — início"><span aria-hidden="true">✦</span></button>
 <p class="sideSub">studio space</p>
 <nav id="deskNav" aria-label="Seções do Nexo"></nav>
-<div class="sideFoot"><b id="sideWho">André</b><p class="muted" id="sideMeta">Meta da semana</p>
+<div class="sideFoot"><b id="sideWho">Nexo</b><p class="muted" id="sideMeta">Meta da semana</p>
 <div class="miniBar" role="progressbar" aria-label="Meta da semana" aria-valuemin="0" aria-valuemax="100" id="sideMetaBar"><i style="width:0%"></i></div>
 <button class="btnPrimary accent sideAccount" id="sideAccount" data-go="conta" data-auth="signup">Criar conta grátis</button></div>
 </aside>
@@ -2005,7 +2030,7 @@ body.dark .timerCard .pill.dark,body.dark .card.black:not(.flash) .pill.dark{
 <p>Nexo Studio Space</p></div></div>
 
 <a href="#app" class="sr-only">Pular para o conteúdo</a><main class="shell"><div class="watermark">NEXO</div><div id="app"></div></main>
-<footer><div class="shell"><p class="eyebrow">nexo — studio space</p><h2 class="mt">estudar hoje.<br>colher amanhã.</h2><p class="mt">Nexo Studio Space — feito para a rotina de estudos do André. Dados salvos neste navegador; banco na nuvem opcional em Configurações.</p><div class="wm">NEXO</div></div></footer>
+<footer><div class="shell"><p class="eyebrow">nexo — studio space</p><h2 class="mt">estudar hoje.<br>colher amanhã.</h2><p class="mt">Nexo Studio Space — feito para a sua rotina de estudos. Dados salvos neste aparelho e sincronizados na sua conta.</p><div class="wm">NEXO</div></div></footer>
 
 <nav id="bottomNav" aria-label="Navegação principal"></nav>
 <button id="calcBtn" aria-label="Abrir calculadora" aria-expanded="false" aria-controls="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></button>
@@ -2039,7 +2064,7 @@ function defaultState(){return {v:2,subjects:[],sessions:[],grades:{},decks:[],s
 focusActivities:['Leitura','Exercício físico','Música','Desenho','Programação','Idiomas','Descanso ativo'].map(n=>({id:uid(),name:n,goalMin:0})),
 focusSessions:[],calcHistory:[],assistantLog:[],
 settings:{approval:6,theme:'light',pomodoro:25,dailyGoalMin:120,weeklyGoalMin:600,breakMin:10,studyStart:'15:00',studyEnd:'18:30'},
-cloud:{...DEFAULT_CLOUD,email:'',lastSync:''},profile:{name:'André'}}}
+cloud:{...DEFAULT_CLOUD,email:'',lastSync:''},profile:{name:'',email:''}}}
 function normalizeState(x){
  if(!x||typeof x!=='object'||Array.isArray(x))return null;
  const d=defaultState(),o={...d};
@@ -2094,7 +2119,7 @@ function normalizeState(x){
  o.cloud={url:validCloudUrl(cl.url)?String(cl.url).replace(/\/+$/,''):DEFAULT_CLOUD.url,
   anonKey:validPublicKey(cl.anonKey)?String(cl.anonKey):DEFAULT_CLOUD.anonKey,
   email:str(cl.email,254),lastSync:str(cl.lastSync,80)};
- o.profile={name:str(x.profile?.name||'André',80)||'André'};
+ o.profile={name:str(x.profile?.name||'',80),email:str(x.profile?.email||'',160)};
  return o}
 let S; try{S=normalizeState(JSON.parse(localStorage.getItem('nss_v1')))}catch(e){}
 if(!S){S=defaultState()}
@@ -2323,7 +2348,8 @@ tickClock();setInterval(tickClock,1000);
 (()=>{const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/700),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,n=Math.round(e*100);$('#loadFill').style.width=n+'%';$('#loadNum').textContent=String(n).padStart(3,'0');if(p<1)requestAnimationFrame(step);else setTimeout(()=>{$('#loader').classList.add('done');setTimeout(()=>$('#loader').remove(),420)},120)};requestAnimationFrame(step)})();
 const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['assistente','Assistente'],['foco','Foco'],['conta','Conta'],['config','Configurações']];
 let view='painel';
-let authMode='signup';
+let authMode='login';
+let guestMode=false;try{guestMode=sessionStorage.getItem('nexo_guest')==='1'}catch(e){}
 $('#tabs').innerHTML=VIEWS.map(([k,n])=>`<button data-go="${k}">${n}</button>`).join('');
 const MENU=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['calculadora','Calculadora'],['foco','Foco'],['assistente','Assistente'],['conta','Conta'],['config','Configurações']];
 $('#menuLinks').innerHTML=MENU.map(([k,n],i)=>k==='calculadora'
@@ -2475,14 +2501,21 @@ addEventListener('keydown',e=>{
  }});
 const subj=id=>S.subjects.find(x=>x.id===id), subjName=id=>subj(id)?.name||'Sem matéria';
 function streak(){const days=new Set(S.sessions.map(s=>s.date));let n=0,d=new Date();if(!days.has(today()))d.setDate(d.getDate()-1);while(days.has(fmtDate(d))){n++;d.setDate(d.getDate()-1)}return n}
+function displayName(){
+ if(!cloudSession)return '';
+ const fromEmail=String(cloudSession.email||S.cloud.email||'').split('@')[0].replace(/[._-]+/g,' ').trim();
+ return cloudSession.name||S.profile?.name||fromEmail||'Sua conta';
+}
 function render(){
+ const authGate=!cloudSession&&!guestMode;
+ document.body.classList.toggle('authGate',authGate);
  $$('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.go===view);b.setAttribute('aria-current',b.dataset.go===view?'page':'false')});
  $$('#bottomNav button').forEach(b=>{b.classList.toggle('on',b.dataset.go===view);b.setAttribute('aria-current',b.dataset.go===view?'page':'false')});
  $$('#deskNav button[data-go]').forEach(b=>{b.classList.toggle('on',b.dataset.go===view);b.setAttribute('aria-current',b.dataset.go===view?'page':'false')});
  {const sa=$('#sideAccount');if(sa){sa.classList.toggle('on',view==='conta');sa.setAttribute('aria-current',view==='conta'?'page':'false')}}
  {const wk=dashDays(7),wm=wk.reduce((a,d)=>a+dashMinsOn(d),0),wg=+S.settings.weeklyGoalMin||600,wp=wg>0?Math.min(100,Math.round(wm/wg*100)):0;
   const sw=$('#sideWho'),sm=$('#sideMeta'),sb=$('#sideMetaBar'),sa=$('#sideAccount');
-  if(sw)sw.textContent=cloudSession?(cloudSession.email||S.cloud.email||'Sua conta'):(S.profile?.name||'André');
+  if(sw)sw.textContent=cloudSession?displayName():'visitante';
   if(sm)sm.textContent='Meta da semana: '+wp+'% · '+fmtMin(wm)+' de '+fmtMin(wg);
   if(sb){sb.setAttribute('aria-valuenow',wp);sb.querySelector('i').style.width=wp+'%'}
   if(sa){const accountLabel=cloudSession?'Minha conta':'Criar conta grátis';sa.innerHTML='<span class="ic" aria-hidden="true">'+ICONS.conta+'</span><span class="sideTip" aria-hidden="true">'+accountLabel+'</span>';sa.setAttribute('aria-label',accountLabel);sa.title=accountLabel;sa.dataset.auth=cloudSession?'login':'signup'}}
@@ -2490,6 +2523,7 @@ function render(){
  const hs=$('#headerSignup'),hl=$('#headerLogin');
  if(hs&&hl){if(cloudSession){hs.textContent='Conta ✓';hl.style.display='none'}else{hs.textContent='Criar conta';hl.style.display=''}}
  const app=$('#app'); if(!VIEWS.some(([k])=>k===view))view='painel';
+ if(authGate){app.innerHTML=`<section class="view on">${vEntrada()}</section>`;bind();updateSyncUi();enhanceButtons();return}
  const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,provas:vProvas,assistente:vAssistente,foco:vFoco,conta:vConta,config:vConfig}[view];
  app.innerHTML=`<section class="view on">${fn()}</section>`;
  $$('#app .hero,#app .card,#app .accountBanner,#app .syncBanner,#app .heroStat,#app .dashCard,#app .statCard,#app .dashAccount').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,9)));
@@ -2522,7 +2556,7 @@ function vPainel(){
  const weeklyGoal=+S.settings.weeklyGoalMin||600, dailyGoal=+S.settings.dailyGoalMin||120;
  const weekPct=weeklyGoal>0?Math.min(100,Math.round(weekMins/weeklyGoal*100)):0;
  const logged=!!cloudSession;
- const name=esc(S.profile?.name||'André');
+ const name=logged?esc(displayName()):'visitante';
  const dateStr=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  /* gráfico de barras: semana = 7 dias; mês = 4 semanas de 7 dias */
  let bars=[],goalVal=dailyGoal;
@@ -2552,7 +2586,7 @@ function vPainel(){
  <aside class="dashSide" aria-label="Seções do Nexo">
   <div class="sideLogo"><span class="spark" style="color:#0a0a0a">✦</span> Nexo</div>
   ${VIEWS.map(([k,n])=>`<button data-go="${k}" class="${k==='painel'?'on':''}" ${k==='painel'?'aria-current="page"':''}>${n}</button>`).join('')}
-  <div class="sideFoot"><b>${name}</b><div style="opacity:.8">Meta da semana: ${weekPct}%</div>
+  <div class="sideFoot"><b>${logged?name:'visitante'}</b><div style="opacity:.8">Meta da semana: ${weekPct}%</div>
   <div class="miniBar" role="progressbar" aria-valuenow="${weekPct}" aria-valuemin="0" aria-valuemax="100" aria-label="Meta da semana"><i style="width:${weekPct}%"></i></div>
   <div style="opacity:.8;margin-top:.4rem">${fmtMin(weekMins)} de ${fmtMin(weeklyGoal)}</div></div>
  </aside>
@@ -2561,7 +2595,7 @@ function vPainel(){
    <span class="dashLogo"><span class="spark">✦</span> Nexo</span>
    <div class="dashSearch"><span class="mag" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
    <input id="dashSearch" type="search" placeholder="Buscar matéria…" aria-label="Buscar matéria para estudar" autocomplete="off"></div>
-   <button type="button" class="dashAvatar" data-go="conta" aria-label="${logged?'Conta conectada, abrir conta':'Sem conta, abrir conta'}">${name.charAt(0).toUpperCase()}<i class="${logged?'on':''}" aria-hidden="true"></i></button>
+   <button type="button" class="dashAvatar" data-go="conta" aria-label="${logged?'Conta conectada, abrir conta':'Sem conta, abrir conta'}">${logged?name.charAt(0).toUpperCase():'✦'}<i class="${logged?'on':''}" aria-hidden="true"></i></button>
   </div>
   <div class="dashResults" id="dashResults" aria-live="polite"></div>
   <div class="dashPanel">
@@ -2582,7 +2616,7 @@ function vPainel(){
     <div class="liquidTop"><span>01 — painel</span><span class="ltMeta">nexo studio space</span></div>
     <h1 class="liquidTitle"><span class="lw1">estudar.</span><span class="lw2">focar.</span><span class="lw3">revisar.</span></h1>
     <div class="liquidFoot">
-     <div class="liquidDesc"><b>${greeting().toLowerCase()}, ${name}.</b>
+     <div class="liquidDesc"><b>${greeting().toLowerCase()}${logged?', '+name:''}.</b>
       <p>${dateStr.charAt(0).toUpperCase()+dateStr.slice(1)} · ${t.length?fmtMin(mins)+' estudados hoje':'nenhuma sessão hoje ainda'}. Um bloco de cada vez, sem pressa e sem perder o fio.</p>
       <span class="streakChip"><span class="swissNum">${String(st).padStart(2,'0')}</span> ${st===1?'dia':'dias'} de sequência</span></div>
      <div class="liquidCta"><span class="lcMeta">semana ${weekPct}% · ${fmtMin(weekMins)}</span>
@@ -2848,21 +2882,16 @@ function vConfig(){
  <div class="card mt"><h3>Dados</h3><p class="muted mt">Os dados ficam salvos neste navegador e, estando na sua conta, sincronizam automaticamente com a nuvem. Exporte um JSON de vez em quando para ter uma cópia sua.</p>
  <div class="row mt"><button class="pill light" id="exportBtn">Exportar JSON</button><label class="pill light" style="text-transform:none;letter-spacing:0">Importar JSON<input id="importFile" type="file" accept="application/json" hidden></label><button class="pill outline" id="resetBtn">Apagar tudo e recomeçar</button></div></div>`;
 }
-function vConta(){
- const logged=!!cloudSession;
- return `<div style="max-width:34rem">
- <span class="eyebrow">10 — conta e nuvem</span>
- <h2 class="mt">${logged?'sua conta.':'salvar na nuvem.'}</h2>
- <p class="lead mt">${logged?'Seus dados sincronizam sozinhos. Os botões abaixo são só uma reserva manual.':'Crie a conta grátis com seu e-mail. Leva menos de um minuto e seus dados deste aparelho não são apagados.'}</p></div>
- <div class="card authCard mt" style="margin-inline:0">
- <p style="text-align:center"><span class="statusPill">${logged?'Conectado como '+esc(cloudSession.email||S.cloud.email||'sua conta'):'Banco conectado · você ainda não entrou'}</span></p>
- <p class="muted mt" id="cloudStatus" style="text-align:center">${esc(cloudStatus())}</p>
- ${logged?'':`<div class="segmented mt" role="tablist" aria-label="Criar conta ou entrar">
-  <button type="button" data-authmode="signup" class="${authMode==='signup'?'on':''}">Criar conta</button>
-  <button type="button" data-authmode="login" class="${authMode==='login'?'on':''}">Entrar</button></div>`}
- <form id="cloudAuthForm" novalidate style="${logged?'display:none':''}">
+
+function authFormHtml(){
+ return `<div class="segmented mt" role="tablist" aria-label="Entrar ou criar conta">
+  <button type="button" data-authmode="login" class="${authMode==='login'?'on':''}" aria-selected="${authMode==='login'}">Entrar</button>
+  <button type="button" data-authmode="signup" class="${authMode==='signup'?'on':''}" aria-selected="${authMode==='signup'}">Criar conta</button></div>
+ <form id="cloudAuthForm" novalidate>
+  <div class="field" id="authNameWrap" ${authMode==='signup'?'':'hidden'}><label for="authName">Seu nome</label>
+  <input id="authName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Como você quer ser chamado"></div>
   <div class="field"><label for="authEmail">Seu e-mail</label>
-  <input id="authEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="voce@email.com" value="${esc(S.cloud.email||'')}"></div>
+  <input id="authEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="voce@email.com" value=""></div>
   <div class="field"><label for="authPassword">Senha do Nexo</label>
   <div class="passWrap"><input id="authPassword" name="password" type="password" autocomplete="${authMode==='signup'?'new-password':'current-password'}" placeholder="Mínimo 6 letras ou números">
   <button type="button" class="showPass" id="showPassBtn" aria-label="Mostrar senha">Mostrar</button></div>
@@ -2872,7 +2901,38 @@ function vConta(){
   <div class="authLinks"><button type="button" id="resendBtn">Reenviar confirmação</button>
   <button type="button" id="recoverBtn">Esqueci minha senha</button></div>
   <p class="muted" style="font-size:.9rem">Nunca mande sua senha no chat. Ela fica só com você.</p>
- </form>
+ </form>`;
+}
+function vEntrada(){
+ const expired=syncUi.status==='error'&&syncUi.message;
+ return `<div class="entry">
+  <section class="entryBrand" aria-label="Nexo Studio Space">
+   <span class="eyebrow">✦ nexo studio space</span>
+   <h1><span>estudar.</span><span>focar.</span><span>revisar.</span></h1>
+   <p class="lead">Entre para ver seu painel e sincronizar seus estudos. Seus dados deste aparelho continuam aqui e são comparados com a nuvem depois do login — nada é apagado.</p>
+   <div class="entryPoints" aria-hidden="true"><span>cronômetro</span><span>matérias</span><span>notas</span><span>flashcards</span></div>
+  </section>
+  <section class="entryForm" aria-labelledby="entryTitle">
+   <span class="eyebrow">sua conta</span>
+   <h2 id="entryTitle">${authMode==='signup'?'criar conta.':'entrar.'}</h2>
+   <p class="lead">${authMode==='signup'?'Leva menos de um minuto.':'Bem-vindo de volta ao Nexo.'}</p>
+   ${expired?`<p class="authMsg show error" role="alert">${esc(syncUi.message)}</p>`:''}
+   ${authFormHtml()}
+   <button type="button" class="entryGuest" id="guestBtn">Continuar sem conta neste aparelho</button>
+   <p class="entryNote">Sem conta, os dados ficam só neste aparelho e nenhum nome pessoal é mostrado.</p>
+  </section>
+ </div>`;
+}
+function vConta(){
+ const logged=!!cloudSession;
+ return `<div style="max-width:34rem">
+ <span class="eyebrow">10 — conta e nuvem</span>
+ <h2 class="mt">${logged?'sua conta.':'salvar na nuvem.'}</h2>
+ <p class="lead mt">${logged?'Seus dados sincronizam sozinhos. Os botões abaixo são só uma reserva manual.':'Crie a conta grátis com seu e-mail. Leva menos de um minuto e seus dados deste aparelho não são apagados.'}</p></div>
+ <div class="card authCard mt" style="margin-inline:0">
+ <p style="text-align:center"><span class="statusPill">${logged?'Conectado como '+esc(cloudSession.email||S.cloud.email||'sua conta'):'Banco conectado · você ainda não entrou'}</span></p>
+ <p class="muted mt" id="cloudStatus" style="text-align:center">${esc(cloudStatus())}</p>
+ ${logged?'':authFormHtml()}
  <div class="syncGrid">
   <button type="button" class="btnPrimary accent" id="cloudPushBtn">Enviar para a nuvem ↑</button>
   <button type="button" class="pill outline" id="cloudPullBtn" style="width:100%">Baixar da nuvem ↓</button>
@@ -2899,8 +2959,10 @@ function showAuthMsg(text,type='info'){
 }
 function setAuthMode(mode){
  authMode=mode;
- $$('[data-authmode]').forEach(b=>b.classList.toggle('on',b.dataset.authmode===mode));
- const sub=$('#authSubmit'),help=$('#authHelp'),pass=$('#authPassword');
+ $$('[data-authmode]').forEach(b=>{const on=b.dataset.authmode===mode;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ const sub=$('#authSubmit'),help=$('#authHelp'),pass=$('#authPassword'),nameWrap=$('#authNameWrap'),title=$('#entryTitle');
+ if(nameWrap)nameWrap.hidden=mode!=='signup';
+ if(title){title.textContent=mode==='signup'?'criar conta.':'entrar.';const lead=title.nextElementSibling;if(lead)lead.textContent=mode==='signup'?'Leva menos de um minuto.':'Bem-vindo de volta ao Nexo.'}
  if(sub)sub.textContent=mode==='signup'?'Criar conta grátis →':'Entrar →';
  if(help)help.textContent=mode==='signup'?'Invente uma senha só para o Nexo. Depois confirme no seu e-mail, se ele pedir.':'Use o mesmo e-mail e a senha que você criou para o Nexo.';
  if(pass)pass.autocomplete=mode==='signup'?'new-password':'current-password';
@@ -2997,17 +3059,19 @@ function bind(){
  on('#cloudResetCfgBtn','click',()=>{if(!cloudIsDefault()){cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:syncHash(S),localChangedAt:syncMeta.localChangedAt,pending:syncMeta.pending,lastSyncAt:''};saveSyncMeta()}S.cloud={...S.cloud,...DEFAULT_CLOUD};save({sync:false});toast('Projeto padrão do Nexo restaurado');render()});
  on('#painelPushBtn','click',async e=>{const out=await runAsyncButton(e.currentTarget,{busy:'Sincronizando…',success:'✓ Sincronizado',error:'Erro ao sincronizar',refind:'#painelPushBtn'},async()=>{const r=await reconcileSync('manual');toast(r==='conflict'?'Há um conflito para você escolher abaixo.':'Sincronizado ✓');render();return r==='conflict'?'Escolher versão abaixo':null});if(!out.ok&&out.error.message!=='busy')toast(out.error.message)});
  $$('[data-authmode]').forEach(b=>b.onclick=()=>setAuthMode(b.dataset.authmode));
+ on('#guestBtn','click',()=>{guestMode=true;try{sessionStorage.setItem('nexo_guest','1')}catch(e){}view='painel';render();window.scrollTo({top:0,behavior:'instant'})});
  on('#showPassBtn','click',e=>{const pass=$('#authPassword');const show=pass.type==='password';pass.type=show?'text':'password';e.currentTarget.textContent=show?'Ocultar':'Mostrar';pass.focus()});
  const authEmail=()=>String($('#authEmail')?.value||'').trim().toLowerCase();
  const validEmail=em=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
  on('#cloudAuthForm','submit',async e=>{e.preventDefault();
-   const email=authEmail(),password=String($('#authPassword')?.value||''),mode=authMode,sub=$('#authSubmit');
+   const email=authEmail(),password=String($('#authPassword')?.value||''),name=String($('#authName')?.value||'').trim().slice(0,80),mode=authMode,sub=$('#authSubmit');
    if(!validEmail(email)){showAuthMsg('Confira o e-mail: ele precisa ser um e-mail de verdade, tipo voce@email.com.','error');$('#authEmail')?.focus();return}
+   if(mode==='signup'&&name.length<2){showAuthMsg('Escreva seu nome para criar a conta.','error');$('#authName')?.focus();return}
    if(password.length<6){showAuthMsg('A senha precisa ter pelo menos 6 letras ou números. Invente uma senha só para o Nexo.','error');$('#authPassword')?.focus();return}
    if(sub)setBtnState(sub,'busy',mode==='signup'?'Criando sua conta…':'Entrando…',btnOriginal(sub));
    showAuthMsg(mode==='signup'?'Criando sua conta… não feche esta tela.':'Entrando na sua conta…','info');
-   try{const r=await cloudAuth(mode,email,password);
-    if(r==='login'){const syncResult=await reconcileSync('login');render();flashBtnState($('#sideAccount'),'success','✓ Entrou','Minha conta ✓');
+   try{const r=await cloudAuth(mode,email,password,name);
+    if(r==='login'){guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}view='painel';const syncResult=await reconcileSync('login');render();flashBtnState($('#sideAccount'),'success','✓ Entrou','Minha conta ✓');
      showAuthMsg(syncResult==='conflict'?'Você entrou, mas este aparelho e a nuvem mudaram ao mesmo tempo. Escolha abaixo qual versão manter — nada foi apagado.':'Pronto, você entrou ✓ A sincronização automática está ligada: seus dados já foram comparados com a nuvem e as próximas alterações salvam sozinhas.',syncResult==='conflict'?'info':'success');
      toast('Você entrou ✓')}
     else{setAuthMode('login');const pass=$('#authPassword');if(pass)pass.value='';
@@ -3038,7 +3102,7 @@ function bind(){
    if(syncMeta.pending||syncConflict){
     if(!confirm('Ainda há alterações neste aparelho que não foram para a nuvem. Sair mesmo assim? Elas continuam salvas aqui e nada já salvo na nuvem é apagado.'))return;
    }
-   await cloudLogout();toast('Você saiu da conta. Os dados continuam neste navegador.');render()});
+   await cloudLogout();guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}authMode='login';view='painel';toast('Você saiu da conta. Os dados continuam neste aparelho.');render()});
  (()=>{const b=$('#copySqlBtn');if(b)b.querySelector('.iconSwap').innerHTML=ICONS.copy})();
  on('#copySqlBtn','click',async e=>{const b=e.currentTarget,ic=b.querySelector('.iconSwap'),lb=b.querySelector('span:last-child');try{await navigator.clipboard.writeText(CLOUD_SQL);swapIcon(ic,ICONS.check);lb.textContent='Copiado';toast('SQL copiado');setTimeout(()=>{swapIcon(ic,ICONS.copy);lb.textContent='Copiar SQL'},1900)}catch(err){toast('Selecione e copie o SQL manualmente')}});
  on('#resetBtn','click',()=>{if(confirm('Apagar todos os dados do Nexo neste navegador e sair da conta aqui? O que já está salvo na nuvem NÃO é apagado.')){localStorage.removeItem('nss_v1');localStorage.removeItem('nss_cloud_session');localStorage.removeItem('nss_sync_meta');localStorage.removeItem('nss_timer_v1');localStorage.removeItem('nss_focus_timer_v1');sessionStorage.removeItem('nss_cloud_session');location.reload()}});
@@ -3087,12 +3151,18 @@ async function cloudFetch(path,opts={},auth=true){
  return data;
 }
 function saveCloudSession(data,email){
- cloudSession={access_token:data.access_token,refresh_token:data.refresh_token||'',
+const metaName=String(data.user?.user_metadata?.name||data.user?.user_metadata?.full_name||'').trim().slice(0,80);
+ cloudSession={access_token:data.access_token,refresh_token:data.refresh_token||cloudSession?.refresh_token||'',
   expires_at:data.expires_at||(Date.now()/1000+(data.expires_in||3600)),
-  user_id:data.user?.id||cloudSession?.user_id,email:email||data.user?.email||cloudSession?.email||S.cloud.email};
+  user_id:data.user?.id||cloudSession?.user_id,email:email||data.user?.email||cloudSession?.email||S.cloud.email,
+  name:metaName||cloudSession?.name||''};
  try{localStorage.setItem('nss_cloud_session',JSON.stringify(cloudSession))}catch(e){}
  sessionStorage.removeItem('nss_cloud_session');
- if(cloudSession.email)S.cloud.email=cloudSession.email;
+ if(cloudSession.email){S.cloud.email=cloudSession.email;
+  const prefix=cloudSession.email.split('@')[0].replace(/[._-]+/g,' ').trim();
+  if(metaName)S.profile={name:metaName,email:cloudSession.email};
+  else if(S.profile?.email&&S.profile.email!==cloudSession.email)S.profile={name:prefix,email:cloudSession.email};
+  else S.profile={name:S.profile?.name||prefix,email:cloudSession.email};}
 }
 async function cloudEnsureSession(){
  if(!cloudSession?.access_token)throw new Error('Entre na sua conta primeiro, aqui em Configurações.');
@@ -3103,15 +3173,15 @@ async function cloudEnsureSession(){
  saveCloudSession(data);save({sync:false});
 }
 const AUTH_REDIRECT='https://nexo-studio-space.vercel.app';
-async function cloudAuth(mode,email,password){
+async function cloudAuth(mode,email,password,name=''){
  const data=await cloudFetch(mode==='signup'?'/auth/v1/signup?redirect_to='+encodeURIComponent(AUTH_REDIRECT):'/auth/v1/token?grant_type=password',
-  {method:'POST',body:JSON.stringify({email,password})},false);
+  {method:'POST',body:JSON.stringify(mode==='signup'?{email,password,data:{name}}:{email,password})},false);
  if(data?.access_token){saveCloudSession(data,email);save({sync:false});return 'login'}
  /* cadastro sem sessão = confirmação de e-mail pendente (ou conta já existente,
     que o Supabase disfarça devolvendo um usuário sem identidades) */
  if(mode==='signup'&&data?.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)
   throw new Error('Essa conta já existe. Toque em Entrar com o mesmo e-mail e senha.');
- S.cloud.email=email;save({sync:false});
+ S.cloud.email=email;if(mode==='signup'&&name)S.profile={name,email};save({sync:false});
  return 'confirm';
 }
 async function cloudResend(email){
@@ -3125,7 +3195,7 @@ async function cloudRecover(email){
 async function cloudLogout(){
  clearTimeout(syncTimer);syncConflict=null;
  try{if(cloudSession?.access_token)await cloudFetch('/auth/v1/logout',{method:'POST'})}catch(e){/* sair localmente mesmo sem rede */}
- cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');
+ cloudSession=null;guestMode=false;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nexo_guest');
  setSyncUi('idle','');
 }
 /* ===== Sincronização automática =====
