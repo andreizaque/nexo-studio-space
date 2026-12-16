@@ -1888,6 +1888,91 @@ footer .wm{color:rgba(255,255,255,.10);text-align:left}
  .card:hover,.dashCard:hover,.statCard:hover{outline:none;transform:none;box-shadow:none}
 }
 
+
+/* ===== Boxes dos screenshots + papel um pouco mais escuro (16/12/2026) =====
+   André mandou os boxes feios: banner de conta branco gigante e
+   cronômetro do Foco como bloco preto com controles invisíveis.
+   Também achou o papel de parede branco demais. Correção estrutural:
+   conta e cronômetros viram seção editorial sobre o gradiente, sem
+   caixa; fundo desce um tom em toda a descida, sem virar bloco preto. */
+body{background:linear-gradient(180deg,#f6f6f6 0%,#ededed 34%,#d8d8d8 58%,#9c9c9c 80%,#3f3f3f 93%,#111111 100%);
+ background-repeat:no-repeat;background-size:100% 100%}
+html{background:#e9e9e9}
+#wallpaper{opacity:calc(.72 + var(--descent,0)*.28)}
+#wallpaperVeil{opacity:calc(.82 - var(--descent,0)*.58);
+ background:radial-gradient(118% 92% at 50% 32%,rgba(255,255,255,.5) 0%,rgba(255,255,255,.3) 50%,rgba(255,255,255,.04) 100%),
+ linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.46) 30%,rgba(255,255,255,.3) 62%,rgba(255,255,255,.16) 100%)}
+#readingVeil{opacity:calc(.08 + var(--descent-read,0)*.78);
+ background:radial-gradient(ellipse 96% 74% at 50% 42%,rgba(255,255,255,.4) 0%,rgba(255,255,255,.2) 46%,rgba(255,255,255,0) 76%)}
+body.dark #wallpaper{opacity:calc(.58 + var(--descent,0)*.42)}
+body.dark #wallpaperVeil{opacity:calc(.88 - var(--descent,0)*.42)}
+body.dark #readingVeil{background:radial-gradient(ellipse 96% 74% at 50% 42%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.22) 46%,rgba(0,0,0,0) 76%)}
+/* Conta: sem box branco, sem botões-caixa largos */
+.dashAccount,.dashAccount.signup,.accountBanner,body.dark .dashAccount,
+body.dark .dashAccount.signup,body.dark .accountBanner{
+ background:transparent;border:0;border-top:1.5px solid var(--ink);border-radius:0;
+ box-shadow:none;color:var(--fg);padding:2.2rem 0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.dashAccount.signup .eyebrow,.accountBanner .eyebrow{color:var(--muted)}
+.dashAccount.signup p,.accountBanner p{color:var(--muted);max-width:58ch}
+.dashAccount h3,.accountBanner h3{font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.03em}
+.accountCtas{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;margin-top:1.4rem}
+.accountCtas .btnWhite,.accountCtas .btnMainPill,.accountCtas .btnPrimary{
+ width:auto;flex:none;background:#0a0a0a;color:#ffffff;border:1.5px solid #0a0a0a;
+ border-radius:0;padding:.95rem 1.6rem;box-shadow:none}
+body.dark .accountCtas .btnWhite,body.dark .accountCtas .btnMainPill,
+body.dark .accountCtas .btnPrimary{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+.accountCtas .btnOutlineWhite,.accountCtas .btnBlackPill{
+ width:auto;flex:none;background:transparent;color:var(--fg);border:0;
+ border-bottom:1.5px solid currentColor;border-radius:0;padding:.95rem .15rem;box-shadow:none}
+.accountCtas .btnOutlineWhite:hover:not(:disabled),
+.accountCtas .btnBlackPill:hover:not(:disabled){
+ background:transparent;color:var(--fg);box-shadow:inset 0 -3px 0 currentColor}
+/* Cronômetros de Estudo e Foco: dígitos sobre o gradiente, sem bloco preto */
+.timerCard,.card.black:not(.flash),body.dark .timerCard,body.dark .card.black:not(.flash){
+ background:transparent;color:var(--fg);border:0;border-top:1.5px solid var(--ink);
+ border-bottom:1px solid var(--line-strong);border-radius:0;box-shadow:none;
+ padding:2.4rem 0;text-align:left}
+.timerCard .flip,.card.black:not(.flash) .flip{justify-content:flex-start;margin:1.2rem 0 .8rem}
+.timerCard .digit,.card.black:not(.flash) .digit{
+ background:transparent;color:var(--fg);border:0;border-bottom:2px solid var(--ink);
+ border-radius:0;box-shadow:none;min-width:clamp(4.6rem,12vw,8.6rem);
+ padding:.4rem .2rem;font-size:clamp(3.4rem,9vw,6.4rem);line-height:1}
+.timerCard .colon,.card.black:not(.flash) .colon{color:var(--muted);font-size:clamp(2.4rem,6vw,4.4rem)}
+#timerState,#focusState{color:var(--muted)!important;font-weight:700;margin-top:1rem}
+.timerCard label,.card.black:not(.flash) label{color:var(--muted)!important}
+.timerCard select,.card.black:not(.flash) select{
+ background:transparent;color:var(--fg);border:0;border-bottom:1.5px solid var(--line-strong);
+ border-radius:0;padding-inline:0}
+.timerCard .pill.dark,.card.black:not(.flash) .pill.dark{
+ background:#0a0a0a;color:#ffffff;border:1.5px solid #0a0a0a;border-radius:0;box-shadow:none}
+body.dark .timerCard .pill.dark,body.dark .card.black:not(.flash) .pill.dark{
+ background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+.timerCard .pill.light,.timerCard .pill.outline,
+.card.black:not(.flash) .pill.light,.card.black:not(.flash) .pill.outline{
+ background:transparent;color:var(--fg);border:0;border-bottom:1.5px solid currentColor;
+ border-radius:0;box-shadow:none;padding-inline:.15rem}
+.timerCard .pill.light:hover:not(:disabled),.timerCard .pill.outline:hover:not(:disabled),
+.card.black:not(.flash) .pill.light:hover:not(:disabled),
+.card.black:not(.flash) .pill.outline:hover:not(:disabled){
+ background:transparent;color:var(--fg);box-shadow:inset 0 -3px 0 currentColor}
+.timerCard .kbdHints,.card.black:not(.flash) .kbdHints{color:var(--muted)}
+.timerCard .kbdHints kbd,.card.black:not(.flash) .kbdHints kbd{
+ color:var(--fg);background:transparent;border:0;border-bottom:2px solid var(--line-strong)}
+/* Auditoria de boxes semelhantes: superfícies sem função somem */
+.syncBanner,.emptyState,.authCard,.day,body.dark .syncBanner,body.dark .authCard,body.dark .day{
+ background:transparent;border-radius:0;box-shadow:none}
+@media(max-width:1023px){
+ #wallpaper{opacity:calc(.56 + var(--descent,0)*.3)}
+ .timerCard,.card.black:not(.flash){padding:2rem 0}
+ .timerCard .digit,.card.black:not(.flash) .digit{min-width:clamp(4rem,24vw,6rem);font-size:clamp(3rem,16vw,4.6rem)}
+ .accountCtas .btnWhite,.accountCtas .btnMainPill,.accountCtas .btnPrimary{padding:.9rem 1.25rem}
+}
+@media(forced-colors:active){
+ .dashAccount,.dashAccount.signup,.accountBanner,.timerCard,.card.black:not(.flash){
+  background:Canvas;color:CanvasText;border-color:CanvasText}
+ #timerState,#focusState{color:CanvasText!important}
+}
+
 </style></head><body>
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> nexo studio space.</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
@@ -2568,7 +2653,7 @@ function vPainel(){
     <div class="accountCtas"><button class="btnMainPill" id="painelPushBtn">Sincronizar agora →</button><button class="btnBlackPill" data-go="conta">Minha conta</button></div></div>`
    :`<div class="dashAccount signup" style="margin-top:.9rem"><span class="eyebrow light">Conta gratuita</span>
     <h3 style="margin-top:.5rem;font-size:1.4rem">Salve seus estudos na nuvem</h3>
-    <p>Sem conta, seus dados ficam só neste celular. Crie a conta em menos de um minuto e acesse de qualquer aparelho, sem perder nada.</p>
+    <p>Sem conta, seus dados ficam só neste aparelho. Crie a conta em menos de um minuto e acesse de qualquer aparelho, sem perder nada.</p>
     <div class="accountCtas"><button class="btnWhite" data-go="conta" data-auth="signup">Criar conta grátis →</button><button class="btnOutlineWhite" data-go="conta" data-auth="login">Entrar</button></div></div>`}
   </div>
  </div>
@@ -2768,7 +2853,7 @@ function vConta(){
  return `<div style="max-width:34rem">
  <span class="eyebrow">10 — conta e nuvem</span>
  <h2 class="mt">${logged?'sua conta.':'salvar na nuvem.'}</h2>
- <p class="lead mt">${logged?'Seus dados sincronizam sozinhos. Os botões abaixo são só uma reserva manual.':'Crie a conta grátis com seu e-mail. Leva menos de um minuto e seus dados deste celular não são apagados.'}</p></div>
+ <p class="lead mt">${logged?'Seus dados sincronizam sozinhos. Os botões abaixo são só uma reserva manual.':'Crie a conta grátis com seu e-mail. Leva menos de um minuto e seus dados deste aparelho não são apagados.'}</p></div>
  <div class="card authCard mt" style="margin-inline:0">
  <p style="text-align:center"><span class="statusPill">${logged?'Conectado como '+esc(cloudSession.email||S.cloud.email||'sua conta'):'Banco conectado · você ainda não entrou'}</span></p>
  <p class="muted mt" id="cloudStatus" style="text-align:center">${esc(cloudStatus())}</p>
@@ -2794,7 +2879,7 @@ function vConta(){
  </div>
  <p class="muted mt" data-sync-status>${esc(syncStatusText())}</p>
  <p class="muted mt"><b>Sincronização automática ligada:</b> ao entrar e ao abrir o site, o Nexo compara este aparelho com a nuvem; ao alterar algo, envia sozinho. Sem internet, guarda a pendência e envia quando voltar. Se este aparelho e a nuvem mudarem ao mesmo tempo, ele pergunta antes de sobrescrever qualquer lado.</p>
- <p class="muted mt">Reserva manual: <b>Enviar</b> copia os dados deste celular para a sua conta. <b>Baixar</b> substitui os dados deste celular pelos da nuvem, com confirmação antes.</p>
+ <p class="muted mt">Reserva manual: <b>Enviar</b> copia os dados deste aparelho para a sua conta. <b>Baixar</b> substitui os dados deste aparelho pelos da nuvem, com confirmação antes.</p>
  ${logged?'<button type="button" class="pill outline mt" id="cloudOutBtn" style="width:100%">Sair da conta</button>':''}
  <details class="mt"><summary style="cursor:pointer;font-weight:700">Avançado: trocar o projeto Supabase</summary>
  <p class="muted mt">O Nexo já vem conectado ao projeto certo. Só mexa aqui se um dia quiser usar outro projeto seu. Nunca cole service_role/secret, só a chave pública anon/publishable.</p>
