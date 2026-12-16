@@ -1,5 +1,5 @@
 /* Nexo Studio Space — service worker (offline básico) */
-const CACHE = 'nexo-v29';
+const CACHE = 'nexo-v30';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
