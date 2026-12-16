@@ -1549,6 +1549,94 @@ footer{background:rgba(10,10,10,.95)}body.dark footer{background:rgba(255,255,25
  .sideTip{transition:none!important}
 }
 @media(forced-colors:active){#wallpaper,#wallpaperVeil{display:none}}
+
+/* ===== Menos box + lateral sem cobrir (16/12/2026) =====
+   André no computador: caixa em tudo pesava e a lateral pegava parte
+   do site. Desktop vira página editorial sobre o fluido: filete,
+   respiro e número grande; caixa só onde tem função. A lateral vira
+   trilho flutuante com reserva real: conteúdo nasce depois dela. */
+@media(min-width:1024px){
+ :root{--rail-w:4.75rem;--rail-left:1rem;--rail-gap:1.25rem;
+  --content-x:calc(var(--rail-left) + var(--rail-w) + var(--rail-gap))}
+ #deskSide{left:var(--rail-left);top:1rem;bottom:1rem;width:var(--rail-w);
+  border:1px solid rgba(0,0,0,.16);border-radius:9999px;
+  background:rgba(255,255,255,.58);box-shadow:0 18px 45px rgba(0,0,0,.10);
+  padding:.85rem .55rem;overflow:visible;z-index:94}
+ body.dark #deskSide{background:rgba(10,10,10,.62);border-color:rgba(255,255,255,.2)}
+ #deskSide nav button{width:min(3.05rem,calc((100dvh - 15.5rem)/12));
+  height:min(3.05rem,calc((100dvh - 15.5rem)/12))}
+ header,main,footer{margin-left:var(--content-x);width:calc(100% - var(--content-x));max-width:none}
+ header{top:0}
+ header .shell,main.shell,footer .shell{max-width:none;margin-inline:0;
+  padding-inline:clamp(1.5rem,3vw,3.5rem)}
+ main.shell{padding-top:0}
+ .syncBar{left:calc(var(--content-x) + 1rem);max-width:min(28rem,calc(100vw - var(--content-x) - 8rem))}
+ .toast{left:calc(50% + var(--content-x)/2);width:min(32rem,calc(100vw - var(--content-x) - 2rem))}
+ .sr-only:focus{left:calc(var(--content-x) + 1rem)}
+ #calc{z-index:110}
+ #menuOverlay{z-index:115}
+ /* página editorial: sem moldura em volta de tudo */
+ .dash{background:transparent;border:0;border-radius:0;padding:0;overflow:visible}
+ body.dark .dash{background:transparent}
+ .dashPanel{background:transparent;border:0;border-radius:0;box-shadow:none;padding:1.8rem 0 0;
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+ .liquidHero{border:0;border-radius:0;background:transparent;padding-inline:0;margin-top:0}
+ body.dark .liquidHero{background:transparent;border:0}
+ .card:not(.timerCard):not(.black):not(#calc):not(.flash):not(.authCard),
+ .card.soft:not(.timerCard),.dashCard,.statCard,.dashAccount,.syncBanner,.accountBanner{
+  background:transparent;border:0;border-top:1px solid var(--line-strong);
+  border-radius:0;box-shadow:none;padding:1.7rem 0}
+ body.dark .card:not(.timerCard):not(.black):not(#calc):not(.flash):not(.authCard),
+ body.dark .dashCard,body.dark .statCard,body.dark .dashAccount,
+ body.dark .syncBanner,body.dark .accountBanner{background:transparent}
+ .card .card,.dashCard .dashCard{border-top-color:var(--line)}
+ .authCard{background:rgba(255,255,255,.9);border:0;border-top:2px solid var(--ink);
+  border-radius:0;box-shadow:none;padding:2rem 0}
+ body.dark .authCard{background:rgba(15,15,15,.92)}
+ .statGrid{gap:2.5rem}
+ .statCard{padding-top:1.2rem}
+ .statIco{width:auto;height:auto;background:transparent;color:var(--fg);border-radius:0;box-shadow:none}
+ body.dark .statIco{background:transparent;color:var(--fg)}
+ .statNum{font-size:2.6rem;margin-top:.8rem}
+ .dashCols,.dashCols.eq{gap:3rem}
+ .stackList{gap:0 3rem}
+ .grid{gap:0 3rem}
+ .subjCard{padding-block:1.8rem}
+ .day{background:transparent;border:0;border-left:1px solid var(--line-strong);
+  border-radius:0;padding:1rem .8rem}
+ body.dark .day{background:transparent}
+ .week{gap:0}
+ .digit{border:0;border-bottom:1px solid currentColor;border-radius:0}
+ .timerCard,.card.black{border-radius:0}
+ .tag,.chip,.statusPill,.badgePill,.streakChip{background:transparent;border:0;border-radius:0;
+  padding-inline:0}
+ .tag{border-bottom:1px solid var(--line-strong)}
+ .segmented,.segPill{background:transparent;border:0;border-bottom:1px solid var(--line-strong)}
+ .segmented button.on,.segPill button.on{background:transparent;color:var(--fg);
+  box-shadow:inset 0 -3px 0 var(--ink)}
+ .emptyState{background:transparent;border:0;border-top:1px dashed var(--line-strong);padding-inline:0}
+ input,select,textarea{background:rgba(255,255,255,.72);border:0;
+  border-bottom:1.5px solid var(--line-strong);border-radius:0}
+ body.dark input,body.dark select,body.dark textarea{background:rgba(15,15,15,.72)}
+ .timerCard input,.timerCard select,.card.black input,.card.black select,.card.black textarea{
+  background:transparent;border-bottom-color:currentColor}
+ .dashSearch input{background:rgba(255,255,255,.72);border:0;border-bottom:1.5px solid var(--line-strong)}
+ body.dark .dashSearch input{background:rgba(15,15,15,.72)}
+ #clock{background:transparent;border:0}
+ .goalLine span{background:transparent;border:0}
+ #chatLog .tag{background:transparent!important;color:inherit!important;border:0;
+  border-bottom:1px solid var(--line);padding:.7rem 0;text-align:left}
+ .card:hover,.dashCard:hover,.statCard:hover{outline:none;transform:none;box-shadow:none}
+ section.view{padding-block:2.6rem 4.5rem}
+}
+@media(min-width:1024px) and (max-height:720px){
+ #deskSide{top:.6rem;bottom:.6rem;padding-block:.6rem}
+ #deskSide nav button{width:min(2.7rem,calc((100dvh - 13rem)/12));
+  height:min(2.7rem,calc((100dvh - 13rem)/12));min-height:2.15rem}
+}
+@media(min-width:1920px){
+ header .shell,main.shell,footer .shell{max-width:118rem}
+}
 </style></head><body>
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> nexo studio space.</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
