@@ -3204,44 +3204,50 @@ body.dark .retroTrack i{background:#fff}
  .retroStage,.retroSeg{background-color:var(--glass-fallback);background-image:none}}
 
 /* ===== Página de carregamento minimalista (16/12/2026) =====
-   Só nexo, respiro, fluido suave e uma linha fina de progresso.
-   Entrada ainda mais lenta e exagerada, a pedido do André. */
+   Revelação adulta e cinematográfica: blur que limpa, respiro e fade longo.
+   Sem pulo, rotação brincalhona ou escala de desenho. */
 #loader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:1.5rem;overflow:hidden;
  color:#0a0a0a;border-radius:0;isolation:isolate;text-align:center;
  background:linear-gradient(180deg,#ffffff 0%,#f2f2f2 38%,#c9c9c9 72%,#3a3a3a 100%);
- transition:opacity 1.15s cubic-bezier(.22,1,.36,1),visibility 0s linear 1.15s}
+ transition:opacity 1.1s cubic-bezier(.22,1,.36,1),visibility 0s linear 1.1s}
 #loader.done{opacity:0;visibility:hidden;pointer-events:none}
-#loader.done .loaderInner{transform:translateY(-62px) scale(1.18) rotate(-1.2deg);filter:blur(20px)}
-.loaderFluid{position:absolute;inset:-16% -10%;z-index:0;pointer-events:none;opacity:.42;
- filter:blur(38px) saturate(0);animation:loaderDrift 11s ease-in-out infinite alternate}
+#loader.done .loaderInner{opacity:0;transform:translateY(-14px);filter:blur(18px)}
+#loader.done .loaderName{letter-spacing:.34em}
+.loaderFluid{position:absolute;inset:-16% -10%;z-index:0;pointer-events:none;opacity:.38;
+ filter:blur(42px) saturate(0);animation:loaderBreathe 9s ease-in-out infinite alternate}
 .loaderFluid svg{width:100%;height:100%;display:block}
 .loaderFluid .lfA{fill:#161616}.loaderFluid .lfB{fill:#6a6a6a}
 .loaderFluid .lfC{fill:#d8d8d8}.loaderFluid .lfD{fill:#3d3d3d}
-@keyframes loaderDrift{from{transform:translate(-5%,3%) scale(1.02) rotate(-2.4deg)}to{transform:translate(5%,-5%) scale(1.22) rotate(2.6deg)}}
+@keyframes loaderBreathe{from{transform:translate(-1.5%,1%) scale(1.01);opacity:.32}
+ to{transform:translate(1.5%,-1.5%) scale(1.06);opacity:.44}}
 .loaderVeil{position:absolute;inset:0;z-index:1;pointer-events:none;
- background:radial-gradient(72% 52% at 50% 42%,rgba(255,255,255,.72) 0%,rgba(255,255,255,.22) 58%,rgba(255,255,255,0) 82%)}
-.loaderInner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1.8rem;
- transition:transform 1.15s cubic-bezier(.22,1,.36,1),filter 1.15s cubic-bezier(.22,1,.36,1);
- animation:loaderRise 2.25s cubic-bezier(.16,1,.3,1) both}
-@keyframes loaderRise{0%{opacity:0;transform:translateY(104px) scale(.74) rotate(-2deg);filter:blur(28px)}
- 48%{opacity:1;transform:translateY(-18px) scale(1.05) rotate(.7deg);filter:blur(0)}
- 72%{transform:translateY(8px) scale(.985) rotate(-.25deg)}
+ background:radial-gradient(72% 52% at 50% 42%,rgba(255,255,255,.74) 0%,rgba(255,255,255,.24) 58%,rgba(255,255,255,0) 82%);
+ animation:loaderVeilBreathe 5.2s ease-in-out infinite alternate}
+@keyframes loaderVeilBreathe{from{opacity:.78}to{opacity:1}}
+.loaderInner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1.9rem;
+ transition:opacity 1.1s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1),filter 1.1s cubic-bezier(.22,1,.36,1);
+ animation:loaderReveal 2.9s cubic-bezier(.22,1,.36,1) both}
+@keyframes loaderReveal{0%{opacity:.32;transform:translateY(10px);filter:blur(14px)}
+ 42%{opacity:1;filter:blur(4px)}
  100%{opacity:1;transform:none;filter:blur(0)}}
-.loaderName{font-size:clamp(3.2rem,8vw,5.4rem);line-height:1;font-weight:800;letter-spacing:.18em;
- margin-right:-.18em;text-transform:lowercase}
-.loaderName span{display:inline-block;opacity:0;will-change:transform,opacity,filter;
- animation:loaderLetter 2.4s cubic-bezier(.16,1.45,.3,1) both}
-.loaderName span:nth-child(1){animation-delay:.10s}
-.loaderName span:nth-child(2){animation-delay:.54s}
-.loaderName span:nth-child(3){animation-delay:.98s}
-.loaderName span:nth-child(4){animation-delay:1.42s}
-@keyframes loaderLetter{0%{opacity:0;transform:translateY(128px) scale(.3) rotate(-17deg);filter:blur(30px)}
- 42%{opacity:1;transform:translateY(-42px) scale(1.46) rotate(6deg);filter:blur(0)}
- 64%{transform:translateY(16px) scale(.88) rotate(-2.4deg)}
- 82%{transform:translateY(-9px) scale(1.08) rotate(1deg)}
+.loaderName{font-size:clamp(3.2rem,8vw,5.4rem);line-height:1;font-weight:800;letter-spacing:.42em;
+ margin-right:-.42em;text-transform:lowercase;
+ transition:letter-spacing 1.1s cubic-bezier(.22,1,.36,1);
+ animation:loaderTracking 3.1s cubic-bezier(.22,1,.36,1) both}
+@keyframes loaderTracking{0%{letter-spacing:.58em;margin-right:-.58em}
+ 62%{letter-spacing:.16em;margin-right:-.16em}
+ 100%{letter-spacing:.22em;margin-right:-.22em}}
+.loaderName span{display:inline-block;opacity:0;will-change:opacity,filter,transform;
+ animation:loaderLetterReveal 2.2s cubic-bezier(.22,1,.36,1) both}
+.loaderName span:nth-child(1){animation-delay:.12s}
+.loaderName span:nth-child(2){animation-delay:.30s}
+.loaderName span:nth-child(3){animation-delay:.48s}
+.loaderName span:nth-child(4){animation-delay:.66s}
+@keyframes loaderLetterReveal{0%{opacity:0;transform:translateY(7px);filter:blur(12px)}
+ 48%{opacity:1;filter:blur(2px)}
  100%{opacity:1;transform:none;filter:blur(0)}}
-#loader .loadbar{width:min(13rem,58vw);animation:loaderBar 2.7s .85s cubic-bezier(.16,1,.3,1) both}
-@keyframes loaderBar{from{opacity:0;transform:translateY(58px) scaleX(.28);filter:blur(16px)}
+#loader .loadbar{width:min(13rem,58vw);animation:loaderBarReveal 2.4s .75s cubic-bezier(.22,1,.36,1) both}
+@keyframes loaderBarReveal{from{opacity:0;transform:translateY(8px);filter:blur(10px)}
  to{opacity:1;transform:none;filter:blur(0)}}
 #loader .track{height:2px;background:rgba(10,10,10,.16);border-radius:99px;overflow:hidden}
 #loader .fill{height:100%;width:0;background:#0a0a0a;border-radius:99px}
@@ -3251,7 +3257,9 @@ body.dark .retroTrack i{background:#fff}
 @media(prefers-reduced-motion:reduce){
  #loader{transition:opacity .18s linear,visibility 0s linear .18s}
  #loader.done .loaderInner{transform:none;filter:none}
- .loaderFluid,.loaderInner,.loaderName span,#loader .loadbar{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+ #loader.done .loaderName{letter-spacing:.22em}
+ .loaderFluid,.loaderVeil,.loaderInner,.loaderName,.loaderName span,#loader .loadbar{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+ .loaderName{letter-spacing:.22em;margin-right:-.22em}}
 @media(prefers-reduced-transparency:reduce){.loaderFluid{display:none}}
 @media(forced-colors:active){
  #loader{background:Canvas;color:CanvasText}
@@ -3613,12 +3621,12 @@ function tickClock(){const d=new Date();const t=d.toLocaleTimeString('pt-BR',{ho
 tickClock();setInterval(tickClock,1000);
 /* loader */
 (()=>{const el=$('#loader');if(!el)return;const fill=$('#loadFill'),num=$('#loadNum');
- const t0=performance.now(),MIN=REDUCED?180:3400,MAX=REDUCED?450:4300;let ready=document.readyState==='complete',finished=false;
+ const t0=performance.now(),MIN=REDUCED?180:3000,MAX=REDUCED?450:3900;let ready=document.readyState==='complete',finished=false;
  addEventListener('load',()=>{ready=true},{once:true});
  const paint=n=>{if(fill)fill.style.width=n+'%';if(num)num.textContent=String(n).padStart(3,'0')};
  const finish=()=>{if(finished)return;finished=true;paint(100);
-  setTimeout(()=>{el.classList.add('done');setTimeout(()=>el.remove(),REDUCED?220:1220)},REDUCED?30:520)};
- const step=t=>{const dt=t-t0,p=Math.min(1,dt/(REDUCED?180:3650)),e=Math.pow(p,.94);
+  setTimeout(()=>{el.classList.add('done');setTimeout(()=>el.remove(),REDUCED?220:1150)},REDUCED?30:420)};
+ const step=t=>{const dt=t-t0,p=Math.min(1,dt/(REDUCED?180:3250)),e=Math.pow(p,.94);
   paint(Math.min(ready&&dt>=MIN?100:92,Math.round(e*100)));
   if((ready&&dt>=MIN)||dt>=MAX)finish();else requestAnimationFrame(step)};
  requestAnimationFrame(step);setTimeout(finish,MAX+250)})();
