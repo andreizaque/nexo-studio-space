@@ -2784,6 +2784,256 @@ body.authGate .entry::before,body.dark.authGate .entry::before{display:none!impo
  body,body.dark{background:Canvas!important}
 }
 
+
+/* Vidro estilo Apple a partir do exemplo do André (16/12/2026):
+   painéis de vidro líquido translúcido, borda luminosa, brilho
+   especular, blur, translucidez e sombra suave. Só o material foi
+   adaptado, sem marca, ícone, textos, layout nem o azul da imagem:
+   paleta continua branco/preto sobre o fundo restaurado. A causa de
+   o cronômetro parecer caixa branca sólida era a cor de fundo quase
+   opaca (.92) somada ao gradiente do acrílico; aqui a superfície é
+   uma camada translúcida só, com o fluido borrado aparecendo
+   através dela. O cartão "entrar." não é tocado: continua no vidro
+   mais transparente que o André escolheu. */
+:root{
+ --apple-glass-tint:rgba(255,255,255,.16);
+ --apple-glass-bg:
+  radial-gradient(130% 80% at 16% 0%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.18) 42%,rgba(255,255,255,0) 70%),
+  linear-gradient(112deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 34%),
+  linear-gradient(150deg,rgba(255,255,255,.44) 0%,rgba(255,255,255,.20) 48%,rgba(255,255,255,.32) 100%);
+ --apple-glass-border:rgba(255,255,255,.82);
+ --apple-glass-edge:rgba(0,0,0,.10);
+ --apple-glass-shadow:
+  inset 0 1.5px 0 rgba(255,255,255,.98),
+  inset 0 -1.5px 0 rgba(255,255,255,.46),
+  inset 1.5px 0 0 rgba(255,255,255,.40),
+  inset -1.5px 0 0 rgba(255,255,255,.40),
+  inset 0 26px 36px -30px rgba(255,255,255,.95),
+  inset 0 -28px 40px -32px rgba(0,0,0,.30),
+  inset 28px 0 40px -36px rgba(255,255,255,.62),
+  inset -28px 0 40px -36px rgba(0,0,0,.18),
+  0 28px 64px rgba(0,0,0,.20);
+ --apple-glass-blur:blur(20px) saturate(150%) brightness(1.05) contrast(1.02);
+ --apple-glass-dark-tint:rgba(12,12,12,.34);
+ --apple-glass-dark-bg:
+  radial-gradient(130% 80% at 16% 0%,rgba(255,255,255,.30) 0%,rgba(255,255,255,.08) 42%,rgba(255,255,255,0) 70%),
+  linear-gradient(150deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 48%,rgba(255,255,255,.14) 100%);
+}
+body.dark{
+ --apple-glass-tint:rgba(255,255,255,.07);
+ --apple-glass-bg:
+  radial-gradient(130% 80% at 16% 0%,rgba(255,255,255,.26) 0%,rgba(255,255,255,.07) 42%,rgba(255,255,255,0) 70%),
+  linear-gradient(112deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,0) 34%),
+  linear-gradient(150deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,.12) 100%);
+ --apple-glass-border:rgba(255,255,255,.44);
+ --apple-glass-edge:rgba(255,255,255,.12);
+ --apple-glass-shadow:
+  inset 0 1.5px 0 rgba(255,255,255,.62),
+  inset 0 -1.5px 0 rgba(255,255,255,.24),
+  inset 1.5px 0 0 rgba(255,255,255,.24),
+  inset -1.5px 0 0 rgba(255,255,255,.24),
+  inset 0 26px 36px -30px rgba(255,255,255,.50),
+  inset 0 -28px 40px -32px rgba(0,0,0,.62),
+  0 28px 64px rgba(0,0,0,.50);
+}
+/* Superfícies com função: vidro líquido, não caixa sólida */
+.timerCard,.card.black:not(.flash),.authCard,.dashAccount,
+.accountBanner,.syncBanner,.flash,#calc,#menuOverlay,
+#celebrate .box,.block{
+ background-color:var(--apple-glass-tint);
+ background-image:var(--apple-glass-bg);
+ border:1px solid var(--apple-glass-border);
+ outline:1px solid var(--apple-glass-edge);outline-offset:-1px;
+ border-radius:2rem;
+ box-shadow:var(--apple-glass-shadow);
+ -webkit-backdrop-filter:var(--apple-glass-blur);
+ backdrop-filter:var(--apple-glass-blur);
+ color:#111111;
+}
+body.dark .timerCard,body.dark .card.black:not(.flash),body.dark .authCard,
+body.dark .dashAccount,body.dark .accountBanner,body.dark .syncBanner,
+body.dark .flash,body.dark #calc,body.dark #menuOverlay,
+body.dark #celebrate .box,body.dark .block{color:#ffffff}
+.block{border-radius:1.3rem}
+.block.breakBlock{
+ background-color:rgba(255,255,255,.10);
+ background-image:linear-gradient(150deg,rgba(255,255,255,.30),rgba(255,255,255,.12));
+ border:1px dashed rgba(0,0,0,.34)}
+body.dark .block.breakBlock{background-color:rgba(255,255,255,.04);
+ background-image:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+ border-color:rgba(255,255,255,.42)}
+.block small{color:#3d3d3d}
+body.dark .block small{color:#e8e8e8}
+.block button{color:inherit!important}
+/* Cronômetro Estudo/Foco: dígitos e controles sobre o vidro */
+.timerCard .digit,.card.black:not(.flash) .digit{color:#0a0a0a;border-bottom-color:rgba(0,0,0,.55)}
+body.dark .timerCard .digit,body.dark .card.black:not(.flash) .digit{color:#ffffff;border-bottom-color:rgba(255,255,255,.6)}
+.timerCard .colon,.card.black:not(.flash) .colon{color:rgba(0,0,0,.45)}
+body.dark .timerCard .colon,body.dark .card.black:not(.flash) .colon{color:rgba(255,255,255,.55)}
+.timerCard label,.timerCard .muted,.accountBanner p,.syncBanner .muted,
+.dashAccount .muted,.flash .muted,#calc .muted,#celebrate .box p{color:#333333!important}
+body.dark .timerCard label,body.dark .timerCard .muted,body.dark .accountBanner p,
+body.dark .syncBanner .muted,body.dark .dashAccount .muted,body.dark .flash .muted,
+body.dark #calc .muted,body.dark #celebrate .box p{color:#ececec!important}
+.timerCard select,.timerCard input,.authCard select,.authCard textarea,
+.dashAccount input,.accountBanner input,.syncBanner input,#calc input{
+ background:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.78);
+ border-radius:1rem;color:#0a0a0a;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.34);
+ -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
+body.dark .timerCard select,body.dark .timerCard input,body.dark .authCard select,
+body.dark .authCard textarea,body.dark .dashAccount input,
+body.dark .accountBanner input,body.dark .syncBanner input,body.dark #calc input{
+ background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.36);color:#ffffff;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -1px 0 rgba(255,255,255,.14)}
+.timerCard select:focus,.timerCard input:focus,#calc input:focus{
+ border-color:#0a0a0a;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 3px rgba(0,0,0,.18)}
+body.dark .timerCard select:focus,body.dark .timerCard input:focus,body.dark #calc input:focus{
+ border-color:#ffffff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 3px rgba(255,255,255,.24)}
+/* Calculadora: teclas de vidro fino dentro do painel */
+.calcgrid button{
+ background:rgba(255,255,255,.36);border:1px solid rgba(255,255,255,.72);
+ border-radius:1rem;color:#0a0a0a;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(255,255,255,.32),0 8px 20px rgba(0,0,0,.08);
+ -webkit-backdrop-filter:blur(8px) saturate(140%);backdrop-filter:blur(8px) saturate(140%)}
+.calcgrid button:hover{background:rgba(255,255,255,.62)}
+body.dark .calcgrid button{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.30);
+ color:#ffffff;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 8px 20px rgba(0,0,0,.30)}
+body.dark .calcgrid button:hover{background:rgba(255,255,255,.20)}
+/* Menu/modal: itens sobre o vidro, ativo continua pill preto */
+#menuOverlay .links button:hover{background:rgba(255,255,255,.42)}
+body.dark #menuOverlay .links button:hover{background:rgba(255,255,255,.12)}
+#menuOverlay .menuFoot{border-top-color:rgba(255,255,255,.55)}
+body.dark #menuOverlay .menuFoot{border-top-color:rgba(255,255,255,.22)}
+#menuOverlay .menuFoot p{color:#3d3d3d}
+body.dark #menuOverlay .menuFoot p{color:#d8d8d8}
+/* Mensagens e flutuantes no mesmo material */
+.authMsg{
+ background-color:var(--apple-glass-tint);background-image:var(--apple-glass-bg);
+ border:1px solid var(--apple-glass-border);border-radius:1.3rem;color:#111111;
+ box-shadow:var(--apple-glass-shadow);
+ -webkit-backdrop-filter:var(--apple-glass-blur);backdrop-filter:var(--apple-glass-blur)}
+body.dark .authMsg{color:#ffffff}
+.authMsg.success{
+ background-color:var(--apple-glass-dark-tint);background-image:var(--apple-glass-dark-bg);
+ border-color:rgba(255,255,255,.42);color:#ffffff}
+body.dark .authMsg.success{
+ background-color:rgba(255,255,255,.78);
+ background-image:linear-gradient(150deg,rgba(255,255,255,.88),rgba(255,255,255,.62));
+ color:#0a0a0a}
+.toast,.syncBar{
+ background-color:var(--apple-glass-dark-tint);background-image:var(--apple-glass-dark-bg);
+ border:1px solid rgba(255,255,255,.42);border-radius:1.5rem;color:#ffffff;
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.20),0 26px 60px rgba(0,0,0,.38);
+ -webkit-backdrop-filter:blur(20px) saturate(150%) brightness(1.06);
+ backdrop-filter:blur(20px) saturate(150%) brightness(1.06)}
+body.dark .toast,body.dark .syncBar{
+ background-color:rgba(255,255,255,.72);
+ background-image:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.60));
+ border-color:rgba(255,255,255,.86);color:#0a0a0a}
+#celebrate{background:rgba(10,10,10,.30);
+ -webkit-backdrop-filter:blur(12px) saturate(130%);backdrop-filter:blur(12px) saturate(130%)}
+/* Bolinhas, barra inferior e botão da calculadora: vidro flutuante */
+@media(min-width:1024px){
+ #deskSide nav button,#deskSide .sideBrand,#deskSide .sideAccount{
+  background-color:rgba(255,255,255,.30);
+  background-image:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.78) 0%,rgba(255,255,255,.22) 55%,rgba(255,255,255,.10) 100%);
+  border:1px solid rgba(255,255,255,.82);color:#111111;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(255,255,255,.42),0 14px 32px rgba(0,0,0,.16);
+  -webkit-backdrop-filter:blur(16px) saturate(150%) brightness(1.05);
+  backdrop-filter:blur(16px) saturate(150%) brightness(1.05)}
+ body.dark #deskSide nav button,body.dark #deskSide .sideBrand,body.dark #deskSide .sideAccount{
+  background-color:rgba(255,255,255,.08);
+  background-image:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 55%,rgba(255,255,255,.04) 100%);
+  border-color:rgba(255,255,255,.42);color:#ffffff;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.20),0 14px 32px rgba(0,0,0,.42)}
+ #deskSide nav button.on,body.dark #deskSide nav button.on{
+  background:#0a0a0a;background-image:linear-gradient(150deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%);
+  border-color:rgba(255,255,255,.55);color:#ffffff;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.72),0 16px 36px rgba(0,0,0,.34);
+  -webkit-backdrop-filter:blur(12px) saturate(130%);backdrop-filter:blur(12px) saturate(130%)}
+ body.dark #deskSide nav button.on{background-color:#ffffff;color:#0a0a0a;
+  background-image:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.72))}
+}
+#bottomNav{
+ background-color:rgba(255,255,255,.34);
+ background-image:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.72) 0%,rgba(255,255,255,.24) 58%,rgba(255,255,255,.14) 100%);
+ border:1px solid rgba(255,255,255,.82);border-radius:1.8rem;
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(255,255,255,.42),0 24px 56px rgba(0,0,0,.24);
+ -webkit-backdrop-filter:blur(20px) saturate(150%) brightness(1.05);
+ backdrop-filter:blur(20px) saturate(150%) brightness(1.05)}
+#bottomNav button{color:#3d3d3d}
+#bottomNav button.on{background:#0a0a0a;color:#ffffff;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 28px rgba(0,0,0,.30)}
+body.dark #bottomNav{
+ background-color:rgba(255,255,255,.08);
+ background-image:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.30) 0%,rgba(255,255,255,.10) 58%,rgba(255,255,255,.05) 100%);
+ border-color:rgba(255,255,255,.42);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.62),0 24px 56px rgba(0,0,0,.52)}
+body.dark #bottomNav button{color:#d8d8d8}
+body.dark #bottomNav button.on{background:#ffffff;color:#0a0a0a}
+#calcBtn{
+ background-color:rgba(10,10,10,.52);
+ background-image:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.42) 0%,rgba(255,255,255,.10) 55%,rgba(255,255,255,0) 100%);
+ border:1px solid rgba(255,255,255,.55);color:#ffffff;border-radius:9999px;
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.78),inset 0 -1px 0 rgba(255,255,255,.24),0 20px 46px rgba(0,0,0,.36);
+ -webkit-backdrop-filter:blur(16px) saturate(150%) brightness(1.06);
+ backdrop-filter:blur(16px) saturate(150%) brightness(1.06)}
+body.dark #calcBtn{
+ background-color:rgba(255,255,255,.72);
+ background-image:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 60%,rgba(255,255,255,.40) 100%);
+ border-color:rgba(255,255,255,.9);color:#0a0a0a}
+body.dark #calcBtn svg{stroke:#0a0a0a}
+/* Celular secundário: blur contido para não pesar */
+@media(max-width:1023px){
+ :root{--apple-glass-blur:blur(14px) saturate(140%) brightness(1.04)}
+ .timerCard,.card.black:not(.flash),.authCard,.dashAccount,
+ .accountBanner,.syncBanner,.flash,#calc,#menuOverlay,#celebrate .box{border-radius:1.6rem}
+ #bottomNav{-webkit-backdrop-filter:blur(14px) saturate(140%) brightness(1.04);
+  backdrop-filter:blur(14px) saturate(140%) brightness(1.04)}
+}
+/* Sem backdrop-filter, o vidro fecha legível em vez de sumir */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .timerCard,.card.black:not(.flash),.authCard,.dashAccount,.accountBanner,
+ .syncBanner,.flash,#calc,#menuOverlay,#celebrate .box,.block,.authMsg{
+  background-color:rgba(255,255,255,.94);background-image:none}
+ body.dark .timerCard,body.dark .card.black:not(.flash),body.dark .authCard,
+ body.dark .dashAccount,body.dark .accountBanner,body.dark .syncBanner,
+ body.dark .flash,body.dark #calc,body.dark #menuOverlay,
+ body.dark #celebrate .box,body.dark .block,body.dark .authMsg{
+  background-color:rgba(16,16,16,.94);background-image:none}
+ .toast,.syncBar,#calcBtn{background-color:rgba(10,10,10,.94);background-image:none}
+ #bottomNav{background-color:rgba(255,255,255,.94);background-image:none}
+ body.dark #bottomNav{background-color:rgba(16,16,16,.94)}
+ body.dark .toast,body.dark .syncBar,body.dark #calcBtn{background-color:rgba(255,255,255,.96)}
+}
+/* Quem pede menos transparência recebe superfície fechada */
+@media(prefers-reduced-transparency:reduce){
+ .timerCard,.card.black:not(.flash),.authCard,.dashAccount,.accountBanner,
+ .syncBanner,.flash,#calc,#menuOverlay,#celebrate .box,.block,.authMsg,
+ .toast,.syncBar,#bottomNav,#calcBtn,#deskSide nav button{
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+ .timerCard,.card.black:not(.flash),.authCard,.dashAccount,.accountBanner,
+ .syncBanner,.flash,#calc,#menuOverlay,#celebrate .box,.block,.authMsg,#bottomNav{
+  background-color:rgba(255,255,255,.97);background-image:none}
+ body.dark .timerCard,body.dark .card.black:not(.flash),body.dark .authCard,
+ body.dark .dashAccount,body.dark .accountBanner,body.dark .syncBanner,
+ body.dark .flash,body.dark #calc,body.dark #menuOverlay,
+ body.dark #celebrate .box,body.dark .block,body.dark .authMsg,body.dark #bottomNav{
+  background-color:rgba(14,14,14,.97);background-image:none}
+ .toast,.syncBar,#calcBtn{background-color:rgba(10,10,10,.97);background-image:none}
+ body.dark .toast,body.dark .syncBar,body.dark #calcBtn{background-color:rgba(255,255,255,.97)}
+}
+@media(forced-colors:active){
+ .timerCard,.card.black:not(.flash),.authCard,.dashAccount,.accountBanner,
+ .syncBanner,.flash,#calc,#menuOverlay,#celebrate .box,.block,.authMsg,
+ .toast,.syncBar,#bottomNav,#calcBtn,#deskSide nav button,.calcgrid button{
+  background:Canvas!important;background-image:none!important;color:CanvasText!important;
+  border:1px solid CanvasText!important;outline:none!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .timerCard .digit,.card.black:not(.flash) .digit,.timerCard .colon,
+ .card.black:not(.flash) .colon,.block small{color:CanvasText!important}
+}
 </style></head><body>
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> nexo studio space.</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
