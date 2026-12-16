@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nexo Studio Space — NSS</title><meta name="description" content="Nexo Studio Space: app de estudos do André para a FAAMA. Cronômetro, matérias, notas, flashcards, cronograma, provas, metas, calculadora e foco.">
+<title>Nexo Studio Space</title><meta name="description" content="Nexo Studio Space: app de estudos do André. Cronômetro, matérias, notas, flashcards, cronograma, provas, metas, calculadora e foco.">
 <meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1895,7 +1895,7 @@ footer .wm{color:rgba(255,255,255,.10);text-align:left}
 <div id="wallpaper" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="wallpaperWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="210"/></filter></defs><g filter="url(#wallpaperWarp)"><path class="wpC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="wpB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="wpA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="wpD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="wpB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="wpC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div><div id="wallpaperVeil" aria-hidden="true"></div><div id="descentShade" aria-hidden="true"></div><div id="readingVeil" aria-hidden="true"></div>
 <aside id="deskSide" aria-label="Navegação principal do Nexo">
 <button class="sideBrand" data-go="painel" aria-label="Nexo, ir para o início" title="Nexo — início"><span aria-hidden="true">✦</span></button>
-<p class="sideSub">studio space — faama 2027</p>
+<p class="sideSub">studio space</p>
 <nav id="deskNav" aria-label="Seções do Nexo"></nav>
 <div class="sideFoot"><b id="sideWho">André</b><p class="muted" id="sideMeta">Meta da semana</p>
 <div class="miniBar" role="progressbar" aria-label="Meta da semana" aria-valuemin="0" aria-valuemax="100" id="sideMetaBar"><i style="width:0%"></i></div>
@@ -1917,10 +1917,10 @@ footer .wm{color:rgba(255,255,255,.10);text-align:left}
 <div class="menuHead"><div class="logo"><span class="spark">✦</span> Nexo</div><button id="menuClose" aria-label="Fechar menu">✕</button></div>
 <nav class="links" id="menuLinks" aria-label="Seções do Nexo"></nav>
 <div class="menuFoot"><button class="btnPrimary accent" id="menuAccount" data-go="conta" data-auth="signup">Criar conta grátis</button>
-<p>Nexo Studio Space · FAAMA 2027</p></div></div>
+<p>Nexo Studio Space</p></div></div>
 
 <a href="#app" class="sr-only">Pular para o conteúdo</a><main class="shell"><div class="watermark">NEXO</div><div id="app"></div></main>
-<footer><div class="shell"><p class="eyebrow">nexo — faama 2027</p><h2 class="mt">estudar hoje.<br>colher amanhã.</h2><p class="mt">Nexo Studio Space — feito para a rotina de estudos do André na FAAMA. Dados salvos neste navegador; banco na nuvem opcional em Configurações.</p><div class="wm">NSS</div></div></footer>
+<footer><div class="shell"><p class="eyebrow">nexo — studio space</p><h2 class="mt">estudar hoje.<br>colher amanhã.</h2><p class="mt">Nexo Studio Space — feito para a rotina de estudos do André. Dados salvos neste navegador; banco na nuvem opcional em Configurações.</p><div class="wm">NEXO</div></div></footer>
 
 <nav id="bottomNav" aria-label="Navegação principal"></nav>
 <button id="calcBtn" aria-label="Abrir calculadora" aria-expanded="false" aria-controls="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></button>
@@ -1941,7 +1941,7 @@ const today=()=>fmtDate(new Date());
 const daysUntil=ds=>Math.round((new Date(ds+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtMin=m=>{m=Math.round(m);return m>=60?Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'min':m+'min'};
-/* Projeto Supabase do NSS (São Paulo), já ativado. A chave publishable/anon
+/* Projeto Supabase do Nexo (São Paulo), já ativado. A chave publishable/anon
    é pública por desenho: quem protege os dados é o RLS por usuário.
    Nunca colocar aqui service_role/secret nem senha de ninguém. */
 const DEFAULT_CLOUD={url:'https://ebzhmcfxsrhdefnbdzuo.supabase.co',anonKey:'sb_publishable_JqQ_eHFSS4ru0rU4BcQ9NA_DU3ATVxz'};
@@ -2494,7 +2494,7 @@ function vPainel(){
       <ellipse class="flC" cx="240" cy="560" rx="340" ry="110"/>
      </g></svg></div>
     <div class="liquidVeil" aria-hidden="true"></div>
-    <div class="liquidTop"><span>01 — painel</span><span class="ltMeta">nexo studio space · faama 2027</span></div>
+    <div class="liquidTop"><span>01 — painel</span><span class="ltMeta">nexo studio space</span></div>
     <h1 class="liquidTitle"><span class="lw1">estudar.</span><span class="lw2">focar.</span><span class="lw3">revisar.</span></h1>
     <div class="liquidFoot">
      <div class="liquidDesc"><b>${greeting().toLowerCase()}, ${name}.</b>
@@ -2690,7 +2690,7 @@ function vCron(){
  <div><label>Fim</label><input name="studyEnd" type="time" value="${S.settings.studyEnd||'18:30'}"></div>
  <div><label>Incluir sábado</label><select name="includeSaturday"><option value="">Não</option><option value="1" ${S.settings.includeSaturday?'selected':''}>Sim</option></select></div></div>
  <button class="pill dark" id="schedPrefsSave">Salvar preferências <span class="arrow">→</span></button>
- <p class="muted mt">Modelo editável pensando na rotina futura da FAAMA (estudo à tarde), não é sua rotina atual.</p></form>
+ <p class="muted mt">Modelo editável de rotina de estudos (estudo à tarde); ajuste aos seus horários.</p></form>
  <div id="schedReport"></div></div>
  <div class="card mt"><form class="inline" id="schedForm"><div class="cols">
  <div><label>Dia</label><select name="day">${DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select></div>
@@ -2909,7 +2909,7 @@ function bind(){
    if(url!==S.cloud.url||(k&&k!==S.cloud.anonKey)){cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:syncHash(S),localChangedAt:syncMeta.localChangedAt,pending:syncMeta.pending,lastSyncAt:''};saveSyncMeta()}
    S.cloud.url=url;if(k)S.cloud.anonKey=k;
    save({sync:false});toast(cloudReady()?'Configuração salva. Entre na conta deste projeto para sincronizar.':'Preencha URL e chave pública');render();flashBtnState($('#cloudCfgSaveBtn'),'success','✓ Salvo','Salvar configuração')});
- on('#cloudResetCfgBtn','click',()=>{if(!cloudIsDefault()){cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:syncHash(S),localChangedAt:syncMeta.localChangedAt,pending:syncMeta.pending,lastSyncAt:''};saveSyncMeta()}S.cloud={...S.cloud,...DEFAULT_CLOUD};save({sync:false});toast('Projeto padrão do NSS restaurado');render()});
+ on('#cloudResetCfgBtn','click',()=>{if(!cloudIsDefault()){cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:syncHash(S),localChangedAt:syncMeta.localChangedAt,pending:syncMeta.pending,lastSyncAt:''};saveSyncMeta()}S.cloud={...S.cloud,...DEFAULT_CLOUD};save({sync:false});toast('Projeto padrão do Nexo restaurado');render()});
  on('#painelPushBtn','click',async e=>{const out=await runAsyncButton(e.currentTarget,{busy:'Sincronizando…',success:'✓ Sincronizado',error:'Erro ao sincronizar',refind:'#painelPushBtn'},async()=>{const r=await reconcileSync('manual');toast(r==='conflict'?'Há um conflito para você escolher abaixo.':'Sincronizado ✓');render();return r==='conflict'?'Escolher versão abaixo':null});if(!out.ok&&out.error.message!=='busy')toast(out.error.message)});
  $$('[data-authmode]').forEach(b=>b.onclick=()=>setAuthMode(b.dataset.authmode));
  on('#showPassBtn','click',e=>{const pass=$('#authPassword');const show=pass.type==='password';pass.type=show?'text':'password';e.currentTarget.textContent=show?'Ocultar':'Mostrar';pass.focus()});
@@ -2956,20 +2956,20 @@ function bind(){
    await cloudLogout();toast('Você saiu da conta. Os dados continuam neste navegador.');render()});
  (()=>{const b=$('#copySqlBtn');if(b)b.querySelector('.iconSwap').innerHTML=ICONS.copy})();
  on('#copySqlBtn','click',async e=>{const b=e.currentTarget,ic=b.querySelector('.iconSwap'),lb=b.querySelector('span:last-child');try{await navigator.clipboard.writeText(CLOUD_SQL);swapIcon(ic,ICONS.check);lb.textContent='Copiado';toast('SQL copiado');setTimeout(()=>{swapIcon(ic,ICONS.copy);lb.textContent='Copiar SQL'},1900)}catch(err){toast('Selecione e copie o SQL manualmente')}});
- on('#resetBtn','click',()=>{if(confirm('Apagar todos os dados do NSS neste navegador e sair da conta aqui? O que já está salvo na nuvem NÃO é apagado.')){localStorage.removeItem('nss_v1');localStorage.removeItem('nss_cloud_session');localStorage.removeItem('nss_sync_meta');localStorage.removeItem('nss_timer_v1');localStorage.removeItem('nss_focus_timer_v1');sessionStorage.removeItem('nss_cloud_session');location.reload()}});
+ on('#resetBtn','click',()=>{if(confirm('Apagar todos os dados do Nexo neste navegador e sair da conta aqui? O que já está salvo na nuvem NÃO é apagado.')){localStorage.removeItem('nss_v1');localStorage.removeItem('nss_cloud_session');localStorage.removeItem('nss_sync_meta');localStorage.removeItem('nss_timer_v1');localStorage.removeItem('nss_focus_timer_v1');sessionStorage.removeItem('nss_cloud_session');location.reload()}});
 }
 /* ===== Conta e banco na nuvem (Supabase) =====
    Projeto padrão já ativado (São Paulo). A chave pública vai no cliente e
    quem protege os dados é o RLS: cada conta só lê/grava a própria linha.
    A senha nunca é salva; a sessão (tokens) fica neste navegador para o
-   André não precisar entrar toda vez que abrir o NSS. */
+   André não precisar entrar toda vez que abrir o Nexo. */
 let cloudSession=null;
 try{cloudSession=JSON.parse(localStorage.getItem('nss_cloud_session')||sessionStorage.getItem('nss_cloud_session'))}catch(e){}
 const cloudReady=()=>!!(S.cloud.url&&S.cloud.anonKey);
 const cloudIsDefault=()=>S.cloud.url===DEFAULT_CLOUD.url;
 const cloudStatus=()=>{
  if(!cloudReady())return 'Banco na nuvem sem configuração — dados só neste navegador.';
- const where=cloudIsDefault()?'Banco na nuvem conectado ao projeto do NSS (Supabase, São Paulo).':'Banco na nuvem conectado ao projeto configurado abaixo.';
+ const where=cloudIsDefault()?'Banco na nuvem conectado ao projeto do Nexo (Supabase, São Paulo).':'Banco na nuvem conectado ao projeto configurado abaixo.';
  if(!cloudSession)return where+' Você ainda não entrou na sua conta: crie a conta ou entre aqui embaixo. Seus dados locais continuam neste navegador.';
  return where+' Você está na sua conta: '+(cloudSession.email||S.cloud.email||'usuário')+'. '+syncStatusText();
 };
@@ -3297,7 +3297,7 @@ function buildSmartSchedule(){
  return {blocks,report,totalMin:blocks.filter(b=>b.type==='study').reduce((a,b)=>a+b.dur,0)};
 }
 
-/* ===== Fase D: assistente local (regras + dados do NSS) ===== */
+/* ===== Fase D: assistente local (regras + dados do Nexo) ===== */
 function weakSubject(){
  if(!S.subjects.length)return null;
  return S.subjects.map(s=>({s,...subjectScore(s),
@@ -3346,7 +3346,7 @@ function assistantReply(qRaw){
 function vAssistente(){
  const quick=['Plano de hoje','Qual minha matéria mais fraca?','Próxima prova','Revisão com flashcards','Como estou na semana?','Meu cronograma de hoje'];
  return `<span class="eyebrow">09 — assistente</span><h2 class="mt">perguntar.</h2>
- <p class="muted mt">Assistente local do NSS: responde com regras usando seus dados (matérias, notas, provas, sessões). Ainda não é uma IA externa — quando houver uma chave autorizada, ele pode ser ligado a uma.</p>
+ <p class="muted mt">Assistente local do Nexo: responde com regras usando seus dados (matérias, notas, provas, sessões). Ainda não é uma IA externa — quando houver uma chave autorizada, ele pode ser ligado a uma.</p>
  <div class="chipRow fadeX mt" aria-label="Sugestões, deslize para o lado">${quick.map(q=>`<button class="pill light" data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>
  <div class="card mt"><div id="chatLog" style="display:grid;gap:.8rem">${S.assistantLog.length?S.assistantLog.slice(-20).map(m=>`<p style="${m.from==='user'?'text-align:right':''}"><span class="tag" style="${m.from==='user'?'background:#0a0a0a;color:#fff':''}">${esc(m.text)}</span></p>`).join(''):'<p class="muted">Pergunte algo ou toque numa sugestão acima.</p>'}</div>
  <form class="row mt" id="askForm"><input name="q" placeholder="Ex.: o que estudo hoje?" required style="flex:1"><button class="pill dark">Perguntar <span class="arrow">→</span></button></form></div>`;
