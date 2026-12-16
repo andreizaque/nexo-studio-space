@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nexo Studio Space</title><meta name="description" content="Nexo Studio Space: app de estudos. Cronômetro, matérias, notas, flashcards, cronograma, provas, metas, calculadora e foco.">
+<title>Nexo Studio Space</title><meta name="description" content="Nexo Studio Space: app de estudos. Cronômetro, matérias, notas, flashcards, cronograma, provas, metas, retrospectiva, calculadora e foco.">
 <meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1514,8 +1514,8 @@ footer{background:rgba(10,10,10,.95)}body.dark footer{background:rgba(255,255,25
  body.dark #deskSide .sideBrand{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
  #deskSide .sideSub{display:none}
  #deskSide nav{align-items:center;gap:.32rem;margin-top:.8rem;width:100%}
- #deskSide nav button{position:relative;width:min(3.1rem,calc((100dvh - 14.5rem)/12));
-  height:min(3.1rem,calc((100dvh - 14.5rem)/12));min-height:2.35rem;aspect-ratio:1;
+ #deskSide nav button{position:relative;width:min(3.1rem,calc((100dvh - 14.5rem)/13));
+  height:min(3.1rem,calc((100dvh - 14.5rem)/13));min-height:2.35rem;aspect-ratio:1;
   justify-content:center;padding:0;margin-inline:auto;border-radius:9999px;
   background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.2);color:#444444}
  body.dark #deskSide nav button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24);color:#d8d8d8}
@@ -1588,8 +1588,8 @@ footer{background:rgba(10,10,10,.95)}body.dark footer{background:rgba(255,255,25
   background:rgba(255,255,255,.68);box-shadow:0 18px 45px rgba(0,0,0,.10);
   padding:.85rem .55rem;overflow:visible;z-index:94}
  body.dark #deskSide{background:rgba(10,10,10,.62);border-color:rgba(255,255,255,.2)}
- #deskSide nav button{width:min(3.05rem,calc((100dvh - 15.5rem)/12));
-  height:min(3.05rem,calc((100dvh - 15.5rem)/12))}
+ #deskSide nav button{width:min(3.05rem,calc((100dvh - 15.5rem)/13));
+  height:min(3.05rem,calc((100dvh - 15.5rem)/13))}
  header,main,footer{margin-left:var(--content-x);width:calc(100% - var(--content-x));max-width:none}
  header{top:0}
  header .shell,main.shell,footer .shell{max-width:none;margin-inline:0;
@@ -1656,8 +1656,8 @@ footer{background:rgba(10,10,10,.95)}body.dark footer{background:rgba(255,255,25
 }
 @media(min-width:1024px) and (max-height:720px){
  #deskSide{top:.6rem;bottom:.6rem;padding-block:.6rem}
- #deskSide nav button{width:min(2.7rem,calc((100dvh - 13rem)/12));
-  height:min(2.7rem,calc((100dvh - 13rem)/12));min-height:2.15rem}
+ #deskSide nav button{width:min(2.7rem,calc((100dvh - 13rem)/13));
+  height:min(2.7rem,calc((100dvh - 13rem)/13));min-height:2.15rem}
 }
 @media(min-width:1920px){
  header .shell,main.shell,footer .shell{max-width:118rem}
@@ -3034,6 +3034,174 @@ body.dark #calcBtn svg{stroke:#0a0a0a}
  .timerCard .digit,.card.black:not(.flash) .digit,.timerCard .colon,
  .card.black:not(.flash) .colon,.block small{color:CanvasText!important}
 }
+
+/* Última tentativa vidro Apple (16/12/2026), provada em screenshot:
+   o que fechava o material era o empilhamento de gradientes brancos
+   (.62 + .34 + .44) sobre tint .16, com blur 20px e brightness —
+   somando, virava placa leitosa. Aqui é uma camada só, quase sem
+   tint; quem desenha o vidro é a borda luminosa, o brilho especular
+   no topo e a sombra suave. Blur menor para o fluido aparecer
+   borrado, mas reconhecível, através da superfície. */
+:root{
+ --apple-glass-tint:rgba(255,255,255,.045);
+ --apple-glass-bg:
+  radial-gradient(120% 65% at 14% 0%,rgba(255,255,255,.20) 0%,rgba(255,255,255,.04) 40%,rgba(255,255,255,0) 66%),
+  linear-gradient(150deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.02) 48%,rgba(255,255,255,.07) 100%);
+ --apple-glass-border:rgba(255,255,255,.92);
+ --apple-glass-edge:rgba(0,0,0,.20);
+ --apple-glass-shadow:
+  inset 0 1.5px 0 rgba(255,255,255,1),
+  inset 0 -1.5px 0 rgba(255,255,255,.55),
+  inset 1.5px 0 0 rgba(255,255,255,.48),
+  inset -1.5px 0 0 rgba(255,255,255,.48),
+  inset 0 24px 34px -28px rgba(255,255,255,.9),
+  inset 0 -26px 38px -30px rgba(0,0,0,.34),
+  inset 26px 0 38px -34px rgba(255,255,255,.6),
+  inset -26px 0 38px -34px rgba(0,0,0,.22),
+  0 30px 70px rgba(0,0,0,.22);
+ --apple-glass-blur:blur(11px) saturate(0) contrast(1.07) brightness(.99);
+ --apple-glass-dark-tint:rgba(10,10,10,.30);
+ --apple-glass-dark-bg:
+  radial-gradient(120% 65% at 14% 0%,rgba(255,255,255,.22) 0%,rgba(255,255,255,.05) 40%,rgba(255,255,255,0) 66%),
+  linear-gradient(150deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.02) 52%,rgba(255,255,255,.07) 100%);
+}
+body.dark{
+ --apple-glass-tint:rgba(255,255,255,.035);
+ --apple-glass-bg:
+  radial-gradient(120% 65% at 14% 0%,rgba(255,255,255,.16) 0%,rgba(255,255,255,.03) 40%,rgba(255,255,255,0) 66%),
+  linear-gradient(150deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.015) 48%,rgba(255,255,255,.055) 100%);
+ --apple-glass-border:rgba(255,255,255,.55);
+ --apple-glass-edge:rgba(255,255,255,.16);
+ --apple-glass-blur:blur(11px) saturate(0) contrast(1.06) brightness(1.04);
+}
+/* Anel de refração nas superfícies grandes: luz nas bordas, miolo limpo */
+.timerCard,.card.black:not(.flash),.flash,#celebrate .box{
+ position:relative;overflow:hidden}
+/* Calculadora e menu já são fixed: relative aqui os jogava para o fluxo
+   da página, empurrando todo o conteúdo para baixo. */
+#calc,#menuOverlay{overflow:hidden}
+.timerCard::after,.card.black:not(.flash)::after,.flash::after,
+#calc::after,#menuOverlay::after,#celebrate .box::after{
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+ background:
+  linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 6%),
+  linear-gradient(0deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 6%),
+  linear-gradient(90deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 4%),
+  linear-gradient(270deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 4%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),inset 0 12px 20px -16px rgba(255,255,255,.95),inset 0 -14px 22px -16px rgba(0,0,0,.36)}
+body.dark .timerCard::after,body.dark .card.black:not(.flash)::after,
+body.dark .flash::after,body.dark #calc::after,body.dark #menuOverlay::after,
+body.dark #celebrate .box::after{
+ background:
+  linear-gradient(180deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,0) 6%),
+  linear-gradient(0deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 6%),
+  linear-gradient(90deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 4%),
+  linear-gradient(270deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 4%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),inset 0 12px 20px -16px rgba(255,255,255,.66),inset 0 -14px 22px -16px rgba(0,0,0,.64)}
+.timerCard>*,.card.black:not(.flash)>*,.flash>*,#calc>*,#menuOverlay>*,#celebrate .box>*{position:relative;z-index:1}
+/* Dentro do vidro também é vidro fino, sem branco empilhado */
+.timerCard select,.timerCard input,.authCard select,.authCard textarea,
+.dashAccount input,.accountBanner input,.syncBanner input,#calc input,
+.calcgrid button{
+ background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.72);
+ -webkit-backdrop-filter:blur(6px) saturate(0) contrast(1.05);
+ backdrop-filter:blur(6px) saturate(0) contrast(1.05)}
+.calcgrid button:hover{background:rgba(255,255,255,.28)}
+body.dark .timerCard select,body.dark .timerCard input,body.dark .authCard select,
+body.dark .authCard textarea,body.dark .dashAccount input,
+body.dark .accountBanner input,body.dark .syncBanner input,body.dark #calc input,
+body.dark .calcgrid button{background:rgba(255,255,255,.06)}
+body.dark .calcgrid button:hover{background:rgba(255,255,255,.16)}
+#menuOverlay .links button:hover{background:rgba(255,255,255,.20)}
+body.dark #menuOverlay .links button:hover{background:rgba(255,255,255,.10)}
+/* Bolinhas e barra inferior: vidro flutuante, não disco branco */
+@media(min-width:1024px){
+ #deskSide nav button,#deskSide .sideBrand,#deskSide .sideAccount{
+  background-color:rgba(255,255,255,.10);
+  background-image:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.42) 0%,rgba(255,255,255,.08) 55%,rgba(255,255,255,.03) 100%);
+  border-color:rgba(255,255,255,.9);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.45),0 14px 32px rgba(0,0,0,.18);
+  -webkit-backdrop-filter:blur(10px) saturate(0) contrast(1.07);
+  backdrop-filter:blur(10px) saturate(0) contrast(1.07)}
+ body.dark #deskSide nav button,body.dark #deskSide .sideBrand,body.dark #deskSide .sideAccount{
+  background-color:rgba(255,255,255,.05);
+  background-image:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.26) 0%,rgba(255,255,255,.05) 55%,rgba(255,255,255,.02) 100%);
+  border-color:rgba(255,255,255,.5)}
+}
+#bottomNav{
+ background-color:rgba(255,255,255,.12);
+ background-image:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.40) 0%,rgba(255,255,255,.08) 58%,rgba(255,255,255,.04) 100%);
+ border-color:rgba(255,255,255,.9);
+ -webkit-backdrop-filter:blur(12px) saturate(0) contrast(1.07);
+ backdrop-filter:blur(12px) saturate(0) contrast(1.07)}
+body.dark #bottomNav{
+ background-color:rgba(255,255,255,.05);
+ background-image:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.05) 58%,rgba(255,255,255,.02) 100%);
+ border-color:rgba(255,255,255,.5)}
+.toast,.syncBar,#calcBtn{
+ -webkit-backdrop-filter:blur(12px) saturate(0) contrast(1.07) brightness(1.02);
+ backdrop-filter:blur(12px) saturate(0) contrast(1.07) brightness(1.02)}
+@media(max-width:1023px){
+ :root{--apple-glass-blur:blur(9px) saturate(0) contrast(1.06) brightness(.99)}
+ #bottomNav{-webkit-backdrop-filter:blur(10px) saturate(0) contrast(1.06);
+  backdrop-filter:blur(10px) saturate(0) contrast(1.06)}
+}
+/* ===== Retrospectiva: resumo de período em telas sequenciais =====
+   Vidro só no palco principal; o resto é filete, número e respiro. */
+.retroHead{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
+.retroControls{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:1.1rem}
+.retroSeg{display:inline-flex;gap:.25rem;padding:.3rem;border:1px solid var(--glass-border);border-radius:999px;
+ background-color:rgba(255,255,255,.12);box-shadow:var(--glass-shadow);
+ -webkit-backdrop-filter:blur(14px) saturate(0) contrast(1.06);backdrop-filter:blur(14px) saturate(0) contrast(1.06)}
+.retroSeg button{border:0;background:transparent;color:inherit;border-radius:999px;padding:.55rem 1.15rem;font:inherit;font-weight:700;cursor:pointer}
+.retroSeg button.on{background:#0a0a0a;color:#fff}
+body.dark .retroSeg button.on{background:#fff;color:#0a0a0a}
+.retroNav{display:inline-flex;gap:.4rem;align-items:center}
+.retroNav button{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line-strong);background:transparent;color:inherit;font-size:1.1rem;cursor:pointer}
+.retroNav button:disabled{opacity:.28;cursor:default}
+.retroPeriod{font-weight:800;min-width:11rem;text-align:center}
+.retroStage{position:relative;overflow:hidden;margin-top:1.2rem;border-radius:2rem;padding:clamp(1.4rem,4vw,3rem);
+ min-height:31rem;display:flex;flex-direction:column;justify-content:center;
+ background-color:rgba(255,255,255,.10);
+ background-image:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 48%,rgba(0,0,0,.08));
+ border:1px solid rgba(255,255,255,.82);outline:1px solid rgba(0,0,0,.08);outline-offset:-1px;
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),0 30px 70px rgba(0,0,0,.18);
+ -webkit-backdrop-filter:blur(18px) saturate(0) contrast(1.07);backdrop-filter:blur(18px) saturate(0) contrast(1.07)}
+body.dark .retroStage{background-color:rgba(255,255,255,.05);border-color:rgba(255,255,255,.34)}
+.retroStage::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(90% 60% at 18% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),
+ radial-gradient(70% 55% at 92% 105%,rgba(0,0,0,.20),rgba(0,0,0,0) 60%)}
+.retroSlide{position:relative;z-index:1;animation:retroIn .38s var(--ease-out)}
+@keyframes retroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.retroSlide{animation:none}}
+.retroKicker{text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;font-weight:800;opacity:.72}
+.retroGiant{font-size:clamp(3.4rem,10vw,8.5rem);line-height:.92;letter-spacing:-.045em;font-weight:900;margin:.5rem 0}
+.retroGiant small{font-size:.28em;letter-spacing:-.02em}
+.retroPhrase{font-size:clamp(1.15rem,2.4vw,1.7rem);font-weight:700;max-width:42rem;line-height:1.3}
+.retroGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:1.2rem 2rem;margin-top:2rem}
+.retroStat{border-top:2px solid currentColor;padding-top:.7rem}
+.retroStat b{display:block;font-size:clamp(1.8rem,4vw,3rem);line-height:1;letter-spacing:-.03em}
+.retroStat span{opacity:.72;font-weight:600}
+.retroBars{display:flex;align-items:end;gap:.55rem;height:11rem;margin-top:2rem;border-bottom:2px solid currentColor}
+.retroBar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:.45rem;min-width:0}
+.retroBar i{display:block;width:min(3.2rem,82%);background:#0a0a0a;border-radius:.45rem .45rem 0 0;min-height:3px}
+body.dark .retroBar i{background:#fff}
+.retroBar span{font-size:.72rem;font-weight:700;opacity:.72;white-space:nowrap}
+.retroRank{display:grid;gap:1rem;margin-top:1.8rem;max-width:52rem}
+.retroRankRow{display:grid;grid-template-columns:2.4rem minmax(7rem,1fr) 2fr auto;gap:.8rem;align-items:center}
+.retroTrack{height:.65rem;border-radius:999px;background:rgba(128,128,128,.28);overflow:hidden}
+.retroTrack i{display:block;height:100%;background:#0a0a0a;border-radius:inherit}
+body.dark .retroTrack i{background:#fff}
+.retroFoot{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.retroDots{display:flex;gap:.45rem}
+.retroDots button{width:.72rem;height:.72rem;border-radius:50%;border:1px solid currentColor;background:transparent;padding:0;cursor:pointer}
+.retroDots button.on{background:currentColor}
+.retroActions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.6rem}
+.retroPartial{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:.28rem .75rem;font-size:.8rem;font-weight:800;margin-top:.8rem}
+.retroEntry{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;text-align:left;width:100%}
+@media(max-width:700px){.retroStage{min-height:27rem}.retroRankRow{grid-template-columns:2rem 1fr auto}.retroRankRow .retroTrack{grid-column:2/-1}.retroPeriod{min-width:0}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .retroStage,.retroSeg{background-color:var(--glass-fallback);background-image:none}}
 </style></head><body>
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> nexo studio space.</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
@@ -3098,7 +3266,7 @@ function validPublicKey(v){const k=String(v||'');if(!k||k.length>500||/service_r
  try{const p=JSON.parse(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/')));return p.role==='anon'}catch(e){return false}}
 function defaultState(){return {v:2,subjects:[],sessions:[],grades:{},decks:[],schedule:[],exams:[],goals:[],
 focusActivities:['Leitura','Exercício físico','Música','Desenho','Programação','Idiomas','Descanso ativo'].map(n=>({id:uid(),name:n,goalMin:0})),
-focusSessions:[],calcHistory:[],assistantLog:[],
+focusSessions:[],flashReviews:[],calcHistory:[],assistantLog:[],
 settings:{approval:6,theme:'light',pomodoro:25,dailyGoalMin:120,weeklyGoalMin:600,breakMin:10,studyStart:'15:00',studyEnd:'18:30'},
 cloud:{...DEFAULT_CLOUD,email:'',lastSync:''},profile:{name:'',email:''}}}
 function normalizeState(x){
@@ -3144,6 +3312,8 @@ function normalizeState(x){
  const actIds=new Set(o.focusActivities.map(a=>a.id));
  o.focusSessions=arr(x.focusSessions,10000).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(a.id),date:dateOk(a.date),
   activityId:actIds.has(a.activityId)?a.activityId:(o.focusActivities[0]?.id||''),minutes:num(a.minutes,0,0,100000)})).filter(a=>a.minutes>0);
+ o.flashReviews=arr(x.flashReviews,10000).filter(a=>a&&typeof a==='object').map(a=>({date:dateOk(a.date),
+  deckId:typeof a.deckId==='string'?a.deckId.slice(0,64):'',count:Math.round(num(a.count,0,0,100000))})).filter(a=>a.count>0);
  o.calcHistory=arr(x.calcHistory,100).filter(a=>a&&typeof a==='object').map(a=>({expr:str(a.expr,200),result:str(a.result,80)}));
  o.assistantLog=arr(x.assistantLog,100).filter(a=>a&&typeof a==='object').map(a=>({from:a.from==='user'?'user':'nss',text:str(a.text,4000)}));
  const st=x.settings&&typeof x.settings==='object'?x.settings:{};
@@ -3179,7 +3349,7 @@ function syncIsEmpty(state){
  if(!state)return true;
  const arr=k=>Array.isArray(state[k])?state[k].length:0;
  const grades=state.grades&&typeof state.grades==='object'?Object.values(state.grades).some(g=>g&&Object.values(g).some(v=>v!==null&&v!==undefined&&v!=='')):false;
- return !(arr('subjects')||arr('sessions')||arr('decks')||arr('schedule')||arr('exams')||arr('goals')||arr('focusSessions')||arr('calcHistory')||arr('assistantLog')||grades);
+ return !(arr('subjects')||arr('sessions')||arr('decks')||arr('schedule')||arr('exams')||arr('goals')||arr('focusSessions')||arr('flashReviews')||arr('calcHistory')||arr('assistantLog')||grades);
 }
 function decideSyncAction(x){
  const {localHash,cloudHash,baseHash,localEmpty,cloudExists,cloudEmpty,accountMatches,localChangedOffline}=x;
@@ -3345,6 +3515,7 @@ const ICONS={
  calculadora:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg>',
  foco:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4.5-2.6-7-6-7-10a7 7 0 0 1 14 0c0 4-2.5 7.4-7 10z"/><circle cx="12" cy="11" r="2.6"/></svg>',
  assistente:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.8 9 19.5 10.8 13.8 12.6 12 18 10.2 12.6 4.5 10.8 10.2 9z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
+ retrospectiva:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M9.3 20V4M14.6 20v-8M20 20V7"/><path d="m3.5 7.5 5-3 5.3 3.4L20 4"/></svg>',
  config:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2 18 18M18 6l-1.8 1.8M7.8 16.2 6 18"/></svg>',
  copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'};
 /* 3 Tons neutros: cor salva antiga vira tom de cinza na apresentação, dado intacto */
@@ -3382,12 +3553,12 @@ function tickClock(){const d=new Date();const t=d.toLocaleTimeString('pt-BR',{ho
 tickClock();setInterval(tickClock,1000);
 /* loader */
 (()=>{const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/700),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,n=Math.round(e*100);$('#loadFill').style.width=n+'%';$('#loadNum').textContent=String(n).padStart(3,'0');if(p<1)requestAnimationFrame(step);else setTimeout(()=>{$('#loader').classList.add('done');setTimeout(()=>$('#loader').remove(),420)},120)};requestAnimationFrame(step)})();
-const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['assistente','Assistente'],['foco','Foco'],['conta','Conta'],['config','Configurações']];
+const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['assistente','Assistente'],['foco','Foco'],['conta','Conta'],['config','Configurações']];
 let view='painel';
 let authMode='login';
 let guestMode=false;try{guestMode=sessionStorage.getItem('nexo_guest')==='1'}catch(e){}
 $('#tabs').innerHTML=VIEWS.map(([k,n])=>`<button data-go="${k}">${n}</button>`).join('');
-const MENU=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['calculadora','Calculadora'],['foco','Foco'],['assistente','Assistente'],['conta','Conta'],['config','Configurações']];
+const MENU=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['calculadora','Calculadora'],['foco','Foco'],['assistente','Assistente'],['conta','Conta'],['config','Configurações']];
 $('#menuLinks').innerHTML=MENU.map(([k,n],i)=>k==='calculadora'
  ?`<button data-open-calc style="--i:${i}"><span class="ic" aria-hidden="true">${ICONS[k]}</span>${n}</button>`
  :`<button data-go="${k}" style="--i:${i}" ${['estudo','foco','provas'].includes(k)?'data-reveal':''}><span class="ic" aria-hidden="true">${ICONS[k]||''}</span>${n}</button>`).join('');
@@ -3560,7 +3731,7 @@ function render(){
  if(hs&&hl){if(cloudSession){hs.textContent='Conta ✓';hl.style.display='none'}else{hs.textContent='Criar conta';hl.style.display=''}}
  const app=$('#app'); if(!VIEWS.some(([k])=>k===view))view='painel';
  if(authGate){app.innerHTML=`<section class="view on">${vEntrada()}</section>`;bind();updateSyncUi();enhanceButtons();return}
- const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,provas:vProvas,assistente:vAssistente,foco:vFoco,conta:vConta,config:vConfig}[view];
+ const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,provas:vProvas,retrospectiva:vRetro,assistente:vAssistente,foco:vFoco,conta:vConta,config:vConfig}[view];
  app.innerHTML=`<section class="view on">${fn()}</section>`;
  $$('#app .hero,#app .card,#app .accountBanner,#app .syncBanner,#app .heroStat,#app .dashCard,#app .statCard,#app .dashAccount').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,9)));
  $$('#app .stackCard').forEach((el,i)=>el.style.setProperty('--stack-i',Math.min(i,4)));
@@ -3677,6 +3848,12 @@ function vPainel(){
     ${stat(icoFlame,st,'int','Dias de sequência','painel')}
     ${stat(icoTarget,weekPct,'pct','Meta da semana','provas')}
    </div>
+   <button type="button" class="dashCard retroEntry" data-go="retrospectiva" data-reveal style="margin-top:.9rem">
+    <span><span class="eyebrow">Retrospectiva</span>
+    <span style="display:block;font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin-top:.35rem">Seu mês, semestre e ano em telas.</span>
+    <span class="muted">Horas, questões, matéria campeã e ritmo — período atual como prévia parcial.</span></span>
+    <span class="btnMainPill" aria-hidden="true">Ver retrospectiva →</span>
+   </button>
    <div class="dashCols" style="margin-top:.9rem">
     <div class="dashCard"><div class="row between" style="gap:.6rem;flex-wrap:wrap"><h3>Horas estudadas</h3>
      <span class="segPill" role="group" aria-label="Período do gráfico">
@@ -4017,6 +4194,19 @@ function bind(){
   box.querySelectorAll('[data-study-subj]').forEach(b=>b.onclick=()=>{T.subjectId=b.dataset.studySubj;view='estudo';render();window.scrollTo({top:0,behavior:'instant'})});
  });
  const on=(id,ev,fn)=>{const e=$(id);if(e)e.addEventListener(ev,fn)};
+ $$('[data-retro-kind]').forEach(b=>b.onclick=()=>{retro={kind:b.dataset.retroKind,offset:0,slide:0};render()});
+ $$('[data-retro-nav]').forEach(b=>b.onclick=()=>{retro.offset=Math.min(0,retro.offset+(+b.dataset.retroNav));retro.slide=0;render()});
+ $$('[data-retro-slide]').forEach(b=>b.onclick=()=>{retro.slide=Math.max(0,retro.slide+(+b.dataset.retroSlide));render()});
+ $$('[data-retro-dot]').forEach(b=>b.onclick=()=>{retro.slide=+b.dataset.retroDot;render()});
+ on('#retroCopy','click',async e=>{
+  const range=retroRange(retro.kind,retro.offset);
+  const text=retroSummaryText(range,retroStats(S,range),retroStats(S,retroRange(retro.kind,retro.offset-1)));
+  try{await navigator.clipboard.writeText(text);flashBtnState(e.currentTarget,'success','✓ Copiado','Copiar resumo');toast('Resumo copiado ✓')}
+  catch(err){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+   try{document.execCommand('copy');toast('Resumo copiado ✓')}catch(e2){toast('Não foi possível copiar neste navegador')}
+   ta.remove()}});
+ on('#retroDownload','click',e=>{try{retroDownloadImage();flashBtnState(e.currentTarget,'success','✓ Baixando','Baixar imagem')}
+  catch(err){toast('Não foi possível gerar a imagem neste navegador')}});
  on('#modePom','click',()=>{T.mode='pomodoro';persistTimer();render()});on('#modeFlow','click',()=>{T.mode='flow';T.bonus=false;persistTimer();render()});
  on('#tSubject','change',e=>{T.subjectId=e.target.value;persistTimer()});on('#tCat','change',e=>{T.category=e.target.value;persistTimer()});
  on('#tStart','click',e=>{if(!S.subjects.length){toast('Cadastre uma matéria primeiro');return}if(!T.running&&T.acc===0)clipReveal(e.currentTarget);
@@ -4041,6 +4231,8 @@ function bind(){
  $$('[data-deck]').forEach(b=>b.onclick=()=>{flash={deck:b.dataset.deck,idx:0,show:false};render()});
  on('#cardForm','submit',e=>{e.preventDefault();const f=new FormData(e.target),d=S.decks.find(x=>x.id===flash.deck);d.cards.push({id:uid(),front:f.get('front'),back:f.get('back')});save();render()});
  const flipCard=()=>{const el=$('#flashCard'),d=S.decks.find(x=>x.id===flash.deck),card=d?.cards[flash.idx];if(!el||!card)return;
+   if(!flash.show){const todayKey=today();let rec=S.flashReviews.find(r=>r.date===todayKey&&r.deckId===d.id);
+    if(!rec){rec={date:todayKey,deckId:d.id,count:0};S.flashReviews.push(rec)}rec.count++;save()}
    if(REDUCED){flash.show=!flash.show;el.textContent=flash.show?card.back:card.front;return}
    el.classList.add('flipping');
    setTimeout(()=>{flash.show=!flash.show;el.textContent=flash.show?card.back:card.front;el.classList.remove('flipping');
@@ -4533,6 +4725,242 @@ function assistantReply(qRaw){
   (todayBlocks.length?` Blocos de hoje: ${todayBlocks.map(b=>b.start+' '+subjName(b.subjectId)).join(' · ')}.`:` Comece por ${weak.s.name}, a matéria que mais pede atenção.`) +
   (next?` Lembrete: ${next.title} em ${daysUntil(next.date)} dia(s).`:'')+
   ' Use o Pomodoro, conte as questões no botão + e encerre para salvar a sessão.';
+}
+/* ===== Retrospectiva (mês / semestre / ano) =====
+   Resumo do período com dados reais do Nexo, em telas sequenciais.
+   Período atual entra como prévia parcial rotulada; nada é inventado:
+   sem registro no período, a tela diz isso e convida a estudar. */
+/* RETRO_PURE_START — cálculo testável sem DOM */
+function retroRange(kind,offset,now){
+ const base=now?new Date(now.getFullYear(),now.getMonth(),now.getDate()):new Date();
+ let start,end,label;
+ if(kind==='ano'){
+  const y=base.getFullYear()+offset;
+  start=new Date(y,0,1);end=new Date(y+1,0,1);label=String(y);
+ }else if(kind==='semestre'){
+  const total=base.getFullYear()*2+(base.getMonth()>=6?1:0)+offset;
+  const y=Math.floor(total/2),half=((total%2)+2)%2;
+  start=new Date(y,half*6,1);end=new Date(y,half*6+6,1);
+  label=(half+1)+'º semestre de '+y;
+ }else{
+  start=new Date(base.getFullYear(),base.getMonth()+offset,1);
+  end=new Date(base.getFullYear(),base.getMonth()+offset+1,1);
+  label=start.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  label=label.charAt(0).toUpperCase()+label.slice(1);
+ }
+ return {kind,offset,start:fmtDate(start),end:fmtDate(end),label,
+  days:Math.round((end-start)/864e5)};
+}
+function retroIn(date,range){return typeof date==='string'&&date>=range.start&&date<range.end}
+function retroStats(state,range){
+ const sessions=(state.sessions||[]).filter(s=>retroIn(s.date,range));
+ const focus=(state.focusSessions||[]).filter(s=>retroIn(s.date,range));
+ const mins=sessions.reduce((a,s)=>a+(+s.minutes||0),0);
+ const questions=sessions.reduce((a,s)=>a+(+s.questions||0),0);
+ const focusMins=focus.reduce((a,s)=>a+(+s.minutes||0),0);
+ const byDay={},bySubj={},byCat={},byAct={};
+ sessions.forEach(s=>{
+  byDay[s.date]=(byDay[s.date]||0)+(+s.minutes||0);
+  bySubj[s.subjectId||'']=(bySubj[s.subjectId||'']||0)+(+s.minutes||0);
+  const cat=String(s.category||'Sem categoria');byCat[cat]=(byCat[cat]||0)+(+s.minutes||0);
+ });
+ focus.forEach(s=>{byAct[s.activityId||'']=(byAct[s.activityId||'']||0)+(+s.minutes||0)});
+ const rank=obj=>Object.entries(obj).map(([id,m])=>({id,mins:m})).sort((a,b)=>b.mins-a.mins);
+ const activeDays=Object.keys(byDay).filter(d=>byDay[d]>0).sort();
+ let bestDay=null;activeDays.forEach(d=>{if(!bestDay||byDay[d]>byDay[bestDay])bestDay=d});
+ let longestStreak=0,run=0,prev=null;
+ activeDays.forEach(d=>{
+  run=prev&&Math.round((new Date(d+'T12:00:00')-new Date(prev+'T12:00:00'))/864e5)===1?run+1:1;
+  longestStreak=Math.max(longestStreak,run);prev=d;
+ });
+ /* gráfico: mês em semanas, semestre/ano em meses */
+ const buckets=[];
+ if(range.kind==='mes'){
+  for(let i=0;i<range.days;i+=7){
+   const from=new Date(range.start+'T12:00:00');from.setDate(from.getDate()+i);
+   const to=new Date(from);to.setDate(to.getDate()+Math.min(7,range.days-i));
+   const m=sessions.filter(s=>s.date>=fmtDate(from)&&s.date<fmtDate(to)).reduce((a,s)=>a+(+s.minutes||0),0);
+   buckets.push({label:'sem. '+(buckets.length+1),mins:m});
+  }
+ }else{
+  const months=range.kind==='ano'?12:6;
+  for(let i=0;i<months;i++){
+   const from=new Date(range.start+'T12:00:00');from.setMonth(from.getMonth()+i);
+   const to=new Date(from);to.setMonth(to.getMonth()+1);
+   const m=sessions.filter(s=>s.date>=fmtDate(from)&&s.date<fmtDate(to)).reduce((a,s)=>a+(+s.minutes||0),0);
+   buckets.push({label:from.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''),mins:m});
+  }
+ }
+ const examsIn=(state.exams||[]).filter(e=>retroIn(e.date,range));
+ const flashReviewed=(state.flashReviews||[]).filter(r=>retroIn(r.date,range))
+  .reduce((a,r)=>a+(+r.count||0),0);
+ return {sessions:sessions.length,mins,questions,focusSessions:focus.length,focusMins,
+  activeDays:activeDays.length,bestDay,bestDayMins:bestDay?byDay[bestDay]:0,longestStreak,
+  topSubjects:rank(bySubj),topCategories:rank(byCat),topActivities:rank(byAct),buckets,
+  examsIn:examsIn.length,flashReviewed};
+}
+/* RETRO_PURE_END */
+let retro={kind:'mes',offset:0,slide:0};
+function retroCompare(cur,prev){
+ if(prev.mins>0){
+  const pct=Math.round((cur.mins-prev.mins)/prev.mins*100);
+  return pct===0?'Mesmo ritmo do período anterior.':
+   (pct>0?'+'+pct+'%':'−'+Math.abs(pct)+'%')+' de tempo de estudo contra o período anterior.';
+ }
+ return cur.mins>0?'Primeiro período com estudo registrado aqui.':'';
+}
+function retroSummaryText(range,st,prev){
+ const top=st.topSubjects[0];
+ const lines=['Minha retrospectiva no Nexo — '+range.label,
+  fmtMin(st.mins)+' de estudo em '+st.sessions+' sessão(ões)',
+  st.questions+' questões · '+st.activeDays+' dia(s) ativo(s)',
+  top?'Matéria mais estudada: '+subjName(top.id)+' ('+fmtMin(top.mins)+')':'',
+  st.focusMins?'Foco: '+fmtMin(st.focusMins)+' em '+st.focusSessions+' sessão(ões)':'',
+  retroCompare(st,prev)].filter(Boolean);
+ return lines.join('\n');
+}
+function vRetro(){
+ const range=retroRange(retro.kind,retro.offset);
+ const prevRange=retroRange(retro.kind,retro.offset-1);
+ const st=retroStats(S,range),prev=retroStats(S,prevRange);
+ const partial=range.end>today();
+ const endLabel=new Date(new Date(range.end+'T12:00:00').getTime()-864e5)
+  .toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+ const kindName={mes:'mês',semestre:'semestre',ano:'ano'}[retro.kind];
+ const hasData=st.sessions>0||st.focusSessions>0;
+ const top=st.topSubjects[0],topCat=st.topCategories[0],topAct=st.topActivities[0];
+ const actName=id=>S.focusActivities.find(a=>a.id===id)?.name||'Atividade';
+ const avgActive=st.activeDays?st.mins/st.activeDays:0;
+ const avgCalendar=range.days?st.mins/range.days:0;
+ const gradeRows=S.subjects.map(su=>({su,avg:gradeAvg(S.grades[su.id])})).filter(r=>r.avg!=null)
+  .sort((a,b)=>b.avg-a.avg);
+ const gradeMean=gradeRows.length?gradeRows.reduce((a,r)=>a+r.avg,0)/gradeRows.length:null;
+ const goalsDone=S.goals.filter(g=>g.done).length;
+ const cardsTotal=S.decks.reduce((a,d)=>a+d.cards.length,0);
+ const barMax=Math.max(1,...st.buckets.map(b=>b.mins));
+ const stat=(v,l)=>`<div class="retroStat"><b>${v}</b><span>${l}</span></div>`;
+ const rankRows=(rows,nameFn)=>rows.slice(0,5).map((r,i)=>`<div class="retroRankRow">
+   <span class="swissNum">${String(i+1).padStart(2,'0')}</span><b>${esc(nameFn(r.id))}</b>
+   <span class="retroTrack" aria-hidden="true"><i style="width:${top&&rows[0].mins?Math.max(4,r.mins/rows[0].mins*100):0}%"></i></span>
+   <span>${fmtMin(r.mins)}</span></div>`).join('');
+ let slides;
+ if(!hasData){
+  slides=[`<div class="retroSlide">
+   <p class="retroKicker">${esc(range.label)}</p>
+   <div class="retroGiant">0<small>min</small></div>
+   <p class="retroPhrase">Nenhum estudo registrado neste ${kindName} ainda. A retrospectiva nasce da primeira sessão — ela pode ser hoje.</p>
+   <div class="retroActions"><button class="btnMainPill" data-go="estudo" data-reveal>＋ Estudar agora</button>
+   <button class="btnBlackPill" data-go="materias">Ver matérias</button></div></div>`];
+ }else{
+  slides=[
+  `<div class="retroSlide">
+    <p class="retroKicker">sua retrospectiva · ${esc(range.label)}</p>
+    <div class="retroGiant">${fmtMin(st.mins)}</div>
+    <p class="retroPhrase">de estudo ${partial?'até aqui':'neste '+kindName}, em ${st.sessions} ${st.sessions===1?'sessão':'sessões'}. ${esc(retroCompare(st,prev))}</p>
+    ${partial?`<span class="retroPartial">Prévia parcial · fecha em ${endLabel}</span>`:''}
+   </div>`,
+  `<div class="retroSlide">
+    <p class="retroKicker">seu ritmo</p>
+    <div class="retroGiant">${st.activeDays}<small> ${st.activeDays===1?'dia ativo':'dias ativos'}</small></div>
+    <p class="retroPhrase">${st.bestDay?'Seu dia mais forte foi '+new Date(st.bestDay+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+', com '+fmtMin(st.bestDayMins)+'.':'Sem dia ativo registrado.'}</p>
+    <div class="retroBars" role="img" aria-label="Estudo por ${retro.kind==='mes'?'semana':'mês'}: ${st.buckets.map(b=>esc(b.label)+' '+fmtMin(b.mins)).join(', ')}">
+     ${st.buckets.map(b=>`<div class="retroBar" title="${esc(b.label)}: ${fmtMin(b.mins)}"><i style="height:${Math.max(2,b.mins/barMax*100)}%"></i><span>${esc(b.label)}</span></div>`).join('')}
+    </div>
+    <div class="retroGrid">
+     ${stat(fmtMin(avgActive),'média por dia ativo')}
+     ${stat(fmtMin(avgCalendar),'média por dia do período')}
+     ${stat(st.longestStreak+(st.longestStreak===1?' dia':' dias'),'maior sequência no período')}
+    </div></div>`,
+  `<div class="retroSlide">
+    <p class="retroKicker">onde seu tempo foi</p>
+    <div class="retroGiant" style="font-size:clamp(2.6rem,7vw,5.5rem)">${top?esc(subjName(top.id)):'—'}</div>
+    <p class="retroPhrase">${top?'foi sua matéria mais estudada, com '+fmtMin(top.mins)+'.':''}
+     ${topCat?'Categoria campeã: <b>'+esc(topCat.id)+'</b> ('+fmtMin(topCat.mins)+').':''}</p>
+    <div class="retroRank">${rankRows(st.topSubjects,id=>subjName(id))}</div>
+   </div>`,
+  `<div class="retroSlide">
+    <p class="retroKicker">questões e foco</p>
+    <div class="retroGiant">${st.questions}<small> questões</small></div>
+    <p class="retroPhrase">${st.questions?'Cada questão contou no cronômetro, uma de cada vez.':'Nenhuma questão contada neste período.'}</p>
+    <div class="retroGrid">
+     ${stat(fmtMin(st.focusMins),'de foco, separado do estudo')}
+     ${stat(st.focusSessions,'sessões de foco')}
+     ${stat(topAct?esc(actName(topAct.id)):'—',topAct?'atividade de foco mais presente · '+fmtMin(topAct.mins):'sem foco registrado')}
+    </div></div>`,
+  `<div class="retroSlide">
+    <p class="retroKicker">conquistas e revisão</p>
+    <div class="retroGiant">${goalsDone}<small> ${goalsDone===1?'meta concluída':'metas concluídas'}</small></div>
+    <p class="retroPhrase">Metas concluídas no total atual. Provas com data neste ${kindName}: <b>${st.examsIn}</b>.</p>
+    <div class="retroGrid">
+     ${stat(gradeMean==null?'—':gradeMean.toFixed(2).replace('.',','),'média atual das matérias com nota')}
+     ${stat(gradeRows[0]?esc(gradeRows[0].su.name):'—',gradeRows[0]?'maior média atual · '+gradeRows[0].avg.toFixed(2).replace('.',','):'sem notas lançadas')}
+     ${stat(st.flashReviewed?st.flashReviewed:cardsTotal,st.flashReviewed?'flashcards revisados no período':'flashcards criados no total')}
+    </div></div>`,
+  `<div class="retroSlide">
+    <p class="retroKicker">para guardar</p>
+    <div class="retroGiant" style="font-size:clamp(2.8rem,8vw,6.5rem)">${esc(range.label)}</div>
+    <p class="retroPhrase">${fmtMin(st.mins)} de estudo · ${st.questions} questões · ${st.activeDays} ${st.activeDays===1?'dia ativo':'dias ativos'}${top?' · topo: '+esc(subjName(top.id)):''}.</p>
+    <div class="retroActions">
+     <button class="btnMainPill" id="retroCopy">Copiar resumo</button>
+     <button class="btnBlackPill" id="retroDownload">Baixar imagem</button>
+     <button class="btnBlackPill" data-go="estudo" data-reveal>＋ Estudar agora</button>
+    </div></div>`
+  ];
+ }
+ retro.slide=Math.max(0,Math.min(retro.slide,slides.length-1));
+ return `<span class="eyebrow">11 — retrospectiva</span>
+ <div class="retroHead"><h2 class="mt">retrospectiva.</h2>
+  <p class="muted" style="max-width:34rem">Mês, semestre e ano liberados. O período atual entra como prévia parcial, sem esperar fechar.</p></div>
+ <div class="retroControls">
+  <span class="retroSeg" role="group" aria-label="Tipo de período">
+   ${[['mes','Mês'],['semestre','Semestre'],['ano','Ano']].map(([k,n])=>`<button type="button" data-retro-kind="${k}" class="${retro.kind===k?'on':''}" aria-pressed="${retro.kind===k}">${n}</button>`).join('')}
+  </span>
+  <span class="retroNav">
+   <button type="button" data-retro-nav="-1" aria-label="${kindName} anterior">‹</button>
+   <span class="retroPeriod" aria-live="polite">${esc(range.label)}${partial?' · parcial':''}</span>
+   <button type="button" data-retro-nav="1" aria-label="Próximo ${kindName}" ${retro.offset>=0?'disabled':''}>›</button>
+  </span>
+ </div>
+ <section class="retroStage" aria-label="Retrospectiva de ${esc(range.label)}, tela ${retro.slide+1} de ${slides.length}" aria-live="polite">
+  ${slides[retro.slide]}
+ </section>
+ <div class="retroFoot">
+  <button class="btnBlackPill" data-retro-slide="-1" ${retro.slide===0?'disabled':''}>← Anterior</button>
+  <span class="retroDots" role="group" aria-label="Telas da retrospectiva">
+   ${slides.map((_,i)=>`<button type="button" data-retro-dot="${i}" class="${i===retro.slide?'on':''}" aria-label="Tela ${i+1} de ${slides.length}" aria-current="${i===retro.slide?'true':'false'}"></button>`).join('')}
+  </span>
+  <button class="btnMainPill" data-retro-slide="1" ${retro.slide>=slides.length-1?'disabled':''}>Próxima →</button>
+ </div>`;
+}
+function retroDownloadImage(){
+ const range=retroRange(retro.kind,retro.offset);
+ const st=retroStats(S,range),prev=retroStats(S,retroRange(retro.kind,retro.offset-1));
+ const top=st.topSubjects[0];
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;
+ const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,1350);
+ g.addColorStop(0,'#ffffff');g.addColorStop(.55,'#9a9a9a');g.addColorStop(1,'#0a0a0a');
+ x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ x.fillStyle='rgba(255,255,255,.34)';
+ x.beginPath();x.roundRect(70,150,940,1050,56);x.fill();
+ x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=3;x.stroke();
+ x.fillStyle='#0a0a0a';x.textBaseline='top';
+ x.font='800 34px system-ui,sans-serif';x.fillText('NEXO · RETROSPECTIVA',120,215);
+ x.font='900 92px system-ui,sans-serif';
+ const title=range.label.length>18?range.label.slice(0,18):range.label;
+ x.fillText(title,120,285);
+ x.font='900 190px system-ui,sans-serif';x.fillText(fmtMin(st.mins),120,430);
+ x.font='700 46px system-ui,sans-serif';x.fillText('de estudo em '+st.sessions+' sessão(ões)',120,650);
+ x.font='600 42px system-ui,sans-serif';
+ x.fillText(st.questions+' questões · '+st.activeDays+' dia(s) ativo(s)',120,745);
+ if(top)x.fillText('Topo: '+subjName(top.id).slice(0,26),120,820);
+ if(st.focusMins)x.fillText('Foco: '+fmtMin(st.focusMins),120,895);
+ x.font='600 36px system-ui,sans-serif';
+ const cmp=retroCompare(st,prev);if(cmp)x.fillText(cmp.slice(0,44),120,985);
+ x.font='800 34px system-ui,sans-serif';x.fillText('estudar. focar. revisar.',120,1090);
+ const a=document.createElement('a');
+ a.download='nexo-retrospectiva-'+range.start+'.png';
+ a.href=c.toDataURL('image/png');a.click();
 }
 function vAssistente(){
  const quick=['Plano de hoje','Qual minha matéria mais fraca?','Próxima prova','Revisão com flashcards','Como estou na semana?','Meu cronograma de hoje'];
