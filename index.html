@@ -2233,6 +2233,92 @@ body.authGate .entryGuest{opacity:.88;color:inherit}
   -webkit-backdrop-filter:blur(22px) saturate(140%) brightness(1.05);
   backdrop-filter:blur(22px) saturate(140%) brightness(1.05)}
 }
+/* Correção estrutural a partir da foto real (16/12/2026): o login
+   continuava branco sólido porque main/section.view tinham z-index e
+   animação, virando a raiz do backdrop-filter. Assim o blur não
+   enxergava o fluido fixo atrás da tela. Além disso, cartão, brilho
+   superior, campos e véus somavam branco até fechar o acrílico.
+   Na entrada, os ancestrais deixam de criar essa raiz, uma camada de
+   fluido cinza/preto passa também atrás do formulário e o vidro usa
+   uma camada translúcida só, baixa o bastante para a variação aparecer. */
+body.authGate>main.shell,body.authGate section.view{
+ z-index:auto;isolation:auto;animation:none;transform:none;filter:none;
+ opacity:1;will-change:auto;contain:none}
+body.authGate .entry{position:relative;isolation:auto;transform:none;filter:none;
+ opacity:1;contain:none}
+body.authGate .entry::before{content:"";position:absolute;inset:0;z-index:0;
+ pointer-events:none;
+ background:
+  radial-gradient(ellipse 42% 34% at 88% 8%,rgba(0,0,0,.46) 0%,rgba(0,0,0,.24) 46%,rgba(0,0,0,0) 74%),
+  radial-gradient(ellipse 48% 42% at 72% 88%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.20) 48%,rgba(0,0,0,0) 76%),
+  radial-gradient(ellipse 34% 28% at 58% 38%,rgba(255,255,255,.52) 0%,rgba(255,255,255,0) 72%),
+  radial-gradient(ellipse 38% 58% at 79% 50%,rgba(255,255,255,.42) 0%,rgba(255,255,255,.18) 58%,rgba(255,255,255,0) 82%),
+  linear-gradient(118deg,rgba(255,255,255,0) 34%,rgba(0,0,0,.10) 62%,rgba(0,0,0,.30) 100%)}
+body.dark.authGate .entry::before{
+ background:
+  radial-gradient(ellipse 42% 34% at 88% 8%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.14) 46%,rgba(255,255,255,0) 74%),
+  radial-gradient(ellipse 48% 42% at 72% 88%,rgba(255,255,255,.28) 0%,rgba(255,255,255,.10) 48%,rgba(255,255,255,0) 76%),
+  radial-gradient(ellipse 34% 28% at 58% 38%,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 72%),
+  radial-gradient(ellipse 38% 58% at 79% 50%,rgba(0,0,0,.40) 0%,rgba(0,0,0,.18) 58%,rgba(0,0,0,0) 82%),
+  linear-gradient(118deg,rgba(0,0,0,0) 34%,rgba(255,255,255,.07) 62%,rgba(255,255,255,.18) 100%)}
+body.authGate .entryBrand,body.authGate .entryForm{position:relative;z-index:1}
+body.authGate #wallpaper{opacity:1;filter:blur(10px) saturate(0)}
+body.authGate #wallpaperVeil{opacity:.16}
+body.authGate #readingVeil{opacity:0}
+body.authGate #descentShade{opacity:.18}
+body.authGate .entryForm{
+ background-color:transparent;
+ background-image:linear-gradient(145deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.30) 48%,rgba(255,255,255,.36) 100%);
+ border-color:rgba(255,255,255,.9);outline-color:rgba(0,0,0,.18);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.22),0 28px 70px rgba(0,0,0,.24);
+ -webkit-backdrop-filter:blur(26px) saturate(115%);
+ backdrop-filter:blur(26px) saturate(115%)}
+body.authGate .entryForm::before{
+ background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.03) 34%,rgba(255,255,255,0) 62%)}
+body.dark.authGate .entryForm{
+ background-color:transparent;
+ background-image:linear-gradient(145deg,rgba(18,18,18,.42) 0%,rgba(10,10,10,.30) 48%,rgba(24,24,24,.36) 100%);
+ border-color:rgba(255,255,255,.42);outline-color:rgba(255,255,255,.12)}
+body.dark.authGate .entryForm::before{
+ background:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.03) 34%,rgba(255,255,255,0) 62%)}
+body.authGate .entryForm input{
+ background:rgba(255,255,255,.24);border-color:rgba(0,0,0,.34);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.62)}
+body.authGate .entryForm input:focus{background:rgba(255,255,255,.38)}
+body.dark.authGate .entryForm input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.36)}
+body.dark.authGate .entryForm input:focus{background:rgba(255,255,255,.16)}
+body.authGate .entryForm .segmented{background:rgba(255,255,255,.18);
+ border-color:rgba(255,255,255,.78)}
+body.dark.authGate .entryForm .segmented{background:rgba(255,255,255,.07)}
+body.authGate .entryForm .authMsg.error,body.authGate .entryForm .authMsg.info{
+ background-color:transparent;
+ background-image:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.24))}
+body.dark.authGate .entryForm .authMsg.error,body.dark.authGate .entryForm .authMsg.info{
+ background-color:transparent;
+ background-image:linear-gradient(145deg,rgba(24,24,24,.48),rgba(10,10,10,.30))}
+/* Conta dentro do app também recua um pouco, sem perder leitura. */
+.authCard{background-color:transparent;
+ background-image:linear-gradient(145deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.26) 48%,rgba(255,255,255,.34) 100%)}
+.authCard::before{background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.06) 34%,rgba(255,255,255,0) 62%)}
+body.dark .authCard{background-color:transparent;
+ background-image:linear-gradient(145deg,rgba(24,24,24,.46) 0%,rgba(10,10,10,.30) 48%,rgba(24,24,24,.38) 100%)}
+@media(max-width:860px){
+ body.authGate .entry::before{
+  background:
+   radial-gradient(ellipse 72% 30% at 88% 42%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.20) 48%,rgba(0,0,0,0) 76%),
+   radial-gradient(ellipse 76% 34% at 18% 92%,rgba(0,0,0,.38) 0%,rgba(0,0,0,.16) 50%,rgba(0,0,0,0) 78%),
+   radial-gradient(ellipse 72% 42% at 50% 68%,rgba(255,255,255,.42) 0%,rgba(255,255,255,.18) 58%,rgba(255,255,255,0) 84%),
+   linear-gradient(165deg,rgba(255,255,255,0) 28%,rgba(0,0,0,.12) 66%,rgba(0,0,0,.28) 100%)}
+ body.dark.authGate .entry::before{
+  background:
+   radial-gradient(ellipse 72% 30% at 88% 42%,rgba(255,255,255,.30) 0%,rgba(255,255,255,.12) 48%,rgba(255,255,255,0) 76%),
+   radial-gradient(ellipse 76% 34% at 18% 92%,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 50%,rgba(255,255,255,0) 78%),
+   radial-gradient(ellipse 72% 42% at 50% 68%,rgba(0,0,0,.40) 0%,rgba(0,0,0,.18) 58%,rgba(0,0,0,0) 84%),
+   linear-gradient(165deg,rgba(0,0,0,0) 28%,rgba(255,255,255,.08) 66%,rgba(255,255,255,.16) 100%)}
+ body.authGate .entryForm{
+  -webkit-backdrop-filter:blur(22px) saturate(115%);
+  backdrop-filter:blur(22px) saturate(115%)}
+}
 /* Fallbacks continuam legíveis, mas não fecham o vidro no navegador comum */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  body.authGate .entryForm,.authCard{background-color:rgba(255,255,255,.94);background-image:none}
