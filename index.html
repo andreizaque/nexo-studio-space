@@ -1188,7 +1188,7 @@ body.dark .liquidHero{background:#0a0a0a;color:#ffffff;border-color:#ffffff}
  filter:blur(16px) saturate(0);transform:translateY(var(--heroShift,0px)) scale(1.06);
  transition:filter .6s var(--ease-out);animation:liquidDrift 22s ease-in-out infinite alternate}
 .liquidBg svg{width:100%;height:100%;display:block}
-.liquidBg .flA{fill:#111111}.liquidBg .flB{fill:#6f6f6f}.liquidBg .flC{fill:#c9c9c9}.liquidBg .flD{fill:#3a3a3a}
+.liquidBg .flA{fill:#0d0d0d}.liquidBg .flB{fill:#565656}.liquidBg .flC{fill:#b0b0b0}.liquidBg .flD{fill:#2a2a2a}
 body.dark .liquidBg .flA{fill:#f2f2f2}body.dark .liquidBg .flB{fill:#9a9a9a}
 body.dark .liquidBg .flC{fill:#3d3d3d}body.dark .liquidBg .flD{fill:#d8d8d8}
 .liquidVeil{position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -1456,19 +1456,37 @@ button:focus-visible .btnRollIn{transform:translateY(-1.35em)}
    ícone em círculo, e fluido líquido preto/branco atrás do app inteiro
    em vez de branco sólido. Swiss, branco principal, leitura primeiro. */
 #wallpaper{position:fixed;inset:-14% -8%;z-index:0;pointer-events:none;overflow:hidden;
- filter:blur(30px) saturate(0);opacity:.52;transform:scale(1.05);
+ filter:blur(24px) saturate(0);opacity:calc(.6 + var(--descent,0)*.4);transform:scale(1.05);
  animation:wallpaperDrift 38s ease-in-out infinite alternate}
 #wallpaper svg{width:100%;height:100%;display:block}
-#wallpaper .wpA{fill:#111111}#wallpaper .wpB{fill:#6f6f6f}
-#wallpaper .wpC{fill:#c9c9c9}#wallpaper .wpD{fill:#3a3a3a}
-body.dark #wallpaper{opacity:.46}
-body.dark #wallpaper .wpA{fill:#f2f2f2}body.dark #wallpaper .wpB{fill:#9a9a9a}
-body.dark #wallpaper .wpC{fill:#3d3d3d}body.dark #wallpaper .wpD{fill:#d8d8d8}
-#wallpaperVeil{position:fixed;inset:0;z-index:0;pointer-events:none;
- background:radial-gradient(125% 95% at 52% 38%,rgba(255,255,255,.9) 0%,rgba(255,255,255,.68) 52%,rgba(255,255,255,.4) 100%),
- linear-gradient(100deg,rgba(255,255,255,.55),rgba(255,255,255,.18) 55%,rgba(255,255,255,.42))}
-body.dark #wallpaperVeil{background:radial-gradient(125% 95% at 52% 38%,rgba(10,10,10,.92) 0%,rgba(10,10,10,.72) 52%,rgba(10,10,10,.48) 100%),
- linear-gradient(100deg,rgba(10,10,10,.6),rgba(10,10,10,.25) 55%,rgba(10,10,10,.5))}
+#wallpaper .wpA{fill:#0d0d0d}#wallpaper .wpB{fill:#565656}
+#wallpaper .wpC{fill:#b0b0b0}#wallpaper .wpD{fill:#2a2a2a}
+body.dark #wallpaper{opacity:calc(.52 + var(--descent,0)*.48)}
+body.dark #wallpaper .wpA{fill:#f5f5f5}body.dark #wallpaper .wpB{fill:#a8a8a8}
+body.dark #wallpaper .wpC{fill:#333333}body.dark #wallpaper .wpD{fill:#e2e2e2}
+/* Gradiente mais forte (16/12/2026): começa leve no topo e no miolo
+   de leitura, ganha força nas bordas e na parte inferior. O véu
+   segura o contraste do texto; a força aparece onde não há leitura. */
+#wallpaperVeil{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:calc(1 - var(--descent,0)*.75);
+ background:radial-gradient(118% 92% at 50% 32%,rgba(255,255,255,.66) 0%,rgba(255,255,255,.44) 50%,rgba(255,255,255,.08) 100%),
+ linear-gradient(180deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.68) 30%,rgba(255,255,255,.52) 62%,rgba(255,255,255,.36) 100%)}
+body.dark #wallpaperVeil{background:radial-gradient(118% 92% at 50% 32%,rgba(10,10,10,.7) 0%,rgba(10,10,10,.44) 50%,rgba(10,10,10,.14) 100%),
+ linear-gradient(180deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.72) 30%,rgba(10,10,10,.54) 62%,rgba(10,10,10,.42) 100%)}
+/* Descida branco→preto (ideia do André, 16/12/2026): começa branco
+   no topo e, conforme desce a página, o fundo vai ficando cinza e
+   preto com o fluido ganhando força. --descent (0→1) vem da rolagem.
+   A sombra preta cresce nas bordas e embaixo; um véu claro suave,
+   sem borda dura, acompanha atrás do conteúdo para o texto, os
+   filetes e os botões continuarem legíveis até no fundo mais preto. */
+#descentShade{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--descent,0);
+ background:linear-gradient(180deg,rgba(0,0,0,.06) 0%,rgba(0,0,0,.42) 52%,rgba(0,0,0,.86) 100%)}
+#readingVeil{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--descent-read,0);
+ background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.46) 14%,rgba(255,255,255,.58) 50%,rgba(255,255,255,.46) 86%,rgba(255,255,255,0) 100%),
+ linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.3) 100%)}
+body.dark #descentShade{background:linear-gradient(180deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.45) 52%,rgba(0,0,0,.82) 100%)}
+body.dark #readingVeil{background:linear-gradient(90deg,rgba(10,10,10,0) 0%,rgba(10,10,10,.5) 14%,rgba(10,10,10,.62) 50%,rgba(10,10,10,.5) 86%,rgba(10,10,10,0) 100%),
+ linear-gradient(180deg,rgba(10,10,10,.16) 0%,rgba(10,10,10,.34) 100%)}
+body.dark #wallpaperVeil{opacity:calc(1 - var(--descent,0)*.5)}
 @keyframes wallpaperDrift{from{transform:translateX(-1.1%) translateY(-.6%) scale(1.05) rotate(-.5deg)}
  to{transform:translateX(1.3%) translateY(.8%) scale(1.09) rotate(.6deg)}}
 body.motion-paused #wallpaper{animation-play-state:paused!important}
@@ -1540,15 +1558,22 @@ footer{background:rgba(10,10,10,.95)}body.dark footer{background:rgba(255,255,25
 }
 @media(min-width:1440px){header .shell,main.shell,footer .shell{padding-inline:3.75rem}}
 @media(max-width:1023px){
- #wallpaper{opacity:.42;filter:blur(34px) saturate(0)}
- #wallpaperVeil{background:radial-gradient(130% 95% at 50% 34%,rgba(255,255,255,.94) 0%,rgba(255,255,255,.78) 55%,rgba(255,255,255,.55) 100%)}
- body.dark #wallpaperVeil{background:radial-gradient(130% 95% at 50% 34%,rgba(10,10,10,.95) 0%,rgba(10,10,10,.82) 55%,rgba(10,10,10,.62) 100%)}
+ #wallpaper{opacity:calc(.46 + var(--descent,0)*.36);filter:blur(30px) saturate(0)}
+ #descentShade{opacity:calc(var(--descent,0)*.82)}
+ #readingVeil{background:linear-gradient(90deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.54) 18%,rgba(255,255,255,.62) 50%,rgba(255,255,255,.54) 82%,rgba(255,255,255,.26) 100%),
+  linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.34) 100%)}
+ body.dark #readingVeil{background:linear-gradient(90deg,rgba(10,10,10,.3) 0%,rgba(10,10,10,.58) 18%,rgba(10,10,10,.66) 50%,rgba(10,10,10,.58) 82%,rgba(10,10,10,.3) 100%),
+  linear-gradient(180deg,rgba(10,10,10,.2) 0%,rgba(10,10,10,.38) 100%)}
+ #wallpaperVeil{background:radial-gradient(130% 95% at 50% 30%,rgba(255,255,255,.72) 0%,rgba(255,255,255,.5) 55%,rgba(255,255,255,.22) 100%),
+  linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.72) 34%,rgba(255,255,255,.54) 100%)}
+ body.dark #wallpaperVeil{background:radial-gradient(130% 95% at 50% 30%,rgba(10,10,10,.76) 0%,rgba(10,10,10,.56) 55%,rgba(10,10,10,.3) 100%),
+  linear-gradient(180deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.78) 34%,rgba(10,10,10,.6) 100%)}
 }
 @media(prefers-reduced-motion:reduce){
  #wallpaper{animation:none!important;transform:scale(1.05)!important}
  .sideTip{transition:none!important}
 }
-@media(forced-colors:active){#wallpaper,#wallpaperVeil{display:none}}
+@media(forced-colors:active){#wallpaper,#wallpaperVeil,#descentShade,#readingVeil{display:none}}
 
 /* ===== Menos box + lateral sem cobrir (16/12/2026) =====
    André no computador: caixa em tudo pesava e a lateral pegava parte
@@ -1560,7 +1585,7 @@ footer{background:rgba(10,10,10,.95)}body.dark footer{background:rgba(255,255,25
   --content-x:calc(var(--rail-left) + var(--rail-w) + var(--rail-gap))}
  #deskSide{left:var(--rail-left);top:1rem;bottom:1rem;width:var(--rail-w);
   border:1px solid rgba(0,0,0,.16);border-radius:9999px;
-  background:rgba(255,255,255,.58);box-shadow:0 18px 45px rgba(0,0,0,.10);
+  background:rgba(255,255,255,.68);box-shadow:0 18px 45px rgba(0,0,0,.10);
   padding:.85rem .55rem;overflow:visible;z-index:94}
  body.dark #deskSide{background:rgba(10,10,10,.62);border-color:rgba(255,255,255,.2)}
  #deskSide nav button{width:min(3.05rem,calc((100dvh - 15.5rem)/12));
@@ -1615,13 +1640,13 @@ footer{background:rgba(10,10,10,.95)}body.dark footer{background:rgba(255,255,25
  .segmented button.on,.segPill button.on{background:transparent;color:var(--fg);
   box-shadow:inset 0 -3px 0 var(--ink)}
  .emptyState{background:transparent;border:0;border-top:1px dashed var(--line-strong);padding-inline:0}
- input,select,textarea{background:rgba(255,255,255,.72);border:0;
+ input,select,textarea{background:rgba(255,255,255,.84);border:0;
   border-bottom:1.5px solid var(--line-strong);border-radius:0}
- body.dark input,body.dark select,body.dark textarea{background:rgba(15,15,15,.72)}
+ body.dark input,body.dark select,body.dark textarea{background:rgba(15,15,15,.84)}
  .timerCard input,.timerCard select,.card.black input,.card.black select,.card.black textarea{
   background:transparent;border-bottom-color:currentColor}
- .dashSearch input{background:rgba(255,255,255,.72);border:0;border-bottom:1.5px solid var(--line-strong)}
- body.dark .dashSearch input{background:rgba(15,15,15,.72)}
+ .dashSearch input{background:rgba(255,255,255,.84);border:0;border-bottom:1.5px solid var(--line-strong)}
+ body.dark .dashSearch input{background:rgba(15,15,15,.84)}
  #clock{background:transparent;border:0}
  .goalLine span{background:transparent;border:0}
  #chatLog .tag{background:transparent!important;color:inherit!important;border:0;
@@ -1666,7 +1691,7 @@ body.dark .dashHero .btnBlackPill:focus-visible{outline-color:#ffffff}
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> nexo studio space.</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
 
-<div id="wallpaper" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="wallpaperWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="210"/></filter></defs><g filter="url(#wallpaperWarp)"><path class="wpC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="wpB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="wpA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="wpD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="wpB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="wpC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div><div id="wallpaperVeil" aria-hidden="true"></div>
+<div id="wallpaper" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="wallpaperWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="210"/></filter></defs><g filter="url(#wallpaperWarp)"><path class="wpC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="wpB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="wpA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="wpD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="wpB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="wpC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div><div id="wallpaperVeil" aria-hidden="true"></div><div id="descentShade" aria-hidden="true"></div><div id="readingVeil" aria-hidden="true"></div>
 <aside id="deskSide" aria-label="Navegação principal do Nexo">
 <button class="sideBrand" data-go="painel" aria-label="Nexo, ir para o início" title="Nexo — início"><span aria-hidden="true">✦</span></button>
 <p class="sideSub">studio space — faama 2027</p>
@@ -2084,6 +2109,27 @@ function updateHeroParallax(){
  hero.style.setProperty('--heroShift',shift.toFixed(1)+'px');
 }
 addEventListener('scroll',()=>{if(heroTick)return;heroTick=true;requestAnimationFrame(updateHeroParallax)},{passive:true});
+/* Descida branco→preto: --descent acompanha o progresso da rolagem
+   (0 no topo branco, 1 no fim da página, fundo mais preto), com
+   suavização curta. Movimento é do usuário rolando, nunca autônomo;
+   com reduced-motion aplica direto, sem interpolação. */
+let descentCur=0,descentTarget=0,descentRaf=null;
+function applyDescent(){const r=document.documentElement.style;r.setProperty('--descent',descentCur.toFixed(3));r.setProperty('--descent-read',Math.min(1,descentCur*1.4).toFixed(3))}
+function stepDescent(){
+ descentRaf=null;const diff=descentTarget-descentCur;
+ if(Math.abs(diff)<.002){descentCur=descentTarget;applyDescent();return}
+ descentCur+=diff*.14;applyDescent();descentRaf=requestAnimationFrame(stepDescent);
+}
+function measureDescent(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ descentTarget=max>40?Math.max(0,Math.min(1,scrollY/max)):0;
+ if(REDUCED){descentCur=descentTarget;applyDescent();return}
+ if(!descentRaf)descentRaf=requestAnimationFrame(stepDescent);
+}
+addEventListener('scroll',measureDescent,{passive:true});
+addEventListener('resize',measureDescent,{passive:true});
+document.addEventListener('click',()=>setTimeout(measureDescent,420));
+measureDescent();
 document.addEventListener('pointerdown',e=>{const d=e.target.closest('[data-delsubj],[data-deltopic],[data-delgoal],[data-delexam],[data-delblock],[data-delact],[data-deldeck]');
  if(d&&!REDUCED){d.classList.add('anticipate');setTimeout(()=>d.classList.remove('anticipate'),220)}});
 /* Floating nº 8: painel flutuante descolado das bordas.
