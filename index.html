@@ -2569,6 +2569,166 @@ body.dark .authCard .authMsg.error,body.dark .authCard .authMsg.info{
  body.authGate .entryForm::before,.authCard::before,body.authGate .entryForm::after,.authCard::after{display:none!important}
 }
 
+/* Escopo estrito pedido pelo André (16/12/2026): somente o cartão
+   "entrar." / cadastro. Nenhuma regra abaixo altera fundo, hero,
+   lateral ou outra tela. O vidro fica transparente no miolo; quem
+   separa o cartão é a lente óptica e a refração das bordas. */
+body.authGate .entryForm{
+ background-color:rgba(255,255,255,.025)!important;
+ background-image:linear-gradient(145deg,rgba(255,255,255,.065) 0%,rgba(255,255,255,0) 48%,rgba(255,255,255,.04) 100%)!important;
+ border:1px solid rgba(255,255,255,.9)!important;
+ outline:1px solid rgba(0,0,0,.18)!important;outline-offset:-1px;
+ box-shadow:
+  inset 0 1.5px 0 rgba(255,255,255,1),
+  inset 0 -1.5px 0 rgba(255,255,255,.58),
+  inset 1.5px 0 0 rgba(255,255,255,.5),
+  inset -1.5px 0 0 rgba(255,255,255,.5),
+  inset 0 26px 34px -30px rgba(255,255,255,.95),
+  inset 0 -28px 38px -30px rgba(0,0,0,.38),
+  inset 28px 0 38px -34px rgba(255,255,255,.72),
+  inset -28px 0 38px -34px rgba(0,0,0,.26),
+  0 34px 80px rgba(0,0,0,.26)!important;
+ -webkit-backdrop-filter:blur(3px) saturate(0) contrast(1.14) brightness(.9)!important;
+ backdrop-filter:blur(3px) saturate(0) contrast(1.14) brightness(.9)!important;
+ color:#0a0a0a!important}
+body.authGate .entryForm::before{
+ background:
+  linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.08) 10%,rgba(255,255,255,0) 30%),
+  linear-gradient(112deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 26%)!important}
+body.authGate .entryForm::after{
+ background:
+  linear-gradient(180deg,rgba(255,255,255,.68) 0%,rgba(255,255,255,0) 6%),
+  linear-gradient(0deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 6%),
+  linear-gradient(90deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,0) 5%),
+  linear-gradient(270deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 5%)!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 12px 20px -16px rgba(255,255,255,1),inset 0 -14px 22px -16px rgba(0,0,0,.42)!important}
+body.authGate .entryForm .eyebrow,body.authGate .entryForm h2,
+body.authGate .entryForm .lead,body.authGate .entryForm label,
+body.authGate .entryForm .muted,body.authGate .entryForm .entryNote,
+body.authGate .entryForm .authLinks button,body.authGate .entryForm .entryGuest{
+ color:#0a0a0a!important;text-shadow:0 1px 14px rgba(255,255,255,.58)}
+body.authGate .entryForm input{
+ background:rgba(255,255,255,.035)!important;
+ border:1px solid rgba(0,0,0,.38)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.88),inset 0 -1px 0 rgba(255,255,255,.34),inset 0 12px 20px -18px rgba(255,255,255,.9)!important;
+ color:#0a0a0a!important;
+ -webkit-backdrop-filter:blur(2px) saturate(0) contrast(1.08) brightness(.96)!important;
+ backdrop-filter:blur(2px) saturate(0) contrast(1.08) brightness(.96)!important}
+body.authGate .entryForm input:focus{
+ background:rgba(255,255,255,.1)!important;border-color:#0a0a0a!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 3px rgba(0,0,0,.2)!important}
+body.authGate .entryForm input::placeholder{color:#262626!important;opacity:1}
+body.authGate .entryForm .segmented{
+ background:rgba(255,255,255,.03)!important;
+ border:1px solid rgba(255,255,255,.82)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.36)!important;
+ -webkit-backdrop-filter:blur(2px) saturate(0) contrast(1.08) brightness(.96)!important;
+ backdrop-filter:blur(2px) saturate(0) contrast(1.08) brightness(.96)!important}
+body.authGate .entryForm .segmented button:not(.on){color:#0a0a0a!important;background:transparent!important}
+body.authGate .entryForm .showPass{
+ background:rgba(255,255,255,.05)!important;color:#0a0a0a!important;
+ border:1px solid rgba(255,255,255,.72)!important;border-radius:9999px!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.88)!important;
+ -webkit-backdrop-filter:blur(2px) saturate(0) contrast(1.08) brightness(.96)!important;
+ backdrop-filter:blur(2px) saturate(0) contrast(1.08) brightness(.96)!important}
+body.authGate .entryForm .authMsg.error,body.authGate .entryForm .authMsg.info{
+ background-color:rgba(255,255,255,.04)!important;
+ background-image:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.025))!important;
+ border:1px solid rgba(255,255,255,.82)!important;color:#0a0a0a!important;
+ -webkit-backdrop-filter:blur(3px) saturate(0) contrast(1.1) brightness(.94)!important;
+ backdrop-filter:blur(3px) saturate(0) contrast(1.1) brightness(.94)!important}
+body.dark.authGate .entryForm{
+ background-color:rgba(255,255,255,.02)!important;
+ background-image:linear-gradient(145deg,rgba(255,255,255,.055) 0%,rgba(255,255,255,0) 48%,rgba(255,255,255,.035) 100%)!important;
+ border-color:rgba(255,255,255,.55)!important;outline-color:rgba(255,255,255,.16)!important;
+ box-shadow:
+  inset 0 1.5px 0 rgba(255,255,255,.72),
+  inset 0 -1.5px 0 rgba(255,255,255,.3),
+  inset 1.5px 0 0 rgba(255,255,255,.28),
+  inset -1.5px 0 0 rgba(255,255,255,.28),
+  inset 0 26px 34px -30px rgba(255,255,255,.58),
+  inset 0 -28px 38px -30px rgba(0,0,0,.68),
+  0 34px 80px rgba(0,0,0,.56)!important;
+ -webkit-backdrop-filter:blur(3px) saturate(0) contrast(1.1) brightness(1.1)!important;
+ backdrop-filter:blur(3px) saturate(0) contrast(1.1) brightness(1.1)!important;
+ color:#ffffff!important}
+body.dark.authGate .entryForm::before{
+ background:
+  linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.06) 10%,rgba(255,255,255,0) 30%),
+  linear-gradient(112deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 26%)!important}
+body.dark.authGate .entryForm::after{
+ background:
+  linear-gradient(180deg,rgba(255,255,255,.46) 0%,rgba(255,255,255,0) 6%),
+  linear-gradient(0deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 6%),
+  linear-gradient(90deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 5%),
+  linear-gradient(270deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 5%)!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 12px 20px -16px rgba(255,255,255,.72),inset 0 -14px 22px -16px rgba(0,0,0,.68)!important}
+body.dark.authGate .entryForm .eyebrow,body.dark.authGate .entryForm h2,
+body.dark.authGate .entryForm .lead,body.dark.authGate .entryForm label,
+body.dark.authGate .entryForm .muted,body.dark.authGate .entryForm .entryNote,
+body.dark.authGate .entryForm .authLinks button,body.dark.authGate .entryForm .entryGuest{
+ color:#ffffff!important;text-shadow:0 1px 14px rgba(0,0,0,.62)}
+body.dark.authGate .entryForm input{
+ background:rgba(255,255,255,.025)!important;border-color:rgba(255,255,255,.44)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.16)!important;
+ color:#ffffff!important;
+ -webkit-backdrop-filter:blur(2px) saturate(0) contrast(1.06) brightness(1.05)!important;
+ backdrop-filter:blur(2px) saturate(0) contrast(1.06) brightness(1.05)!important}
+body.dark.authGate .entryForm input:focus{
+ background:rgba(255,255,255,.08)!important;border-color:#ffffff!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 0 0 3px rgba(255,255,255,.24)!important}
+body.dark.authGate .entryForm input::placeholder{color:#e8e8e8!important;opacity:1}
+body.dark.authGate .entryForm .segmented{
+ background:rgba(255,255,255,.02)!important;border-color:rgba(255,255,255,.42)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.46),inset 0 -1px 0 rgba(255,255,255,.18)!important;
+ -webkit-backdrop-filter:blur(2px) saturate(0) contrast(1.06) brightness(1.05)!important;
+ backdrop-filter:blur(2px) saturate(0) contrast(1.06) brightness(1.05)!important}
+body.dark.authGate .entryForm .segmented button:not(.on){color:#ffffff!important;background:transparent!important}
+body.dark.authGate .entryForm .showPass{
+ background:rgba(255,255,255,.035)!important;color:#ffffff!important;
+ border-color:rgba(255,255,255,.42)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.46)!important;
+ -webkit-backdrop-filter:blur(2px) saturate(0) contrast(1.06) brightness(1.05)!important;
+ backdrop-filter:blur(2px) saturate(0) contrast(1.06) brightness(1.05)!important}
+body.dark.authGate .entryForm .authMsg.error,body.dark.authGate .entryForm .authMsg.info{
+ background-color:rgba(255,255,255,.03)!important;
+ background-image:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.02))!important;
+ border-color:rgba(255,255,255,.42)!important;color:#ffffff!important;
+ -webkit-backdrop-filter:blur(3px) saturate(0) contrast(1.08) brightness(1.06)!important;
+ backdrop-filter:blur(3px) saturate(0) contrast(1.08) brightness(1.06)!important}
+@media(max-width:860px){
+ body.authGate .entryForm{
+  -webkit-backdrop-filter:blur(3px) saturate(0) contrast(1.14) brightness(.9)!important;
+  backdrop-filter:blur(3px) saturate(0) contrast(1.14) brightness(.9)!important}
+ body.dark.authGate .entryForm{
+  -webkit-backdrop-filter:blur(3px) saturate(0) contrast(1.1) brightness(1.1)!important;
+  backdrop-filter:blur(3px) saturate(0) contrast(1.1) brightness(1.1)!important}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ body.authGate .entryForm{background-color:rgba(255,255,255,.94)!important;background-image:none!important}
+ body.dark.authGate .entryForm{background-color:rgba(14,14,14,.94)!important}
+ body.authGate .entryForm::before,body.authGate .entryForm::after{display:none!important}
+ body.authGate .entryForm input{background:rgba(255,255,255,.92)!important}
+ body.dark.authGate .entryForm input{background:rgba(24,24,24,.94)!important}
+}
+@media(prefers-reduced-transparency:reduce){
+ body.authGate .entryForm{background-color:rgba(255,255,255,.97)!important;background-image:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ body.dark.authGate .entryForm{background-color:rgba(14,14,14,.97)!important}
+ body.authGate .entryForm::before,body.authGate .entryForm::after{display:none!important}
+}
+@media(forced-colors:active){
+ body.authGate .entryForm,body.authGate .entryForm input{
+  background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText!important;
+  outline:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ body.authGate .entryForm::before,body.authGate .entryForm::after{display:none!important}
+ body.authGate .entryForm .eyebrow,body.authGate .entryForm h2,
+ body.authGate .entryForm .lead,body.authGate .entryForm label,
+ body.authGate .entryForm .muted,body.authGate .entryForm .entryNote,
+ body.authGate .entryForm .authLinks button,body.authGate .entryForm .entryGuest{
+  color:CanvasText!important;text-shadow:none!important}
+}
+
 </style></head><body>
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> nexo studio space.</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
