@@ -1098,7 +1098,7 @@ body.dark footer .wm{color:rgba(0,0,0,.07)}
 #deskSide{display:none}
 .kbdHints{display:none}
 @media(min-width:1024px){
- :root{--side-w:16.5rem}
+ :root{--side-w:5.5rem}
  #deskSide{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:var(--side-w);z-index:94;
   background:var(--bg);border-right:1px solid var(--line-strong);padding:1.4rem 1rem 1.1rem;overflow-y:auto}
  #deskSide .sideBrand{font-size:1.35rem;font-weight:700;letter-spacing:-.04em;text-transform:lowercase;text-align:left;min-height:2.75rem}
@@ -1450,12 +1450,112 @@ button:focus-visible .btnRollIn{transform:translateY(-1.35em)}
  .btnPrimary,.btnCreate,.btnMainPill,.pill.dark,.pill.accent{border:1px solid ButtonText;background-image:none}
  button.is-busy,button.is-success{border:1px solid Highlight}
 }
+
+/* ===== Sidebar em bolinhas + papel de parede fluido (16/12/2026) =====
+   Pedido do André no computador: lateral minimizada de verdade, só
+   ícone em círculo, e fluido líquido preto/branco atrás do app inteiro
+   em vez de branco sólido. Swiss, branco principal, leitura primeiro. */
+#wallpaper{position:fixed;inset:-14% -8%;z-index:0;pointer-events:none;overflow:hidden;
+ filter:blur(30px) saturate(0);opacity:.52;transform:scale(1.05);
+ animation:wallpaperDrift 38s ease-in-out infinite alternate}
+#wallpaper svg{width:100%;height:100%;display:block}
+#wallpaper .wpA{fill:#111111}#wallpaper .wpB{fill:#6f6f6f}
+#wallpaper .wpC{fill:#c9c9c9}#wallpaper .wpD{fill:#3a3a3a}
+body.dark #wallpaper{opacity:.46}
+body.dark #wallpaper .wpA{fill:#f2f2f2}body.dark #wallpaper .wpB{fill:#9a9a9a}
+body.dark #wallpaper .wpC{fill:#3d3d3d}body.dark #wallpaper .wpD{fill:#d8d8d8}
+#wallpaperVeil{position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(125% 95% at 52% 38%,rgba(255,255,255,.9) 0%,rgba(255,255,255,.68) 52%,rgba(255,255,255,.4) 100%),
+ linear-gradient(100deg,rgba(255,255,255,.55),rgba(255,255,255,.18) 55%,rgba(255,255,255,.42))}
+body.dark #wallpaperVeil{background:radial-gradient(125% 95% at 52% 38%,rgba(10,10,10,.92) 0%,rgba(10,10,10,.72) 52%,rgba(10,10,10,.48) 100%),
+ linear-gradient(100deg,rgba(10,10,10,.6),rgba(10,10,10,.25) 55%,rgba(10,10,10,.5))}
+@keyframes wallpaperDrift{from{transform:translateX(-1.1%) translateY(-.6%) scale(1.05) rotate(-.5deg)}
+ to{transform:translateX(1.3%) translateY(.8%) scale(1.09) rotate(.6deg)}}
+body.motion-paused #wallpaper{animation-play-state:paused!important}
+header,main,footer{position:relative;z-index:1}
+header{background:rgba(255,255,255,.78);backdrop-filter:blur(16px) saturate(1.1);-webkit-backdrop-filter:blur(16px)}
+body.dark header{background:rgba(10,10,10,.8)}
+.card,.dashCard,.statCard,.dashAccount,.syncBanner,.accountBanner,.authCard,.day{
+ background:rgba(255,255,255,.93)}
+body.dark .card,body.dark .dashCard,body.dark .statCard,body.dark .dashAccount,
+body.dark .syncBanner,body.dark .accountBanner,body.dark .authCard,body.dark .day{
+ background:rgba(15,15,15,.93)}
+.card.soft{background:rgba(247,247,247,.9)}body.dark .card.soft{background:rgba(20,20,20,.9)}
+.dash{background:rgba(255,255,255,.38)}body.dark .dash{background:rgba(10,10,10,.42)}
+footer{background:rgba(10,10,10,.95)}body.dark footer{background:rgba(255,255,255,.95)}
+.sideTip{display:none}
+@media(min-width:1024px){
+ :root{--side-w:5.5rem}
+ #deskSide{align-items:center;width:var(--side-w);padding:1rem .65rem;overflow:visible;
+  background:rgba(255,255,255,.66);backdrop-filter:blur(18px) saturate(1.1);
+  -webkit-backdrop-filter:blur(18px);border-right:1px solid rgba(0,0,0,.18)}
+ body.dark #deskSide{background:rgba(10,10,10,.68);border-right-color:rgba(255,255,255,.22)}
+ #deskSide .sideBrand{width:3.1rem;height:3.1rem;min-height:3.1rem;border-radius:9999px;
+  display:grid;place-items:center;background:#0a0a0a;color:#ffffff;border:1px solid #0a0a0a;
+  font-size:1.05rem;line-height:1;flex:none}
+ body.dark #deskSide .sideBrand{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+ #deskSide .sideSub{display:none}
+ #deskSide nav{align-items:center;gap:.32rem;margin-top:.8rem;width:100%}
+ #deskSide nav button{position:relative;width:min(3.1rem,calc((100dvh - 14.5rem)/12));
+  height:min(3.1rem,calc((100dvh - 14.5rem)/12));min-height:2.35rem;aspect-ratio:1;
+  justify-content:center;padding:0;margin-inline:auto;border-radius:9999px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.2);color:#444444}
+ body.dark #deskSide nav button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24);color:#d8d8d8}
+ #deskSide nav button .ic svg{width:1.28rem;height:1.28rem}
+ #deskSide nav button:hover{background:#ffffff;color:#0a0a0a;border-color:#0a0a0a;transform:scale(1.06)}
+ body.dark #deskSide nav button:hover{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+ #deskSide nav button:hover .ic{transform:none}
+ #deskSide nav button.on{background:#0a0a0a;color:#ffffff;border-color:#0a0a0a;
+  box-shadow:0 10px 24px rgba(0,0,0,.28)}
+ body.dark #deskSide nav button.on{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+ #deskSide nav button:focus-visible,#deskSide .sideBrand:focus-visible,#deskSide .sideAccount:focus-visible{
+  outline:2px solid var(--ink);outline-offset:3px}
+ .sideTip{display:block;position:absolute;left:calc(100% + .85rem);top:50%;z-index:130;
+  transform:translate(-4px,-50%);opacity:0;visibility:hidden;pointer-events:none;
+  background:#0a0a0a;color:#ffffff;border:1px solid #0a0a0a;border-radius:9999px;
+  padding:.48rem .85rem;font-size:.78rem;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.3);
+  transition:opacity var(--m-dur-fast) var(--m-ease-enter),transform var(--m-dur-fast) var(--m-ease-enter),visibility 0s linear var(--m-dur-fast)}
+ body.dark .sideTip{background:#ffffff;color:#0a0a0a;border-color:#ffffff}
+ #deskSide nav button:hover .sideTip,#deskSide nav button:focus-visible .sideTip,
+ #deskSide .sideAccount:hover .sideTip,#deskSide .sideAccount:focus-visible .sideTip{
+  opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:60ms,60ms,0s}
+ #deskSide .sideFoot{margin-top:auto;border-top:none;padding-top:.8rem;width:100%;
+  display:flex;flex-direction:column;align-items:center}
+ #deskSide .sideFoot>b,#deskSide .sideFoot>.muted,#deskSide .sideFoot>.miniBar{display:none}
+ #deskSide .sideAccount{position:relative;width:3.25rem;height:3.25rem;min-height:3.25rem;
+  margin-top:0;padding:0;border-radius:9999px;display:grid;place-items:center;flex:none}
+ #deskSide .sideAccount .ic{display:flex}
+ #deskSide .sideAccount .ic svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ header .shell,main.shell,footer .shell{padding-inline:2.75rem}
+}
+
+@media(min-width:1024px) and (max-height:720px){
+ #deskSide{padding-block:.7rem}
+ #deskSide .sideBrand{width:2.6rem;height:2.6rem;min-height:2.6rem}
+ #deskSide nav{gap:.22rem;margin-top:.55rem}
+ #deskSide .sideFoot{padding-top:.5rem}
+ #deskSide .sideAccount{width:2.7rem;height:2.7rem;min-height:2.7rem}
+}
+@media(min-width:1440px){header .shell,main.shell,footer .shell{padding-inline:3.75rem}}
+@media(max-width:1023px){
+ #wallpaper{opacity:.42;filter:blur(34px) saturate(0)}
+ #wallpaperVeil{background:radial-gradient(130% 95% at 50% 34%,rgba(255,255,255,.94) 0%,rgba(255,255,255,.78) 55%,rgba(255,255,255,.55) 100%)}
+ body.dark #wallpaperVeil{background:radial-gradient(130% 95% at 50% 34%,rgba(10,10,10,.95) 0%,rgba(10,10,10,.82) 55%,rgba(10,10,10,.62) 100%)}
+}
+@media(prefers-reduced-motion:reduce){
+ #wallpaper{animation:none!important;transform:scale(1.05)!important}
+ .sideTip{transition:none!important}
+}
+@media(forced-colors:active){#wallpaper,#wallpaperVeil{display:none}}
 </style></head><body>
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> nexo studio space.</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
 
+<div id="wallpaper" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="wallpaperWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="210"/></filter></defs><g filter="url(#wallpaperWarp)"><path class="wpC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="wpB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="wpA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="wpD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="wpB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="wpC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div><div id="wallpaperVeil" aria-hidden="true"></div>
 <aside id="deskSide" aria-label="Navegação principal do Nexo">
-<button class="sideBrand" data-go="painel" aria-label="Nexo, ir para o início"><span class="spark">✦</span> nexo.</button>
+<button class="sideBrand" data-go="painel" aria-label="Nexo, ir para o início" title="Nexo — início"><span aria-hidden="true">✦</span></button>
 <p class="sideSub">studio space — faama 2027</p>
 <nav id="deskNav" aria-label="Seções do Nexo"></nav>
 <div class="sideFoot"><b id="sideWho">André</b><p class="muted" id="sideMeta">Meta da semana</p>
@@ -1690,7 +1790,7 @@ async function runAsyncButton(el,opts,fn){
 /* Text Roll: duplica o rótulo só visualmente (aria-hidden), leitor de
    tela continua ouvindo o texto original uma única vez. */
 function enhanceButtons(root=document){
- root.querySelectorAll('.btnGhost,.btnOutlineWhite,.pill.light,.pill.outline,.btnBlackPill,.authLinks button,#deskSide nav button').forEach(b=>{
+ root.querySelectorAll('.btnGhost,.btnOutlineWhite,.pill.light,.pill.outline,.btnBlackPill,.authLinks button').forEach(b=>{
   if(b.dataset.roll||b.classList.contains('is-busy')||b.querySelector('.iconSwap,.btnRoll,input'))return;
   if(['cloudPullBtn','exportBtn','copySqlBtn','ftStart','tFinish','ftFinish'].includes(b.id))return;
   const node=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim().length>1);
@@ -1806,9 +1906,9 @@ $('#menuLinks').innerHTML=MENU.map(([k,n],i)=>k==='calculadora'
  ?`<button data-open-calc style="--i:${i}"><span class="ic" aria-hidden="true">${ICONS[k]}</span>${n}</button>`
  :`<button data-go="${k}" style="--i:${i}" ${['estudo','foco','provas'].includes(k)?'data-reveal':''}><span class="ic" aria-hidden="true">${ICONS[k]||''}</span>${n}</button>`).join('');
 const BOTTOM=[['painel','Início'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['conta','Conta']];
-$('#deskNav').innerHTML=MENU.map(([k,n],i)=>k==='calculadora'
- ?`<button data-open-calc-desk title="Abrir calculadora"><span class="ic" aria-hidden="true">${ICONS[k]}</span>${n}<span class="sideNum">${String(i+1).padStart(2,'0')}</span></button>`
- :`<button data-go="${k}" title="Ir para ${n}"><span class="ic" aria-hidden="true">${ICONS[k]||''}</span>${n}<span class="sideNum">${String(i+1).padStart(2,'0')}</span></button>`).join('');
+$('#deskNav').innerHTML=MENU.map(([k,n])=>k==='calculadora'
+ ?`<button data-open-calc-desk aria-label="Abrir calculadora" title="Calculadora"><span class="ic" aria-hidden="true">${ICONS[k]}</span><span class="sideTip" aria-hidden="true">${n}</span></button>`
+ :`<button data-go="${k}" aria-label="Ir para ${n}" title="${n}"><span class="ic" aria-hidden="true">${ICONS[k]||''}</span><span class="sideTip" aria-hidden="true">${n}</span></button>`).join('');
 $('#deskNav').addEventListener('click',e=>{const b=e.target.closest('[data-open-calc-desk]');if(b)openCalc(b)});
 $('#bottomNav').innerHTML=BOTTOM.map(([k,n])=>`<button data-go="${k}"><span class="ic" aria-hidden="true">${ICONS[k]}</span>${n}</button>`).join('');enhanceScrollFades();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.auth)authMode=b.dataset.auth;go(b.dataset.go,b)}});
@@ -1939,7 +2039,7 @@ function render(){
   if(sw)sw.textContent=cloudSession?(cloudSession.email||S.cloud.email||'Sua conta'):(S.profile?.name||'André');
   if(sm)sm.textContent='Meta da semana: '+wp+'% · '+fmtMin(wm)+' de '+fmtMin(wg);
   if(sb){sb.setAttribute('aria-valuenow',wp);sb.querySelector('i').style.width=wp+'%'}
-  if(sa){sa.textContent=cloudSession?'Minha conta ✓':'Criar conta grátis';sa.dataset.auth=cloudSession?'login':'signup'}}
+  if(sa){const accountLabel=cloudSession?'Minha conta':'Criar conta grátis';sa.innerHTML='<span class="ic" aria-hidden="true">'+ICONS.conta+'</span><span class="sideTip" aria-hidden="true">'+accountLabel+'</span>';sa.setAttribute('aria-label',accountLabel);sa.title=accountLabel;sa.dataset.auth=cloudSession?'login':'signup'}}
  updateMenuState();
  const hs=$('#headerSignup'),hl=$('#headerLogin');
  if(hs&&hl){if(cloudSession){hs.textContent='Conta ✓';hl.style.display='none'}else{hs.textContent='Criar conta';hl.style.display=''}}
@@ -1956,7 +2056,7 @@ function dashMinsOn(date){return S.sessions.filter(x=>x.date===date).reduce((a,x
 function greeting(){const h=new Date().getHours();return h<5?'Boa madrugada':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}
 let heroObserver=null;
 function watchHeroMotion(){const hero=$('.liquidHero');if(heroObserver){heroObserver.disconnect();heroObserver=null}
- if(!hero||REDUCED||!('IntersectionObserver' in window))return;
+ if(!hero||REDUCED||!('IntersectionObserver' in window)){document.body.classList.toggle('motion-paused',document.hidden||REDUCED);return}
  heroObserver=new IntersectionObserver(es=>{for(const e of es)document.body.classList.toggle('motion-paused',!e.isIntersecting||document.hidden)},{threshold:.05});
  heroObserver.observe(hero)}
 function countUpAll(){
