@@ -2729,6 +2729,61 @@ body.dark.authGate .entryForm .authMsg.error,body.dark.authGate .entryForm .auth
   color:CanvasText!important;text-shadow:none!important}
 }
 
+/* Fundo como antes (16/12/2026): André pediu para voltar o papel de
+   parede ao estado suave anterior e deixar o cartão entrar quieto.
+   Só as camadas de fundo voltam: gradiente branco→preto contínuo até
+   o fim, fluido um pouco mais escuro com blur alto e véus de leitura.
+   Saem as manchas pretas duras das tentativas de acrílico no login
+   (fluido quase sem blur com contraste e camada radial preta atrás
+   do formulário). Nenhuma regra do cartão é tocada aqui. */
+html{background:#e9e9e9}
+html:has(body.dark){background:#050505}
+body{background:linear-gradient(180deg,#f6f6f6 0%,#ededed 34%,#d8d8d8 58%,#9c9c9c 80%,#3f3f3f 93%,#111111 100%);
+ background-repeat:no-repeat;background-size:100% 100%}
+body.dark{background:linear-gradient(180deg,#181818 0%,#101010 42%,#0a0a0a 68%,#050505 86%,#000000 100%);
+ background-repeat:no-repeat;background-size:100% 100%}
+#wallpaper,body.authGate #wallpaper{opacity:calc(.72 + var(--descent,0)*.28)!important;
+ filter:blur(24px) saturate(0)!important}
+body.dark #wallpaper,body.dark.authGate #wallpaper{opacity:calc(.58 + var(--descent,0)*.42)!important;
+ filter:blur(24px) saturate(0)!important}
+#wallpaperVeil,body.authGate #wallpaperVeil{opacity:calc(.82 - var(--descent,0)*.58)!important;
+ background:radial-gradient(118% 92% at 50% 32%,rgba(255,255,255,.5) 0%,rgba(255,255,255,.3) 50%,rgba(255,255,255,.04) 100%),
+ linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.46) 30%,rgba(255,255,255,.3) 62%,rgba(255,255,255,.16) 100%)!important}
+body.dark #wallpaperVeil,body.dark.authGate #wallpaperVeil{opacity:calc(.88 - var(--descent,0)*.42)!important;
+ background:radial-gradient(118% 92% at 50% 32%,rgba(10,10,10,.7) 0%,rgba(10,10,10,.44) 50%,rgba(10,10,10,.14) 100%),
+ linear-gradient(180deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.72) 30%,rgba(10,10,10,.54) 62%,rgba(10,10,10,.42) 100%)!important}
+#descentShade,body.authGate #descentShade{opacity:var(--descent,0)!important;
+ background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.10) 45%,rgba(0,0,0,.28) 78%,rgba(0,0,0,.46) 100%)!important}
+body.dark #descentShade,body.dark.authGate #descentShade{
+ background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.16) 48%,rgba(0,0,0,.42) 100%)!important}
+#readingVeil,body.authGate #readingVeil{opacity:calc(.08 + var(--descent-read,0)*.78)!important;
+ background:radial-gradient(ellipse 96% 74% at 50% 42%,rgba(255,255,255,.4) 0%,rgba(255,255,255,.2) 46%,rgba(255,255,255,0) 76%)!important}
+body.dark #readingVeil,body.dark.authGate #readingVeil{
+ background:radial-gradient(ellipse 96% 74% at 50% 42%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.22) 46%,rgba(0,0,0,0) 76%)!important}
+/* Camada radial preta atrás do formulário, criada nas tentativas de
+   acrílico, sai: quem fica atrás do cartão é o papel de parede suave. */
+body.authGate .entry::before,body.dark.authGate .entry::before{display:none!important;background:none!important}
+@media(max-width:1023px){
+ #wallpaper,body.authGate #wallpaper{opacity:calc(.56 + var(--descent,0)*.3)!important;
+  filter:blur(30px) saturate(0)!important}
+ body.dark #wallpaper,body.dark.authGate #wallpaper{opacity:calc(.5 + var(--descent,0)*.34)!important}
+ #descentShade,body.authGate #descentShade{opacity:calc(var(--descent,0)*.8)!important}
+ #wallpaperVeil,body.authGate #wallpaperVeil{
+  background:radial-gradient(130% 95% at 50% 30%,rgba(255,255,255,.58) 0%,rgba(255,255,255,.38) 55%,rgba(255,255,255,.14) 100%),
+  linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.54) 34%,rgba(255,255,255,.38) 100%)!important}
+ body.dark #wallpaperVeil,body.dark.authGate #wallpaperVeil{
+  background:radial-gradient(130% 95% at 50% 30%,rgba(10,10,10,.68) 0%,rgba(10,10,10,.48) 55%,rgba(10,10,10,.22) 100%),
+  linear-gradient(180deg,rgba(10,10,10,.8) 0%,rgba(10,10,10,.64) 34%,rgba(10,10,10,.46) 100%)!important}
+ #readingVeil,body.authGate #readingVeil{
+  background:radial-gradient(ellipse 110% 72% at 50% 40%,rgba(255,255,255,.5) 0%,rgba(255,255,255,.26) 48%,rgba(255,255,255,0) 78%)!important}
+ body.dark #readingVeil,body.dark.authGate #readingVeil{
+  background:radial-gradient(ellipse 110% 72% at 50% 40%,rgba(0,0,0,.5) 0%,rgba(0,0,0,.26) 48%,rgba(0,0,0,0) 78%)!important}
+}
+@media(forced-colors:active){
+ #wallpaper,#wallpaperVeil,#descentShade,#readingVeil{display:none!important}
+ body,body.dark{background:Canvas!important}
+}
+
 </style></head><body>
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> nexo studio space.</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
