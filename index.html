@@ -2170,6 +2170,90 @@ body.dark .block:not(.breakBlock) small{color:#e8e8e8}
  .block button{color:CanvasText!important}
 }
 
+/* Correção do login acrílico (16/12/2026): a superfície anterior
+   somava uma cor de fundo quase opaca (.92) com um gradiente também
+   fechado (.68–.86), então o backdrop-filter quase não tinha o que
+   mostrar e o formulário parecia caixa branca sólida. Aqui o cartão
+   de entrada usa uma camada só, realmente translúcida, e os véus da
+   tela de login recuam para o fluido aparecer borrado atrás do vidro. */
+body.authGate #wallpaper{opacity:.94;filter:blur(18px) saturate(0)}
+body.authGate #wallpaperVeil{opacity:.5}
+body.authGate #readingVeil{opacity:.24}
+body.authGate .entryForm,.authCard{
+ position:relative;isolation:isolate;overflow:hidden;
+ background-color:rgba(255,255,255,.2);
+ background-image:linear-gradient(145deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.42) 46%,rgba(255,255,255,.5) 100%);
+ border:1px solid rgba(255,255,255,.82);
+ outline:1px solid rgba(0,0,0,.14);outline-offset:-1px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.28),0 28px 70px rgba(0,0,0,.2);
+ -webkit-backdrop-filter:blur(30px) saturate(145%) brightness(1.06);
+ backdrop-filter:blur(30px) saturate(145%) brightness(1.06);
+ color:#0a0a0a}
+body.authGate .entryForm::before,.authCard::before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.12) 34%,rgba(255,255,255,0) 62%)}
+body.authGate .entryForm>*,.authCard>*{position:relative;z-index:1}
+body.dark.authGate .entryForm,body.dark .authCard{
+ background-color:rgba(10,10,10,.28);
+ background-image:linear-gradient(145deg,rgba(34,34,34,.62) 0%,rgba(10,10,10,.5) 48%,rgba(24,24,24,.56) 100%);
+ border-color:rgba(255,255,255,.34);outline-color:rgba(255,255,255,.1);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.08),0 28px 70px rgba(0,0,0,.48);
+ color:#ffffff}
+body.dark.authGate .entryForm::before,body.dark .authCard::before{
+ background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.05) 34%,rgba(255,255,255,0) 62%)}
+/* Campos e alternador também translúcidos, sem virar caixa dentro da caixa */
+body.authGate .entryForm input,.authCard input{
+ background:rgba(255,255,255,.34);border:1px solid rgba(0,0,0,.2);border-radius:1rem;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.72);
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#0a0a0a}
+body.authGate .entryForm input:focus,.authCard input:focus{
+ background:rgba(255,255,255,.56);border-color:#0a0a0a;box-shadow:0 0 0 3px rgba(0,0,0,.18)}
+body.authGate .entryForm input::placeholder,.authCard input::placeholder{color:#3a3a3a;opacity:1}
+body.dark.authGate .entryForm input,body.dark .authCard input{
+ background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16);color:#ffffff}
+body.dark.authGate .entryForm input:focus,body.dark .authCard input:focus{
+ background:rgba(255,255,255,.18);border-color:#ffffff;box-shadow:0 0 0 3px rgba(255,255,255,.22)}
+body.dark.authGate .entryForm input::placeholder,body.dark .authCard input::placeholder{color:#dedede}
+body.authGate .entryForm .segmented,.authCard .segmented{
+ background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.72);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.78)}
+body.dark.authGate .entryForm .segmented,body.dark .authCard .segmented{
+ background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.26);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+body.authGate .entryForm .muted,body.authGate .entryForm label,
+body.authGate .entryForm .entryNote,.authCard .muted,.authCard label{color:#171717!important}
+body.dark.authGate .entryForm .muted,body.dark.authGate .entryForm label,
+body.dark.authGate .entryForm .entryNote,body.dark .authCard .muted,
+body.dark .authCard label{color:#f0f0f0!important}
+body.authGate .entryGuest{opacity:.88;color:inherit}
+@media(max-width:1023px){
+ body.authGate #wallpaper{opacity:.88}
+ body.authGate .entryForm,.authCard{
+  -webkit-backdrop-filter:blur(22px) saturate(140%) brightness(1.05);
+  backdrop-filter:blur(22px) saturate(140%) brightness(1.05)}
+}
+/* Fallbacks continuam legíveis, mas não fecham o vidro no navegador comum */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ body.authGate .entryForm,.authCard{background-color:rgba(255,255,255,.94);background-image:none}
+ body.dark.authGate .entryForm,body.dark .authCard{background-color:rgba(14,14,14,.94)}
+ body.authGate .entryForm input,.authCard input{background:rgba(255,255,255,.92)}
+ body.dark.authGate .entryForm input,body.dark .authCard input{background:rgba(24,24,24,.94)}
+}
+@media(prefers-reduced-transparency:reduce){
+ body.authGate .entryForm,.authCard{
+  background-color:rgba(255,255,255,.97);background-image:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+ body.dark.authGate .entryForm,body.dark .authCard{background-color:rgba(14,14,14,.97)}
+ body.authGate .entryForm::before,.authCard::before{display:none}
+}
+@media(forced-colors:active){
+ body.authGate .entryForm,.authCard,body.authGate .entryForm input,.authCard input{
+  background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText!important;
+  outline:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+ body.authGate .entryForm::before,.authCard::before{display:none}
+}
+
 </style></head><body>
 <div id="loader"><div style="text-align:center"><div class="logo"><span class="spark">✦</span> nexo studio space.</div><p style="color:rgba(255,255,255,.55);margin-top:.6rem">Estudar com calma, precisão e constância.</p></div>
 <div class="loadbar"><div class="track"><div class="fill" id="loadFill"></div></div><div class="loadrow"><span>Carregando</span><b id="loadNum">000</b></div></div></div>
