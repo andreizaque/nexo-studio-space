@@ -3446,6 +3446,68 @@ body.is-scrolling #wallpaper,body.is-scrolling .liquidBg{animation-play-state:pa
  .loaderFluid{transform:scale(4.16)!important}
  .loaderVeil{transform:scale(2)!important}
 }
+
+/* ===== Perfil + perguntas pós-cadastro ===== */
+.profileWrap{max-width:68rem;margin-inline:auto}
+.profileHero{position:relative;overflow:hidden;border-radius:2.4rem;padding:clamp(1.5rem,4vw,3rem);background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 48%,rgba(0,0,0,.10));border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.08),0 28px 70px rgba(0,0,0,.16);backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25)}
+body.dark .profileHero{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.045) 48%,rgba(0,0,0,.28));border-color:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 28px 70px rgba(0,0,0,.45)}
+.profileHero:before{content:"perfil";position:absolute;right:-.04em;bottom:-.34em;font-size:clamp(6rem,18vw,13rem);font-weight:700;letter-spacing:-.07em;line-height:1;color:rgba(0,0,0,.055);pointer-events:none}
+body.dark .profileHero:before{color:rgba(255,255,255,.06)}
+.profileTop{position:relative;display:flex;gap:clamp(1.1rem,3vw,2rem);align-items:center;flex-wrap:wrap}
+.profileAvatar{width:clamp(6.2rem,15vw,9.5rem);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;overflow:hidden;flex:none;background:linear-gradient(145deg,#fff,#cfcfcf);color:#0a0a0a;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 2px 0 #fff,inset 0 -18px 35px rgba(0,0,0,.14),0 22px 45px rgba(0,0,0,.22);font-size:clamp(2rem,6vw,3.6rem);font-weight:700;letter-spacing:-.05em}
+body.dark .profileAvatar{background:linear-gradient(145deg,#f4f4f4,#777);color:#0a0a0a}
+.profileAvatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profileName{font-size:clamp(2.6rem,7vw,5.6rem);line-height:.92;letter-spacing:-.06em;font-weight:700;overflow-wrap:anywhere}
+.profileChips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;position:relative}
+.profileChip{display:inline-flex;align-items:center;min-height:2.35rem;padding:.45rem .85rem;border-radius:9999px;background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-weight:700;font-size:.88rem}
+body.dark .profileChip{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.24)}
+.profileStats{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid color-mix(in srgb,var(--fg) 16%,transparent)}
+@media(min-width:760px){.profileStats{grid-template-columns:repeat(4,1fr)}}
+.profileStat b{display:block;font-size:clamp(1.65rem,4vw,2.7rem);line-height:1;letter-spacing:-.045em}
+.profileStat span{display:block;margin-top:.35rem;color:var(--muted);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.profileGrid{display:grid;gap:1rem;margin-top:1rem}
+@media(min-width:900px){.profileGrid{grid-template-columns:1.25fr .75fr}}
+.profileGlass{border-radius:2rem;padding:clamp(1.3rem,3vw,2rem);background:linear-gradient(150deg,rgba(255,255,255,.30),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.58);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 20px 50px rgba(0,0,0,.11);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2)}
+body.dark .profileGlass{background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.035));border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 20px 50px rgba(0,0,0,.38)}
+.profileFacts{display:grid;gap:0;margin-top:.7rem}
+.profileFact{display:grid;grid-template-columns:minmax(8rem,.8fr) 1.2fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 13%,transparent)}
+.profileFact:last-child{border-bottom:0}.profileFact dt{color:var(--muted);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.profileFact dd{font-weight:650;overflow-wrap:anywhere}
+@media(max-width:560px){.profileFact{grid-template-columns:1fr;gap:.2rem}}
+.profileInvite{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.profileForm{display:grid;gap:1.25rem}.profileStep{display:grid;gap:1.1rem}.profileStep[hidden]{display:none}
+.profileStepHead{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.profileDots{display:flex;gap:.45rem}.profileDots i{width:2.4rem;height:.32rem;border-radius:99px;background:color-mix(in srgb,var(--fg) 18%,transparent)}.profileDots i.on{background:var(--fg)}
+.choiceGrid{display:grid;gap:.65rem}@media(min-width:700px){.choiceGrid{grid-template-columns:repeat(2,1fr)}}
+.choiceCard{position:relative;display:flex;gap:.8rem;align-items:flex-start;padding:1rem;border-radius:1.35rem;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);cursor:pointer;text-transform:none;letter-spacing:0;color:var(--fg);font-size:1rem;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+body.dark .choiceCard{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
+.choiceCard input{width:1.25rem;min-height:1.25rem;accent-color:#0a0a0a;flex:none;margin-top:.15rem}
+body.dark .choiceCard input{accent-color:#fff}
+.choiceCard small{display:block;color:var(--muted);font-weight:500;margin-top:.2rem;line-height:1.4}
+.subjectChoices{display:flex;flex-wrap:wrap;gap:.55rem}.subjectChoice{position:relative}
+.subjectChoice input{position:absolute;opacity:0;pointer-events:none}
+.subjectChoice span{display:inline-flex;min-height:2.75rem;align-items:center;padding:.55rem 1rem;border-radius:9999px;border:1px solid color-mix(in srgb,var(--fg) 24%,transparent);background:rgba(255,255,255,.2);font-weight:700;cursor:pointer}
+body.dark .subjectChoice span{background:rgba(255,255,255,.06)}
+.subjectChoice input:checked+span{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+body.dark .subjectChoice input:checked+span{background:#fff;color:#0a0a0a;border-color:#fff}
+.subjectChoice input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--fg) 55%,transparent);outline-offset:2px}
+.profileActions{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}.profileActions .btnPrimary{width:auto;flex:1;min-width:min(100%,15rem)}
+.profileNote{font-size:.94rem;color:var(--muted);line-height:1.55}.profileNote b{color:var(--fg)}
+.profilePhotoRow{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}.profilePhotoRow .profileAvatar{width:5.2rem;font-size:1.7rem}
+@media(prefers-reduced-transparency:reduce){.profileHero,.profileGlass,.profileChip,.choiceCard{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}}
+@media(forced-colors:active){.profileHero,.profileGlass,.choiceCard,.profileChip{border:1px solid CanvasText;background:Canvas;color:CanvasText}}
+
+.profileHero{background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.34) 48%,rgba(255,255,255,.20))}
+body.dark .profileHero{background:linear-gradient(145deg,rgba(28,28,28,.72),rgba(18,18,18,.58) 48%,rgba(0,0,0,.52))}
+.profileGlass{background:linear-gradient(150deg,rgba(255,255,255,.66),rgba(255,255,255,.38))}
+body.dark .profileGlass{background:linear-gradient(150deg,rgba(28,28,28,.74),rgba(16,16,16,.60))}
+.profileForm .cols{grid-template-columns:1fr}
+@media(min-width:760px){.profileForm .cols{grid-template-columns:repeat(2,1fr)}}
+.profileForm input,.profileForm select{background:rgba(255,255,255,.42);border-color:rgba(0,0,0,.20)}
+body.dark .profileForm input,body.dark .profileForm select{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24)}
+.profileForm input[type=file]{padding:.65rem}
+.profileForm input[type=file]::file-selector-button{font:inherit;font-weight:800;border:0;border-radius:9999px;background:#0a0a0a;color:#fff;padding:.65rem 1rem;margin-right:.8rem;cursor:pointer}
+body.dark .profileForm input[type=file]::file-selector-button{background:#fff;color:#0a0a0a}
+.profileForm label{color:color-mix(in srgb,var(--fg) 72%,transparent)}
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
@@ -3516,7 +3578,7 @@ function defaultState(){return {v:2,subjects:[],sessions:[],grades:{},decks:[],s
 focusActivities:['Leitura','Exercício físico','Música','Desenho','Programação','Idiomas','Descanso ativo'].map(n=>({id:uid(),name:n,goalMin:0})),
 focusSessions:[],flashReviews:[],calcHistory:[],assistantLog:[],
 settings:{approval:6,theme:'light',pomodoro:25,dailyGoalMin:120,weeklyGoalMin:600,breakMin:10,studyStart:'15:00',studyEnd:'18:30'},
-cloud:{...DEFAULT_CLOUD,email:'',lastSync:''},profile:{name:'',email:''}}}
+cloud:{...DEFAULT_CLOUD,email:'',lastSync:''},profile:{name:'',email:'',displayName:'',educationLevel:'',gradeYear:'',goal:'',hardSubjects:[],studyGoal:'',schoolType:'',city:'',state:'',visibility:'private',shareStats:false,onboardingStatus:'pending',onboardedAt:'',updatedAt:'',avatarData:''}}}
 function normalizeState(x){
  if(!x||typeof x!=='object'||Array.isArray(x))return null;
  const d=defaultState(),o={...d};
@@ -3573,7 +3635,20 @@ function normalizeState(x){
  o.cloud={url:validCloudUrl(cl.url)?String(cl.url).replace(/\/+$/,''):DEFAULT_CLOUD.url,
   anonKey:validPublicKey(cl.anonKey)?String(cl.anonKey):DEFAULT_CLOUD.anonKey,
   email:str(cl.email,254),lastSync:str(cl.lastSync,80)};
- o.profile={name:str(x.profile?.name||'',80),email:str(x.profile?.email||'',160)};
+ const pr=x.profile&&typeof x.profile==='object'?x.profile:{};
+ const oneOf=(v,list)=>list.includes(v)?v:'';
+ const avatar=typeof pr.avatarData==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(pr.avatarData)&&pr.avatarData.length<=240000?pr.avatarData:'';
+ o.profile={name:str(pr.name||'',80),email:str(pr.email||'',160),displayName:str(pr.displayName||pr.name||'',80),
+  educationLevel:oneOf(pr.educationLevel,['Ensino Fundamental','Ensino Médio','Pré-vestibular','Ensino Superior','Curso técnico','Estudando por conta própria','Outro']),
+  gradeYear:str(pr.gradeYear||'',40),
+  goal:oneOf(pr.goal,['Passar de ano','Melhorar as notas','ENEM / vestibular','Concurso','Aprender por curiosidade','Organizar a rotina','Outro objetivo']),
+  hardSubjects:arr(pr.hardSubjects,12).map(v=>str(v,60).trim()).filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i),
+  studyGoal:oneOf(pr.studyGoal,['30 minutos por dia','1 hora por dia','2 horas por dia','3 horas ou mais por dia','Estudar nos dias de semana','Uma meta por semana','Ainda estou descobrindo']),
+  schoolType:oneOf(pr.schoolType,['Pública','Particular','Internato','Curso / preparatório','Não estudo em escola agora','Prefiro não responder']),
+  city:str(pr.city||'',80),state:str(pr.state||'',40).toUpperCase(),
+  visibility:pr.visibility==='community'?'community':'private',shareStats:!!pr.shareStats,
+  onboardingStatus:['pending','skipped','completed','legacy'].includes(pr.onboardingStatus)?pr.onboardingStatus:'legacy',
+  onboardedAt:str(pr.onboardedAt||'',40),updatedAt:str(pr.updatedAt||'',40),avatarData:avatar};
  return o}
 let S; try{S=normalizeState(JSON.parse(localStorage.getItem('nss_v1')))}catch(e){}
 if(!S){S=defaultState()}
@@ -3597,7 +3672,8 @@ function syncIsEmpty(state){
  if(!state)return true;
  const arr=k=>Array.isArray(state[k])?state[k].length:0;
  const grades=state.grades&&typeof state.grades==='object'?Object.values(state.grades).some(g=>g&&Object.values(g).some(v=>v!==null&&v!==undefined&&v!=='')):false;
- return !(arr('subjects')||arr('sessions')||arr('decks')||arr('schedule')||arr('exams')||arr('goals')||arr('focusSessions')||arr('flashReviews')||arr('calcHistory')||arr('assistantLog')||grades);
+ const profile=state.profile&&['displayName','educationLevel','gradeYear','goal','studyGoal','schoolType','city','state','avatarData'].some(k=>String(state.profile[k]||'').trim())||state.profile?.hardSubjects?.length||state.profile?.onboardingStatus==='completed';
+ return !(arr('subjects')||arr('sessions')||arr('decks')||arr('schedule')||arr('exams')||arr('goals')||arr('focusSessions')||arr('flashReviews')||arr('calcHistory')||arr('assistantLog')||grades||profile);
 }
 function decideSyncAction(x){
  const {localHash,cloudHash,baseHash,localEmpty,cloudExists,cloudEmpty,accountMatches,localChangedOffline}=x;
@@ -3753,6 +3829,7 @@ const ICONS={
  estudo:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.8M9.5 3h5"/></svg>',
  materias:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg>',
  notas:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9L19 7.5v13H6z"/><path d="m9.5 14.5 2 2 3.5-4"/></svg>',
+ perfil:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.7 4.1-5.5 7.5-5.5s6.1 1.8 7.5 5.5"/><path d="M18.5 3.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>',
  conta:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8"/></svg>',
  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
  pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.5h3.4v13H7.5zM13.1 5.5h3.4v13h-3.4z"/></svg>',
@@ -3811,16 +3888,17 @@ tickClock();setInterval(tickClock,1000);
  const iv=setInterval(()=>{const dt=performance.now()-t0;
   if((ready&&dt>=MIN)||dt>=MAX){clearInterval(iv);finish()}},200);
  setTimeout(()=>{clearInterval(iv);finish()},MAX+250)})();
-const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['assistente','Assistente'],['foco','Foco'],['conta','Conta'],['config','Configurações']];
+const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['assistente','Assistente'],['foco','Foco'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
 let view='painel';
+let profileEditing=false,profileOnboarding=false,profileStep=0,profileAvatarDraft=null,profileDraft=null;
 let authMode='login';
 let guestMode=false;try{guestMode=sessionStorage.getItem('nexo_guest')==='1'}catch(e){}
 $('#tabs').innerHTML=VIEWS.map(([k,n])=>`<button data-go="${k}">${n}</button>`).join('');
-const MENU=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['calculadora','Calculadora'],['foco','Foco'],['assistente','Assistente'],['conta','Conta'],['config','Configurações']];
+const MENU=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['calculadora','Calculadora'],['foco','Foco'],['assistente','Assistente'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
 $('#menuLinks').innerHTML=MENU.map(([k,n],i)=>k==='calculadora'
  ?`<button data-open-calc style="--i:${i}"><span class="ic" aria-hidden="true">${ICONS[k]}</span>${n}</button>`
  :`<button data-go="${k}" style="--i:${i}" ${['estudo','foco','provas'].includes(k)?'data-reveal':''}><span class="ic" aria-hidden="true">${ICONS[k]||''}</span>${n}</button>`).join('');
-const BOTTOM=[['painel','Início'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['conta','Conta']];
+const BOTTOM=[['painel','Início'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['perfil','Perfil']];
 $('#deskNav').innerHTML=MENU.filter(([k])=>k!=='conta').map(([k,n])=>k==='calculadora'
  ?`<button data-open-calc-desk aria-label="Abrir calculadora" title="Calculadora"><span class="ic" aria-hidden="true">${ICONS[k]}</span><span class="sideTip" aria-hidden="true">${n}</span></button>`
  :`<button data-go="${k}" aria-label="Ir para ${n}" title="${n}"><span class="ic" aria-hidden="true">${ICONS[k]||''}</span><span class="sideTip" aria-hidden="true">${n}</span></button>`).join('');
@@ -3987,7 +4065,7 @@ function streak(){const days=new Set(S.sessions.map(s=>s.date));let n=0,d=new Da
 function displayName(){
  if(!cloudSession)return '';
  const fromEmail=String(cloudSession.email||S.cloud.email||'').split('@')[0].replace(/[._-]+/g,' ').trim();
- return cloudSession.name||S.profile?.name||fromEmail||'Sua conta';
+ return S.profile?.displayName||cloudSession.name||S.profile?.name||fromEmail||'Sua conta';
 }
 function render(){
  const authGate=!cloudSession&&!guestMode;
@@ -3995,19 +4073,19 @@ function render(){
  $$('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.go===view);b.setAttribute('aria-current',b.dataset.go===view?'page':'false')});
  $$('#bottomNav button').forEach(b=>{b.classList.toggle('on',b.dataset.go===view);b.setAttribute('aria-current',b.dataset.go===view?'page':'false')});
  $$('#deskNav button[data-go]').forEach(b=>{b.classList.toggle('on',b.dataset.go===view);b.setAttribute('aria-current',b.dataset.go===view?'page':'false')});
- {const sa=$('#sideAccount');if(sa){sa.classList.toggle('on',view==='conta');sa.setAttribute('aria-current',view==='conta'?'page':'false')}}
+ {const sa=$('#sideAccount');if(sa){sa.classList.toggle('on',view==='conta'||view==='perfil');sa.setAttribute('aria-current',(view==='conta'||view==='perfil')?'page':'false')}}
  {const wk=dashDays(7),wm=wk.reduce((a,d)=>a+dashMinsOn(d),0),wg=+S.settings.weeklyGoalMin||600,wp=wg>0?Math.min(100,Math.round(wm/wg*100)):0;
   const sw=$('#sideWho'),sm=$('#sideMeta'),sb=$('#sideMetaBar'),sa=$('#sideAccount');
   if(sw)sw.textContent=cloudSession?displayName():'visitante';
   if(sm)sm.textContent='Meta da semana: '+wp+'% · '+fmtMin(wm)+' de '+fmtMin(wg);
   if(sb){sb.setAttribute('aria-valuenow',wp);sb.querySelector('i').style.width=wp+'%'}
-  if(sa){const accountLabel=cloudSession?'Minha conta':'Criar conta grátis';sa.innerHTML='<span class="ic" aria-hidden="true">'+ICONS.conta+'</span><span class="sideTip" aria-hidden="true">'+accountLabel+'</span>';sa.setAttribute('aria-label',accountLabel);sa.title=accountLabel;sa.dataset.auth=cloudSession?'login':'signup'}}
+  if(sa){const accountLabel=cloudSession?'Meu perfil':'Criar conta grátis';sa.innerHTML='<span class="ic" aria-hidden="true">'+ICONS.perfil+'</span><span class="sideTip" aria-hidden="true">'+accountLabel+'</span>';sa.setAttribute('aria-label',accountLabel);sa.title=accountLabel;sa.dataset.go=cloudSession?'perfil':'conta';sa.dataset.auth=cloudSession?'login':'signup'}}
  updateMenuState();
  const hs=$('#headerSignup'),hl=$('#headerLogin');
  if(hs&&hl){if(cloudSession){hs.textContent='Conta ✓';hl.style.display='none'}else{hs.textContent='Criar conta';hl.style.display=''}}
  const app=$('#app'); if(!VIEWS.some(([k])=>k===view))view='painel';
  if(authGate){app.innerHTML=`<section class="view on">${vEntrada()}</section>`;bind();updateSyncUi();enhanceButtons();return}
- const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,provas:vProvas,retrospectiva:vRetro,assistente:vAssistente,foco:vFoco,conta:vConta,config:vConfig}[view];
+ const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,provas:vProvas,retrospectiva:vRetro,assistente:vAssistente,foco:vFoco,perfil:vPerfil,conta:vConta,config:vConfig}[view];
  app.innerHTML=`<section class="view on">${fn()}</section>`;
  $$('#app .hero,#app .card,#app .accountBanner,#app .syncBanner,#app .heroStat,#app .dashCard,#app .statCard,#app .dashAccount').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,9)));
  $$('#app .stackCard').forEach((el,i)=>el.style.setProperty('--stack-i',Math.min(i,4)));
@@ -4078,7 +4156,7 @@ function vPainel(){
    <span class="dashLogo"><span class="spark">✦</span> Nexo</span>
    <div class="dashSearch"><span class="mag" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
    <input id="dashSearch" type="search" placeholder="Buscar matéria…" aria-label="Buscar matéria para estudar" autocomplete="off"></div>
-   <button type="button" class="dashAvatar" data-go="conta" aria-label="${logged?'Conta conectada, abrir conta':'Sem conta, abrir conta'}">${logged?name.charAt(0).toUpperCase():'✦'}<i class="${logged?'on':''}" aria-hidden="true"></i></button>
+   <button type="button" class="dashAvatar" data-go="${logged?'perfil':'conta'}" aria-label="${logged?'Abrir meu perfil':'Sem conta, abrir conta'}">${logged?(S.profile?.avatarData?`<img src="${S.profile.avatarData}" alt="">`:esc(profileInitials(name))):'✦'}<i class="${logged?'on':''}" aria-hidden="true"></i></button>
   </div>
   <div class="dashResults" id="dashResults" aria-live="polite"></div>
   <div class="dashPanel">
@@ -4124,6 +4202,7 @@ function vPainel(){
     ${stat(icoFlame,st,'int','Dias de sequência','painel')}
     ${stat(icoTarget,weekPct,'pct','Meta da semana','provas')}
    </div>
+   ${cloudSession&&S.profile?.onboardingStatus!=='completed'?`<div class="dashCard profileInvite" style="margin-top:.9rem"><div><b>Complete seu perfil</b><p class="muted">Escolaridade, objetivo e matérias difíceis ajudam o Nexo a ficar mais seu. Leva menos de um minuto e continua privado.</p></div><button type="button" class="btnBlackPill" data-profile-start>Responder perguntas →</button></div>`:''}
    <button type="button" class="dashCard retroEntry" data-go="retrospectiva" data-reveal style="margin-top:.9rem">
     <span><span class="eyebrow">Retrospectiva</span>
     <span style="display:block;font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin-top:.35rem">Seu mês, semestre e ano em telas.</span>
@@ -4358,6 +4437,105 @@ function setDigits(el,h,m,s){const vals=[h,m,s];let ds=el.querySelectorAll('.dig
  if(ds.length!==3){el.innerHTML=vals.map(v=>`<span class="digit">${v}</span>`).join('<span class="colon">:</span>');return}
  ds.forEach((d,i)=>{if(d.textContent!==vals[i]){d.textContent=vals[i];if(!REDUCED){d.classList.remove('tick');void d.offsetWidth;d.classList.add('tick')}}})}
 function drawFocus(){const el=$('#focusDigits');if(!el)return;const sec=Math.floor(focusElapsed());const h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');setDigits(el,h,m,s)}
+
+const PROFILE_LEVELS=['Ensino Fundamental','Ensino Médio','Pré-vestibular','Ensino Superior','Curso técnico','Estudando por conta própria','Outro'];
+const PROFILE_GOALS=['Passar de ano','Melhorar as notas','ENEM / vestibular','Concurso','Aprender por curiosidade','Organizar a rotina','Outro objetivo'];
+const PROFILE_STUDY_GOALS=['30 minutos por dia','1 hora por dia','2 horas por dia','3 horas ou mais por dia','Estudar nos dias de semana','Uma meta por semana','Ainda estou descobrindo'];
+const PROFILE_SCHOOL_TYPES=['Pública','Particular','Internato','Curso / preparatório','Não estudo em escola agora','Prefiro não responder'];
+const PROFILE_SUBJECTS=['Matemática','Português','Redação','Inglês','Ciências / Biologia','Física','Química','História','Geografia','Filosofia / Sociologia','Artes','Educação Física'];
+function profileInitials(name){
+ const parts=String(name||'').trim().split(/\s+/).filter(Boolean);
+ if(!parts.length)return '✦';
+ return (parts[0][0]+(parts.length>1?parts[parts.length-1][0]:'')).toUpperCase();
+}
+function profileAvatarHtml(name,cls='profileAvatar'){
+ const img=profileAvatarDraft!==null?profileAvatarDraft:S.profile?.avatarData;
+ return `<div class="${cls}" aria-hidden="true">${img?`<img src="${img}" alt="">`:esc(profileInitials(name))}</div>`;
+}
+function profileOptions(list,current,placeholder){
+ return `<option value="">${placeholder}</option>`+list.map(v=>`<option value="${esc(v)}" ${v===current?'selected':''}>${esc(v)}</option>`).join('');
+}
+function profileFormHtml(onboarding=false){
+ const p={...(S.profile||{}),...(profileDraft||{})},step=onboarding?profileStep:0;
+ const section=(n,html)=>`<section class="profileStep" data-profile-section="${n}" ${onboarding&&step!==n?'hidden':''}>${html}</section>`;
+ const head=(n,title,text)=>onboarding?`<div class="profileStepHead"><div><span class="eyebrow">pergunta ${n+1} de 3</span><h3 style="font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.04em;margin-top:.35rem">${title}</h3><p class="profileNote mt">${text}</p></div><div class="profileDots" aria-label="Etapa ${n+1} de 3">${[0,1,2].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div></div>`:`<div><span class="eyebrow">${['quem é você','seu objetivo','rotina e privacidade'][n]}</span><h3 style="font-size:1.65rem;margin-top:.35rem">${title}</h3><p class="profileNote mt">${text}</p></div>`;
+ return `<form id="profileForm" class="profileForm" novalidate>
+ ${section(0,`${head(0,'Como o Nexo pode te conhecer?','Só o básico para deixar o perfil com a sua cara. Você pode pular e editar depois.')}
+  <div class="profilePhotoRow">${profileAvatarHtml(p.displayName||p.name||displayName())}<div><label for="profilePhoto">Foto do perfil (opcional)</label><input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp" style="max-width:22rem"><p class="profileNote">A foto é reduzida neste aparelho e sincroniza só na sua conta. Sem foto, usamos suas iniciais.</p>${(profileAvatarDraft!==null?profileAvatarDraft:p.avatarData)?'<button type="button" class="pill outline mt" id="profilePhotoRemove">Remover foto</button>':''}</div></div>
+  <div class="cols">
+   <div><label for="profileDisplayName">Nome de exibição</label><input id="profileDisplayName" name="displayName" maxlength="80" autocomplete="name" value="${esc(p.displayName||p.name||'')}" placeholder="Como você quer aparecer"></div>
+   <div><label for="profileLevel">Nível de escolaridade</label><select id="profileLevel" name="educationLevel">${profileOptions(PROFILE_LEVELS,p.educationLevel,'Escolha uma opção')}</select></div>
+   <div><label for="profileGrade">Ano / série</label><input id="profileGrade" name="gradeYear" maxlength="40" value="${esc(p.gradeYear||'')}" placeholder="Ex.: 9º ano, 2º ano do médio"></div>
+   <div><label for="profileSchoolType">Tipo de escola (opcional)</label><select id="profileSchoolType" name="schoolType">${profileOptions(PROFILE_SCHOOL_TYPES,p.schoolType,'Prefiro não responder agora')}</select></div>
+  </div>`)}
+ ${section(1,`${head(1,'O que você quer conquistar?','Isso prepara recomendações futuras e, um dia, comunidades com alunos parecidos — sem expor você agora.')}
+  <div class="cols">
+   <div><label for="profileGoal">Objetivo principal</label><select id="profileGoal" name="goal">${profileOptions(PROFILE_GOALS,p.goal,'Escolha seu objetivo')}</select></div>
+   <div><label for="profileStudyGoal">Meta de estudo</label><select id="profileStudyGoal" name="studyGoal">${profileOptions(PROFILE_STUDY_GOALS,p.studyGoal,'Escolha um ritmo')}</select></div>
+  </div>
+  <div><label>Matérias de maior dificuldade</label><div class="subjectChoices">${PROFILE_SUBJECTS.map(v=>`<label class="subjectChoice"><input type="checkbox" name="hardSubjects" value="${esc(v)}" ${p.hardSubjects?.includes(v)?'checked':''}><span>${esc(v)}</span></label>`).join('')}</div><p class="profileNote mt">Pode marcar mais de uma. Isso fica privado por padrão.</p></div>`)}
+ ${section(2,`${head(2,'Onde você estuda e quem pode ver?','Cidade e estado são opcionais. E-mail, notas, sessões e cidade nunca entram no cartão de comunidade.')}
+  <div class="cols">
+   <div><label for="profileCity">Cidade (opcional)</label><input id="profileCity" name="city" maxlength="80" autocomplete="address-level2" value="${esc(p.city||'')}" placeholder="Sua cidade"></div>
+   <div><label for="profileState">Estado (opcional)</label><input id="profileState" name="state" maxlength="40" autocomplete="address-level1" value="${esc(p.state||'')}" placeholder="Ex.: PA, MA, MG"></div>
+  </div>
+  <div><label>Visibilidade do perfil</label><div class="choiceGrid">
+   <label class="choiceCard"><input type="radio" name="visibility" value="private" ${p.visibility!=='community'?'checked':''}><span><b>Privado — recomendado</b><small>Só você vê seu perfil. Nada aparece para outros alunos.</small></span></label>
+   <label class="choiceCard"><input type="radio" name="visibility" value="community" ${p.visibility==='community'?'checked':''}><span><b>Preparar para comunidade</b><small>Quando as comunidades existirem, poderão aparecer nome de exibição, foto/iniciais, escolaridade, ano, objetivo e matérias difíceis. Nesta versão, nada é publicado.</small></span></label>
+  </div></div>
+  <label class="choiceCard"><input type="checkbox" name="shareStats" ${p.shareStats?'checked':''}><span><b>Permitir mostrar meu resumo de estudo no futuro</b><small>Sequência e horas só apareceriam em comunidade se você deixar ligado. Notas e sessões detalhadas continuam privadas.</small></span></label>
+  <p class="profileNote"><b>Privado sempre:</b> e-mail, senha, notas, sessões detalhadas, cidade/estado e tipo de escola. Você pode mudar tudo depois.</p>`)}
+ <div class="profileActions">
+  ${onboarding&&step>0?'<button type="button" class="pill outline" id="profileBack">← Voltar</button>':''}
+  ${onboarding&&step<2?'<button type="button" class="btnPrimary accent" id="profileNext">Continuar →</button>':`<button type="submit" class="btnPrimary accent" id="profileSave">${onboarding?'Salvar meu perfil →':'Salvar alterações →'}</button>`}
+  ${onboarding?'<button type="button" class="pill outline" id="profileSkip">Pular por agora</button>':'<button type="button" class="pill outline" id="profileCancel">Cancelar</button>'}
+ </div></form>`;
+}
+function vPerfil(){
+ if(!cloudSession){
+  return `<div class="profileWrap"><span class="eyebrow">perfil</span><h2 class="mt">seu perfil<br>começa na conta.</h2>
+  <div class="profileGlass mt"><h3>Crie sua conta para montar seu perfil</h3><p class="profileNote mt">Depois do cadastro, o Nexo faz perguntas rápidas sobre escolaridade, objetivo e matérias difíceis. Tudo privado por padrão e editável depois. Como visitante, nenhum nome pessoal é mostrado.</p>
+  <div class="profileActions mt"><button class="btnPrimary accent" data-go="conta" data-auth="signup">Criar conta grátis →</button><button class="pill outline" data-go="conta" data-auth="login">Já tenho conta</button></div></div></div>`;
+ }
+ const p=S.profile||{},name=displayName();
+ if(profileOnboarding||profileEditing){
+  return `<div class="profileWrap"><span class="eyebrow">${profileOnboarding?'bem-vindo ao nexo':'editar perfil'}</span>
+  <h2 class="mt">${profileOnboarding?'vamos montar<br>seu perfil.':'seu perfil,<br>do seu jeito.'}</h2>
+  <p class="lead mt">${profileOnboarding?'Três perguntas rápidas, sem pressa. Você pode pular e completar depois.':'Altere o que quiser. As mudanças sincronizam com a sua conta.'}</p>
+  <div class="profileGlass mt">${profileFormHtml(profileOnboarding)}</div></div>`;
+ }
+ const totalMin=S.sessions.reduce((a,x)=>a+(+x.minutes||0),0),questions=S.sessions.reduce((a,x)=>a+(+x.questions||0),0);
+ const facts=[
+  ['Escolaridade',p.educationLevel],['Ano / série',p.gradeYear],['Objetivo',p.goal],['Meta de estudo',p.studyGoal],
+  ['Matérias difíceis',p.hardSubjects?.join(', ')],['Tipo de escola',p.schoolType],
+  ['Cidade / estado',[p.city,p.state].filter(Boolean).join(' · ')],
+  ['Visibilidade',p.visibility==='community'?'Preparado para comunidade (nada publicado nesta versão)':'Privado — só você vê']
+ ];
+ return `<div class="profileWrap">
+  <span class="eyebrow">meu perfil</span>
+  <section class="profileHero mt" aria-label="Resumo do perfil">
+   <div class="profileTop">${profileAvatarHtml(name)}<div style="min-width:min(100%,18rem);flex:1">
+    <div class="profileName">${esc(name)}</div>
+    <div class="profileChips">${[p.educationLevel,p.gradeYear,p.goal].filter(Boolean).map(v=>`<span class="profileChip">${esc(v)}</span>`).join('')||'<span class="profileChip">Perfil ainda incompleto</span>'}<span class="profileChip">${p.visibility==='community'?'Comunidade futura: preparado':'Privado'}</span></div>
+   </div><button type="button" class="pill dark" id="profileEdit">Editar perfil <span class="arrow">→</span></button></div>
+   <div class="profileStats">
+    <div class="profileStat"><b>${streak()}</b><span>dias de sequência</span></div>
+    <div class="profileStat"><b>${esc(fmtMin(totalMin))}</b><span>tempo estudado</span></div>
+    <div class="profileStat"><b>${questions}</b><span>questões</span></div>
+    <div class="profileStat"><b>${S.sessions.length}</b><span>sessões</span></div>
+   </div>
+  </section>
+  ${p.onboardingStatus!=='completed'?`<div class="profileGlass profileInvite mt"><div><h3>Complete seu perfil</h3><p class="profileNote">Faltam as perguntas de escolaridade, objetivo e matérias difíceis. É rápido, pulável e privado por padrão.</p></div><button type="button" class="btnBlackPill" data-profile-start>Responder agora →</button></div>`:''}
+  <div class="profileGrid">
+   <section class="profileGlass"><span class="eyebrow">sobre você</span><dl class="profileFacts">${facts.map(([k,v])=>`<div class="profileFact"><dt>${esc(k)}</dt><dd>${esc(v||'Não respondido')}</dd></div>`).join('')}</dl></section>
+   <section class="profileGlass"><span class="eyebrow">conta e futuro</span>
+    <h3 style="font-size:1.7rem;margin-top:.6rem">Comunidades, sem pressa.</h3>
+    <p class="profileNote mt">Seu perfil já guarda escolaridade, objetivo e dificuldades de forma organizada para comunidades futuras. <b>Nesta versão nada é público.</b> Se um dia você escolher aparecer, só entram nome de exibição, foto/iniciais, escolaridade, ano, objetivo e matérias difíceis${p.shareStats?', além do resumo de estudo que você autorizou':''}.</p>
+    <p class="profileNote mt"><b>Conta:</b> ${esc(cloudSession.email||S.cloud.email||'conectada')}<br><b>Sincronização:</b> <span data-sync-status>${esc(syncStatusText())}</span></p>
+    <div class="profileActions mt"><button type="button" class="pill outline" data-go="conta">Conta e sincronização</button><button type="button" class="pill outline" id="profileLogout">Sair da conta</button></div>
+   </section>
+  </div></div>`;
+}
 function vConfig(){
  return `<span class="eyebrow">08 — configurações</span><h2 class="mt">ajustes.</h2><div class="card mt"><form class="inline" id="cfgForm"><div class="cols">
  <div><label>Média de aprovação</label><input name="approval" type="number" step="0.1" min="0" max="10" value="${S.settings.approval}"></div>
@@ -4429,7 +4607,7 @@ function vConta(){
  <p class="muted mt" data-sync-status>${esc(syncStatusText())}</p>
  <p class="muted mt"><b>Sincronização automática ligada:</b> ao entrar e ao abrir o site, o Nexo compara este aparelho com a nuvem; ao alterar algo, envia sozinho. Sem internet, guarda a pendência e envia quando voltar. Se este aparelho e a nuvem mudarem ao mesmo tempo, ele pergunta antes de sobrescrever qualquer lado.</p>
  <p class="muted mt">Reserva manual: <b>Enviar</b> copia os dados deste aparelho para a sua conta. <b>Baixar</b> substitui os dados deste aparelho pelos da nuvem, com confirmação antes.</p>
- ${logged?'<button type="button" class="pill outline mt" id="cloudOutBtn" style="width:100%">Sair da conta</button>':''}
+ ${logged?'<button type="button" class="btnPrimary accent mt" data-go="perfil">Abrir meu perfil →</button><button type="button" class="pill outline mt" id="cloudOutBtn" style="width:100%">Sair da conta</button>':''}
  <details class="mt"><summary style="cursor:pointer;font-weight:700">Avançado: trocar o projeto Supabase</summary>
  <p class="muted mt">O Nexo já vem conectado ao projeto certo. Só mexa aqui se um dia quiser usar outro projeto seu. Nunca cole service_role/secret, só a chave pública anon/publishable.</p>
  <form class="inline mt" id="cloudCfgForm"><div class="cols">
@@ -4458,6 +4636,7 @@ function setAuthMode(mode){
 }
 
 function bind(){
+
  drawTimer();drawFocus();enhanceScrollFades();flash.bounce=false;
  $$('[data-dash-range]').forEach(b=>b.onclick=()=>{dashRange=b.dataset.dashRange;render()});
  const dashSearchEl=$('#dashSearch');
@@ -4470,6 +4649,54 @@ function bind(){
   box.querySelectorAll('[data-study-subj]').forEach(b=>b.onclick=()=>{T.subjectId=b.dataset.studySubj;view='estudo';render();window.scrollTo({top:0,behavior:'instant'})});
  });
  const on=(id,ev,fn)=>{const e=$(id);if(e)e.addEventListener(ev,fn)};
+ const captureProfileDraft=()=>{const form=$('#profileForm');if(!form)return;const f=new FormData(form);
+  profileDraft={displayName:String(f.get('displayName')||''),educationLevel:String(f.get('educationLevel')||''),gradeYear:String(f.get('gradeYear')||''),
+   schoolType:String(f.get('schoolType')||''),goal:String(f.get('goal')||''),studyGoal:String(f.get('studyGoal')||''),
+   hardSubjects:f.getAll('hardSubjects').map(String),city:String(f.get('city')||''),state:String(f.get('state')||''),
+   visibility:f.get('visibility')==='community'?'community':'private',shareStats:!!f.get('shareStats')}};
+ $$('[data-profile-start]').forEach(b=>b.onclick=()=>{profileOnboarding=true;profileEditing=false;profileStep=0;profileAvatarDraft=null;profileDraft=null;view='perfil';render();window.scrollTo({top:0,behavior:'instant'})});
+ on('#profileEdit','click',()=>{profileEditing=true;profileOnboarding=false;profileStep=0;profileAvatarDraft=null;profileDraft=null;render();window.scrollTo({top:0,behavior:'instant'})});
+ on('#profileCancel','click',()=>{profileEditing=false;profileAvatarDraft=null;profileDraft=null;render()});
+ on('#profileBack','click',()=>{captureProfileDraft();profileStep=Math.max(0,profileStep-1);render()});
+ on('#profileNext','click',()=>{captureProfileDraft();profileStep=Math.min(2,profileStep+1);render();window.scrollTo({top:0,behavior:'instant'})});
+ on('#profileSkip','click',()=>{
+   S.profile={...S.profile,onboardingStatus:'skipped',updatedAt:new Date().toISOString()};
+   profileOnboarding=false;profileAvatarDraft=null;profileDraft=null;save();view='painel';render();toast('Sem problema. Você pode completar seu perfil quando quiser.')});
+ on('#profilePhotoRemove','click',()=>{captureProfileDraft();profileAvatarDraft='';render()});
+ on('#profilePhoto','change',async e=>{
+   captureProfileDraft();const file=e.target.files?.[0];if(!file)return;
+   if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>8*1024*1024){toast('Escolha uma imagem JPG, PNG ou WebP de até 8 MB.');return}
+   try{
+    const url=URL.createObjectURL(file),img=new Image();
+    await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});
+    const size=256,canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;
+    const ctx=canvas.getContext('2d'),side=Math.min(img.naturalWidth,img.naturalHeight);
+    ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,size,size);
+    URL.revokeObjectURL(url);
+    profileAvatarDraft=canvas.toDataURL('image/jpeg',.82);
+    if(profileAvatarDraft.length>240000)profileAvatarDraft=canvas.toDataURL('image/jpeg',.62);
+    render();toast('Foto pronta. Salve o perfil para sincronizar.');
+   }catch(err){toast('Não foi possível ler essa foto. Tente outra imagem.')}});
+ on('#profileForm','submit',e=>{
+   e.preventDefault();const f=new FormData(e.target),now=new Date().toISOString();
+   const displayName=String(f.get('displayName')||'').trim().slice(0,80);
+   S.profile={...S.profile,
+    name:displayName||S.profile.name||'',displayName,
+    educationLevel:String(f.get('educationLevel')||''),gradeYear:String(f.get('gradeYear')||'').trim().slice(0,40),
+    goal:String(f.get('goal')||''),hardSubjects:f.getAll('hardSubjects').map(String).slice(0,12),
+    studyGoal:String(f.get('studyGoal')||''),schoolType:String(f.get('schoolType')||''),
+    city:String(f.get('city')||'').trim().slice(0,80),state:String(f.get('state')||'').trim().toUpperCase().slice(0,40),
+    visibility:f.get('visibility')==='community'?'community':'private',shareStats:!!f.get('shareStats'),
+    onboardingStatus:'completed',onboardedAt:S.profile.onboardedAt||now,updatedAt:now,
+    avatarData:profileAvatarDraft!==null?profileAvatarDraft:(S.profile.avatarData||'')};
+   const wasOnboarding=profileOnboarding;
+   profileOnboarding=false;profileEditing=false;profileAvatarDraft=null;profileDraft=null;save();view='perfil';render();
+   toast(wasOnboarding?'Perfil pronto ✓ Bem-vindo ao Nexo.':'Perfil salvo e sincronizando ✓');
+   celebrate(wasOnboarding?'Perfil pronto!':'Perfil atualizado','Suas respostas ficaram privadas por padrão e sincronizam com a sua conta.')});
+ on('#profileLogout','click',()=>$('#cloudOutBtn')?.click()||(async()=>{
+   if(syncMeta.pending&&!syncConflict){try{await reconcileSync('logout')}catch(e){}}
+   if((syncMeta.pending||syncConflict)&&!confirm('Ainda há alterações neste aparelho que não foram para a nuvem. Sair mesmo assim? Elas continuam salvas aqui.'))return;
+   await cloudLogout();guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}authMode='login';view='painel';profileEditing=false;profileOnboarding=false;toast('Você saiu da conta. Os dados continuam neste aparelho.');render()})());
  $$('[data-retro-kind]').forEach(b=>b.onclick=()=>{retro={kind:b.dataset.retroKind,offset:0,slide:0};render()});
  $$('[data-retro-nav]').forEach(b=>b.onclick=()=>{retro.offset=Math.min(0,retro.offset+(+b.dataset.retroNav));retro.slide=0;render()});
  $$('[data-retro-slide]').forEach(b=>b.onclick=()=>{retro.slide=Math.max(0,retro.slide+(+b.dataset.retroSlide));render()});
@@ -4575,9 +4802,11 @@ function bind(){
    if(sub)setBtnState(sub,'busy',mode==='signup'?'Criando sua conta…':'Entrando…',btnOriginal(sub));
    showAuthMsg(mode==='signup'?'Criando sua conta… não feche esta tela.':'Entrando na sua conta…','info');
    try{const r=await cloudAuth(mode,email,password,name);
-    if(r==='login'){guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}view='painel';const syncResult=await reconcileSync('login');render();flashBtnState($('#sideAccount'),'success','✓ Entrou','Minha conta ✓');
+    if(r==='login'||r==='signup-login'){guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}const syncResult=await reconcileSync('login');
+     const needsProfile=S.profile?.onboardingStatus==='pending';
+     profileOnboarding=needsProfile;profileEditing=false;profileStep=0;profileAvatarDraft=null;view=needsProfile?'perfil':'painel';render();flashBtnState($('#sideAccount'),'success','✓ Entrou','Meu perfil');
      showAuthMsg(syncResult==='conflict'?'Você entrou, mas este aparelho e a nuvem mudaram ao mesmo tempo. Escolha abaixo qual versão manter — nada foi apagado.':'Pronto, você entrou ✓ A sincronização automática está ligada: seus dados já foram comparados com a nuvem e as próximas alterações salvam sozinhas.',syncResult==='conflict'?'info':'success');
-     toast('Você entrou ✓')}
+     toast(needsProfile?'Conta pronta. Vamos montar seu perfil.':'Você entrou ✓')}
     else{setAuthMode('login');const pass=$('#authPassword');if(pass)pass.value='';
      showAuthMsg('Conta criada ✓ Falta confirmar o e-mail: abra seu e-mail (olhe também o spam), toque no link de confirmação, volte aqui e toque em Entrar com o mesmo e-mail e senha. Se o e-mail não chegar em alguns minutos, toque em Reenviar confirmação.','success');
      toast('Conta criada. Confirme no seu e-mail.');flashBtnState($('#authSubmit'),'success','✓ Conta criada','Entrar →')}
@@ -4664,9 +4893,9 @@ const metaName=String(data.user?.user_metadata?.name||data.user?.user_metadata?.
  sessionStorage.removeItem('nss_cloud_session');
  if(cloudSession.email){S.cloud.email=cloudSession.email;
   const prefix=cloudSession.email.split('@')[0].replace(/[._-]+/g,' ').trim();
-  if(metaName)S.profile={name:metaName,email:cloudSession.email};
-  else if(S.profile?.email&&S.profile.email!==cloudSession.email)S.profile={name:prefix,email:cloudSession.email};
-  else S.profile={name:S.profile?.name||prefix,email:cloudSession.email};}
+  if(metaName)S.profile={...S.profile,name:metaName,displayName:S.profile?.displayName||metaName,email:cloudSession.email};
+  else if(S.profile?.email&&S.profile.email!==cloudSession.email)S.profile={...defaultState().profile,name:prefix,displayName:prefix,email:cloudSession.email,onboardingStatus:'legacy'};
+  else S.profile={...S.profile,name:S.profile?.name||prefix,displayName:S.profile?.displayName||S.profile?.name||prefix,email:cloudSession.email};}
 }
 async function cloudEnsureSession(){
  if(!cloudSession?.access_token)throw new Error('Entre na sua conta primeiro, aqui em Configurações.');
@@ -4680,12 +4909,12 @@ const AUTH_REDIRECT='https://nexo-studio-space.vercel.app';
 async function cloudAuth(mode,email,password,name=''){
  const data=await cloudFetch(mode==='signup'?'/auth/v1/signup?redirect_to='+encodeURIComponent(AUTH_REDIRECT):'/auth/v1/token?grant_type=password',
   {method:'POST',body:JSON.stringify(mode==='signup'?{email,password,data:{name}}:{email,password})},false);
- if(data?.access_token){saveCloudSession(data,email);save({sync:false});return 'login'}
+ if(data?.access_token){if(mode==='signup')S.profile={...S.profile,name:name||S.profile?.name||'',displayName:S.profile?.displayName||name||'',email,onboardingStatus:'pending'};saveCloudSession(data,email);save({sync:false});return mode==='signup'?'signup-login':'login'}
  /* cadastro sem sessão = confirmação de e-mail pendente (ou conta já existente,
     que o Supabase disfarça devolvendo um usuário sem identidades) */
  if(mode==='signup'&&data?.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)
   throw new Error('Essa conta já existe. Toque em Entrar com o mesmo e-mail e senha.');
- S.cloud.email=email;if(mode==='signup'&&name)S.profile={name,email};save({sync:false});
+ S.cloud.email=email;if(mode==='signup'&&name)S.profile={...S.profile,name,displayName:S.profile?.displayName||name,email,onboardingStatus:'pending'};save({sync:false});
  return 'confirm';
 }
 async function cloudResend(email){
