@@ -3642,6 +3642,23 @@ body.motion-paused .loaderFluid,body.motion-paused .loaderVeil,body.is-scrolling
  section.view,.view h1,.view h2,.liquidTitle,.retroGiant,.view .card,.view .hero,.dashCard,.statCard,.subjCard,.day,.dashRow,.histItem,.retroSlide,.retroSlide>*,.profileAvatar,.emptyState,.streakChip,.digit.tick{animation:none!important}
  button,input,select,textarea,.flash,#deskNav .sidePill,.themeToggle .ttKnob{transition:none!important}
 }
+
+/* Admin escondido: só a conta do André, métricas agregadas */
+.adminHero{position:relative;overflow:hidden;border-radius:2rem;padding:clamp(1.6rem,4vw,3.2rem);background:#0a0a0a;color:#fff}
+.adminHero .adminMark{font-family:Georgia,'Times New Roman',serif;font-size:clamp(5rem,14vw,11rem);line-height:.8;letter-spacing:-.06em;animation:adminFloat 7s cubic-bezier(.22,1,.36,1) infinite alternate}
+.adminHero h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2.6rem,7vw,5.8rem);line-height:.95;margin:.4rem 0}
+.adminGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-top:1rem}
+.adminStat{padding:1.35rem;border:1px solid var(--line);border-radius:1.5rem;background:var(--surface);animation:adminRise 1.15s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*90ms)}
+.adminStat b{display:block;font-size:clamp(2.2rem,5vw,4rem);line-height:1;font-variant-numeric:tabular-nums}
+.adminStat span{display:block;margin-top:.55rem;color:var(--muted);font-weight:700}
+.adminBars{display:grid;grid-template-columns:repeat(14,1fr);align-items:end;gap:.45rem;height:220px;margin-top:1.4rem}
+.adminBar{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:.45rem;height:100%;font-size:.68rem;color:var(--muted)}
+.adminBar i{flex:none;display:block;width:100%;min-height:4px;background:var(--ink);border-radius:999px 999px 4px 4px;transform-origin:bottom;animation:adminBar 1.5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*70ms)}
+.adminSetup{white-space:pre-wrap;word-break:break-word;max-height:360px;overflow:auto;padding:1rem;border:1px solid var(--line);border-radius:1rem;font-size:.78rem;line-height:1.5}
+@keyframes adminFloat{from{transform:translateY(0) scale(1)}to{transform:translateY(-14px) scale(1.035)}}
+@keyframes adminRise{from{opacity:0;transform:translateY(34px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes adminBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.adminHero .adminMark,.adminStat,.adminBar i{animation:none!important}}
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
@@ -3991,6 +4008,7 @@ const ICONS={
  assistente:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.8 9 19.5 10.8 13.8 12.6 12 18 10.2 12.6 4.5 10.8 10.2 9z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
  retrospectiva:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M9.3 20V4M14.6 20v-8M20 20V7"/><path d="m3.5 7.5 5-3 5.3 3.4L20 4"/></svg>',
  config:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2 18 18M18 6l-1.8 1.8M7.8 16.2 6 18"/></svg>',
+ admin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M9.3 20V4M14.6 20v-8M20 20V7"/><path d="M3 3.5h18"/></svg>',
  copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'};
 /* 3 Tons neutros: cor salva antiga vira tom de cinza na apresentação, dado intacto */
 const SUBJECT_TONES=[['#0a0a0a','Preto'],['#2e2e2e','Grafite'],['#555555','Cinza escuro'],['#7d7d7d','Cinza'],['#a3a3a3','Cinza claro'],['#c9c9c9','Prata'],['#e8e8e8','Quase branco']];
@@ -4169,7 +4187,7 @@ function closeMenu(returnFocus=true){
  if(returnFocus)mb.focus({preventScroll:true});
 }
 function go(v,origin){if(origin&&origin.dataset.reveal!==undefined)clipReveal(origin);
- const next=VIEWS.some(([k])=>k===v)?v:'painel';
+ const next=(VIEWS.some(([k])=>k===v)||(v==='admin'&&isAdmin()))?v:'painel';
  const update=()=>{view=next;closeMenu(false);render();window.scrollTo({top:0,behavior:'instant'})};
  if(!REDUCED&&document.startViewTransition&&next!==view){const vt=document.startViewTransition(update);vt.finished.catch(()=>{})}
  else update()}
@@ -4224,9 +4242,9 @@ function render(){
  updateMenuState();
  const hs=$('#headerSignup'),hl=$('#headerLogin');
  if(hs&&hl){if(cloudSession){hs.textContent='Conta ✓';hl.style.display='none'}else{hs.textContent='Criar conta';hl.style.display=''}}
- const app=$('#app'); if(!VIEWS.some(([k])=>k===view))view='painel';
+ const app=$('#app'); if(view==='admin'&&!isAdmin())view='painel'; if(view!=='admin'&&!VIEWS.some(([k])=>k===view))view='painel';
  if(authGate){app.innerHTML=`<section class="view on">${vEntrada()}</section>`;bind();updateSyncUi();enhanceButtons();return}
- const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,provas:vProvas,retrospectiva:vRetro,assistente:vAssistente,foco:vFoco,perfil:vPerfil,conta:vConta,config:vConfig}[view];
+ const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,provas:vProvas,retrospectiva:vRetro,assistente:vAssistente,foco:vFoco,perfil:vPerfil,conta:vConta,config:vConfig,admin:vAdmin}[view];
  app.innerHTML=`<section class="view on">${fn()}</section>`;
  $$('#app .hero,#app .card,#app .accountBanner,#app .syncBanner,#app .heroStat,#app .dashCard,#app .statCard,#app .dashAccount').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,9)));
  $$('#app .stackCard').forEach((el,i)=>el.style.setProperty('--stack-i',Math.min(i,4)));
@@ -4790,6 +4808,8 @@ function bind(){
   box.querySelectorAll('[data-study-subj]').forEach(b=>b.onclick=()=>{T.subjectId=b.dataset.studySubj;view='estudo';render();window.scrollTo({top:0,behavior:'instant'})});
  });
  const on=(id,ev,fn)=>{const e=$(id);if(e)e.addEventListener(ev,fn)};
+ on('#adminRefresh','click',async e=>{adminState={status:'idle',data:null,error:''};render()});
+ on('#adminCopySql','click',async e=>{try{await navigator.clipboard.writeText(ADMIN_SQL);toast('SQL do Admin copiado ✓')}catch(err){toast('Selecione e copie o SQL manualmente')}});
  const captureProfileDraft=()=>{const form=$('#profileForm');if(!form)return;const f=new FormData(form);
   profileDraft={displayName:String(f.get('displayName')||''),educationLevel:String(f.get('educationLevel')||''),gradeYear:String(f.get('gradeYear')||''),
    schoolType:String(f.get('schoolType')||''),goal:String(f.get('goal')||''),studyGoal:String(f.get('studyGoal')||''),
@@ -4859,9 +4879,9 @@ function bind(){
  on('#tQ','click',e=>{T.questions++;persistTimer();drawTimer();flyArc(e.currentTarget,$('#qCount'),'+1')});
  on('#tReset','click',()=>{clearInterval(T.int);timerRestored=false;T={mode:T.mode,running:false,acc:0,started:0,questions:0,bonus:false,int:null,subjectId:T.subjectId,category:T.category};persistTimer();render()});
  on('#tFinish','click',()=>{const sec=elapsed();if(sec<10){toast('Sessão muito curta para salvar');return}
-   S.sessions.push({id:uid(),date:today(),subjectId:T.subjectId||$('#tSubject')?.value,category:T.category||$('#tCat')?.value,minutes:Math.round(sec/60*10)/10,questions:T.questions,mode:T.mode,bonus:T.bonus});save();
+   trackAnalytics('study_session',Math.round(sec/60*10)/10);S.sessions.push({id:uid(),date:today(),subjectId:T.subjectId||$('#tSubject')?.value,category:T.category||$('#tCat')?.value,minutes:Math.round(sec/60*10)/10,questions:T.questions,mode:T.mode,bonus:T.bonus});save();
    const doneMin=Math.round(sec/60*10)/10,qDone=T.questions;clearInterval(T.int);timerRestored=false;T={mode:T.mode,running:false,acc:0,started:0,questions:0,bonus:false,int:null,subjectId:T.subjectId,category:T.category};persistTimer();render();flashBtnState($('#tFinish'),'success','✓ Salvo','Encerrar e salvar');celebrate('Sessão concluída!',fmtMin(doneMin)+' de estudo'+(qDone?' e '+qDone+' questões':'')+' salvos'+(cloudSession?'. Sincronizando com a nuvem…':'.'))});
- on('#manualForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);if(!f.get('subjectId')){toast('Cadastre uma matéria primeiro');return}if(!( +f.get('minutes')>0)){toast('Informe minutos válidos');return}S.sessions.push({id:uid(),date:today(),subjectId:f.get('subjectId'),category:f.get('category'),minutes:+f.get('minutes'),questions:+f.get('questions')||0,mode:'manual'});save();render();celebrate('Sessão adicionada','Seu estudo foi registrado'+(cloudSession?' e está sincronizando.':'.'))});
+ on('#manualForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);if(!f.get('subjectId')){toast('Cadastre uma matéria primeiro');return}if(!( +f.get('minutes')>0)){toast('Informe minutos válidos');return}trackAnalytics('study_session',+f.get('minutes')||0);S.sessions.push({id:uid(),date:today(),subjectId:f.get('subjectId'),category:f.get('category'),minutes:+f.get('minutes'),questions:+f.get('questions')||0,mode:'manual'});save();render();celebrate('Sessão adicionada','Seu estudo foi registrado'+(cloudSession?' e está sincronizando.':'.'))});
  on('#subjForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.subjects.push({id:uid(),name:f.get('name'),priority:f.get('priority'),colorTone:f.get('colorTone')||'#0a0a0a',color:f.get('colorTone')||'#0a0a0a',topics:[]});save();render();toast('Matéria criada ✓ Agora adicione os tópicos dela.')});
  $$('.topicForm').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const s=subj(f.dataset.id);s.topics.push({id:uid(),title:new FormData(f).get('title'),done:false});save();render()}));
  $$('[data-topic]').forEach(c=>c.addEventListener('change',()=>{const [sid,tid]=c.dataset.topic.split(':');const t=subj(sid).topics.find(x=>x.id===tid);t.done=c.checked;save();if(c.checked){popEl(c.closest('p'));toast('Tópico concluído ✓')}}));
@@ -4943,7 +4963,7 @@ function bind(){
    if(sub)setBtnState(sub,'busy',mode==='signup'?'Criando sua conta…':'Entrando…',btnOriginal(sub));
    showAuthMsg(mode==='signup'?'Criando sua conta… não feche esta tela.':'Entrando na sua conta…','info');
    try{const r=await cloudAuth(mode,email,password,name);
-    if(r==='login'||r==='signup-login'){guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}const syncResult=await reconcileSync('login');
+    if(r==='login'||r==='signup-login'){guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}trackAnalytics(mode==='signup'?'signup':'login');const syncResult=await reconcileSync('login');
      const needsProfile=S.profile?.onboardingStatus==='pending';
      profileOnboarding=needsProfile;profileEditing=false;profileStep=0;profileAvatarDraft=null;view=needsProfile?'perfil':'painel';render();flashBtnState($('#sideAccount'),'success','✓ Entrou','Meu perfil');
      showAuthMsg(syncResult==='conflict'?'Você entrou, mas este aparelho e a nuvem mudaram ao mesmo tempo. Escolha abaixo qual versão manter — nada foi apagado.':'Pronto, você entrou ✓ A sincronização automática está ligada: seus dados já foram comparados com a nuvem e as próximas alterações salvam sozinhas.',syncResult==='conflict'?'info':'success');
@@ -6024,11 +6044,98 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-theme-toggle]');if(!b)return;
  setTheme(document.body.classList.contains('dark')?'light':'dark',b);
 });
+
+/* ===== Admin escondido =====
+   Só andre.paixao1844@gmail.com vê a entrada e a tela. A proteção real
+   fica no Supabase: eventos não têm SELECT pelo cliente e a função de
+   métricas confere o e-mail do JWT antes de devolver só agregados. */
+const ADMIN_EMAIL='andre.paixao1844@gmail.com';
+const ADMIN_SQL="-- Nexo Admin: m\u00e9tricas agregadas, sem expor dados pessoais.\n-- Execute uma vez no Supabase > SQL Editor do projeto do Nexo.\ncreate table if not exists public.nexo_analytics_events (\n  id bigint generated always as identity primary key,\n  event_type text not null check (event_type in ('visit','login','signup','study_session')),\n  visitor_id text not null check (char_length(visitor_id) between 8 and 80),\n  user_id uuid references auth.users(id) on delete set null,\n  value numeric not null default 0 check (value >= 0 and value <= 100000),\n  created_at timestamptz not null default now()\n);\ncreate index if not exists nexo_analytics_events_created_idx\n  on public.nexo_analytics_events (created_at desc);\ncreate index if not exists nexo_analytics_events_type_created_idx\n  on public.nexo_analytics_events (event_type, created_at desc);\nalter table public.nexo_analytics_events enable row level security;\ndrop policy if exists \"nexo_analytics_insert\" on public.nexo_analytics_events;\ncreate policy \"nexo_analytics_insert\"\n  on public.nexo_analytics_events for insert\n  to anon, authenticated\n  with check (\n    event_type in ('visit','login','signup','study_session')\n    and char_length(visitor_id) between 8 and 80\n    and (user_id is null or user_id = auth.uid())\n  );\n-- Sem policy de SELECT: ningu\u00e9m l\u00ea eventos crus pelo cliente.\n\ncreate or replace function public.nexo_admin_metrics()\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public, auth\nas $$\ndeclare\n  result jsonb;\nbegin\n  if lower(coalesce(auth.jwt() ->> 'email','')) <> 'andre.paixao1844@gmail.com' then\n    raise exception 'Acesso restrito ao administrador do Nexo' using errcode = '42501';\n  end if;\n\n  select jsonb_build_object(\n    'visits_today', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= date_trunc('day', now())),\n    'visits_7d', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '7 days'),\n    'visits_30d', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '30 days'),\n    'unique_visitors_30d', (select count(distinct visitor_id) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '30 days'),\n    'users_total', (select count(*) from auth.users),\n    'signups_today', (select count(*) from auth.users where created_at >= date_trunc('day', now())),\n    'signups_7d', (select count(*) from auth.users where created_at >= now() - interval '7 days'),\n    'signups_30d', (select count(*) from auth.users where created_at >= now() - interval '30 days'),\n    'active_users_7d', (select count(*) from auth.users where last_sign_in_at >= now() - interval '7 days'),\n    'syncing_users', (select count(*) from public.nss_data),\n    'synced_recently_7d', (select count(*) from public.nss_data where updated_at >= now() - interval '7 days'),\n    'study_sessions_synced', (select coalesce(sum(case when jsonb_typeof(data->'sessions')='array' then jsonb_array_length(data->'sessions') else 0 end),0) from public.nss_data),\n    'study_minutes_synced', (select coalesce(sum(coalesce((select sum(case when jsonb_typeof(s->'minutes')='number' then (s->>'minutes')::numeric else 0 end) from jsonb_array_elements(case when jsonb_typeof(data->'sessions')='array' then data->'sessions' else '[]'::jsonb end) s),0)),0) from public.nss_data),\n    'study_sessions_events_30d', (select count(*) from public.nexo_analytics_events where event_type='study_session' and created_at >= now() - interval '30 days'),\n    'daily', (\n      select coalesce(jsonb_agg(jsonb_build_object(\n        'day', to_char(d.day,'YYYY-MM-DD'),\n        'visits', (select count(*) from public.nexo_analytics_events e where e.event_type='visit' and e.created_at >= d.day and e.created_at < d.day + interval '1 day'),\n        'signups', (select count(*) from auth.users u where u.created_at >= d.day and u.created_at < d.day + interval '1 day')\n      ) order by d.day), '[]'::jsonb)\n      from generate_series(date_trunc('day',now()) - interval '13 days', date_trunc('day',now()), interval '1 day') as d(day)\n    )\n  ) into result;\n  return result;\nend;\n$$;\nrevoke all on function public.nexo_admin_metrics() from public;\ngrant execute on function public.nexo_admin_metrics() to authenticated;\n";
+let adminState={status:'idle',data:null,error:''};
+function isAdmin(){try{return !!cloudSession&&String(cloudSession.email||S.cloud.email||'').trim().toLowerCase()===ADMIN_EMAIL}catch(e){return false}}
+function analyticsVisitorId(){
+ try{let id=localStorage.getItem('nexo_visitor_id');
+  if(!id){id=(crypto.randomUUID?crypto.randomUUID():'v-'+Date.now()+'-'+Math.random().toString(36).slice(2));localStorage.setItem('nexo_visitor_id',id)}
+  return id}catch(e){return 'visitante-sem-armazenamento'}}
+async function trackAnalytics(eventType,value=0){
+ try{
+  if(!cloudReady()||!cloudIsDefault())return;
+  if(eventType==='visit'){
+   const key='nexo_visit_'+today();
+   if(localStorage.getItem(key))return;
+   localStorage.setItem(key,'1');
+  }
+  const headers={'apikey':S.cloud.anonKey,'Content-Type':'application/json',Prefer:'return=minimal'};
+  if(cloudSession?.access_token)headers.Authorization='Bearer '+cloudSession.access_token;
+  await fetch(S.cloud.url.replace(/\/+$/,'')+'/rest/v1/nexo_analytics_events',{
+   method:'POST',headers,keepalive:true,
+   body:JSON.stringify({event_type:eventType,visitor_id:analyticsVisitorId(),
+    user_id:cloudSession?.user_id||null,value:Math.max(0,Math.min(100000,+value||0))})});
+ }catch(e){/* métrica nunca atrapalha o estudo */}
+}
+function syncAdminNav(){
+ const show=isAdmin();
+ const ensure=(parent,make)=>{
+  if(!parent)return;let b=parent.querySelector('[data-admin-nav]');
+  if(show&&!b){b=make();parent.appendChild(b)}
+  if(!show&&b)b.remove();
+  if(b){b.classList.toggle('on',view==='admin');b.setAttribute('aria-current',view==='admin'?'page':'false')}
+ };
+ ensure($('#tabs'),()=>{const b=document.createElement('button');b.dataset.go='admin';b.dataset.adminNav='1';b.textContent='Admin';return b});
+ ensure($('#menuLinks'),()=>{const b=document.createElement('button');b.dataset.go='admin';b.dataset.adminNav='1';b.innerHTML='<span class="ic" aria-hidden="true">'+ICONS.admin+'</span>Admin';return b});
+ ensure($('#deskNav'),()=>{const b=document.createElement('button');b.dataset.go='admin';b.dataset.adminNav='1';b.setAttribute('aria-label','Ir para Admin');b.title='Admin';b.innerHTML='<span class="ic" aria-hidden="true">'+ICONS.admin+'</span><span class="sideTip" aria-hidden="true">Admin</span>';return b});
+}
+async function loadAdminMetrics(){
+ if(!isAdmin()||adminState.status==='loading')return;
+ adminState={status:'loading',data:null,error:''};
+ try{
+  await cloudEnsureSession();
+  const data=await cloudFetch('/rest/v1/rpc/nexo_admin_metrics',{method:'POST',body:'{}'});
+  adminState={status:'ready',data:data||{},error:''};
+ }catch(err){
+  adminState={status:'error',data:null,error:err.message||'Não foi possível carregar as métricas.'};
+ }
+ if(view==='admin')render();
+}
+function vAdmin(){
+ if(!isAdmin())return '<div class="card"><h1>admin.</h1><p class="muted">Esta área é só do administrador do Nexo.</p></div>';
+ if(adminState.status==='idle')setTimeout(loadAdminMetrics,0);
+ const head=`<div class="adminHero"><div class="adminMark" aria-hidden="true">n.</div>
+  <span class="eyebrow" style="color:#fff">administração · só você</span><h1>admin.</h1>
+  <p>Quantas pessoas chegaram, criaram conta e estão usando o Nexo — só números somados, sem e-mail, nota ou dado privado de aluno.</p>
+  <button class="btnMainPill" id="adminRefresh" type="button">Atualizar números</button></div>`;
+ if(adminState.status==='loading'||adminState.status==='idle')
+  return head+'<div class="card mt"><h3>Carregando métricas…</h3><p class="muted">Buscando só os totais agregados no Supabase.</p></div>';
+ if(adminState.status==='error')
+  return head+`<div class="card mt"><h3>Falta ativar o Admin no Supabase</h3>
+   <p class="muted">A tela já está pronta e escondida. Para os números aparecerem, execute o SQL abaixo uma única vez em <b>Supabase → SQL Editor</b> do projeto do Nexo. Depois volte aqui e toque em Atualizar números.</p>
+   <p class="muted">Detalhe técnico: ${esc(adminState.error)}</p>
+   <button class="btnMainPill" id="adminCopySql" type="button">Copiar SQL do Admin</button>
+   <pre class="adminSetup mt">${esc(ADMIN_SQL)}</pre></div>`;
+ const d=adminState.data||{},num=k=>Number(d[k]||0).toLocaleString('pt-BR');
+ const stats=[
+  ['visits_today','acessos hoje'],['visits_7d','acessos em 7 dias'],['visits_30d','acessos em 30 dias'],
+  ['unique_visitors_30d','visitantes únicos em 30 dias'],['users_total','contas criadas'],
+  ['signups_today','contas hoje'],['signups_7d','contas em 7 dias'],['active_users_7d','usuários ativos em 7 dias'],
+  ['syncing_users','contas sincronizando'],['synced_recently_7d','sincronizaram em 7 dias'],
+  ['study_sessions_synced','sessões de estudo sincronizadas']];
+ const daily=Array.isArray(d.daily)?d.daily:[];
+ const max=Math.max(1,...daily.map(x=>Number(x.visits||0)));
+ const bars=daily.map((x,i)=>`<div class="adminBar" title="${esc(x.day)}: ${Number(x.visits||0)} acessos, ${Number(x.signups||0)} contas">
+   <b>${Number(x.visits||0)}</b><i style="--i:${i};height:${Math.max(3,Math.round(Number(x.visits||0)/max*150))}px"></i>
+   <span>${esc(String(x.day||'').slice(8,10))}/${esc(String(x.day||'').slice(5,7))}</span></div>`).join('');
+ return head+`<div class="adminGrid">${stats.map(([k,label],i)=>`<div class="adminStat" style="--i:${i}"><b>${num(k)}</b><span>${label}</span></div>`).join('')}
+  <div class="adminStat" style="--i:${stats.length}"><b>${fmtMin(Number(d.study_minutes_synced||0))}</b><span>tempo de estudo sincronizado</span></div></div>
+  <div class="card mt"><h3>Acessos por dia</h3><p class="muted">Últimos 14 dias. Acesso conta uma vez por dia em cada navegador.</p>
+  <div class="adminBars" role="img" aria-label="Gráfico de acessos dos últimos 14 dias">${bars}</div></div>
+  <div class="card mt"><h3>Privacidade</h3><p class="muted">Aqui não aparecem e-mails, senhas, notas, matérias nem conteúdo de nenhum aluno. O banco guarda só o tipo do evento, um código aleatório do navegador e a data; a leitura é só de totais e só para a sua conta.</p></div>`;
+}
+
 syncThemeToggles();requestAnimationFrame(moveSidePill);
 const _renderSidePill=render;
-render=function(){descentMax=null;_renderSidePill();syncThemeToggles();requestAnimationFrame(moveSidePill)};
+render=function(){descentMax=null;syncAdminNav();_renderSidePill();syncAdminNav();syncThemeToggles();requestAnimationFrame(moveSidePill)};
 
-render();
+render();trackAnalytics('visit');
 if(cloudSession)reconcileSync('open');
 
 </script>

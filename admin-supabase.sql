@@ -1,0 +1,68 @@
+-- Nexo Admin: métricas agregadas, sem expor dados pessoais.
+-- Execute uma vez no Supabase > SQL Editor do projeto do Nexo.
+create table if not exists public.nexo_analytics_events (
+  id bigint generated always as identity primary key,
+  event_type text not null check (event_type in ('visit','login','signup','study_session')),
+  visitor_id text not null check (char_length(visitor_id) between 8 and 80),
+  user_id uuid references auth.users(id) on delete set null,
+  value numeric not null default 0 check (value >= 0 and value <= 100000),
+  created_at timestamptz not null default now()
+);
+create index if not exists nexo_analytics_events_created_idx
+  on public.nexo_analytics_events (created_at desc);
+create index if not exists nexo_analytics_events_type_created_idx
+  on public.nexo_analytics_events (event_type, created_at desc);
+alter table public.nexo_analytics_events enable row level security;
+drop policy if exists "nexo_analytics_insert" on public.nexo_analytics_events;
+create policy "nexo_analytics_insert"
+  on public.nexo_analytics_events for insert
+  to anon, authenticated
+  with check (
+    event_type in ('visit','login','signup','study_session')
+    and char_length(visitor_id) between 8 and 80
+    and (user_id is null or user_id = auth.uid())
+  );
+-- Sem policy de SELECT: ninguém lê eventos crus pelo cliente.
+
+create or replace function public.nexo_admin_metrics()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare
+  result jsonb;
+begin
+  if lower(coalesce(auth.jwt() ->> 'email','')) <> 'andre.paixao1844@gmail.com' then
+    raise exception 'Acesso restrito ao administrador do Nexo' using errcode = '42501';
+  end if;
+
+  select jsonb_build_object(
+    'visits_today', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= date_trunc('day', now())),
+    'visits_7d', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '7 days'),
+    'visits_30d', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '30 days'),
+    'unique_visitors_30d', (select count(distinct visitor_id) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '30 days'),
+    'users_total', (select count(*) from auth.users),
+    'signups_today', (select count(*) from auth.users where created_at >= date_trunc('day', now())),
+    'signups_7d', (select count(*) from auth.users where created_at >= now() - interval '7 days'),
+    'signups_30d', (select count(*) from auth.users where created_at >= now() - interval '30 days'),
+    'active_users_7d', (select count(*) from auth.users where last_sign_in_at >= now() - interval '7 days'),
+    'syncing_users', (select count(*) from public.nss_data),
+    'synced_recently_7d', (select count(*) from public.nss_data where updated_at >= now() - interval '7 days'),
+    'study_sessions_synced', (select coalesce(sum(case when jsonb_typeof(data->'sessions')='array' then jsonb_array_length(data->'sessions') else 0 end),0) from public.nss_data),
+    'study_minutes_synced', (select coalesce(sum(coalesce((select sum(case when jsonb_typeof(s->'minutes')='number' then (s->>'minutes')::numeric else 0 end) from jsonb_array_elements(case when jsonb_typeof(data->'sessions')='array' then data->'sessions' else '[]'::jsonb end) s),0)),0) from public.nss_data),
+    'study_sessions_events_30d', (select count(*) from public.nexo_analytics_events where event_type='study_session' and created_at >= now() - interval '30 days'),
+    'daily', (
+      select coalesce(jsonb_agg(jsonb_build_object(
+        'day', to_char(d.day,'YYYY-MM-DD'),
+        'visits', (select count(*) from public.nexo_analytics_events e where e.event_type='visit' and e.created_at >= d.day and e.created_at < d.day + interval '1 day'),
+        'signups', (select count(*) from auth.users u where u.created_at >= d.day and u.created_at < d.day + interval '1 day')
+      ) order by d.day), '[]'::jsonb)
+      from generate_series(date_trunc('day',now()) - interval '13 days', date_trunc('day',now()), interval '1 day') as d(day)
+    )
+  ) into result;
+  return result;
+end;
+$$;
+revoke all on function public.nexo_admin_metrics() from public;
+grant execute on function public.nexo_admin_metrics() to authenticated;
