@@ -3573,13 +3573,81 @@ body.is-scrolling .profileAvatar,body.is-scrolling .emptyState,body.is-scrolling
  .dashRow,.histItem,.retroSlide,.retroSlide>*,.profileAvatar,.emptyState,.streakChip,.digit.tick{animation:none!important}
  button,input,select,textarea,.flash,#deskNav .sidePill,.themeToggle .ttKnob{transition:none!important}
 }
+
+/* ===== Lentinho, exagerado, sem lag + carregamento n. (19/12/2026) =====
+   André pediu movimento em tudo, mais lento e maior, sem travar.
+   Estratégia: durações longas só em transform/opacity, stagger com teto,
+   blur de texto contido, fluido já reduzido, pausa em rolagem/aba oculta. */
+:root{--m-stagger:82ms;--m-dist:44px;--m-dist-lg:84px;--m-scale-enter:.90}
+section.view{animation-duration:1.35s}
+::view-transition-old(root){animation-duration:.62s}
+::view-transition-new(root){animation-duration:1.35s}
+.view h1,.view h2,.liquidTitle,.retroGiant{animation-duration:1.5s}
+.view .card,.view .hero,.view .accountBanner,.view .syncBanner,.heroStat,.dashCard,.statCard,.dashAccount,.subjCard,.day,.profileGlass,.choiceCard{animation-duration:1.38s;animation-delay:calc(min(var(--i,0),8)*var(--m-stagger))}
+.dashRow,.histItem,.retroRankRow,.block{animation-duration:1.05s}
+.barCol .bb{animation-duration:1.65s;animation-delay:calc(min(var(--i,0),10)*72ms)}
+.digit.tick{animation-duration:.72s}
+.flash{transition:transform 1.05s cubic-bezier(.2,1.35,.32,1),opacity .45s ease}
+.retroSlide{animation-duration:1.55s}.retroSlide>*{animation-duration:1.42s}
+.retroSlide>*:nth-child(2){animation-delay:130ms}.retroSlide>*:nth-child(3){animation-delay:260ms}.retroSlide>*:nth-child(4){animation-delay:390ms}
+.profileAvatar,.streakChip{animation-duration:7.5s}.emptyState{animation-duration:1.38s,8s}
+button,.chip,.pill,.btnPrimary,.btnWhite,.btnOutlineWhite,.btnCreate,.btnGhost,.btnMainPill,.btnBlackPill{transition:transform .62s var(--m-ease-spring),background-color .32s ease,color .32s ease,border-color .32s ease,opacity .32s ease}
+input,select,textarea{transition:transform .62s var(--m-ease-spring),border-color .3s ease,box-shadow .3s ease}
+#deskNav .sidePill{transition:transform 1.15s cubic-bezier(.2,1.42,.32,1),opacity .35s ease,width .5s ease,height .5s ease}
+#deskSide nav button{transition:color .35s ease,transform .72s var(--m-ease-spring)}
+.themeToggle .ttKnob,.themeToggle .ttKnob svg{transition:transform 1.2s cubic-bezier(.2,1.5,.32,1),background-color .6s ease,color .6s ease}
+#menuOverlay{transition:opacity .65s ease,transform 1s var(--m-ease-spring),visibility 0s linear 1s}
+#calc{transition:opacity .55s ease,transform 1s var(--m-ease-spring),visibility 0s linear 1s}
+.toast{transition:opacity .5s ease,transform .9s var(--m-ease-spring)}
+#calcBtn{transition:transform .8s var(--m-ease-spring),background-color .3s ease,color .3s ease}
+.bar i,.miniBar i,#sideMetaBar i,.retroTrack i{transition:transform 1.8s var(--m-ease-enter)}
+.liquidBg{animation-duration:42s}.liquidTitle span{transition:transform 1.2s var(--m-ease-enter)}
+#wallpaper{animation-duration:56s}
+@media(hover:hover) and (pointer:fine){
+ .card:hover,.dashCard:hover,.statCard:hover,.subjCard:hover,.day:hover,.profileGlass:hover,.choiceCard:hover{transform:translateY(-11px) scale(1.022)}
+ .pill:hover,.btnPrimary:hover,.btnCreate:hover,.btnMainPill:hover,.btnBlackPill:hover{transform:translateY(-6px) scale(1.055)}
+ .dashRow:hover,.histItem:hover{transform:translateX(14px) scale(1.012)}
+ #deskSide nav button:hover{transform:scale(1.38)}
+ #calcBtn:hover{transform:translateY(-9px) scale(1.16) rotate(-5deg)}
+ .flash:hover{transform:translateY(-9px) scale(1.025)}
+}
+/* Carregamento: começa no n. preto escolhido e abre para nexo serifado */
+#loader{background:#050505;color:#fff;cursor:pointer;transition:opacity 1.25s cubic-bezier(.22,1,.36,1),visibility 0s linear 1.25s}
+#loader .loaderVeil{background:radial-gradient(92% 70% at 50% 38%,rgba(255,255,255,.16),rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.55))}
+.loaderMark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Times New Roman",Times,serif;font-size:clamp(9rem,34vw,28rem);line-height:.8;font-weight:400;letter-spacing:-.08em;color:#fff;pointer-events:none;animation:loaderMark 8.5s cubic-bezier(.22,1,.36,1) both;will-change:transform,opacity}
+.loaderMark i{font-style:normal}
+@keyframes loaderMark{0%{opacity:0;transform:translateY(90px) scale(.72);filter:blur(34px)}18%{opacity:1;transform:none;filter:blur(0)}48%{opacity:1;transform:scale(1.08)}72%{opacity:.16;transform:translateY(-54px) scale(1.55);filter:blur(22px)}100%{opacity:0;transform:translateY(-90px) scale(1.9);filter:blur(34px)}}
+.loaderInner{position:absolute;inset:0;display:grid;place-items:center;color:#fff;animation:loaderRevealSlow 8.5s cubic-bezier(.22,1,.36,1) both}
+@keyframes loaderRevealSlow{0%,30%{opacity:0;transform:translateY(96px) scale(.92)}52%{opacity:.85}76%,100%{opacity:1;transform:none}}
+.loaderName{color:#fff;font-family:"Times New Roman",Times,serif;font-weight:400;letter-spacing:.12em;margin-right:-.12em;animation:loaderTrackingSlow 8.5s cubic-bezier(.22,1,.36,1) both}
+@keyframes loaderTrackingSlow{0%,30%{letter-spacing:.82em;margin-right:-.82em}72%{letter-spacing:.02em;margin-right:-.02em}100%{letter-spacing:.12em;margin-right:-.12em}}
+.loaderName span{animation:loaderLetterSlow 4.6s cubic-bezier(.22,1,.36,1) both}
+.loaderName span:nth-child(1){animation-delay:2.65s}.loaderName span:nth-child(2){animation-delay:3.15s}.loaderName span:nth-child(3){animation-delay:3.65s}.loaderName span:nth-child(4){animation-delay:4.15s}
+@keyframes loaderLetterSlow{0%{opacity:0;transform:translateY(72px) scale(.9);filter:blur(26px)}55%{opacity:.9;filter:blur(5px)}100%{opacity:1;transform:none;filter:blur(0)}}
+#loader.done .loaderInner{opacity:0;transform:translateY(-72px) scale(1.04);filter:blur(24px)}
+#loader.done .loaderName{letter-spacing:.72em;margin-right:-.72em}
+#loader.loader-short .loaderMark{animation-duration:1.9s}
+#loader.loader-short .loaderInner,#loader.loader-short .loaderName{animation-duration:1.9s}
+#loader.loader-short .loaderName span{animation-duration:1.25s}
+#loader.loader-short .loaderName span:nth-child(1){animation-delay:.35s}#loader.loader-short .loaderName span:nth-child(2){animation-delay:.5s}#loader.loader-short .loaderName span:nth-child(3){animation-delay:.65s}#loader.loader-short .loaderName span:nth-child(4){animation-delay:.8s}
+.loaderSkip{position:absolute;right:1.25rem;bottom:1.1rem;z-index:3;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.48;pointer-events:none}
+body.motion-paused .loaderFluid,body.motion-paused .loaderVeil,body.is-scrolling .liquidBg,body.is-scrolling #wallpaper{animation-play-state:paused!important}
+@media(max-width:700px){.loaderMark{font-size:clamp(8rem,48vw,15rem)}.loaderName{font-size:clamp(3.4rem,17vw,5.6rem)}}
+@media(prefers-reduced-motion:reduce){
+ #loader{transition:opacity .18s linear,visibility 0s linear .18s;cursor:default}
+ .loaderMark{display:none}.loaderSkip{display:none}
+ .loaderInner,.loaderName,.loaderName span{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+ section.view,.view h1,.view h2,.liquidTitle,.retroGiant,.view .card,.view .hero,.dashCard,.statCard,.subjCard,.day,.dashRow,.histItem,.retroSlide,.retroSlide>*,.profileAvatar,.emptyState,.streakChip,.digit.tick{animation:none!important}
+ button,input,select,textarea,.flash,#deskNav .sidePill,.themeToggle .ttKnob{transition:none!important}
+}
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
 <div class="loaderVeil" aria-hidden="true"></div>
+<div class="loaderMark" aria-hidden="true">n<i>.</i></div>
 <div class="loaderInner">
 <div class="loaderName" aria-hidden="true"><span>n</span><span>e</span><span>x</span><span>o</span></div>
-</div></div>
+</div><span class="loaderSkip" aria-hidden="true">toque para entrar</span></div>
 
 <div id="wallpaper" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="wallpaperWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="210"/></filter></defs><g filter="url(#wallpaperWarp)"><path class="wpC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="wpB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="wpA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="wpD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="wpB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="wpC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div><div id="wallpaperVeil" aria-hidden="true"></div><div id="descentShade" aria-hidden="true"></div><div id="readingVeil" aria-hidden="true"></div>
 <aside id="deskSide" aria-label="Navegação principal do Nexo">
@@ -3946,13 +4014,18 @@ function tickClock(){const d=new Date();const t=d.toLocaleTimeString('pt-BR',{ho
 tickClock();setInterval(tickClock,1000);
 /* loader — só atmosfera, sem % nem barra */
 (()=>{const el=$('#loader');if(!el)return;
- const t0=performance.now(),MIN=REDUCED?180:7800,MAX=REDUCED?450:9000;let ready=document.readyState==='complete',finished=false;
+ let seen=false;try{seen=sessionStorage.getItem('nexo_loader_seen')==='1';sessionStorage.setItem('nexo_loader_seen','1')}catch(e){}
+ if(seen&&!REDUCED)el.classList.add('loader-short');
+ const t0=performance.now(),MIN=REDUCED?180:(seen?1900:8500),MAX=REDUCED?450:(seen?2600:9800);let ready=document.readyState==='complete',finished=false;
  addEventListener('load',()=>{ready=true},{once:true});
- const finish=()=>{if(finished)return;finished=true;
-  setTimeout(()=>{el.classList.add('done');setTimeout(()=>el.remove(),REDUCED?220:3050)},REDUCED?30:700)};
+ const finish=()=>{if(finished)return;finished=true;clearInterval(iv);
+  el.classList.add('done');setTimeout(()=>el.remove(),REDUCED?220:1300)};
+ const skip=()=>{if(performance.now()-t0>650)finish()};
+ el.addEventListener('click',skip);
+ addEventListener('keydown',e=>{if(['Enter',' ','Escape'].includes(e.key))skip()});
  const iv=setInterval(()=>{const dt=performance.now()-t0;
-  if((ready&&dt>=MIN)||dt>=MAX){clearInterval(iv);finish()}},200);
- setTimeout(()=>{clearInterval(iv);finish()},MAX+250)})();
+  if((ready&&dt>=MIN)||dt>=MAX)finish()},160);
+ setTimeout(finish,MAX+250)})();
 const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['assistente','Assistente'],['foco','Foco'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
 let view='painel';
 let profileEditing=false,profileOnboarding=false,profileStep=0,profileAvatarDraft=null,profileDraft=null;
