@@ -1,7 +1,7 @@
 # Nexo Studio Space
 
 App de estudos do André, construído do zero sem depender dos créditos do Lovable.
-Site: https://nexo-studio-space.vercel.app
+Site principal: https://nexospace.vercel.app
 
 Visual inspirado no estilo que o André escolheu, redesenhado para celular em 13/12/2026 depois que ele achou a primeira versão feia e não achou o botão de criar conta; na noite do mesmo dia o André definiu que **o foco passa a ser computador**, com o celular como secundário: fonte Onest, paleta **branco e preto com branco principal** (correção do André em 13/12/2026) e **Swiss Design** (número 2 do reel de estilos que ele mandou): grade rígida, tipografia grande em caixa-baixa, labels em caixa-alta, números 01/02/03 como elemento gráfico, filetes de 1px, cantos retos, sem gradiente/blur/sombra decorativa e movimento mínimo. Loader branco 000→100, sidebar fixa no computador, menu floating descolado das bordas e barra inferior chapada no celular. Sem marca, textos ou imagens do site de referência.
 
