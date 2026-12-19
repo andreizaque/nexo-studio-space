@@ -3508,6 +3508,71 @@ body.dark .profileForm input,body.dark .profileForm select{background:rgba(255,2
 .profileForm input[type=file]::file-selector-button{font:inherit;font-weight:800;border:0;border-radius:9999px;background:#0a0a0a;color:#fff;padding:.65rem 1rem;margin-right:.8rem;cursor:pointer}
 body.dark .profileForm input[type=file]::file-selector-button{background:#fff;color:#0a0a0a}
 .profileForm label{color:color-mix(in srgb,var(--fg) 72%,transparent)}
+
+/* ===== Motion exagerado adulto (19/12/2026) =====
+   Pedido do André: animação em tudo, exagerada, sem travar.
+   Só transform/opacity no caminho quente; nenhum blur novo em massa,
+   nenhuma camada de vidro nova. Entradas grandes com overshoot adulto,
+   hover com presença, microinteração em todo controle. Pausa fora da
+   tela/aba oculta reaproveita body.motion-paused e is-scrolling. */
+:root{--m-dist:30px;--m-dist-lg:56px;--m-scale-enter:.93;--m-scale-press:.94;--m-stagger:46ms;
+ --m-ease-enter:cubic-bezier(.16,1.18,.3,1);--m-ease-spring:cubic-bezier(.2,1.45,.32,1)}
+@keyframes megaView{0%{opacity:0;transform:translateY(64px) scale(.965)}55%{opacity:1}78%{transform:translateY(-7px) scale(1.006)}100%{opacity:1;transform:none}}
+@keyframes megaCard{0%{opacity:0;transform:translateY(52px) scale(.94)}62%{opacity:1;transform:translateY(-6px) scale(1.012)}100%{opacity:1;transform:none}}
+@keyframes megaRow{0%{opacity:0;transform:translateX(-34px)}70%{opacity:1;transform:translateX(4px)}100%{opacity:1;transform:none}}
+@keyframes megaTitle{0%{opacity:0;transform:translateY(46px) scale(.96);letter-spacing:-.01em}70%{opacity:1;transform:translateY(-4px) scale(1.008)}100%{opacity:1;transform:none}}
+@keyframes megaPop{0%{transform:scale(.82)}55%{transform:scale(1.16)}78%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes megaFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.025)}}
+@keyframes megaDigit{0%{transform:translateY(18px) scale(.9);opacity:.25}62%{transform:translateY(-4px) scale(1.07);opacity:1}100%{transform:none;opacity:1}}
+@keyframes megaRetro{0%{opacity:0;transform:translateY(72px) scale(.94)}68%{opacity:1;transform:translateY(-8px) scale(1.01)}100%{opacity:1;transform:none}}
+@keyframes megaBar{from{transform:scaleY(0)}72%{transform:scaleY(1.08)}100%{transform:scaleY(1)}}
+@keyframes megaShine{from{transform:translateX(-130%) skewX(-14deg)}to{transform:translateX(230%) skewX(-14deg)}}
+section.view{animation:megaView .72s var(--m-ease-enter) both;transform-origin:50% 0}
+::view-transition-old(root){animation:megaVtOut .34s cubic-bezier(.3,0,.8,.15) both}
+::view-transition-new(root){animation:megaView .72s var(--m-ease-enter) both}
+@keyframes megaVtOut{to{opacity:0;transform:translateY(-42px) scale(.97)}}
+.view h1,.view h2,.liquidTitle,.retroGiant{animation:megaTitle .78s var(--m-ease-enter) both}
+.view .card,.view .hero,.view .accountBanner,.view .syncBanner,.heroStat,.dashCard,.statCard,.dashAccount,.subjCard,.day,.profileGlass,.choiceCard{
+ animation:megaCard .74s var(--m-ease-enter) both;animation-delay:calc(min(var(--i,0),10)*var(--m-stagger))}
+.dashRow,.histItem,.retroRankRow,.block{animation:megaRow .58s var(--m-ease-enter) both}
+.barCol .bb{animation:megaBar .9s var(--m-ease-enter) both;animation-delay:calc(min(var(--i,0),12)*42ms)}
+.digit.tick{animation:megaDigit .42s var(--m-ease-spring) both}
+.flash{transition:transform .58s cubic-bezier(.2,1.35,.32,1),opacity .3s ease;transform-origin:center}
+.flash.flipping{transform:rotateY(86deg) scale(.94)}
+.retroSlide{animation:megaRetro .82s var(--m-ease-enter) both}
+.retroSlide>*{animation:megaCard .76s var(--m-ease-enter) both}
+.retroSlide>*:nth-child(2){animation-delay:70ms}.retroSlide>*:nth-child(3){animation-delay:140ms}.retroSlide>*:nth-child(4){animation-delay:210ms}
+.profileAvatar,.emptyState,.streakChip{animation:megaFloat 4.8s ease-in-out infinite}
+.emptyState{animation:megaCard .74s var(--m-ease-enter) both,megaFloat 5.2s ease-in-out .8s infinite}
+button,.chip,.pill,.btnPrimary,.btnWhite,.btnOutlineWhite,.btnCreate,.btnGhost,.btnMainPill,.btnBlackPill{
+ transition:transform .34s var(--m-ease-spring),background-color .22s ease,color .22s ease,border-color .22s ease,opacity .22s ease}
+button:active:not(:disabled){transform:scale(.93)}
+input,select,textarea{transition:transform .34s var(--m-ease-spring),border-color .2s ease,box-shadow .2s ease}
+input:focus,select:focus,textarea:focus{transform:translateY(-2px) scale(1.012)}
+#deskNav .sidePill{transition:transform .68s cubic-bezier(.2,1.42,.32,1),opacity .25s ease,width .34s ease,height .34s ease}
+#deskSide nav button{transition:color .25s ease,transform .42s var(--m-ease-spring)}
+.themeToggle .ttKnob{transition:transform .72s cubic-bezier(.2,1.5,.32,1),background-color .45s ease,color .45s ease}
+.themeToggle .ttKnob svg{transition:transform .72s cubic-bezier(.2,1.5,.32,1)}
+#menuOverlay{transition:opacity .42s ease,transform .58s var(--m-ease-spring),visibility 0s linear .58s}
+#calc{transition:opacity .36s ease,transform .58s var(--m-ease-spring),visibility 0s linear .58s}
+.toast{transition:opacity .34s ease,transform .52s var(--m-ease-spring)}
+#calcBtn{transition:transform .46s var(--m-ease-spring),background-color .22s ease,color .22s ease}
+.bar i,.miniBar i,#sideMetaBar i,.retroTrack i{transition:transform 1s var(--m-ease-enter)}
+@media(hover:hover) and (pointer:fine){
+ .card:hover,.dashCard:hover,.statCard:hover,.subjCard:hover,.day:hover,.profileGlass:hover,.choiceCard:hover{transform:translateY(-7px) scale(1.014)}
+ .pill:hover,.btnPrimary:hover,.btnCreate:hover,.btnMainPill:hover,.btnBlackPill:hover{transform:translateY(-4px) scale(1.035)}
+ .dashRow:hover,.histItem:hover{transform:translateX(9px) scale(1.008)}
+ #deskSide nav button:hover{transform:scale(1.28)}
+ #calcBtn:hover{transform:translateY(-6px) scale(1.1) rotate(-4deg)}
+ .flash:hover{transform:translateY(-6px) scale(1.015)}
+}
+body.motion-paused .profileAvatar,body.motion-paused .emptyState,body.motion-paused .streakChip,
+body.is-scrolling .profileAvatar,body.is-scrolling .emptyState,body.is-scrolling .streakChip{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+ section.view,.view h1,.view h2,.liquidTitle,.retroGiant,.view .card,.view .hero,.dashCard,.statCard,.subjCard,.day,
+ .dashRow,.histItem,.retroSlide,.retroSlide>*,.profileAvatar,.emptyState,.streakChip,.digit.tick{animation:none!important}
+ button,input,select,textarea,.flash,#deskNav .sidePill,.themeToggle .ttKnob{transition:none!important}
+}
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
@@ -3518,7 +3583,7 @@ body.dark .profileForm input[type=file]::file-selector-button{background:#fff;co
 
 <div id="wallpaper" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="wallpaperWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="210"/></filter></defs><g filter="url(#wallpaperWarp)"><path class="wpC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="wpB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="wpA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="wpD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="wpB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="wpC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div><div id="wallpaperVeil" aria-hidden="true"></div><div id="descentShade" aria-hidden="true"></div><div id="readingVeil" aria-hidden="true"></div>
 <aside id="deskSide" aria-label="Navegação principal do Nexo">
-<button class="sideBrand" data-go="painel" aria-label="Nexo, ir para o início" title="Nexo — início"><span aria-hidden="true">✦</span></button>
+<button class="sideBrand" data-go="painel" aria-label="Nexo, ir para o início" title="Nexo — início"><span aria-hidden="true">n.</span></button>
 <p class="sideSub">studio space</p>
 <nav id="deskNav" aria-label="Seções do Nexo"></nav>
 <div class="sideFoot"><b id="sideWho">Nexo</b><p class="muted" id="sideMeta">Meta da semana</p>
@@ -3528,7 +3593,7 @@ body.dark .profileForm input[type=file]::file-selector-button{background:#fff;co
 
 <header><div class="shell"><div class="hbar">
 <button class="chip" id="menuBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menuOverlay" aria-label="Abrir menu"><span class="btnIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><span class="menuWord"> Menu</span></button>
-<button class="logo" data-go="painel" aria-label="Nexo, ir para o início"><span class="spark">✦</span> Nexo</button>
+<button class="logo" data-go="painel" aria-label="Nexo, ir para o início"><span class="spark">n.</span> Nexo</button>
 <div class="chip" id="clock">—</div>
 <div class="accountActions"><button type="button" class="themeToggle" data-theme-toggle role="switch" aria-checked="false" aria-label="Alternar tema claro e escuro" title="Claro / escuro"><span class="ttKnob" aria-hidden="true"><span class="ttSun"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="ttMoon"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></span></span></button>
 <button class="btnGhost" data-go="conta" data-auth="login" id="headerLogin">Entrar</button>
@@ -3538,7 +3603,7 @@ body.dark .profileForm input[type=file]::file-selector-button{background:#fff;co
 
 <div id="menuVeil" aria-hidden="true"></div>
 <div id="menuOverlay" role="dialog" aria-modal="false" aria-label="Menu de navegação">
-<div class="menuHead"><div class="logo"><span class="spark">✦</span> Nexo</div><button id="menuClose" aria-label="Fechar menu">✕</button></div>
+<div class="menuHead"><div class="logo"><span class="spark">n.</span> Nexo</div><button id="menuClose" aria-label="Fechar menu">✕</button></div>
 <nav class="links" id="menuLinks" aria-label="Seções do Nexo"></nav>
 <div class="menuFoot"><button class="btnPrimary accent" id="menuAccount" data-go="conta" data-auth="signup">Criar conta grátis</button>
 <p>Nexo Studio Space</p></div></div>
@@ -4153,7 +4218,7 @@ function vPainel(){
  </aside>
  <div class="dashMain">
   <div class="dashTop">
-   <span class="dashLogo"><span class="spark">✦</span> Nexo</span>
+   <span class="dashLogo"><span class="spark">n.</span> Nexo</span>
    <div class="dashSearch"><span class="mag" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
    <input id="dashSearch" type="search" placeholder="Buscar matéria…" aria-label="Buscar matéria para estudar" autocomplete="off"></div>
    <button type="button" class="dashAvatar" data-go="${logged?'perfil':'conta'}" aria-label="${logged?'Abrir meu perfil':'Sem conta, abrir conta'}">${logged?(S.profile?.avatarData?`<img src="${S.profile.avatarData}" alt="">`:esc(profileInitials(name))):'✦'}<i class="${logged?'on':''}" aria-hidden="true"></i></button>
