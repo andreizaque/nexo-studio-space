@@ -75,9 +75,9 @@ Sirva a pasta com qualquer servidor estático (ex.: `python3 -m http.server`) e 
 - **Revisão jurídica/LGPD + pré-publicação (19/12/2026, dois reels do André)**: política de privacidade, termos de uso e aviso de cookies/medição em modal acrílico acessível do rodapé, cadastro e configurações; aceite explícito no cadastro; medição do Admin somente com consentimento, recusável sem perder funções e com origem agregada do link; direitos de exportar, rever consentimento, apagar aparelho e excluir conta/dados da nuvem (função SQL própria); sem avaliações/promessas falsas, sem cobrança/reembolso nesta versão gratuita, identificação honesta de projeto independente sem vínculo escolar. Pré-publicação: revisão desktop/celular, imagem social leve `og.png` 1200×630, título/descrição/Open Graph/Twitter para Google e WhatsApp, `robots.txt`, `sitemap.xml`, `security.txt`, alt/dimensões/lazy nas fotos, contraste reforçado, foco/teclado no modal legal e auditoria de segurança/headers. Cache PWA `nexo-v53`.
 
 
-## Comunidades
+## Comunidades (fora da interface desde 20/12/2026)
 
-Salas por objetivo/matéria, presença agregada opt-in, desafio da semana, ranking saudável opt-in sem nota, chat por sala (sem conversa privada), flashcards públicos importáveis, ciclo compartilhado copiável e dupla de estudo por objetivo/horário. Regras do chat nos Termos/Privacidade. Sem localização, e-mail ou foto obrigatória. Ativação do banco: `comunidades-supabase.sql` no SQL Editor do Supabase.
+Decisão do André: tirar da interface por agora e retomar mais na frente, com mais estudo, praticamente como outro site. Código, SQL e dados do banco preservados; sem rota, menu, lateral, barra inferior ou chamada na tela. Descrição histórica: salas por objetivo/matéria, presença agregada opt-in, desafio da semana, ranking saudável opt-in sem nota, chat por sala (sem conversa privada), flashcards públicos importáveis, ciclo compartilhado copiável e dupla de estudo por objetivo/horário. Regras do chat nos Termos/Privacidade. Sem localização, e-mail ou foto obrigatória. Ativação do banco: `comunidades-supabase.sql` no SQL Editor do Supabase.
 
 
 ## Segurança — 20 requisitos mínimos (reel, 20/12/2026)

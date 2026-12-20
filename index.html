@@ -4126,7 +4126,7 @@ body.dark .chatMsg.mine{background:#fff;color:#0a0a0a}
 @media(min-width:1024px){
  :root{--rail-w:5.25rem;--rail-left:1rem;--rail-gap:1.4rem;
   --content-x:calc(var(--rail-left) + var(--rail-w) + var(--rail-gap));
-  --side-slot:clamp(2.35rem,calc((100dvh - 16.5rem)/16),2.85rem)}
+  --side-slot:clamp(2.35rem,calc((100dvh - 16.5rem)/15),2.95rem)}
  #deskSide{top:.75rem!important;bottom:.75rem!important;
   padding:.75rem .6rem!important;gap:.5rem!important;
   justify-content:flex-start!important}
@@ -4627,17 +4627,17 @@ function tickClock(){const d=new Date();const t=d.toLocaleTimeString('pt-BR',{ho
  if(txt!==clockShown){clockShown=txt;$('#clock').textContent=txt}}
 tickClock();setInterval(tickClock,1000);
 /* loader: saída independente logo após o HTML do carregamento */
-const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['ciclo','Ciclo e Revisões'],['comunidades','Comunidades'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['assistente','Assistente'],['foco','Foco'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
+const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['ciclo','Ciclo e Revisões'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['assistente','Assistente'],['foco','Foco'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
 let view='painel';
 let profileEditing=false,profileOnboarding=false,profileStep=0,profileAvatarDraft=null,profileDraft=null;
 let authMode='login';
 let guestMode=false;try{guestMode=sessionStorage.getItem('nexo_guest')==='1'}catch(e){}
 $('#tabs').innerHTML=VIEWS.map(([k,n])=>`<button data-go="${k}">${n}</button>`).join('');
-const MENU=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['ciclo','Ciclo e Revisões'],['comunidades','Comunidades'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['calculadora','Calculadora'],['foco','Foco'],['assistente','Assistente'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
+const MENU=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['ciclo','Ciclo e Revisões'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['calculadora','Calculadora'],['foco','Foco'],['assistente','Assistente'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
 $('#menuLinks').innerHTML=MENU.map(([k,n],i)=>k==='calculadora'
  ?`<button data-open-calc style="--i:${i}"><span class="ic" aria-hidden="true">${ICONS[k]}</span>${n}</button>`
  :`<button data-go="${k}" style="--i:${i}" ${['estudo','foco','provas'].includes(k)?'data-reveal':''}><span class="ic" aria-hidden="true">${ICONS[k]||''}</span>${n}</button>`).join('');
-const BOTTOM=[['painel','Início'],['estudo','Estudo'],['ciclo','Ciclo'],['comunidades','Comunidades'],['perfil','Perfil']];
+const BOTTOM=[['painel','Início'],['estudo','Estudo'],['ciclo','Ciclo'],['notas','Notas'],['perfil','Perfil']];
 $('#deskNav').innerHTML=MENU.filter(([k])=>k!=='conta').map(([k,n])=>k==='calculadora'
  ?`<button data-open-calc-desk aria-label="Abrir calculadora" title="Calculadora"><span class="ic" aria-hidden="true">${ICONS[k]}</span><span class="sideTip" aria-hidden="true">${n}</span></button>`
  :`<button data-go="${k}" aria-label="Ir para ${n}" title="${n}"><span class="ic" aria-hidden="true">${ICONS[k]||''}</span><span class="sideTip" aria-hidden="true">${n}</span></button>`).join('');
@@ -4826,7 +4826,7 @@ function render(){
  const app=$('#app'); if(view==='admin'&&!isAdmin())view='painel'; if(view!=='admin'&&!VIEWS.some(([k])=>k===view))view='painel';
  if(mfaGate){app.innerHTML=`<section class="view on">${vMfaChallenge()}</section>`;bind();updateSyncUi();enhanceButtons();return}
  if(authGate){app.innerHTML=`<section class="view on">${vEntrada()}</section>`;bind();updateSyncUi();enhanceButtons();return}
- const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,ciclo:vCiclo,comunidades:vComunidades,provas:vProvas,retrospectiva:vRetro,assistente:vAssistente,foco:vFoco,perfil:vPerfil,conta:vConta,config:vConfig,admin:vAdmin}[view];
+ const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,ciclo:vCiclo,provas:vProvas,retrospectiva:vRetro,assistente:vAssistente,foco:vFoco,perfil:vPerfil,conta:vConta,config:vConfig,admin:vAdmin}[view];
  app.innerHTML=`<section class="view on">${fn()}</section>`;
  $$('#app .hero,#app .card,#app .accountBanner,#app .syncBanner,#app .heroStat,#app .dashCard,#app .statCard,#app .dashAccount').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,9)));
  $$('#app .stackCard').forEach((el,i)=>el.style.setProperty('--stack-i',Math.min(i,4)));
@@ -5249,7 +5249,7 @@ function vCiclo(){
  </section>`;
 }
 
-/* ===== Comunidades por objetivo =====
+/* ===== Comunidades dormente, fora da interface desde 20/12/2026 (código/dados preservados) =====
    Salas com chat da sala (sem DM privada), presença agregada opt-in,
    desafio, ranking saudável opt-in, flashcards/ciclo compartilhados
    e dupla por objetivo/horário. Regras ficam nos Termos/Privacidade.
@@ -5649,22 +5649,20 @@ function profileFormHtml(onboarding=false){
    <div><label for="profileGrade">Ano / série</label><input id="profileGrade" name="gradeYear" maxlength="40" value="${esc(p.gradeYear||'')}" placeholder="Ex.: 9º ano, 2º ano do médio"></div>
    <div><label for="profileSchoolType">Tipo de escola (opcional)</label><select id="profileSchoolType" name="schoolType">${profileOptions(PROFILE_SCHOOL_TYPES,p.schoolType,'Prefiro não responder agora')}</select></div>
   </div>`)}
- ${section(1,`${head(1,'O que você quer conquistar?','Isso prepara recomendações futuras e, um dia, comunidades com alunos parecidos — sem expor você agora.')}
+ ${section(1,`${head(1,'O que você quer conquistar?','Isso ajuda o Nexo a deixar seu plano de estudos com a sua cara — sem expor você.')}
   <div class="cols">
    <div><label for="profileGoal">Objetivo principal</label><select id="profileGoal" name="goal">${profileOptions(PROFILE_GOALS,p.goal,'Escolha seu objetivo')}</select></div>
    <div><label for="profileStudyGoal">Meta de estudo</label><select id="profileStudyGoal" name="studyGoal">${profileOptions(PROFILE_STUDY_GOALS,p.studyGoal,'Escolha um ritmo')}</select></div>
   </div>
   <div><label>Matérias de maior dificuldade</label><div class="subjectChoices">${PROFILE_SUBJECTS.map(v=>`<label class="subjectChoice"><input type="checkbox" name="hardSubjects" value="${esc(v)}" ${p.hardSubjects?.includes(v)?'checked':''}><span>${esc(v)}</span></label>`).join('')}</div><p class="profileNote mt">Pode marcar mais de uma. Isso fica privado por padrão.</p></div>`)}
- ${section(2,`${head(2,'Onde você estuda e quem pode ver?','Cidade e estado são opcionais. E-mail, notas, sessões e cidade nunca entram no cartão de comunidade.')}
+ ${section(2,`${head(2,'Onde você estuda e quem pode ver?','Cidade e estado são opcionais e ficam só no seu perfil privado.')}
   <div class="cols">
    <div><label for="profileCity">Cidade (opcional)</label><input id="profileCity" name="city" maxlength="80" autocomplete="address-level2" value="${esc(p.city||'')}" placeholder="Sua cidade"></div>
    <div><label for="profileState">Estado (opcional)</label><input id="profileState" name="state" maxlength="40" autocomplete="address-level1" value="${esc(p.state||'')}" placeholder="Ex.: PA, MA, MG"></div>
   </div>
   <div><label>Visibilidade do perfil</label><div class="choiceGrid">
    <label class="choiceCard"><input type="radio" name="visibility" value="private" ${p.visibility!=='community'?'checked':''}><span><b>Privado — recomendado</b><small>Só você vê seu perfil. Nada aparece para outros alunos.</small></span></label>
-   <label class="choiceCard"><input type="radio" name="visibility" value="community" ${p.visibility==='community'?'checked':''}><span><b>Preparar para comunidade</b><small>Nas Comunidades, só aparece o que você ligar lá: nome de exibição, objetivo, horário e estatísticas sem nota. Privado continua sendo o padrão.</small></span></label>
   </div></div>
-  <label class="choiceCard"><input type="checkbox" name="shareStats" ${p.shareStats?'checked':''}><span><b>Permitir mostrar meu resumo de estudo no futuro</b><small>Sequência e horas só apareceriam em comunidade se você deixar ligado. Notas e sessões detalhadas continuam privadas.</small></span></label>
   <p class="profileNote"><b>Privado sempre:</b> e-mail, senha, notas, sessões detalhadas, cidade/estado e tipo de escola. Você pode mudar tudo depois.</p>`)}
  <div class="profileActions">
   ${onboarding&&step>0?'<button type="button" class="pill outline" id="profileBack">← Voltar</button>':''}
@@ -5690,14 +5688,14 @@ function vPerfil(){
   ['Escolaridade',p.educationLevel],['Ano / série',p.gradeYear],['Objetivo',p.goal],['Meta de estudo',p.studyGoal],
   ['Matérias difíceis',p.hardSubjects?.join(', ')],['Tipo de escola',p.schoolType],
   ['Cidade / estado',[p.city,p.state].filter(Boolean).join(' · ')],
-  ['Visibilidade',p.visibility==='community'?'Preparado para comunidade (nada publicado nesta versão)':'Privado — só você vê']
+  ['Visibilidade','Privado — só você vê']
  ];
  return `<div class="profileWrap">
   <span class="eyebrow">meu perfil</span>
   <section class="profileHero mt" aria-label="Resumo do perfil">
    <div class="profileTop">${profileAvatarHtml(name)}<div style="min-width:min(100%,18rem);flex:1">
     <div class="profileName">${esc(name)}</div>
-    <div class="profileChips">${[p.educationLevel,p.gradeYear,p.goal].filter(Boolean).map(v=>`<span class="profileChip">${esc(v)}</span>`).join('')||'<span class="profileChip">Perfil ainda incompleto</span>'}<span class="profileChip">${p.visibility==='community'?'Comunidade futura: preparado':'Privado'}</span></div>
+    <div class="profileChips">${[p.educationLevel,p.gradeYear,p.goal].filter(Boolean).map(v=>`<span class="profileChip">${esc(v)}</span>`).join('')||'<span class="profileChip">Perfil ainda incompleto</span>'}<span class="profileChip">${'Privado'}</span></div>
    </div><button type="button" class="pill dark" id="profileEdit">Editar perfil <span class="arrow">→</span></button></div>
    <div class="profileStats">
     <div class="profileStat"><b>${streak()}</b><span>dias de sequência</span></div>
@@ -5710,8 +5708,8 @@ function vPerfil(){
   <div class="profileGrid">
    <section class="profileGlass"><span class="eyebrow">sobre você</span><dl class="profileFacts">${facts.map(([k,v])=>`<div class="profileFact"><dt>${esc(k)}</dt><dd>${esc(v||'Não respondido')}</dd></div>`).join('')}</dl></section>
    <section class="profileGlass"><span class="eyebrow">conta e futuro</span>
-    <h3 style="font-size:1.7rem;margin-top:.6rem">Comunidades, sem pressa.</h3>
-    <p class="profileNote mt">Seu perfil continua <b>privado por padrão</b>. Nas Comunidades, você escolhe separadamente presença agregada, ranking saudável e dupla; só entram nome de exibição, objetivo, horário e estatísticas autorizadas${p.shareStats?', além do resumo de estudo que você autorizou':''}.</p>
+    <h3 style="font-size:1.7rem;margin-top:.6rem">Conta e sincronização.</h3>
+    <p class="profileNote mt">Seu perfil é <b>privado</b>: só você vê nome, objetivo, matérias difíceis e estatísticas.</p>
     <p class="profileNote mt"><b>Conta:</b> ${esc(cloudSession.email||S.cloud.email||'conectada')}<br><b>Sincronização:</b> <span data-sync-status>${esc(syncStatusText())}</span></p>
     <div class="profileActions mt"><button type="button" class="pill outline" data-go="conta">Conta e sincronização</button><button type="button" class="pill outline" id="profileLogout">Sair da conta</button></div>
    </section>
@@ -5932,7 +5930,7 @@ function bind(){
   profileDraft={displayName:String(f.get('displayName')||''),educationLevel:String(f.get('educationLevel')||''),gradeYear:String(f.get('gradeYear')||''),
    schoolType:String(f.get('schoolType')||''),goal:String(f.get('goal')||''),studyGoal:String(f.get('studyGoal')||''),
    hardSubjects:f.getAll('hardSubjects').map(String),city:String(f.get('city')||''),state:String(f.get('state')||''),
-   visibility:f.get('visibility')==='community'?'community':'private',shareStats:!!f.get('shareStats')}};
+   visibility:f.get('visibility')?(f.get('visibility')==='community'?'community':'private'):(S.profile.visibility||'private'),shareStats:f.has('shareStats')?!!f.get('shareStats'):!!S.profile.shareStats}};
  $$('[data-profile-start]').forEach(b=>b.onclick=()=>{profileOnboarding=true;profileEditing=false;profileStep=0;profileAvatarDraft=null;profileDraft=null;view='perfil';render();window.scrollTo({top:0,behavior:'instant'})});
  on('#profileEdit','click',()=>{profileEditing=true;profileOnboarding=false;profileStep=0;profileAvatarDraft=null;profileDraft=null;render();window.scrollTo({top:0,behavior:'instant'})});
  on('#profileCancel','click',()=>{profileEditing=false;profileAvatarDraft=null;profileDraft=null;render()});
@@ -5973,7 +5971,7 @@ function bind(){
     goal:String(f.get('goal')||''),hardSubjects:f.getAll('hardSubjects').map(String).slice(0,12),
     studyGoal:String(f.get('studyGoal')||''),schoolType:String(f.get('schoolType')||''),
     city:String(f.get('city')||'').trim().slice(0,80),state:String(f.get('state')||'').trim().toUpperCase().slice(0,40),
-    visibility:f.get('visibility')==='community'?'community':'private',shareStats:!!f.get('shareStats'),
+    visibility:f.get('visibility')?(f.get('visibility')==='community'?'community':'private'):(S.profile.visibility||'private'),shareStats:f.has('shareStats')?!!f.get('shareStats'):!!S.profile.shareStats,
     onboardingStatus:'completed',onboardedAt:S.profile.onboardedAt||now,updatedAt:now,
     avatarData:profileAvatarDraft!==null?profileAvatarDraft:(S.profile.avatarData||'')};
    const wasOnboarding=profileOnboarding;
@@ -7537,7 +7535,7 @@ document.addEventListener('click',e=>{
 /* ===== Privacidade, termos, consentimento e direitos (LGPD) ===== */
 const LEGAL_TEXT={
  privacidade:{title:'privacidade.',html:`<p><b>Atualizado em 20/12/2026.</b> O Nexo Studio Space é um projeto independente e gratuito de organização de estudos, sem vínculo oficial com escola.</p>
- <h3>Quais dados usamos</h3><ul><li><b>Conta:</b> nome de exibição, e-mail e senha protegida pelo Supabase Auth. Nunca vemos sua senha em texto aberto.</li><li><b>Estudos:</b> matérias, notas, sessões, flashcards, cronograma, metas, perfil e foto opcional que você preencher.</li><li><b>Aparelho:</b> armazenamento local para funcionar offline, lembrar tema, sessão e cronômetro, guardar backups locais de restauração (no máximo 5, sem senha) e um registro local de erros sem dados pessoais. Backup e registro ficam só no aparelho e podem ser apagados em Configurações.</li><li><b>Verificação em duas etapas (opcional):</b> se você ativar, o Supabase guarda o fator do aplicativo autenticador; o código de 6 números é conferido no servidor e nunca fica salvo no Nexo.</li><li><b>Comunidades (opcional):</b> nome de exibição, objetivo, horário de estudo, salas em que você entra, mensagens do chat da sala, decks e ciclos que você compartilhar, presença agregada e estatísticas semanais somente se você ligar cada opção. As mensagens do chat ficam visíveis para quem está na sala e podem ser apagadas por você; denúncias ficam guardadas para moderação. Nunca nota, e-mail, localização ou foto obrigatória.</li><li><b>Medição opcional:</b> somente com seu aceite, tipo de evento, código aleatório do navegador, origem geral do link e data, para totais agregados no Admin.</li></ul>
+ <h3>Quais dados usamos</h3><ul><li><b>Conta:</b> nome de exibição, e-mail e senha protegida pelo Supabase Auth. Nunca vemos sua senha em texto aberto.</li><li><b>Estudos:</b> matérias, notas, sessões, flashcards, cronograma, metas, perfil e foto opcional que você preencher.</li><li><b>Aparelho:</b> armazenamento local para funcionar offline, lembrar tema, sessão e cronômetro, guardar backups locais de restauração (no máximo 5, sem senha) e um registro local de erros sem dados pessoais. Backup e registro ficam só no aparelho e podem ser apagados em Configurações.</li><li><b>Verificação em duas etapas (opcional):</b> se você ativar, o Supabase guarda o fator do aplicativo autenticador; o código de 6 números é conferido no servidor e nunca fica salvo no Nexo.</li><li><b>Medição opcional:</b> somente com seu aceite, tipo de evento, código aleatório do navegador, origem geral do link e data, para totais agregados no Admin.</li></ul>
  <h3>Para que usamos</h3><p>Para entrar na conta, sincronizar seus estudos entre aparelhos, mostrar seu progresso e entender quantas pessoas usam o Nexo. Não vendemos dados, não exibimos anúncios e não usamos avaliações ou promessas falsas.</p>
  <h3>Quem processa</h3><p>Vercel hospeda o site e o Supabase guarda conta e sincronização em São Paulo. A fonte é a do seu próprio aparelho, sem serviço externo. Esses serviços podem registrar dados técnicos necessários de segurança e funcionamento.</p>
  <h3>Seus direitos</h3><p>Você pode acessar e exportar seus dados em Configurações, corrigir o perfil, recusar a medição opcional, apagar os dados deste aparelho e, estando logado, excluir conta e dados da nuvem. Campos de perfil são opcionais e privados por padrão; preencha só o necessário.</p>
@@ -7545,9 +7543,8 @@ const LEGAL_TEXT={
  <h3>Segurança e retenção</h3><p>Usamos HTTPS, regras de acesso por conta e cabeçalhos de segurança. Dados da conta ficam até você excluir; eventos de medição são mantidos só pelo tempo necessário às estatísticas e podem ser apagados na limpeza periódica.</p>`},
  termos:{title:'termos de uso.',html:`<p><b>Atualizado em 19/12/2026.</b> Ao criar conta ou usar o Nexo, você aceita estes termos simples.</p>
  <h3>Serviço gratuito</h3><p>O Nexo é gratuito nesta versão: não há cobrança, assinatura, checkout ou reembolso aplicável. Se um dia existir plano pago, preço, cancelamento e reembolso serão mostrados antes de qualquer cobrança.</p>
- <h3>Uso responsável</h3><ul><li>Use para organizar seus estudos e não tente invadir contas, sobrecarregar o serviço ou acessar dados de outra pessoa.</li><li>Você é responsável pelo conteúdo que cadastra e por não colocar material protegido por direitos autorais sem permissão.</li><li><b>Chat das Comunidades:</b> o chat é por sala, só para quem entrou nela, sem conversa privada com estranho. Converse com respeito: sem link, sem dado pessoal seu ou de outra pessoa (telefone, endereço, escola, redes sociais), sem ofensa, sem spam e sem divulgar prova ou gabarito vazado.</li>
-<li>Você pode apagar suas mensagens, denunciar e bloquear quem incomodar. Mensagens denunciadas podem ser vistas pela moderação e removidas; quem desrespeitar pode perder o acesso às Comunidades.</li>
-<li>Decks e ciclos compartilhados podem ser copiados por outras pessoas da sala. Só compartilhe o que você pode compartilhar.</li><li>Não compartilhe sua senha nem o código/chave do autenticador. Se desconfiar de acesso indevido, troque a senha pelo e-mail de recuperação e remova a verificação em duas etapas em Configurações.</li></ul>
+ <h3>Uso responsável</h3><ul><li>Use para organizar seus estudos e não tente invadir contas, sobrecarregar o serviço ou acessar dados de outra pessoa.</li><li>Você é responsável pelo conteúdo que cadastra e por não colocar material protegido por direitos autorais sem permissão.</li>
+<li>Não compartilhe sua senha nem o código/chave do autenticador. Se desconfiar de acesso indevido, troque a senha pelo e-mail de recuperação e remova a verificação em duas etapas em Configurações.</li></ul>
  <h3>Sem promessa de resultado</h3><p>O Nexo ajuda a organizar rotina, notas e revisão, mas não garante nota, aprovação ou desempenho. Confira datas, médias e informações da sua escola.</p>
  <h3>Disponibilidade</h3><p>Por ser projeto independente, o serviço pode mudar, pausar ou encerrar recursos. Exporte seus dados de tempos em tempos para manter uma cópia sua.</p>
  <h3>Identificação</h3><p>Nexo Studio Space é um projeto independente de estudos, sem empresa, CNPJ ou vínculo oficial com escola apresentados nesta versão. O endereço oficial é nexospace.vercel.app.</p>`},
