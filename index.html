@@ -5214,6 +5214,9 @@ async function communityUpsertProfile(){
  await cloudFetch('/rest/v1/nexo_community_profiles?on_conflict=user_id',
   {method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(body)});
 }
+async function communityEnsureMember(){
+ await cloudFetch('/rest/v1/nexo_community_members?on_conflict=room_id,user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({room_id:communityState.room,user_id:cloudSession.user_id})});
+}
 async function communityPublishStats(){
  if(!S.community.rankingOptIn||communityState.status!=='ready')return;
  await communityUpsertProfile();
@@ -5655,7 +5658,7 @@ function bind(){
   communityLastChat=Date.now();communityChatDraft='';
   const local=communityState.status!=='ready';
   if(local){S.community.localPosts.push({id:uid(),room_id:communityState.room,kind:'duvida',title:'chat',body,subject:'',resolved:false,created_at:new Date().toISOString(),payload:{chat:true}});save();render();toast('Salvo neste aparelho. Ainda não foi publicado.');return}
-  try{await communityUpsertProfile();
+  try{await communityUpsertProfile();await communityEnsureMember();
    await cloudFetch('/rest/v1/nexo_community_posts',{method:'POST',headers:{Prefer:'return=minimal'},
     body:JSON.stringify({room_id:communityState.room,user_id:cloudSession.user_id,kind:'duvida',title:'chat',body,subject:'',payload:{chat:true}})});
    await loadCommunity(true);
@@ -5678,7 +5681,7 @@ function bind(){
   const local=communityState.status!=='ready';
   if(local){S.community.localPosts.unshift({id:uid(),room_id:communityState.room,kind,title,body,subject:'',resolved:false,created_at:new Date().toISOString(),payload});save();render();toast('Salvo neste aparelho. Ainda não foi publicado.');return}
   try{if(!S.community.joinedRooms.includes(communityState.room)){toast('Entre nesta sala antes de compartilhar.');return}
-   await communityUpsertProfile();
+   await communityUpsertProfile();await communityEnsureMember();
    await cloudFetch('/rest/v1/nexo_community_posts',{method:'POST',headers:{Prefer:'return=minimal'},
     body:JSON.stringify({room_id:communityState.room,user_id:cloudSession.user_id,kind,title,body,subject:'',payload})});
    communityState.status='idle';await loadCommunity();toast('Compartilhado na sala ✓');
