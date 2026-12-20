@@ -213,6 +213,11 @@ create policy "community_duo_own" on public.nexo_community_duo_requests
   using (requester_id = auth.uid() or target_id = auth.uid())
   with check (requester_id = auth.uid());
 
+-- Data API: RLS acima continua decidindo quem lê/escreve; sem grant o PostgREST nem enxerga.
+grant select, insert, update, delete on public.nexo_community_profiles, public.nexo_community_members, public.nexo_community_presence, public.nexo_community_posts, public.nexo_community_answers, public.nexo_community_blocks, public.nexo_community_stats, public.nexo_community_duo_requests to authenticated;
+grant select on public.nexo_community_rooms to authenticated;
+grant insert on public.nexo_community_reports to authenticated;
+
 -- Anti-spam no banco, mesmo se alguém chamar a API direto.
 create or replace function public.nexo_community_rate_limit()
 returns trigger language plpgsql security definer set search_path = public as $$
