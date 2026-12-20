@@ -3779,6 +3779,28 @@ body.dark .consentBar{background:linear-gradient(145deg,rgba(18,18,18,.66),rgba(
 @media(max-width:640px){.consentBar{align-items:stretch;flex-direction:column;bottom:max(.65rem,env(safe-area-inset-bottom))}.consentActions button{flex:1;padding-inline:.45rem;font-size:.92rem;white-space:nowrap}.legalVeil{padding:.55rem}.legalSheet{max-height:92dvh}}
 @media(prefers-reduced-motion:reduce){.legalSheet,.consentBar{animation:none}}
 @media(prefers-reduced-transparency:reduce){.legalSheet,.consentBar{background:Canvas;color:CanvasText;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* ===== Ciclo de estudos + revisões espaçadas (avaliação do colega) ===== */
+.cycleGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.cycleCard,.reviewCard{background-color:var(--apple-glass-tint);background-image:var(--apple-glass-bg);
+ border:1px solid var(--apple-glass-border);outline:1px solid var(--apple-glass-edge);outline-offset:-1px;
+ box-shadow:var(--apple-glass-shadow);border-radius:1.75rem;padding:clamp(1.2rem,2.5vw,1.8rem);
+ animation:cycleRise 1.05s cubic-bezier(.16,1.2,.3,1) both;animation-delay:calc(var(--i,0)*90ms)}
+body.dark .cycleCard,body.dark .reviewCard{background-color:rgba(255,255,255,.045);border-color:rgba(255,255,255,.5)}
+@keyframes cycleRise{from{opacity:0;transform:translateY(38px) scale(.965)}to{opacity:1;transform:none}}
+.cycleRow{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;
+ padding:.85rem 0;border-bottom:1px solid var(--line)}
+.cycleRow:last-child{border-bottom:0}
+.cycleTime{font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.cycleDays{display:flex;gap:.45rem;flex-wrap:wrap}
+.cycleDays label{display:inline-flex;align-items:center;gap:.35rem;text-transform:none;letter-spacing:0;
+ font-size:.95rem;color:inherit;border:1px solid var(--line-strong);border-radius:999px;padding:.45rem .7rem;cursor:pointer}
+.cycleDays input{width:auto}
+.reviewDue{font-weight:900}.reviewLate{color:var(--fg);text-decoration:underline;text-underline-offset:.25rem}
+.cycleNext{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:900;letter-spacing:-.035em;line-height:1.05}
+@media(prefers-reduced-motion:reduce){.cycleCard,.reviewCard{animation:none}}
+@media(prefers-reduced-transparency:reduce){.cycleCard,.reviewCard{background:Canvas;color:CanvasText}}
+@media(forced-colors:active){.cycleCard,.reviewCard{background:Canvas;color:CanvasText;border:1px solid CanvasText;outline:none;box-shadow:none}}
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
@@ -3870,6 +3892,7 @@ function validPublicKey(v){const k=String(v||'');if(!k||k.length>500||/service_r
 function defaultState(){return {v:2,subjects:[],sessions:[],grades:{},decks:[],schedule:[],exams:[],goals:[],
 focusActivities:['Leitura','Exercício físico','Música','Desenho','Programação','Idiomas','Descanso ativo'].map(n=>({id:uid(),name:n,goalMin:0})),
 focusSessions:[],flashReviews:[],calcHistory:[],assistantLog:[],
+cycle:{startTime:'15:00',breakMin:10,dailyMin:180,days:[0,1,2,3,4],blocks:[],cursor:0,reviewDays:[1,3,7,15,30]},reviews:[],
 settings:{approval:6,theme:'light',pomodoro:25,dailyGoalMin:120,weeklyGoalMin:600,breakMin:10,studyStart:'15:00',studyEnd:'18:30'},
 cloud:{...DEFAULT_CLOUD,email:'',lastSync:''},profile:{name:'',email:'',displayName:'',educationLevel:'',gradeYear:'',goal:'',hardSubjects:[],studyGoal:'',schoolType:'',city:'',state:'',visibility:'private',shareStats:false,onboardingStatus:'pending',onboardedAt:'',updatedAt:'',avatarData:''}}}
 function normalizeState(x){
@@ -3907,7 +3930,7 @@ function normalizeState(x){
   cards:arr(a.cards,2000).filter(c=>c&&typeof c==='object').map(c=>({id:safeId(c.id),front:str(c.front,2000),back:str(c.back,2000)}))}));
  o.schedule=arr(x.schedule,2000).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(a.id),day:Math.round(num(a.day,0,0,6)),
   start:timeOk(a.start,'15:00'),dur:num(a.dur,50,1,1440),subjectId:mapSubj(a.subjectId),
-  type:a.type==='break'?'break':'study',generated:!!a.generated}));
+  type:a.type==='break'?'break':'study',generated:!!a.generated,source:a.source==='cycle'?'cycle':''}));
  o.exams=arr(x.exams,1000).filter(a=>a&&typeof a==='object'&&str(a.title,200).trim()).map(a=>({id:safeId(a.id),title:str(a.title,200),date:dateOk(a.date),subjectId:mapSubj(a.subjectId)}));
  o.goals=arr(x.goals,1000).filter(a=>a&&typeof a==='object'&&str(a.title,300).trim()).map(a=>({id:safeId(a.id),title:str(a.title,300),subjectId:mapSubj(a.subjectId),done:!!a.done}));
  const acts=arr(x.focusActivities,200).filter(a=>a&&typeof a==='object'&&str(a.name,120).trim());
@@ -3919,6 +3942,18 @@ function normalizeState(x){
   deckId:typeof a.deckId==='string'?a.deckId.slice(0,64):'',count:Math.round(num(a.count,0,0,100000))})).filter(a=>a.count>0);
  o.calcHistory=arr(x.calcHistory,100).filter(a=>a&&typeof a==='object').map(a=>({expr:str(a.expr,200),result:str(a.result,80)}));
  o.assistantLog=arr(x.assistantLog,100).filter(a=>a&&typeof a==='object').map(a=>({from:a.from==='user'?'user':'nss',text:str(a.text,4000)}));
+
+ const cy=x.cycle&&typeof x.cycle==='object'&&!Array.isArray(x.cycle)?x.cycle:{};
+ const reviewDays=[...new Set(arr(cy.reviewDays,10).map(v=>Math.round(num(v,0,1,365))).filter(v=>v>0))].sort((a,b)=>a-b);
+ o.cycle={startTime:timeOk(cy.startTime,'15:00'),breakMin:num(cy.breakMin,10,0,120),
+  dailyMin:num(cy.dailyMin,180,10,1440),
+  days:[...new Set(arr(cy.days,7).map(v=>Math.round(num(v,-1,0,6))).filter(v=>v>=0&&v<=6))].sort((a,b)=>a-b),
+  blocks:arr(cy.blocks,200).filter(a=>a&&typeof a==='object'&&mapSubj(a.subjectId)).map(a=>({id:safeId(a.id),subjectId:mapSubj(a.subjectId),minutes:num(a.minutes,50,5,1440)})),
+  cursor:0,reviewDays:reviewDays.length?reviewDays:[1,3,7,15,30]};
+ o.cycle.cursor=o.cycle.blocks.length?Math.round(num(cy.cursor,0,0,o.cycle.blocks.length-1)):0;
+ o.reviews=arr(x.reviews,2000).filter(a=>a&&typeof a==='object'&&str(a.title,300).trim()).map(a=>({id:safeId(a.id),
+  subjectId:mapSubj(a.subjectId),title:str(a.title,300),stage:Math.round(num(a.stage,0,0,20)),
+  due:dateOk(a.due),done:!!a.done,created:dateOk(a.created),lastDone:a.lastDone?dateOk(a.lastDone):''}));
  const st=x.settings&&typeof x.settings==='object'?x.settings:{};
  o.settings={approval:num(st.approval,6,0,10),theme:st.theme==='dark'?'dark':'light',pomodoro:num(st.pomodoro,25,5,120),
   dailyGoalMin:num(st.dailyGoalMin,120,10,1440),weeklyGoalMin:num(st.weeklyGoalMin,600,30,10080),
@@ -4135,6 +4170,7 @@ const ICONS={
  assistente:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.8 9 19.5 10.8 13.8 12.6 12 18 10.2 12.6 4.5 10.8 10.2 9z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
  retrospectiva:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M9.3 20V4M14.6 20v-8M20 20V7"/><path d="m3.5 7.5 5-3 5.3 3.4L20 4"/></svg>',
  config:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2 18 18M18 6l-1.8 1.8M7.8 16.2 6 18"/></svg>',
+ ciclo:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/><path d="M12 8v4l2.5 1.8"/></svg>',
  admin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M9.3 20V4M14.6 20v-8M20 20V7"/><path d="M3 3.5h18"/></svg>',
  copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'};
 /* 3 Tons neutros: cor salva antiga vira tom de cinza na apresentação, dado intacto */
@@ -4174,13 +4210,13 @@ function tickClock(){const d=new Date();const t=d.toLocaleTimeString('pt-BR',{ho
  if(txt!==clockShown){clockShown=txt;$('#clock').textContent=txt}}
 tickClock();setInterval(tickClock,1000);
 /* loader: saída independente logo após o HTML do carregamento */
-const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['assistente','Assistente'],['foco','Foco'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
+const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['ciclo','Ciclo e Revisões'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['assistente','Assistente'],['foco','Foco'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
 let view='painel';
 let profileEditing=false,profileOnboarding=false,profileStep=0,profileAvatarDraft=null,profileDraft=null;
 let authMode='login';
 let guestMode=false;try{guestMode=sessionStorage.getItem('nexo_guest')==='1'}catch(e){}
 $('#tabs').innerHTML=VIEWS.map(([k,n])=>`<button data-go="${k}">${n}</button>`).join('');
-const MENU=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['calculadora','Calculadora'],['foco','Foco'],['assistente','Assistente'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
+const MENU=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['ciclo','Ciclo e Revisões'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['calculadora','Calculadora'],['foco','Foco'],['assistente','Assistente'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
 $('#menuLinks').innerHTML=MENU.map(([k,n],i)=>k==='calculadora'
  ?`<button data-open-calc style="--i:${i}"><span class="ic" aria-hidden="true">${ICONS[k]}</span>${n}</button>`
  :`<button data-go="${k}" style="--i:${i}" ${['estudo','foco','provas'].includes(k)?'data-reveal':''}><span class="ic" aria-hidden="true">${ICONS[k]||''}</span>${n}</button>`).join('');
@@ -4371,7 +4407,7 @@ function render(){
  if(hs&&hl){if(cloudSession){hs.textContent='Conta ✓';hl.style.display='none'}else{hs.textContent='Criar conta';hl.style.display=''}}
  const app=$('#app'); if(view==='admin'&&!isAdmin())view='painel'; if(view!=='admin'&&!VIEWS.some(([k])=>k===view))view='painel';
  if(authGate){app.innerHTML=`<section class="view on">${vEntrada()}</section>`;bind();updateSyncUi();enhanceButtons();return}
- const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,provas:vProvas,retrospectiva:vRetro,assistente:vAssistente,foco:vFoco,perfil:vPerfil,conta:vConta,config:vConfig,admin:vAdmin}[view];
+ const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,ciclo:vCiclo,provas:vProvas,retrospectiva:vRetro,assistente:vAssistente,foco:vFoco,perfil:vPerfil,conta:vConta,config:vConfig,admin:vAdmin}[view];
  app.innerHTML=`<section class="view on">${fn()}</section>`;
  $$('#app .hero,#app .card,#app .accountBanner,#app .syncBanner,#app .heroStat,#app .dashCard,#app .statCard,#app .dashAccount').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,9)));
  $$('#app .stackCard').forEach((el,i)=>el.style.setProperty('--stack-i',Math.min(i,4)));
@@ -4495,6 +4531,12 @@ function vPainel(){
     <span class="muted">Horas, questões, matéria campeã e ritmo — período atual como prévia parcial.</span></span>
     <span class="btnMainPill" aria-hidden="true">Ver retrospectiva →</span>
    </button>
+   ${(()=>{const nb=nextCycleBlock(),pr=pendingReviews().filter(r=>r.due<=today());return `<button type="button" class="dashCard retroEntry" data-go="ciclo" data-reveal style="margin-top:.9rem">
+    <span><span class="eyebrow">Ciclo e revisões</span>
+    <span style="display:block;font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin-top:.35rem">${nb?esc(subjName(nb.block.subjectId))+' às '+nb.start:'Monte seu ciclo de estudos.'}</span>
+    <span class="muted">${nb?fmtMin(nb.minutes)+' no próximo bloco · ':''}${pr.length} revisão(ões) para hoje</span></span>
+    <span class="btnMainPill" aria-hidden="true">Abrir ciclo →</span>
+   </button>`})()}
    <div class="dashCols" style="margin-top:.9rem">
     <div class="dashCard"><div class="row between" style="gap:.6rem;flex-wrap:wrap"><h3>Horas estudadas</h3>
      <span class="segPill" role="group" aria-label="Período do gráfico">
@@ -4672,6 +4714,120 @@ function vCron(){
  <div><label>Matéria</label><select name="subjectId">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div></div>
  <div class="row"><button class="pill dark">Adicionar bloco <span class="arrow">→</span></button><button type="button" class="pill light" id="suggestBtn">Gerar cronograma inteligente</button></div></form></div>
  <p class="scrollHint weekHint">Deslize para o lado para ver os outros dias →</p><div class="week fadeX mt" aria-label="Grade semanal, deslize para o lado">${DAYS.map((d,i)=>`<div class="day" data-day="${i}"><b>${d}</b>${S.schedule.filter(b=>b.day===i).sort((a,b)=>a.start.localeCompare(b.start)).map(b=>`<div class="block ${b.type==='break'?'breakBlock':''}" draggable="true" data-block="${b.id}" style="${b.type==='break'?'background:var(--surface2);color:var(--fg)':subjStyle(subj(b.subjectId))}"><b>${b.type==='break'?'Pausa':esc(subjName(b.subjectId))}</b><br><small>${b.start} · ${b.dur}min</small> <button data-delblock="${b.id}" aria-label="Excluir bloco" style="color:#fff;float:right">✕</button></div>`).join('')}</div>`).join('')}</div>`;
+}
+
+/* ===== Ciclo de estudos + revisões espaçadas =====
+   Pedido da primeira avaliação: montar o ciclo por matérias com horas,
+   hora de começar, dias, pausas e ordem; e revisões do que já foi
+   estudado em dias configuráveis (padrão 1, 3, 7, 15, 30). */
+const addDays=(ds,n)=>{const d=new Date(ds+'T12:00:00');d.setDate(d.getDate()+n);return fmtDate(d)};
+const timeToMin=t=>{const[a,b]=String(t||'15:00').split(':').map(Number);return (a||0)*60+(b||0)};
+const minToTime=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+(m>=1440?' (+1 dia)':'');
+const dateBR=ds=>new Date(ds+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');
+function cyclePlan(fromCursor){
+ const c=S.cycle,blocks=c.blocks.filter(b=>subj(b.subjectId));
+ if(!blocks.length)return[];
+ let cursor=Math.min(Math.max(0,fromCursor??c.cursor),blocks.length-1);
+ const out=[];let total=0,clock=timeToMin(c.startTime),guard=0;
+ while(total<c.dailyMin&&guard<blocks.length*3){
+  const b=blocks[cursor%blocks.length];
+  out.push({block:b,idx:cursor%blocks.length,start:minToTime(clock),end:minToTime(clock+b.minutes),minutes:b.minutes});
+  total+=b.minutes;clock+=b.minutes+(+c.breakMin||0);cursor++;guard++;
+  if(out.length>=blocks.length&&total>=c.dailyMin)break;
+ }
+ return out;
+}
+function nextCycleBlock(){const plan=cyclePlan();return plan[0]||null}
+function pendingReviews(){return S.reviews.filter(r=>!r.done).sort((a,b)=>a.due.localeCompare(b.due))}
+function scheduleReview(subjectId,title){
+ const clean=String(title||'').trim().slice(0,300);if(!clean)return null;
+ const days=S.cycle.reviewDays.length?S.cycle.reviewDays:[1,3,7,15,30];
+ if(S.reviews.some(r=>!r.done&&r.subjectId===subjectId&&r.title.toLowerCase()===clean.toLowerCase()))return null;
+ const r={id:uid(),subjectId:subjectId||'',title:clean,stage:0,due:addDays(today(),days[0]),done:false,created:today(),lastDone:''};
+ S.reviews.push(r);return r;
+}
+function reviewRow(r){
+ const late=r.due<today(),isToday=r.due===today();
+ const when=late?'atrasada · era '+dateBR(r.due):isToday?'hoje':'em '+daysUntil(r.due)+' dia(s) · '+dateBR(r.due);
+ return `<div class="cycleRow"><span><span class="subjDot" style="${subjStyle(subj(r.subjectId))}" aria-hidden="true"></span>
+  <b>${esc(r.title)}</b><br><span class="muted">${esc(subjName(r.subjectId))} · revisão ${r.stage+1} de ${S.cycle.reviewDays.length}</span></span>
+  <span class="reviewDue ${late?'reviewLate':''}">${when}</span>
+  <span class="row"><button type="button" class="pill dark" data-review-done="${r.id}">Marcar feita ✓</button>
+  <button type="button" class="pill light" data-review-snooze="${r.id}">Adiar 1 dia</button>
+  <button type="button" class="pill outline" data-review-del="${r.id}" aria-label="Excluir revisão">✕</button></span></div>`;
+}
+function vCiclo(){
+ const c=S.cycle,plan=cyclePlan(),next=plan[0];
+ const totalCycle=c.blocks.reduce((a,b)=>a+b.minutes,0);
+ const pend=pendingReviews();
+ const late=pend.filter(r=>r.due<today()),dueToday=pend.filter(r=>r.due===today()),upcoming=pend.filter(r=>r.due>today());
+ const todayIdx=(new Date().getDay()+6)%7,isStudyDay=c.days.includes(todayIdx);
+ const dayNames=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+ return `<span class="eyebrow">ciclo de estudos</span><h2 class="mt">ciclo.</h2>
+ <p class="muted mt">Monte a ordem das matérias com as horas de cada bloco. O Nexo mostra o próximo bloco de hoje, a hora de começar e agenda as revisões do que você já estudou.</p>
+ <div class="cycleGrid mt">
+  <section class="cycleCard" style="--i:0" aria-label="Próximo bloco do ciclo">
+   <span class="eyebrow">próximo bloco ${isStudyDay?'de hoje':'· hoje é dia de descanso no seu ciclo'}</span>
+   ${next?`<p class="cycleNext mt">${esc(subjName(next.block.subjectId))}</p>
+   <p class="mt"><span class="cycleTime">${next.start} – ${next.end}</span> · ${fmtMin(next.minutes)} de estudo</p>
+   <div class="row mt"><button type="button" class="pill dark" data-cycle-study="${next.block.id}">Estudar este bloco <span class="arrow">→</span></button>
+   <button type="button" class="pill light" data-cycle-done="${next.block.id}">Concluir bloco ✓</button></div>`
+   :`<p class="mt"><b>Seu ciclo ainda está vazio.</b></p><p class="muted">Adicione a primeira matéria abaixo, com quantas horas ela entra no ciclo.</p>`}
+   <p class="muted mt">Ciclo completo: ${fmtMin(totalCycle)} · meta do dia: ${fmtMin(c.dailyMin)} · pausa de ${c.breakMin}min entre blocos</p>
+  </section>
+  <section class="reviewCard" style="--i:1" aria-label="Revisões de hoje">
+   <span class="eyebrow">revisões</span>
+   <p class="cycleNext mt">${late.length+dueToday.length} para hoje</p>
+   <p class="muted mt">${late.length} atrasada(s) · ${dueToday.length} de hoje · ${upcoming.length} próxima(s)</p>
+   <p class="muted">Dias de revisão: ${c.reviewDays.join(', ')} dias depois de estudar.</p>
+  </section>
+ </div>
+ <section class="cycleCard mt" style="--i:2" aria-label="Plano de hoje">
+  <h3>Plano de hoje · começa às ${esc(c.startTime)}</h3>
+  ${plan.length?plan.map((p,i)=>`<div class="cycleRow"><span><span class="swissNum">${String(i+1).padStart(2,'0')}</span> &nbsp;<span class="subjDot" style="${subjStyle(subj(p.block.subjectId))}" aria-hidden="true"></span> <b>${esc(subjName(p.block.subjectId))}</b></span>
+   <span class="cycleTime">${p.start} – ${p.end}</span><span>${fmtMin(p.minutes)}</span>
+   ${i<plan.length-1?`<span class="muted">pausa ${c.breakMin}min</span>`:''}</div>`).join('')
+  :'<p class="muted mt">Nenhum bloco ainda. Monte o ciclo abaixo.</p>'}
+ </section>
+ <div class="cycleGrid mt">
+  <section class="cycleCard" style="--i:3" aria-label="Montar o ciclo">
+   <h3>Montar o ciclo</h3>
+   <form class="inline mt" id="cycleBlockForm"><div class="cols">
+    <div><label>Matéria</label><select name="subjectId">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
+    <div><label>Horas no ciclo</label><input name="hours" type="number" min="0.25" step="0.25" value="1" required></div></div>
+    <button class="pill dark">Adicionar ao ciclo <span class="arrow">→</span></button></form>
+   ${S.subjects.length?'':'<p class="muted mt">Cadastre uma matéria primeiro em Matérias.</p>'}
+   <div class="mt">${c.blocks.map((b,i)=>`<div class="cycleRow"><span><span class="swissNum">${String(i+1).padStart(2,'0')}</span> &nbsp;<span class="subjDot" style="${subjStyle(subj(b.subjectId))}" aria-hidden="true"></span> <b>${esc(subjName(b.subjectId))}</b> · ${fmtMin(b.minutes)}${i===c.cursor?' · <b>próximo</b>':''}</span>
+    <span class="row"><button type="button" class="pill light" data-cycle-up="${b.id}" aria-label="Subir no ciclo">↑</button>
+    <button type="button" class="pill light" data-cycle-down="${b.id}" aria-label="Descer no ciclo">↓</button>
+    <button type="button" class="pill outline" data-cycle-del="${b.id}" aria-label="Tirar do ciclo">✕</button></span></div>`).join('')||'<p class="muted">Ciclo vazio.</p>'}</div>
+  </section>
+  <section class="cycleCard" style="--i:4" aria-label="Horários do ciclo">
+   <h3>Horários e dias</h3>
+   <form class="inline mt" id="cyclePrefsForm"><div class="cols">
+    <div><label>Que horas começar</label><input name="startTime" type="time" value="${esc(c.startTime)}"></div>
+    <div><label>Horas por dia</label><input name="dailyHours" type="number" min="0.5" step="0.5" value="${c.dailyMin/60}"></div>
+    <div><label>Pausa entre blocos (min)</label><input name="breakMin" type="number" min="0" max="120" value="${c.breakMin}"></div>
+    <div><label>Dias de revisão</label><input name="reviewDays" value="${c.reviewDays.join(', ')}" placeholder="1, 3, 7, 15, 30"></div></div>
+    <label>Dias de estudo</label><div class="cycleDays">${dayNames.map((d,i)=>`<label><input type="checkbox" name="days" value="${i}" ${c.days.includes(i)?'checked':''}> ${d}</label>`).join('')}</div>
+    <button class="pill dark">Salvar horários <span class="arrow">→</span></button></form>
+   <div class="row mt"><button type="button" class="pill light" id="cycleToSchedule">Colocar no cronograma da semana</button>
+   <button type="button" class="pill outline" id="cycleReset">Recomeçar o ciclo do início</button></div>
+  </section>
+ </div>
+ <section class="reviewCard mt" style="--i:5" aria-label="Revisões espaçadas">
+  <h3>Revisões do que já foi estudado</h3>
+  <p class="muted mt">Ao concluir um tópico, um bloco do ciclo ou uma sessão de estudo, a revisão entra sozinha aqui. Marcar feita agenda a próxima.</p>
+  <form class="inline mt" id="reviewForm"><div class="cols">
+   <div><label>O que revisar</label><input name="title" required placeholder="Ex.: Funções do 2º grau"></div>
+   <div><label>Matéria</label><select name="subjectId"><option value="">—</option>${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
+   <div><label>Dia da revisão</label><input name="due" type="date" value="${addDays(today(),c.reviewDays[0]||1)}"></div></div>
+   <button class="pill dark">Agendar revisão <span class="arrow">→</span></button></form>
+  ${late.length?`<h3 class="mt">Atrasadas</h3>${late.map(reviewRow).join('')}`:''}
+  ${dueToday.length?`<h3 class="mt">Hoje</h3>${dueToday.map(reviewRow).join('')}`:''}
+  ${upcoming.length?`<h3 class="mt">Próximas</h3>${upcoming.slice(0,20).map(reviewRow).join('')}`:''}
+  ${pend.length?'':'<p class="muted mt">Nenhuma revisão agendada ainda. Estude um tópico e ela aparece aqui.</p>'}
+ </section>`;
 }
 function vProvas(){
  return `<span class="eyebrow">06 — provas e metas</span><h2 class="mt">provas.</h2>
@@ -5009,14 +5165,14 @@ function bind(){
  on('#tQ','click',e=>{T.questions++;persistTimer();drawTimer();flyArc(e.currentTarget,$('#qCount'),'+1')});
  on('#tReset','click',()=>{clearInterval(T.int);timerRestored=false;T={mode:T.mode,running:false,acc:0,started:0,questions:0,bonus:false,int:null,subjectId:T.subjectId,category:T.category};persistTimer();render()});
  on('#tFinish','click',()=>{const sec=elapsed();if(sec<10){toast('Sessão muito curta para salvar');return}
-   trackAnalytics('study_session',Math.round(sec/60*10)/10);S.sessions.push({id:uid(),date:today(),subjectId:T.subjectId||$('#tSubject')?.value,category:T.category||$('#tCat')?.value,minutes:Math.round(sec/60*10)/10,questions:T.questions,mode:T.mode,bonus:T.bonus});save();
+   trackAnalytics('study_session',Math.round(sec/60*10)/10);S.sessions.push({id:uid(),date:today(),subjectId:T.subjectId||$('#tSubject')?.value,category:T.category||$('#tCat')?.value,minutes:Math.round(sec/60*10)/10,questions:T.questions,mode:T.mode,bonus:T.bonus});if((T.category||$('#tCat')?.value)!=='Revisão')scheduleReview(T.subjectId||$('#tSubject')?.value,subjName(T.subjectId||$('#tSubject')?.value));save();
    const doneMin=Math.round(sec/60*10)/10,qDone=T.questions;clearInterval(T.int);timerRestored=false;T={mode:T.mode,running:false,acc:0,started:0,questions:0,bonus:false,int:null,subjectId:T.subjectId,category:T.category};persistTimer();render();flashBtnState($('#tFinish'),'success','✓ Salvo','Encerrar e salvar');celebrate('Sessão concluída!',fmtMin(doneMin)+' de estudo'+(qDone?' e '+qDone+' questões':'')+' salvos'+(cloudSession?'. Sincronizando com a nuvem…':'.'))});
- on('#manualForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);if(!f.get('subjectId')){toast('Cadastre uma matéria primeiro');return}if(!( +f.get('minutes')>0)){toast('Informe minutos válidos');return}trackAnalytics('study_session',+f.get('minutes')||0);S.sessions.push({id:uid(),date:today(),subjectId:f.get('subjectId'),category:f.get('category'),minutes:+f.get('minutes'),questions:+f.get('questions')||0,mode:'manual'});save();render();celebrate('Sessão adicionada','Seu estudo foi registrado'+(cloudSession?' e está sincronizando.':'.'))});
+ on('#manualForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);if(!f.get('subjectId')){toast('Cadastre uma matéria primeiro');return}if(!( +f.get('minutes')>0)){toast('Informe minutos válidos');return}trackAnalytics('study_session',+f.get('minutes')||0);S.sessions.push({id:uid(),date:today(),subjectId:f.get('subjectId'),category:f.get('category'),minutes:+f.get('minutes'),questions:+f.get('questions')||0,mode:'manual'});if(f.get('category')!=='Revisão')scheduleReview(f.get('subjectId'),subjName(f.get('subjectId')));save();render();celebrate('Sessão adicionada','Seu estudo foi registrado'+(cloudSession?' e está sincronizando.':'.'))});
  on('#subjForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.subjects.push({id:uid(),name:f.get('name'),priority:f.get('priority'),colorTone:f.get('colorTone')||'#0a0a0a',color:f.get('colorTone')||'#0a0a0a',topics:[]});save();render();toast('Matéria criada ✓ Agora adicione os tópicos dela.')});
  $$('.topicForm').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const s=subj(f.dataset.id);s.topics.push({id:uid(),title:new FormData(f).get('title'),done:false});save();render()}));
- $$('[data-topic]').forEach(c=>c.addEventListener('change',()=>{const [sid,tid]=c.dataset.topic.split(':');const t=subj(sid).topics.find(x=>x.id===tid);t.done=c.checked;save();if(c.checked){popEl(c.closest('p'));toast('Tópico concluído ✓')}}));
+ $$('[data-topic]').forEach(c=>c.addEventListener('change',()=>{const [sid,tid]=c.dataset.topic.split(':');const t=subj(sid).topics.find(x=>x.id===tid);t.done=c.checked;if(c.checked)scheduleReview(sid,t.title);save();if(c.checked){popEl(c.closest('p'));toast('Tópico concluído ✓ Revisão agendada para '+dateBR(addDays(today(),S.cycle.reviewDays[0]||1)))}}));
  $$('[data-deltopic]').forEach(b=>b.onclick=()=>{const [sid,tid]=b.dataset.deltopic.split(':');const s=subj(sid);s.topics=s.topics.filter(x=>x.id!==tid);save();render()});
- $$('[data-delsubj]').forEach(b=>b.onclick=()=>{if(confirm('Excluir matéria?')){S.subjects=S.subjects.filter(x=>x.id!==b.dataset.delsubj);save();render()}});
+ $$('[data-delsubj]').forEach(b=>b.onclick=()=>{if(confirm('Excluir matéria?')){S.subjects=S.subjects.filter(x=>x.id!==b.dataset.delsubj);S.cycle.blocks=S.cycle.blocks.filter(x=>x.subjectId!==b.dataset.delsubj);S.cycle.cursor=S.cycle.blocks.length?Math.min(S.cycle.cursor,S.cycle.blocks.length-1):0;S.reviews=S.reviews.filter(x=>x.subjectId!==b.dataset.delsubj);save();render()}});
  $$('[data-grade]').forEach(inp=>inp.addEventListener('change',()=>{const [sid,k]=inp.dataset.grade.split(':');S.grades[sid]=S.grades[sid]||{};S.grades[sid][k]=inp.value===''?null:Math.min(10,Math.max(0,+inp.value||0));save();render()}));
  on('#wForm','submit',e=>{e.preventDefault();const f=new FormData(e.target),ns=f.get('notes').split(',').map(x=>Number(x.trim().replace(',','.'))).filter(Number.isFinite),ws=f.get('weights').split(',').map(x=>Number(x.trim())).filter(Number.isFinite);
    const den=ws.reduce((a,b)=>a+b,0);$('#wOut').textContent=den?'Média ponderada: '+(ns.reduce((a,n,i)=>a+n*(ws[i]||0),0)/den).toFixed(2):'Confira notas e pesos.'});
@@ -5052,6 +5208,57 @@ function bind(){
  $$('[data-delblock]').forEach(b=>b.onclick=()=>{S.schedule=S.schedule.filter(x=>x.id!==b.dataset.delblock);save();render()});
  $$('.block').forEach(b=>{b.title='Arraste para outro dia';b.addEventListener('dragstart',e=>{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',b.dataset.block)});b.addEventListener('dragend',()=>$$('.day').forEach(d=>d.classList.remove('dragOver')))});
  $$('.day').forEach(d=>{d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('dragOver')});d.addEventListener('dragleave',()=>d.classList.remove('dragOver'));d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('dragOver');const id=e.dataTransfer.getData('text/plain'),blk=S.schedule.find(x=>x.id===id);if(blk){blk.day=+d.dataset.day;save();render();toast('Bloco movido ✓')}})});
+
+ on('#cycleBlockForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);
+   if(!f.get('subjectId')){toast('Cadastre uma matéria primeiro');return}
+   S.cycle.blocks.push({id:uid(),subjectId:f.get('subjectId'),minutes:Math.max(5,Math.round((+f.get('hours')||1)*60))});
+   save();render();toast('Bloco adicionado ao ciclo ✓')});
+ on('#cyclePrefsForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);
+   const days=[...new Set(String(f.get('reviewDays')||'').split(/[,\s]+/).map(v=>Math.round(+v)).filter(v=>v>=1&&v<=365))].sort((a,b)=>a-b);
+   S.cycle={...S.cycle,startTime:f.get('startTime')||'15:00',
+    dailyMin:Math.max(10,Math.round((+f.get('dailyHours')||3)*60)),
+    breakMin:Math.min(120,Math.max(0,+f.get('breakMin')||0)),
+    days:f.getAll('days').map(Number),reviewDays:days.length?days:[1,3,7,15,30]};
+   save();render();toast('Horários do ciclo salvos ✓')});
+ $$('[data-cycle-del]').forEach(b=>b.onclick=()=>{S.cycle.blocks=S.cycle.blocks.filter(x=>x.id!==b.dataset.cycleDel);
+   S.cycle.cursor=S.cycle.blocks.length?Math.min(S.cycle.cursor,S.cycle.blocks.length-1):0;save();render()});
+ const moveCycle=(id,dir)=>{const i=S.cycle.blocks.findIndex(x=>x.id===id),j=i+dir;
+   if(i<0||j<0||j>=S.cycle.blocks.length)return;
+   [S.cycle.blocks[i],S.cycle.blocks[j]]=[S.cycle.blocks[j],S.cycle.blocks[i]];save();render()};
+ $$('[data-cycle-up]').forEach(b=>b.onclick=()=>moveCycle(b.dataset.cycleUp,-1));
+ $$('[data-cycle-down]').forEach(b=>b.onclick=()=>moveCycle(b.dataset.cycleDown,1));
+ $$('[data-cycle-study]').forEach(b=>b.onclick=()=>{const blk=S.cycle.blocks.find(x=>x.id===b.dataset.cycleStudy);
+   if(blk){T.subjectId=blk.subjectId;T.category='Teoria'}view='estudo';render();window.scrollTo({top:0,behavior:'instant'})});
+ $$('[data-cycle-done]').forEach(b=>b.onclick=()=>{const i=S.cycle.blocks.findIndex(x=>x.id===b.dataset.cycleDone);
+   if(i<0)return;const blk=S.cycle.blocks[i];
+   scheduleReview(blk.subjectId,subjName(blk.subjectId));
+   S.cycle.cursor=S.cycle.blocks.length?(i+1)%S.cycle.blocks.length:0;save();render();
+   toast('Bloco concluído ✓ Revisão agendada para '+dateBR(addDays(today(),S.cycle.reviewDays[0]||1)))});
+ on('#cycleReset','click',()=>{S.cycle.cursor=0;save();render();toast('Ciclo recomeçado do primeiro bloco')});
+ on('#cycleToSchedule','click',()=>{
+   if(!S.cycle.blocks.length){toast('Monte o ciclo primeiro');return}
+   if(!S.cycle.days.length){toast('Escolha pelo menos um dia de estudo');return}
+   const out=[];let cursor=S.cycle.cursor;
+   for(const day of [...S.cycle.days].sort((a,b)=>a-b)){
+     const plan=cyclePlan(cursor);
+     for(const p of plan)out.push({id:uid(),day,start:p.start.replace(' (+1 dia)',''),dur:p.minutes,subjectId:p.block.subjectId,type:'study',generated:true,source:'cycle'});
+     cursor=(cursor+plan.length)%S.cycle.blocks.length;
+   }
+   S.schedule=[...S.schedule.filter(b=>b.source!=='cycle'),...out];save();view='cronograma';render();
+   toast('Ciclo colocado no cronograma da semana ✓')});
+ on('#reviewForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);
+   S.reviews.push({id:uid(),subjectId:f.get('subjectId')||'',title:String(f.get('title')||'').trim().slice(0,300),
+    stage:0,due:f.get('due')||addDays(today(),S.cycle.reviewDays[0]||1),done:false,created:today(),lastDone:''});
+   save();render();toast('Revisão agendada ✓')});
+ $$('[data-review-done]').forEach(b=>b.onclick=()=>{const r=S.reviews.find(x=>x.id===b.dataset.reviewDone);if(!r)return;
+   const days=S.cycle.reviewDays.length?S.cycle.reviewDays:[1,3,7,15,30];
+   r.lastDone=today();
+   if(r.stage+1>=days.length){r.done=true;save();render();celebrate('Revisão completa!',r.title+' passou por todas as revisões.')}
+   else{r.stage++;r.due=addDays(today(),days[r.stage]);save();render();
+    toast('Revisão feita ✓ Próxima em '+days[r.stage]+' dia(s), '+dateBR(r.due))}});
+ $$('[data-review-snooze]').forEach(b=>b.onclick=()=>{const r=S.reviews.find(x=>x.id===b.dataset.reviewSnooze);
+   if(r){r.due=addDays(r.due<today()?today():r.due,1);save();render();toast('Revisão adiada para '+dateBR(r.due))}});
+ $$('[data-review-del]').forEach(b=>b.onclick=()=>{S.reviews=S.reviews.filter(x=>x.id!==b.dataset.reviewDel);save();render()});
  on('#examForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.exams.push({id:uid(),title:f.get('title'),date:f.get('date'),subjectId:f.get('subjectId')});save();render()});
  $$('[data-delexam]').forEach(b=>b.onclick=()=>{S.exams=S.exams.filter(x=>x.id!==b.dataset.delexam);save();render()});
  on('#goalForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.goals.push({id:uid(),title:f.get('title'),subjectId:f.get('subjectId'),done:false});save();render()});

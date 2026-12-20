@@ -12,6 +12,7 @@ Visual inspirado no estilo que o André escolheu, redesenhado para celular em 13
 - Notas com média parcial (vazio não conta como zero), recuperação só substitui se for maior, aprovação editável, média ponderada
 - Flashcards com decks, virar, anterior/próximo e embaralhar
 - Cronograma semanal arrastável + **cronograma inteligente por regras** (prioridade, notas, provas próximas, meta semanal, pausas de 5/10/15 min e janela de estudo editável)
+- **Ciclo de estudos + revisões espaçadas** (primeira avaliação de colega, 19/12/2026): montar o ciclo por matérias com horas por bloco, hora de começar, horas por dia, dias da semana, pausas e ordem editável; plano de hoje com próximo bloco; concluir bloco/tópico/sessão agenda revisão em dias configuráveis (padrão 1, 3, 7, 15, 30), com listas de atrasadas/hoje/próximas, marcar feita reagendando a próxima, adiar e colocar o ciclo no cronograma da semana. Cache PWA `nexo-v55`
 - Provas com countdown e metas
 - Assistente de estudos **local** (regras + dados do próprio Nexo; ainda não é uma IA externa)
 - Calculadora científica flutuante (arrastável no computador) com interpretador matemático próprio sem `eval`: histórico reutilizável, porcentagem, fatorial, trigonometria em graus e inversas, log/ln, equações linear e quadrática e gráfico f(x) com zoom. Testada em 50 passadas em 14/12/2026
