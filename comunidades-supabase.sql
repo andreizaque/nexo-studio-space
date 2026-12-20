@@ -1,4 +1,5 @@
--- Nexo Comunidades: salas por objetivo, sem chat aberto e sem dado privado.
+-- Nexo Comunidades: salas por objetivo com chat da sala, sem DM privada e sem dado privado.
+-- Regras do chat ficam nos Termos de uso/Privacidade do Nexo (sem checkbox na tela).
 -- Execute uma vez no Supabase > SQL Editor do projeto do Nexo.
 -- Requer as tabelas existentes de conta/sincronização; não usa chave secreta no cliente.
 
@@ -163,8 +164,6 @@ drop policy if exists "community_posts_insert_own" on public.nexo_community_post
 create policy "community_posts_insert_own" on public.nexo_community_posts
   for insert to authenticated with check (
     user_id = auth.uid()
-    and exists (select 1 from public.nexo_community_profiles p
-      where p.user_id = auth.uid() and p.rules_accepted_at is not null)
     and exists (select 1 from public.nexo_community_members m
       where m.room_id = room_id and m.user_id = auth.uid()));
 drop policy if exists "community_posts_update_own" on public.nexo_community_posts;
@@ -183,10 +182,7 @@ create policy "community_answers_read" on public.nexo_community_answers
     where b.blocker_id = auth.uid() and b.blocked_id = user_id));
 drop policy if exists "community_answers_insert_own" on public.nexo_community_answers;
 create policy "community_answers_insert_own" on public.nexo_community_answers
-  for insert to authenticated with check (
-    user_id = auth.uid()
-    and exists (select 1 from public.nexo_community_profiles p
-      where p.user_id = auth.uid() and p.rules_accepted_at is not null));
+  for insert to authenticated with check (user_id = auth.uid());
 drop policy if exists "community_answers_delete_own" on public.nexo_community_answers;
 create policy "community_answers_delete_own" on public.nexo_community_answers
   for delete to authenticated using (user_id = auth.uid());
@@ -224,9 +220,17 @@ returns trigger language plpgsql security definer set search_path = public as $$
 declare recent int; max_allowed int;
 begin
   if tg_table_name = 'nexo_community_posts' then
-    max_allowed := 5;
-    select count(*) into recent from public.nexo_community_posts
-      where user_id = new.user_id and created_at >= now() - interval '1 hour';
+    if new.kind = 'duvida' and coalesce(new.payload->>'chat','') = 'true' then
+      max_allowed := 120;
+      select count(*) into recent from public.nexo_community_posts
+        where user_id = new.user_id and kind = 'duvida'
+          and coalesce(payload->>'chat','') = 'true'
+          and created_at >= now() - interval '1 hour';
+    else
+      max_allowed := 5;
+      select count(*) into recent from public.nexo_community_posts
+        where user_id = new.user_id and created_at >= now() - interval '1 hour';
+    end if;
   elsif tg_table_name = 'nexo_community_answers' then
     max_allowed := 20;
     select count(*) into recent from public.nexo_community_answers

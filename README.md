@@ -77,4 +77,4 @@ Sirva a pasta com qualquer servidor estático (ex.: `python3 -m http.server`) e 
 
 ## Comunidades
 
-Salas por objetivo/matéria, presença agregada opt-in, desafio da semana, ranking saudável opt-in sem nota, mural de dúvidas, flashcards públicos importáveis, ciclo compartilhado copiável e dupla de estudo por objetivo/horário. Sem chat aberto, localização, e-mail ou foto obrigatória. Ativação do banco: `comunidades-supabase.sql` no SQL Editor do Supabase.
+Salas por objetivo/matéria, presença agregada opt-in, desafio da semana, ranking saudável opt-in sem nota, chat por sala (sem conversa privada), flashcards públicos importáveis, ciclo compartilhado copiável e dupla de estudo por objetivo/horário. Regras do chat nos Termos/Privacidade. Sem localização, e-mail ou foto obrigatória. Ativação do banco: `comunidades-supabase.sql` no SQL Editor do Supabase.
