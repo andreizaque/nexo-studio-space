@@ -5136,7 +5136,7 @@ const COMMUNITY_ROOMS=[
  ['ciencias','Ciências','materia','Ciências'],['humanas','Humanas','materia','Humanas'],
  ['ingles','Inglês','materia','Inglês']];
 let communityState={status:'idle',room:'enem',presence:{},posts:[],answers:[],profiles:[],week:null,error:''};
-let communityLastPost=0,communityLastChat=0,communityPoll=null,communityChatDraft='';
+let communityLastPost=0,communityLastChat=0,communityPoll=null,communityChatDraft='',communityChatLoading=false,communityChatSignature='',communityChatScroll={room:'',top:0,nearBottom:true};
 function communityWeekKey(){const d=new Date(),day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+3);
  const first=new Date(d.getFullYear(),0,4),fday=(first.getDay()+6)%7;first.setDate(first.getDate()-fday+3);
  return d.getFullYear()+'-W'+String(1+Math.round((d-first)/6048e5)).padStart(2,'0')}
@@ -5154,7 +5154,100 @@ function communityLocalSeed(){
   {id:'seed-cycle',room_id:'escola',kind:'ciclo',title:'Ciclo exemplo: base da semana',body:'Exemplo local para testar copiar e adaptar as horas.',subject:'Geral',resolved:false,created_at:new Date().toISOString(),
    payload:{cycle:{startTime:'15:00',breakMin:10,dailyMin:180,blocks:[{name:'Matemática',minutes:90},{name:'Português',minutes:60},{name:'Ciências',minutes:60}]}}}];
 }
+
+function communityChatMessages(){
+ const local=communityState.status==='setup'||communityState.status==='error';
+ return (local?S.community.localPosts:communityState.posts)
+  .filter(p=>p.room_id===communityState.room&&p.kind==='duvida'&&!S.community.blocked.includes(p.user_id))
+  .slice().sort((a,b)=>String(a.created_at||'').localeCompare(String(b.created_at||''))||String(a.id).localeCompare(String(b.id)));
+}
+function communityMergePosts(serverPosts){
+ const server=Array.isArray(serverPosts)?serverPosts:[];
+ const serverIds=new Set(server.map(p=>p.id));
+ const serverClientIds=new Set(server.map(p=>p.payload?.client_id).filter(Boolean));
+ const pending=communityState.posts.filter(p=>String(p.id).startsWith('tmp-')&&p.room_id===communityState.room&&!serverIds.has(p.id)&&!serverClientIds.has(p.payload?.client_id));
+ const shares=communityState.posts.filter(p=>p.room_id===communityState.room&&(p.kind==='flashcards'||p.kind==='ciclo'));
+ const merged=[...server,...pending];
+ for(const post of shares)if(!merged.some(p=>p.id===post.id))merged.push(post);
+ return merged;
+}
+function communityPatchChat(opts={}){
+ const box=$('#communityChatBox');if(!box||view!=='comunidades')return false;
+ const local=communityState.status==='setup'||communityState.status==='error';
+ const msgs=communityChatMessages();
+ const signature=communityState.room+'|'+msgs.map(p=>[p.id,p.body,p.payload?.status||'',p.user_id||''].join(':')).join('|');
+ const wasNearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<90;
+ if(signature===communityChatSignature&&box.dataset.room===communityState.room)return false;
+ communityChatSignature=signature;box.dataset.room=communityState.room;
+ box.innerHTML=msgs.length?msgs.map(p=>communityChatHtml(p,local)).join(''):'<p class="communityMeta">Ninguém falou ainda nesta sala. Manda a primeira mensagem.</p>';
+ communityBindChatActions(box);
+ if(opts.forceScroll||wasNearBottom||communityChatScroll.room!==communityState.room){
+  requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight;communityChatScroll={room:communityState.room,top:box.scrollTop,nearBottom:true}});
+ }else{
+  box.scrollTop=communityChatScroll.top;
+ }
+ return true;
+}
+async function loadCommunityChat(){
+ if(view!=='comunidades'||!cloudSession||document.hidden||communityChatLoading||communityState.status!=='ready')return;
+ const room=communityState.room;communityChatLoading=true;
+ try{
+  await cloudEnsureSession();
+  const posts=await cloudFetch('/rest/v1/nexo_community_posts?room_id=eq.'+encodeURIComponent(room)+'&kind=eq.duvida&select=*&order=created_at.desc&limit=50');
+  if(room!==communityState.room||view!=='comunidades')return;
+  communityState={...communityState,posts:communityMergePosts(posts)};
+  communityPatchChat();
+ }catch(e){}
+ finally{communityChatLoading=false}
+}
+async function communitySendChat(post){
+ post.payload={...(post.payload||{}),chat:true,client_id:post.payload?.client_id||post.id,status:'sending'};
+ communityPatchChat({forceScroll:true});
+ try{
+  await communityUpsertProfile();await communityEnsureMember();
+  const rows=await cloudFetch('/rest/v1/nexo_community_posts',{method:'POST',headers:{Prefer:'return=representation'},
+   body:JSON.stringify({room_id:post.room_id,user_id:cloudSession.user_id,kind:'duvida',title:'chat',body:post.body,subject:'',payload:{chat:true,client_id:post.payload.client_id}})});
+  const saved=Array.isArray(rows)?rows[0]:rows;
+  communityState.posts=communityState.posts.map(p=>p.id===post.id?(saved||{...post,payload:{chat:true,client_id:post.payload.client_id}}):p);
+  communityPatchChat({forceScroll:true});
+ }catch(err){
+  post.payload={...post.payload,status:'failed'};
+  communityPatchChat({forceScroll:true});
+  toast('Não enviou. Sua mensagem ficou no chat para reenviar.');
+ }
+}
+async function communityDeletePost(id){
+ if(!confirm('Apagar esta publicação?'))return;
+ if(String(id).startsWith('tmp-')||communityState.status!=='ready'){
+  S.community.localPosts=S.community.localPosts.filter(p=>p.id!==id);
+  communityState.posts=communityState.posts.filter(p=>p.id!==id);save();communityPatchChat();return;
+ }
+ try{
+  await cloudFetch('/rest/v1/nexo_community_posts?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});
+  communityState.posts=communityState.posts.filter(p=>p.id!==id);communityPatchChat();
+ }catch(e){toast(e.message)}
+}
+async function communityReportPost(id){
+ if(communityState.status!=='ready'){toast('Denúncia vale quando o banco das Comunidades estiver ativado.');return}
+ try{await cloudFetch('/rest/v1/nexo_community_reports',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({reporter_id:cloudSession.user_id,post_id:id,reason:'outro'})});toast('Denúncia enviada para moderação ✓')}catch(e){toast(e.message)}
+}
+async function communityBlockUser(id){
+ S.community.blocked=[...new Set([...S.community.blocked,id])];save();
+ if(communityState.status==='ready'){try{await cloudFetch('/rest/v1/nexo_community_blocks?on_conflict=blocker_id,blocked_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({blocker_id:cloudSession.user_id,blocked_id:id})})}catch(e){}}
+ communityPatchChat();toast('Pessoa bloqueada. Você não vê mais o conteúdo dela.');
+}
+function communityBindChatActions(root){
+ if(!root)return;
+ root.querySelectorAll('[data-community-delete]').forEach(b=>b.onclick=()=>communityDeletePost(b.dataset.communityDelete));
+ root.querySelectorAll('[data-community-report]').forEach(b=>b.onclick=()=>communityReportPost(b.dataset.communityReport));
+ root.querySelectorAll('[data-community-block]').forEach(b=>b.onclick=()=>communityBlockUser(b.dataset.communityBlock));
+ root.querySelectorAll('[data-community-retry]').forEach(b=>b.onclick=()=>{
+  const post=communityState.posts.find(p=>p.id===b.dataset.communityRetry);
+  if(post)communitySendChat(post);
+ });
+}
 async function loadCommunity(silent=false){
+ if(silent&&communityState.status==='ready'){await loadCommunityChat();return}
  if(!cloudSession){communityState={...communityState,status:'guest'};return}
  if(communityState.status==='loading')return;
  if(!silent)communityState={...communityState,status:'loading',error:''};
@@ -5180,7 +5273,7 @@ async function loadCommunity(silent=false){
  const coreOk=Array.isArray(got.rooms)&&Array.isArray(got.posts);
  if(coreOk){
   communityState={...communityState,status:'ready',
-   presence:got.presence||{},posts:got.posts||[],answers:got.answers||[],
+   presence:got.presence||{},posts:communityMergePosts(got.posts||[]),answers:got.answers||[],
    profiles:got.profiles||[],week:got.week||null,
    error:failed.length?'Parte da Comunidade não respondeu agora ('+failed.map(f=>f.name).join(', ')+'); salas e chat estão ligados. Toque em Atualizar.':''};
  }else{
@@ -5194,12 +5287,10 @@ async function loadCommunity(silent=false){
 }
 function communityStartPolling(){
  if(communityPoll)return;
- communityPoll=setInterval(()=>{
-  if(view!=='comunidades'||!cloudSession||document.hidden)return;
-  const input=$('#communityChatInput');
-  if(input)communityChatDraft=input.value;
-  loadCommunity(true);
- },8000);
+ communityPoll=setInterval(loadCommunityChat,8000);
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)loadCommunityChat();
+ });
 }
 async function communityUpsertProfile(){
  if(!cloudSession?.user_id)throw new Error('Entre na sua conta primeiro.');
@@ -5230,10 +5321,12 @@ function communityChatHtml(post,local){
  const mine=post.user_id===cloudSession?.user_id||(local&&!post.user_id);
  const text=post.payload?.chat?post.body:((post.title&&post.title!=='chat'?post.title+' ':'')+(post.body||'')).trim();
  const when=post.created_at?new Date(post.created_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
- return `<div class="chatMsg ${mine?'mine':''}">
+ const status=post.payload?.status||'';
+ return `<div class="chatMsg ${mine?'mine':''}" data-chat-id="${esc(post.id)}">
   <span class="chatWho"><span>${esc(local?'você':communityAuthor(post.user_id))}</span><span>${esc(when)}</span></span>
-  <p>${esc(text)}</p>
+  <p>${esc(text)}</p>${status==='sending'?'<span class="communityMeta">enviando…</span>':status==='failed'?'<span class="communityMeta">não enviou</span>':''}
   <span class="chatActs">
+   ${status==='failed'?`<button type="button" class="pill outline" data-community-retry="${post.id}">Reenviar</button>`:''}
    ${mine?`<button type="button" class="pill outline" data-community-delete="${post.id}">Apagar</button>`
     :`<button type="button" class="pill outline" data-community-report="${post.id}">Denunciar</button>
       <button type="button" class="pill outline" data-community-block="${post.user_id}">Bloquear</button>`}
@@ -5264,7 +5357,7 @@ function vComunidades(){
  const room=communityState.room;
  const joined=S.community.joinedRooms.includes(room);
  const allPosts=(local?S.community.localPosts:communityState.posts).filter(p=>p.room_id===room&&!S.community.blocked.includes(p.user_id));
- const chatMsgs=allPosts.filter(p=>p.kind==='duvida').slice().sort((a,b)=>String(a.created_at||'').localeCompare(String(b.created_at||'')));
+ const chatMsgs=communityChatMessages();
  const shares=allPosts.filter(p=>p.kind==='flashcards'||p.kind==='ciclo');
  const roomTitle=(COMMUNITY_ROOMS.find(r=>r[0]===room)||[])[1]||'sala';
  const week=communityState.week||{},challenge=week.challenge||{},ranking=Array.isArray(week.ranking)?week.ranking:[];
@@ -5646,7 +5739,15 @@ function bind(){
    communityState.status='idle';await loadCommunity();
   }catch(err){toast(err.message)}}
   render();toast('Escolhas das Comunidades salvas ✓')});
- const chatBox=$('#communityChatBox');if(chatBox)chatBox.scrollTop=chatBox.scrollHeight;
+ const chatBox=$('#communityChatBox');
+ if(chatBox){
+  communityChatSignature='';communityPatchChat();
+  if(communityChatScroll.room===communityState.room&&!communityChatScroll.nearBottom)chatBox.scrollTop=communityChatScroll.top;
+  else chatBox.scrollTop=chatBox.scrollHeight;
+  chatBox.addEventListener('scroll',()=>{
+   communityChatScroll={room:communityState.room,top:chatBox.scrollTop,nearBottom:chatBox.scrollHeight-chatBox.scrollTop-chatBox.clientHeight<90};
+  },{passive:true});
+ }
  const chatInput=$('#communityChatInput');
  if(chatInput)chatInput.addEventListener('input',()=>{communityChatDraft=chatInput.value});
  on('#communityChatForm','submit',async e=>{e.preventDefault();
@@ -5656,13 +5757,13 @@ function bind(){
   if(Date.now()-communityLastChat<2500){toast('Calma aí, espera uns segundos pra mandar de novo.');return}
   if(!S.community.joinedRooms.includes(communityState.room)){toast('Entre nesta sala antes de conversar.');return}
   communityLastChat=Date.now();communityChatDraft='';
+  const input=$('#communityChatInput');if(input){input.value='';input.focus()}
   const local=communityState.status!=='ready';
-  if(local){S.community.localPosts.push({id:uid(),room_id:communityState.room,kind:'duvida',title:'chat',body,subject:'',resolved:false,created_at:new Date().toISOString(),payload:{chat:true}});save();render();toast('Salvo neste aparelho. Ainda não foi publicado.');return}
-  try{await communityUpsertProfile();await communityEnsureMember();
-   await cloudFetch('/rest/v1/nexo_community_posts',{method:'POST',headers:{Prefer:'return=minimal'},
-    body:JSON.stringify({room_id:communityState.room,user_id:cloudSession.user_id,kind:'duvida',title:'chat',body,subject:'',payload:{chat:true}})});
-   await loadCommunity(true);
-  }catch(err){communityChatDraft=body;toast(err.message);render()}});
+  if(local){S.community.localPosts.push({id:uid(),room_id:communityState.room,kind:'duvida',title:'chat',body,subject:'',resolved:false,created_at:new Date().toISOString(),payload:{chat:true}});save();communityPatchChat({forceScroll:true});toast('Salvo neste aparelho. Ainda não foi publicado.');return}
+  const tempId='tmp-'+uid();
+  const post={id:tempId,room_id:communityState.room,user_id:cloudSession.user_id,kind:'duvida',title:'chat',body,subject:'',resolved:false,created_at:new Date().toISOString(),payload:{chat:true,client_id:tempId,status:'sending'}};
+  communityState.posts=[...communityState.posts,post];
+  await communitySendChat(post)});
  on('#communityShareForm','submit',async e=>{e.preventDefault();
   if(Date.now()-communityLastPost<15000){toast('Espere um pouco antes de compartilhar de novo.');return}
   const f=new FormData(e.target),kind=String(f.get('kind')),
@@ -5688,17 +5789,9 @@ function bind(){
   }catch(err){toast(err.message)}});
  $$('[data-community-import-deck]').forEach(b=>b.onclick=()=>communityImportDeck(communityFindPost(b.dataset.communityImportDeck)));
  $$('[data-community-import-cycle]').forEach(b=>b.onclick=()=>communityImportCycle(communityFindPost(b.dataset.communityImportCycle)));
- $$('[data-community-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('Apagar esta publicação?'))return;const id=b.dataset.communityDelete;
-  if(communityState.status!=='ready'){S.community.localPosts=S.community.localPosts.filter(p=>p.id!==id);save();render();return}
-  try{await cloudFetch('/rest/v1/nexo_community_posts?id=eq.'+id,{method:'DELETE',headers:{Prefer:'return=minimal'}});
-   communityState.status='idle';await loadCommunity()}catch(e){toast(e.message)}});
- $$('[data-community-report]').forEach(b=>b.onclick=async()=>{
-  if(communityState.status!=='ready'){toast('Denúncia vale quando o banco das Comunidades estiver ativado.');return}
-  try{await cloudFetch('/rest/v1/nexo_community_reports',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({reporter_id:cloudSession.user_id,post_id:b.dataset.communityReport,reason:'outro'})});toast('Denúncia enviada para moderação ✓')}catch(e){toast(e.message)}});
- $$('[data-community-block]').forEach(b=>b.onclick=async()=>{const id=b.dataset.communityBlock;
-  S.community.blocked=[...new Set([...S.community.blocked,id])];save();
-  if(communityState.status==='ready'){try{await cloudFetch('/rest/v1/nexo_community_blocks?on_conflict=blocker_id,blocked_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({blocker_id:cloudSession.user_id,blocked_id:id})})}catch(e){}}
-  render();toast('Pessoa bloqueada. Você não vê mais o conteúdo dela.')});
+ $$('[data-community-delete]').forEach(b=>b.onclick=async()=>{const inChat=!!b.closest('#communityChatBox');await communityDeletePost(b.dataset.communityDelete);if(!inChat)render()});
+ $$('[data-community-report]').forEach(b=>b.onclick=()=>communityReportPost(b.dataset.communityReport));
+ $$('[data-community-block]').forEach(b=>b.onclick=async()=>{const inChat=!!b.closest('#communityChatBox');await communityBlockUser(b.dataset.communityBlock);if(!inChat)render()});
  $$('[data-community-duo]').forEach(b=>b.onclick=async()=>{
   if(!S.community.duoOptIn){toast('Ligue a dupla de estudo nas suas escolhas primeiro.');return}
   if(communityState.status!=='ready'){toast('Dupla vale quando o banco das Comunidades estiver ativado.');return}
