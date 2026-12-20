@@ -5819,8 +5819,16 @@ function bind(){
    captureProfileDraft();const file=e.target.files?.[0];if(!file)return;
    if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>8*1024*1024){toast('Escolha uma imagem JPG, PNG ou WebP de até 8 MB.');return}
    try{
+    /* Não confiar na extensão/tipo declarado: conferir a assinatura real
+       do arquivo (JPEG/PNG/WebP) antes de decodificar. */
+    const head=new Uint8Array(await file.slice(0,16).arrayBuffer());
+    const isJpeg=head[0]===0xff&&head[1]===0xd8&&head[2]===0xff;
+    const isPng=head[0]===0x89&&head[1]===0x50&&head[2]===0x4e&&head[3]===0x47;
+    const isWebp=head[0]===0x52&&head[1]===0x49&&head[2]===0x46&&head[3]===0x46&&head[8]===0x57&&head[9]===0x45&&head[10]===0x42&&head[11]===0x50;
+    if(!isJpeg&&!isPng&&!isWebp){toast('Esse arquivo não é uma imagem de verdade. Escolha JPG, PNG ou WebP.');return}
     const url=URL.createObjectURL(file),img=new Image();
     await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});
+    if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth>12000||img.naturalHeight>12000||img.naturalWidth*img.naturalHeight>60000000){URL.revokeObjectURL(url);toast('Essa imagem é grande demais. Escolha uma foto menor.');return}
     const size=256,canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;
     const ctx=canvas.getContext('2d'),side=Math.min(img.naturalWidth,img.naturalHeight);
     ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,size,size);
@@ -5996,9 +6004,20 @@ function bind(){
  $$('[data-authmode]').forEach(b=>b.onclick=()=>setAuthMode(b.dataset.authmode));
  on('#guestBtn','click',()=>{guestMode=true;try{sessionStorage.setItem('nexo_guest','1')}catch(e){}view='painel';render();window.scrollTo({top:0,behavior:'instant'})});
  on('#showPassBtn','click',e=>{const pass=$('#authPassword');const show=pass.type==='password';pass.type=show?'text':'password';e.currentTarget.textContent=show?'Ocultar':'Mostrar';e.currentTarget.setAttribute('aria-pressed',show?'true':'false');e.currentTarget.setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');pass.focus()});
+ /* Limite local de tentativas (complemento ao limite do servidor Supabase):
+    5 erros seguidos travam o formulário por 60s neste aparelho; reenviar/
+    recuperar e-mail só a cada 60s. Não substitui o limite do servidor. */
+ const authGate=(()=>{try{return JSON.parse(sessionStorage.getItem('nexo_auth_gate')||'{}')}catch(e){return{}}})();
+ const saveAuthGate=()=>{try{sessionStorage.setItem('nexo_auth_gate',JSON.stringify(authGate))}catch(e){}};
+ const authWaitSec=()=>Math.max(0,Math.ceil(((authGate.until||0)-Date.now())/1000));
+ const mailWaitSec=()=>Math.max(0,Math.ceil(((authGate.mailUntil||0)-Date.now())/1000));
+ const authFail=()=>{authGate.fails=(authGate.fails||0)+1;if(authGate.fails>=5){authGate.until=Date.now()+60000;authGate.fails=0}saveAuthGate()};
+ const authOk=()=>{authGate.fails=0;authGate.until=0;saveAuthGate()};
+ const mailSent=()=>{authGate.mailUntil=Date.now()+60000;saveAuthGate()};
  const authEmail=()=>String($('#authEmail')?.value||'').trim().toLowerCase();
  const validEmail=em=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
  on('#cloudAuthForm','submit',async e=>{e.preventDefault();
+   if(authWaitSec()>0){showAuthMsg('Muitas tentativas seguidas. Aguarde '+authWaitSec()+'s e tente de novo. Se esqueceu a senha, use Esqueci minha senha.','error');return}
    const email=authEmail(),password=String($('#authPassword')?.value||''),name=String($('#authName')?.value||'').trim().slice(0,80),mode=authMode,sub=$('#authSubmit');
    if(!validEmail(email)){showAuthMsg('Confira o e-mail: ele precisa ser um e-mail de verdade, tipo voce@email.com.','error');$('#authEmail')?.focus();return}
    if(mode==='signup'&&name.length<2){showAuthMsg('Escreva seu nome para criar a conta.','error');$('#authName')?.focus();return}
@@ -6007,7 +6026,7 @@ function bind(){
    if(mode!=='signup'&&password.length<6){showAuthMsg('Confira sua senha e tente de novo.','error');$('#authPassword')?.focus();return}
    if(sub)setBtnState(sub,'busy',mode==='signup'?'Criando sua conta…':'Entrando…',btnOriginal(sub));
    showAuthMsg(mode==='signup'?'Criando sua conta… não feche esta tela.':'Entrando na sua conta…','info');
-   try{const r=await cloudAuth(mode,email,password,name);
+   try{const r=await cloudAuth(mode,email,password,name);authOk();
     if(r==='login'||r==='signup-login'){guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}trackAnalytics(mode==='signup'?'signup':'login');const syncResult=await reconcileSync('login');
      const needsProfile=S.profile?.onboardingStatus==='pending';
      profileOnboarding=needsProfile;profileEditing=false;profileStep=0;profileAvatarDraft=null;view=needsProfile?'perfil':'painel';render();flashBtnState($('#sideAccount'),'success','✓ Entrou','Meu perfil');
@@ -6016,19 +6035,19 @@ function bind(){
     else{setAuthMode('login');const pass=$('#authPassword');if(pass)pass.value='';
      showAuthMsg('Conta criada ✓ Falta confirmar o e-mail: abra seu e-mail (olhe também o spam), toque no link de confirmação, volte aqui e toque em Entrar com o mesmo e-mail e senha. Se o e-mail não chegar em alguns minutos, toque em Reenviar confirmação.','success');
      toast('Conta criada. Confirme no seu e-mail.');flashBtnState($('#authSubmit'),'success','✓ Conta criada','Entrar →')}
-   }catch(err){showAuthMsg(err.message,'error');flashBtnState($('#authSubmit'),'error','Erro — conferir dados',authMode==='signup'?'Criar conta grátis →':'Entrar →',1600)}
+   }catch(err){authFail();showAuthMsg(authWaitSec()>0?err.message+' Aguarde '+authWaitSec()+'s antes de tentar de novo.':err.message,'error');flashBtnState($('#authSubmit'),'error','Erro — conferir dados',authMode==='signup'?'Criar conta grátis →':'Entrar →',1600)}
    finally{const b=$('#authSubmit');if(b&&!b.classList.contains('is-error')&&!b.classList.contains('is-success'))setBtnState(b,null,null,{html:authMode==='signup'?'Criar conta grátis →':'Entrar →',width:0})}});
- on('#resendBtn','click',async e=>{const email=authEmail();
+ on('#resendBtn','click',async e=>{if(mailWaitSec()>0){showAuthMsg('Aguarde '+mailWaitSec()+'s para pedir outro e-mail. Olhe também o spam.','error');return}const email=authEmail();
    if(!validEmail(email)){showAuthMsg('Primeiro escreva seu e-mail aqui em cima, depois toque em Reenviar confirmação.','error');return}
    showAuthMsg('Reenviando o e-mail de confirmação…','info');
    const out=await runAsyncButton(e.currentTarget,{busy:'Reenviando…',success:'✓ E-mail reenviado',error:'Erro ao reenviar'},async()=>{await cloudResend(email)});
-   if(out.ok)showAuthMsg('E-mail de confirmação reenviado para '+email+'. Abra o e-mail, toque no link e depois entre aqui. Olhe também a caixa de spam.','success');
+   if(out.ok){mailSent();showAuthMsg('E-mail de confirmação reenviado para '+email+'. Abra o e-mail, toque no link e depois entre aqui. Olhe também a caixa de spam.','success')}
    else if(out.error.message!=='busy')showAuthMsg(out.error.message,'error')});
- on('#recoverBtn','click',async e=>{const email=authEmail();
+ on('#recoverBtn','click',async e=>{if(mailWaitSec()>0){showAuthMsg('Aguarde '+mailWaitSec()+'s para pedir outro e-mail. Olhe também o spam.','error');return}const email=authEmail();
    if(!validEmail(email)){showAuthMsg('Primeiro escreva seu e-mail aqui em cima, depois toque em Esqueci minha senha.','error');return}
    showAuthMsg('Enviando o e-mail para trocar a senha…','info');
    const out=await runAsyncButton(e.currentTarget,{busy:'Enviando…',success:'✓ E-mail enviado',error:'Erro ao enviar'},async()=>{await cloudRecover(email)});
-   if(out.ok)showAuthMsg('Se essa conta existir, enviamos um e-mail para '+email+' com o link para trocar a senha. Olhe também o spam.','success');
+   if(out.ok){mailSent();showAuthMsg('Se essa conta existir, enviamos um e-mail para '+email+' com o link para trocar a senha. Olhe também o spam.','success')}
    else if(out.error.message!=='busy')showAuthMsg(out.error.message,'error')});
  on('#cloudPushBtn','click',async e=>{const out=await runAsyncButton(e.currentTarget,{busy:'Enviando…',success:'✓ Enviado',error:'Erro ao enviar',refind:'#cloudPushBtn'},async()=>{await cloudPush({force:true});toast('Dados enviados para a nuvem ✓');render();showAuthMsg('Dados enviados para a nuvem ✓ Eles estão salvos na sua conta e a sincronização automática continua ligada.','success')});
    if(!out.ok&&out.error.message!=='busy')showAuthMsg(out.error.message,'error')});
