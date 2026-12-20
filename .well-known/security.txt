@@ -1,3 +1,4 @@
 Contact: https://github.com/andreizaque/nexo-studio-space/issues
 Preferred-Languages: pt-BR, en
 Canonical: https://nexospace.vercel.app/.well-known/security.txt
+Expires: 2027-12-19T23:59:59.000Z

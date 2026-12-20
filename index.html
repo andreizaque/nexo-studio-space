@@ -3881,7 +3881,7 @@ function normalizeState(x){
  const usedIds=new Set();
  const safeId=v=>{let id=typeof v==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(v)&&v!=='__proto__'&&v!=='constructor'&&v!=='prototype'?v:uid();
   while(usedIds.has(id))id=uid();usedIds.add(id);return id};
- const dateOk=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(new Date(v+'T12:00:00'))?v:today();
+ const dateOk=v=>{if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return today();const[y,m,d]=v.split('-').map(Number),dt=new Date(y,m-1,d);return dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d?v:today()};
  const timeOk=(v,f)=>typeof v==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v)?v:f;
  const subjMap=new Map();
  o.subjects=arr(x.subjects,300).filter(a=>a&&typeof a==='object'&&str(a.name,120).trim()).map(a=>{
@@ -4848,8 +4848,8 @@ function authFormHtml(){
   <div class="field"><label for="authEmail">Seu e-mail</label>
   <input id="authEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="voce@email.com" value=""></div>
   <div class="field"><label for="authPassword">Senha do Nexo</label>
-  <div class="passWrap"><input id="authPassword" name="password" type="password" autocomplete="${authMode==='signup'?'new-password':'current-password'}" placeholder="Mínimo 6 letras ou números">
-  <button type="button" class="showPass" id="showPassBtn" aria-label="Mostrar senha">Mostrar</button></div>
+  <div class="passWrap"><input id="authPassword" name="password" type="password" autocomplete="${authMode==='signup'?'new-password':'current-password'}" placeholder="${authMode==='signup'?'Mínimo 8 letras ou números':'Sua senha do Nexo'}">
+  <button type="button" class="showPass" id="showPassBtn" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div>
   <p class="muted" id="authHelp" style="margin-top:.5rem;font-size:.92rem">${authMode==='signup'?'Invente uma senha só para o Nexo. Depois confirme no seu e-mail, se ele pedir.':'Use o mesmo e-mail e a senha que você criou para o Nexo.'}</p></div>
   ${authMode==='signup'?`<label class="legalCheck"><input type="checkbox" id="authLegalConsent"><span>Li e aceito os <button type="button" class="legalInline" data-legal="termos">Termos de uso</button> e a <button type="button" class="legalInline" data-legal="privacidade">Política de privacidade</button>. Se eu for menor de idade, uso com conhecimento do meu responsável.</span></label>`:''}
   <div class="authMsg" id="authMsg" role="alert" aria-live="assertive"></div>
@@ -5067,7 +5067,7 @@ function bind(){
  on('#cfgForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.settings={...S.settings,approval:Math.min(10,Math.max(0,+f.get('approval')||6)),pomodoro:Math.min(120,Math.max(5,+f.get('pomodoro')||25)),theme:f.get('theme')};save();document.body.classList.toggle('dark',S.settings.theme==='dark');toast('Ajustes salvos');render();flashBtnState($('#cfgSaveBtn'),'success','✓ Salvo','Salvar <span class="arrow">→</span>')});
  on('#exportBtn','click',async e=>{await runAsyncButton(e.currentTarget,{busy:'Exportando…',success:'✓ Exportado',error:'Erro ao exportar'},async()=>{const safe={...S,cloud:{...S.cloud,anonKey:''}};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(safe,null,2)],{type:'application/json'}));a.download='nexo-studio-space.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)})});
  on('#importFile','change',async e=>{const label=e.target.closest('label');const orig=label?btnOriginal(label):null;if(label)setBtnState(label,'busy','Importando…',orig);
-   try{const file=e.target.files[0];if(!file||file.size>2*1024*1024)throw new Error('tamanho');const parsed=normalizeState(JSON.parse(await file.text()));if(!parsed)throw new Error('forma');const keepCloud=S.cloud;S=parsed;S.cloud=keepCloud;save();if(label)setBtnState(label,'success','✓ Importado',orig);toast(cloudSession?'Dados importados. Sincronizando com a nuvem…':'Dados importados neste aparelho.');setTimeout(()=>location.reload(),cloudSession?1800:300)}
+   try{const file=e.target.files[0];if(!file||file.size>2*1024*1024)throw new Error('tamanho');if(!confirm('Importar substitui os dados deste aparelho'+(cloudSession?' e depois sincroniza por cima da sua conta na nuvem':'')+'. Continuar? Exporte antes se quiser guardar a versão atual.')){e.target.value='';if(label)setBtnState(label,null,null,orig);return}const parsed=normalizeState(JSON.parse(await file.text()));if(!parsed)throw new Error('forma');const keepCloud=S.cloud;S=parsed;S.cloud=keepCloud;save();if(label)setBtnState(label,'success','✓ Importado',orig);toast(cloudSession?'Dados importados. Sincronizando com a nuvem…':'Dados importados neste aparelho.');setTimeout(()=>location.reload(),cloudSession?1800:300)}
    catch(err){if(label)flashBtnState(label,'error','Arquivo inválido',orig?orig.html:null,1600);toast('Arquivo inválido: nada foi alterado')}});
  $$('[data-ask]').forEach(b=>b.onclick=()=>askAssistant(b.dataset.ask));
  on('#askForm','submit',e=>{e.preventDefault();askAssistant(new FormData(e.target).get('q'))});
@@ -5075,6 +5075,7 @@ function bind(){
    const url=String(f.get('url')||'').trim().replace(/\/+$/,''),k=String(f.get('anonKey')||'').trim();
    if(!validCloudUrl(url)){toast('URL inválida: use https://seu-projeto.supabase.co');return}
    if(k&&!validPublicKey(k)){toast('Chave recusada: cole só a chave pública anon/publishable, nunca service_role/secret.');return}
+   if(url!==DEFAULT_CLOUD.url&&!confirm('Atenção: este não é o projeto oficial do Nexo. Sua senha e seus dados iriam para esse outro projeto Supabase. Só continue se ele for seu. Continuar?'))return;
    if(url!==S.cloud.url||(k&&k!==S.cloud.anonKey)){cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:syncHash(S),localChangedAt:syncMeta.localChangedAt,pending:syncMeta.pending,lastSyncAt:''};saveSyncMeta()}
    S.cloud.url=url;if(k)S.cloud.anonKey=k;
    save({sync:false});toast(cloudReady()?'Configuração salva. Entre na conta deste projeto para sincronizar.':'Preencha URL e chave pública');render();flashBtnState($('#cloudCfgSaveBtn'),'success','✓ Salvo','Salvar configuração')});
@@ -5082,7 +5083,7 @@ function bind(){
  on('#painelPushBtn','click',async e=>{const out=await runAsyncButton(e.currentTarget,{busy:'Sincronizando…',success:'✓ Sincronizado',error:'Erro ao sincronizar',refind:'#painelPushBtn'},async()=>{const r=await reconcileSync('manual');toast(r==='conflict'?'Há um conflito para você escolher abaixo.':'Sincronizado ✓');render();return r==='conflict'?'Escolher versão abaixo':null});if(!out.ok&&out.error.message!=='busy')toast(out.error.message)});
  $$('[data-authmode]').forEach(b=>b.onclick=()=>setAuthMode(b.dataset.authmode));
  on('#guestBtn','click',()=>{guestMode=true;try{sessionStorage.setItem('nexo_guest','1')}catch(e){}view='painel';render();window.scrollTo({top:0,behavior:'instant'})});
- on('#showPassBtn','click',e=>{const pass=$('#authPassword');const show=pass.type==='password';pass.type=show?'text':'password';e.currentTarget.textContent=show?'Ocultar':'Mostrar';pass.focus()});
+ on('#showPassBtn','click',e=>{const pass=$('#authPassword');const show=pass.type==='password';pass.type=show?'text':'password';e.currentTarget.textContent=show?'Ocultar':'Mostrar';e.currentTarget.setAttribute('aria-pressed',show?'true':'false');e.currentTarget.setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');pass.focus()});
  const authEmail=()=>String($('#authEmail')?.value||'').trim().toLowerCase();
  const validEmail=em=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
  on('#cloudAuthForm','submit',async e=>{e.preventDefault();
@@ -5090,7 +5091,8 @@ function bind(){
    if(!validEmail(email)){showAuthMsg('Confira o e-mail: ele precisa ser um e-mail de verdade, tipo voce@email.com.','error');$('#authEmail')?.focus();return}
    if(mode==='signup'&&name.length<2){showAuthMsg('Escreva seu nome para criar a conta.','error');$('#authName')?.focus();return}
    if(mode==='signup'&&!$('#authLegalConsent')?.checked){showAuthMsg('Para criar a conta, confirme que leu os Termos de uso e a Política de privacidade.','error');$('#authLegalConsent')?.focus();return}
-   if(password.length<6){showAuthMsg('A senha precisa ter pelo menos 6 letras ou números. Invente uma senha só para o Nexo.','error');$('#authPassword')?.focus();return}
+   if(mode==='signup'&&password.length<8){showAuthMsg('A senha precisa ter pelo menos 8 letras ou números. Invente uma senha só para o Nexo.','error');$('#authPassword')?.focus();return}
+   if(mode!=='signup'&&password.length<6){showAuthMsg('Confira sua senha e tente de novo.','error');$('#authPassword')?.focus();return}
    if(sub)setBtnState(sub,'busy',mode==='signup'?'Criando sua conta…':'Entrando…',btnOriginal(sub));
    showAuthMsg(mode==='signup'?'Criando sua conta… não feche esta tela.':'Entrando na sua conta…','info');
    try{const r=await cloudAuth(mode,email,password,name);
@@ -5130,7 +5132,7 @@ function bind(){
    await cloudLogout();guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}authMode='login';view='painel';toast('Você saiu da conta. Os dados continuam neste aparelho.');render()});
  (()=>{const b=$('#copySqlBtn');if(b)b.querySelector('.iconSwap').innerHTML=ICONS.copy})();
  on('#copySqlBtn','click',async e=>{const b=e.currentTarget,ic=b.querySelector('.iconSwap'),lb=b.querySelector('span:last-child');try{await navigator.clipboard.writeText(CLOUD_SQL);swapIcon(ic,ICONS.check);lb.textContent='Copiado';toast('SQL copiado');setTimeout(()=>{swapIcon(ic,ICONS.copy);lb.textContent='Copiar SQL'},1900)}catch(err){toast('Selecione e copie o SQL manualmente')}});
- on('#resetBtn','click',()=>{if(confirm('Apagar todos os dados do Nexo neste navegador e sair da conta aqui? O que já está salvo na nuvem NÃO é apagado.')){localStorage.removeItem('nss_v1');localStorage.removeItem('nss_cloud_session');localStorage.removeItem('nss_sync_meta');localStorage.removeItem('nss_timer_v1');localStorage.removeItem('nss_focus_timer_v1');sessionStorage.removeItem('nss_cloud_session');location.reload()}});
+ on('#resetBtn','click',()=>{if(confirm('Apagar todos os dados do Nexo neste navegador e sair da conta aqui? O que já está salvo na nuvem NÃO é apagado.')){['nss_v1','nss_cloud_session','nss_sync_meta','nss_timer_v1','nss_focus_timer_v1','nexo_visitor_id','nexo_analytics_consent'].forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>k.startsWith('nexo_visit_')).forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nexo_guest');location.reload()}});
 }
 /* ===== Conta e banco na nuvem (Supabase) =====
    Projeto padrão já ativado (São Paulo). A chave pública vai no cliente e
@@ -5152,7 +5154,7 @@ function cloudError(data,status){
  if(code==='invalid_credentials'||/invalid login credentials/i.test(msg))return 'E-mail ou senha incorretos. Se você ainda não tem conta, toque em Criar conta.';
  if(code==='email_not_confirmed'||/email not confirmed/i.test(msg))return 'Falta confirmar o e-mail: abra seu e-mail, toque no link de confirmação e depois entre aqui.';
  if(code==='user_already_exists'||/already registered|already exists/i.test(msg))return 'Essa conta já existe. Toque em Entrar com o mesmo e-mail e senha.';
- if(/password should be at least/i.test(msg))return 'A senha precisa ter pelo menos 6 letras/números.';
+ if(/password should be at least/i.test(msg))return 'A senha precisa ter pelo menos 8 letras/números.';
  if(status===429||code==='over_email_send_rate_limit'||code==='over_request_rate_limit'||/rate limit|too many/i.test(msg))return 'Muitas tentativas seguidas e o e-mail de confirmação tem limite por hora. Aguarde alguns minutos e tente de novo. Se você já criou a conta, toque em Entrar em vez de criar outra.';
  if(code==='weak_password'||/weak password/i.test(msg))return 'Essa senha é fraca demais. Invente uma senha maior, misturando letras e números.';
  if(code==='email_address_invalid'||code==='validation_failed'||/invalid email|unable to validate email/i.test(msg))return 'Confira o e-mail: ele precisa ser um e-mail de verdade, tipo voce@email.com.';
@@ -5193,11 +5195,13 @@ async function cloudEnsureSession(){
  if(!cloudSession?.access_token)throw new Error('Entre na sua conta primeiro, aqui em Configurações.');
  if(cloudSession.expires_at&&cloudSession.expires_at>Date.now()/1000+60)return;
  if(!cloudSession.refresh_token)throw new Error('Sua sessão venceu. Saia e entre de novo na sua conta.');
- const data=await cloudFetch('/auth/v1/token?grant_type=refresh_token',
-  {method:'POST',body:JSON.stringify({refresh_token:cloudSession.refresh_token})},false);
+ let data;
+ try{data=await cloudFetch('/auth/v1/token?grant_type=refresh_token',
+  {method:'POST',body:JSON.stringify({refresh_token:cloudSession.refresh_token})},false)}
+ catch(err){if(err.status===400||err.status===401){cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');throw new Error('Sua sessão venceu. Saia e entre de novo na sua conta.')}throw err}
  saveCloudSession(data);save({sync:false});
 }
-const AUTH_REDIRECT='https://nexo-studio-space.vercel.app';
+const AUTH_REDIRECT='https://nexospace.vercel.app';
 async function cloudAuth(mode,email,password,name=''){
  const data=await cloudFetch(mode==='signup'?'/auth/v1/signup?redirect_to='+encodeURIComponent(AUTH_REDIRECT):'/auth/v1/token?grant_type=password',
   {method:'POST',body:JSON.stringify(mode==='signup'?{email,password,data:{name}}:{email,password})},false);
@@ -6105,6 +6109,35 @@ function askAssistant(q){if(!q)return;S.assistantLog.push({from:'user',text:Stri
  S.assistantLog=S.assistantLog.slice(-40);save();if(view!=='assistente')view='assistente';render()}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
  navigator.serviceWorker.register('sw.js').catch(()=>{})}
+/* Link de recuperação: depois de validar o token, a pessoa define a nova
+   senha aqui (PUT /auth/v1/user com a sessão de recuperação). */
+function showRecoveryPasswordForm(){
+ document.getElementById('recoveryVeil')?.remove();
+ const veil=document.createElement('div');veil.id='recoveryVeil';veil.className='legalVeil open';
+ veil.innerHTML='<section class="legalSheet" role="dialog" aria-modal="true" aria-labelledby="recoveryTitle">'
+  +'<h2 id="recoveryTitle">nova senha.</h2><p>Você entrou pelo link de recuperação. Defina uma nova senha com pelo menos 8 letras ou números.</p>'
+  +'<form id="recoveryForm"><div class="field"><label for="recoveryPass">Nova senha</label>'
+  +'<input id="recoveryPass" type="password" autocomplete="new-password" placeholder="Mínimo 8 letras ou números"></div>'
+  +'<div class="field"><label for="recoveryPass2">Repita a nova senha</label>'
+  +'<input id="recoveryPass2" type="password" autocomplete="new-password" placeholder="Repita a nova senha"></div>'
+  +'<p class="muted" id="recoveryMsg" role="status" aria-live="polite"></p>'
+  +'<div class="row mt"><button class="pill dark" type="submit" id="recoverySubmit">Salvar nova senha</button>'
+  +'<button class="pill light" type="button" id="recoveryLater">Depois</button></div></form></section>';
+ document.body.appendChild(veil);document.body.style.overflow='hidden';
+ const close=()=>{veil.remove();document.body.style.overflow=''};
+ veil.querySelector('#recoveryLater').onclick=close;
+ veil.querySelector('#recoveryPass').focus({preventScroll:true});
+ veil.querySelector('#recoveryForm').onsubmit=async e=>{
+  e.preventDefault();
+  const p1=veil.querySelector('#recoveryPass').value,p2=veil.querySelector('#recoveryPass2').value,msg=veil.querySelector('#recoveryMsg');
+  if(p1.length<8){msg.textContent='A senha precisa ter pelo menos 8 letras ou números.';return}
+  if(p1!==p2){msg.textContent='As duas senhas não são iguais. Confira e tente de novo.';return}
+  const btn=veil.querySelector('#recoverySubmit');btn.disabled=true;btn.textContent='Salvando…';
+  try{await cloudFetch('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:p1})});
+   close();toast('Senha nova salva ✓ Da próxima vez entre com ela.')}
+  catch(err){btn.disabled=false;btn.textContent='Salvar nova senha';msg.textContent=err.message}
+ };
+}
 /* Volta do link de confirmação/recuperação do e-mail: o Supabase devolve
    a sessão no # da URL. Guarda a sessão, limpa o # e sincroniza. */
 (async function consumeAuthHash(){
@@ -6124,7 +6157,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   if(!user?.id)throw new Error('usuário inválido');
   saveCloudSession({access_token:at,refresh_token:rt||'',expires_in:Number(h.get('expires_in'))||3600,user},user.email||'');
   save({sync:false});
-  toast('Conta confirmada ✓ Sincronizando seus dados…');
+  if(type==='recovery'){toast('Link de recuperação confirmado. Defina sua nova senha.');showRecoveryPasswordForm()}else toast('Conta confirmada ✓ Sincronizando seus dados…');
   render();reconcileSync('auth-link');
  }catch(e){/* link inválido: segue deslogado, dados locais intactos */}
 })();
@@ -6242,8 +6275,9 @@ document.addEventListener('click',async e=>{
  try{
   await cloudEnsureSession();
   await cloudFetch('/rest/v1/rpc/nexo_delete_own_account',{method:'POST',body:'{}'});
-  ['nss_v1','nss_cloud_session','nss_sync_meta','nss_timer_v1','nss_focus_timer_v1','nexo_visitor_id'].forEach(k=>localStorage.removeItem(k));
-  sessionStorage.removeItem('nss_cloud_session');toast('Conta excluída. Obrigado por usar o Nexo.');setTimeout(()=>location.reload(),700);
+  ['nss_v1','nss_cloud_session','nss_sync_meta','nss_timer_v1','nss_focus_timer_v1','nexo_visitor_id','nexo_analytics_consent'].forEach(k=>localStorage.removeItem(k));
+  Object.keys(localStorage).filter(k=>k.startsWith('nexo_visit_')).forEach(k=>localStorage.removeItem(k));
+  sessionStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nexo_guest');toast('Conta excluída. Obrigado por usar o Nexo.');setTimeout(()=>location.reload(),700);
  }catch(err){
   del.disabled=false;del.textContent='Excluir minha conta';
   toast('A exclusão ainda precisa ser ativada no banco. Seus dados não foram apagados agora.');
@@ -6256,30 +6290,30 @@ showConsentIfNeeded();
    fica no Supabase: eventos não têm SELECT pelo cliente e a função de
    métricas confere o e-mail do JWT antes de devolver só agregados. */
 const ADMIN_EMAIL='andre.paixao1844@gmail.com';
-const ADMIN_SQL="-- Nexo Admin: m\u00e9tricas agregadas, sem expor dados pessoais.\n-- Execute uma vez no Supabase > SQL Editor do projeto do Nexo.\ncreate table if not exists public.nexo_analytics_events (\n  id bigint generated always as identity primary key,\n  event_type text not null check (event_type in ('visit','login','signup','study_session')),\n  visitor_id text not null check (char_length(visitor_id) between 8 and 80),\n  user_id uuid references auth.users(id) on delete set null,\n  value numeric not null default 0 check (value >= 0 and value <= 100000),\n  created_at timestamptz not null default now()\n);\ncreate index if not exists nexo_analytics_events_created_idx\n  on public.nexo_analytics_events (created_at desc);\ncreate index if not exists nexo_analytics_events_type_created_idx\n  on public.nexo_analytics_events (event_type, created_at desc);\nalter table public.nexo_analytics_events enable row level security;\ndrop policy if exists \"nexo_analytics_insert\" on public.nexo_analytics_events;\ncreate policy \"nexo_analytics_insert\"\n  on public.nexo_analytics_events for insert\n  to anon, authenticated\n  with check (\n    event_type in ('visit','login','signup','study_session')\n    and char_length(visitor_id) between 8 and 80\n    and (user_id is null or user_id = auth.uid())\n  );\n-- Sem policy de SELECT: ningu\u00e9m l\u00ea eventos crus pelo cliente.\n\ncreate or replace function public.nexo_admin_metrics()\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public, auth\nas $$\ndeclare\n  result jsonb;\nbegin\n  if lower(coalesce(auth.jwt() ->> 'email','')) <> 'andre.paixao1844@gmail.com' then\n    raise exception 'Acesso restrito ao administrador do Nexo' using errcode = '42501';\n  end if;\n\n  delete from public.nexo_analytics_events where created_at < now() - interval '180 days';\n  select jsonb_build_object(\n    'visits_today', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= date_trunc('day', now())),\n    'visits_7d', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '7 days'),\n    'visits_30d', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '30 days'),\n    'unique_visitors_30d', (select count(distinct visitor_id) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '30 days'),\n    'users_total', (select count(*) from auth.users),\n    'signups_today', (select count(*) from auth.users where created_at >= date_trunc('day', now())),\n    'signups_7d', (select count(*) from auth.users where created_at >= now() - interval '7 days'),\n    'signups_30d', (select count(*) from auth.users where created_at >= now() - interval '30 days'),\n    'active_users_7d', (select count(*) from auth.users where last_sign_in_at >= now() - interval '7 days'),\n    'syncing_users', (select count(*) from public.nss_data),\n    'synced_recently_7d', (select count(*) from public.nss_data where updated_at >= now() - interval '7 days'),\n    'study_sessions_synced', (select coalesce(sum(case when jsonb_typeof(data->'sessions')='array' then jsonb_array_length(data->'sessions') else 0 end),0) from public.nss_data),\n    'study_minutes_synced', (select coalesce(sum(coalesce((select sum(case when jsonb_typeof(s->'minutes')='number' then (s->>'minutes')::numeric else 0 end) from jsonb_array_elements(case when jsonb_typeof(data->'sessions')='array' then data->'sessions' else '[]'::jsonb end) s),0)),0) from public.nss_data),\n    'study_sessions_events_30d', (select count(*) from public.nexo_analytics_events where event_type='study_session' and created_at >= now() - interval '30 days'),\n    'sources', (\n      select coalesce(jsonb_agg(jsonb_build_object('source', source, 'visits', visits) order by visits desc), '[]'::jsonb)\n      from (\n        select coalesce(nullif(source,''),'direto') as source, count(*) as visits\n        from public.nexo_analytics_events\n        where event_type='visit' and created_at >= now() - interval '30 days'\n        group by 1 order by 2 desc limit 12\n      ) src\n    ),\n    'daily', (\n      select coalesce(jsonb_agg(jsonb_build_object(\n        'day', to_char(d.day,'YYYY-MM-DD'),\n        'visits', (select count(*) from public.nexo_analytics_events e where e.event_type='visit' and e.created_at >= d.day and e.created_at < d.day + interval '1 day'),\n        'signups', (select count(*) from auth.users u where u.created_at >= d.day and u.created_at < d.day + interval '1 day')\n      ) order by d.day), '[]'::jsonb)\n      from generate_series(date_trunc('day',now()) - interval '13 days', date_trunc('day',now()), interval '1 day') as d(day)\n    )\n  ) into result;\n  return result;\nend;\n$$;\nrevoke all on function public.nexo_admin_metrics() from public;\ngrant execute on function public.nexo_admin_metrics() to authenticated;\n\n-- Atualiza\u00e7\u00e3o 19/12/2026: origem agregada + exclus\u00e3o da pr\u00f3pria conta.\nalter table public.nexo_analytics_events\n  add column if not exists source text not null default 'direto'\n  check (char_length(source) between 1 and 80);\ncreate index if not exists nexo_analytics_events_source_created_idx\n  on public.nexo_analytics_events (source, created_at desc);\n-- Limpeza peri\u00f3dica simples ao consultar m\u00e9tricas: eventos com mais de 180 dias.\ncreate or replace function public.nexo_delete_own_account()\nreturns void\nlanguage plpgsql\nsecurity definer\nset search_path = public, auth\nas $$\ndeclare uid uuid := auth.uid();\nbegin\n  if uid is null then\n    raise exception 'Entre na conta para excluir' using errcode = '42501';\n  end if;\n  delete from public.nss_data where user_id = uid;\n  delete from public.nexo_analytics_events where user_id = uid;\n  delete from auth.users where id = uid;\nend;\n$$;\nrevoke all on function public.nexo_delete_own_account() from public;\ngrant execute on function public.nexo_delete_own_account() to authenticated;\n";
+const ADMIN_SQL="-- Nexo Admin: métricas agregadas, sem expor dados pessoais.\n-- Execute uma vez no Supabase > SQL Editor do projeto do Nexo.\ncreate table if not exists public.nexo_analytics_events (\n  id bigint generated always as identity primary key,\n  event_type text not null check (event_type in ('visit','login','signup','study_session')),\n  visitor_id text not null check (char_length(visitor_id) between 8 and 80),\n  user_id uuid references auth.users(id) on delete set null,\n  value numeric not null default 0 check (value >= 0 and value <= 100000),\n  created_at timestamptz not null default now()\n);\ncreate index if not exists nexo_analytics_events_created_idx\n  on public.nexo_analytics_events (created_at desc);\ncreate index if not exists nexo_analytics_events_type_created_idx\n  on public.nexo_analytics_events (event_type, created_at desc);\nalter table public.nexo_analytics_events\n  add column if not exists source text not null default 'direto';\n-- Origens antigas fora do formato viram 'outro' (sem guardar host arbitrário).\nupdate public.nexo_analytics_events set source='outro'\n  where source !~ '^[a-z0-9_-]{1,60}$';\nalter table public.nexo_analytics_events enable row level security;\ndrop policy if exists \"nexo_analytics_insert\" on public.nexo_analytics_events;\ncreate policy \"nexo_analytics_insert\"\n  on public.nexo_analytics_events for insert\n  to anon, authenticated\n  with check (\n    event_type in ('visit','login','signup','study_session')\n    and visitor_id ~ '^[A-Za-z0-9-]{8,80}$'\n    and source ~ '^[a-z0-9_-]{1,60}$'\n    and ((event_type = 'study_session' and value between 0 and 1440)\n         or (event_type <> 'study_session' and value = 0))\n    and (user_id is null or user_id = auth.uid())\n  );\n-- Sem policy de SELECT: ninguém lê eventos crus pelo cliente.\n\ncreate or replace function public.nexo_admin_metrics()\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public, auth\nas $$\ndeclare\n  result jsonb;\nbegin\n  if lower(coalesce(auth.jwt() ->> 'email','')) <> 'andre.paixao1844@gmail.com' then\n    raise exception 'Acesso restrito ao administrador do Nexo' using errcode = '42501';\n  end if;\n\n  delete from public.nexo_analytics_events where created_at < now() - interval '180 days';\n  select jsonb_build_object(\n    'visits_today', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= date_trunc('day', now())),\n    'visits_7d', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '7 days'),\n    'visits_30d', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '30 days'),\n    'unique_visitors_30d', (select count(distinct visitor_id) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '30 days'),\n    'users_total', (select count(*) from auth.users),\n    'signups_today', (select count(*) from auth.users where created_at >= date_trunc('day', now())),\n    'signups_7d', (select count(*) from auth.users where created_at >= now() - interval '7 days'),\n    'signups_30d', (select count(*) from auth.users where created_at >= now() - interval '30 days'),\n    'active_users_7d', (select count(*) from auth.users where last_sign_in_at >= now() - interval '7 days'),\n    'syncing_users', (select count(*) from public.nss_data),\n    'synced_recently_7d', (select count(*) from public.nss_data where updated_at >= now() - interval '7 days'),\n    'study_sessions_synced', (select coalesce(sum(case when jsonb_typeof(data->'sessions')='array' then jsonb_array_length(data->'sessions') else 0 end),0) from public.nss_data),\n    'study_minutes_synced', (select coalesce(sum(coalesce((select sum(case when jsonb_typeof(s->'minutes')='number' then (s->>'minutes')::numeric else 0 end) from jsonb_array_elements(case when jsonb_typeof(data->'sessions')='array' then data->'sessions' else '[]'::jsonb end) s),0)),0) from public.nss_data),\n    'study_sessions_events_30d', (select count(*) from public.nexo_analytics_events where event_type='study_session' and created_at >= now() - interval '30 days'),\n    'sources', (\n      select coalesce(jsonb_agg(jsonb_build_object('source', source, 'visits', visits) order by visits desc), '[]'::jsonb)\n      from (\n        select coalesce(nullif(source,''),'direto') as source, count(*) as visits\n        from public.nexo_analytics_events\n        where event_type='visit' and created_at >= now() - interval '30 days'\n        group by 1 order by 2 desc limit 12\n      ) src\n    ),\n    'daily', (\n      select coalesce(jsonb_agg(jsonb_build_object(\n        'day', to_char(d.day,'YYYY-MM-DD'),\n        'visits', (select count(*) from public.nexo_analytics_events e where e.event_type='visit' and e.created_at >= d.day and e.created_at < d.day + interval '1 day'),\n        'signups', (select count(*) from auth.users u where u.created_at >= d.day and u.created_at < d.day + interval '1 day')\n      ) order by d.day), '[]'::jsonb)\n      from generate_series(date_trunc('day',now()) - interval '13 days', date_trunc('day',now()), interval '1 day') as d(day)\n    )\n  ) into result;\n  return result;\nend;\n$$;\nrevoke all on function public.nexo_admin_metrics() from public;\ngrant execute on function public.nexo_admin_metrics() to authenticated;\n\n-- Atualização 19/12/2026: origem agregada + exclusão da própria conta.\ncreate index if not exists nexo_analytics_events_source_created_idx\n  on public.nexo_analytics_events (source, created_at desc);\n-- Limpeza periódica simples ao consultar métricas: eventos com mais de 180 dias.\ncreate or replace function public.nexo_delete_own_account()\nreturns void\nlanguage plpgsql\nsecurity definer\nset search_path = public, auth\nas $$\ndeclare uid uuid := auth.uid();\nbegin\n  if uid is null then\n    raise exception 'Entre na conta para excluir' using errcode = '42501';\n  end if;\n  delete from public.nss_data where user_id = uid;\n  delete from public.nexo_analytics_events where user_id = uid;\n  delete from auth.users where id = uid;\nend;\n$$;\nrevoke all on function public.nexo_delete_own_account() from public;\ngrant execute on function public.nexo_delete_own_account() to authenticated;\n\n-- Endurecimento 19/12/2026 (auditoria): formato, valor por tipo e anti-spam.\ndo $$ begin\n  alter table public.nexo_analytics_events\n    add constraint nexo_analytics_source_format check (source ~ '^[a-z0-9_-]{1,60}$');\nexception when duplicate_object then null; end $$;\ndo $$ begin\n  alter table public.nexo_analytics_events\n    add constraint nexo_analytics_visitor_format check (visitor_id ~ '^[A-Za-z0-9-]{8,80}$');\nexception when duplicate_object then null; end $$;\ndo $$ begin\n  alter table public.nexo_analytics_events\n    add constraint nexo_analytics_value_by_type check (\n      (event_type = 'study_session' and value between 0 and 1440)\n      or (event_type <> 'study_session' and value = 0));\nexception when duplicate_object then null; end $$;\n-- Remove visitas duplicadas do mesmo navegador no mesmo dia (mantém a 1ª),\n-- para a contagem não inflar e o índice único poder ser criado.\ndelete from public.nexo_analytics_events a\n  using public.nexo_analytics_events b\n  where a.event_type = 'visit' and b.event_type = 'visit'\n    and a.visitor_id = b.visitor_id\n    and (a.created_at at time zone 'utc')::date = (b.created_at at time zone 'utc')::date\n    and a.id > b.id;\ncreate unique index if not exists nexo_analytics_visit_unique_day\n  on public.nexo_analytics_events (visitor_id, ((created_at at time zone 'utc')::date))\n  where event_type = 'visit';\n";
 let adminState={status:'idle',data:null,error:''};
-function isAdmin(){try{return !!cloudSession&&String(cloudSession.email||S.cloud.email||'').trim().toLowerCase()===ADMIN_EMAIL}catch(e){return false}}
+function isAdmin(){try{return !!cloudSession&&cloudIsDefault()&&String(cloudSession.email||S.cloud.email||'').trim().toLowerCase()===ADMIN_EMAIL}catch(e){return false}}
 function analyticsVisitorId(){
  try{let id=localStorage.getItem('nexo_visitor_id');
   if(!id){id=(crypto.randomUUID?crypto.randomUUID():'v-'+Date.now()+'-'+Math.random().toString(36).slice(2));localStorage.setItem('nexo_visitor_id',id)}
   return id}catch(e){return 'visitante-sem-armazenamento'}}
-function analyticsSource(){try{const q=new URLSearchParams(location.search),utm=String(q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);if(utm)return utm;if(!document.referrer)return 'direto';const host=new URL(document.referrer).hostname.toLowerCase();if(host===location.hostname)return 'direto';if(host.includes('instagram'))return 'instagram';if(host.includes('whatsapp'))return 'whatsapp';if(host.includes('google'))return 'google';if(host.includes('tiktok'))return 'tiktok';return host.replace(/^www\./,'').slice(0,60)}catch(e){return 'direto'}}
+function analyticsSource(){try{const q=new URLSearchParams(location.search),utm=String(q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);if(utm)return utm;if(!document.referrer)return 'direto';const host=new URL(document.referrer).hostname.toLowerCase();if(host===location.hostname)return 'direto';if(host.includes('instagram'))return 'instagram';if(host.includes('whatsapp'))return 'whatsapp';if(host.includes('google'))return 'google';if(host.includes('tiktok'))return 'tiktok';return 'outro'}catch(e){return 'direto'}}
 async function trackAnalytics(eventType,value=0){
  try{
   if(analyticsConsent()!=='accepted')return;
   if(!cloudReady()||!cloudIsDefault())return;
-  if(eventType==='visit'){
-   const key='nexo_visit_'+today();
-   if(localStorage.getItem(key))return;
-   localStorage.setItem(key,'1');
-  }
+  const visitKey=eventType==='visit'?'nexo_visit_'+today():'';
+  if(visitKey&&localStorage.getItem(visitKey))return;
   const headers={'apikey':S.cloud.anonKey,'Content-Type':'application/json',Prefer:'return=minimal'};
   if(cloudSession?.access_token)headers.Authorization='Bearer '+cloudSession.access_token;
   const payload={event_type:eventType,visitor_id:analyticsVisitorId(),source:analyticsSource(),
     user_id:cloudSession?.user_id||null,value:Math.max(0,Math.min(100000,+value||0))};
-  const send=body=>fetch(S.cloud.url.replace(/\/+$/,'')+'/rest/v1/nexo_analytics_events',{method:'POST',headers,keepalive:true,body:JSON.stringify(body)});
+  const send=(body,hdrs=headers)=>fetch(S.cloud.url.replace(/\/+$/,'')+'/rest/v1/nexo_analytics_events',{method:'POST',headers:hdrs,keepalive:true,body:JSON.stringify(body)});
   let res=await send(payload);
-  if(!res.ok){const legacy={...payload};delete legacy.source;await send(legacy)}
+  if(!res.ok){const legacy={...payload};delete legacy.source;res=await send(legacy)}
+  if(!res.ok&&cloudSession?.access_token){const anon={...payload,user_id:null};delete anon.source;
+   res=await send(anon,{'apikey':S.cloud.anonKey,'Content-Type':'application/json',Prefer:'return=minimal'})}
+  if(res.ok&&visitKey)localStorage.setItem(visitKey,'1');
  }catch(e){/* métrica nunca atrapalha o estudo */}
 }
 function syncAdminNav(){

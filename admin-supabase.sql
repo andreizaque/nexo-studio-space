@@ -12,6 +12,11 @@ create index if not exists nexo_analytics_events_created_idx
   on public.nexo_analytics_events (created_at desc);
 create index if not exists nexo_analytics_events_type_created_idx
   on public.nexo_analytics_events (event_type, created_at desc);
+alter table public.nexo_analytics_events
+  add column if not exists source text not null default 'direto';
+-- Origens antigas fora do formato viram 'outro' (sem guardar host arbitrário).
+update public.nexo_analytics_events set source='outro'
+  where source !~ '^[a-z0-9_-]{1,60}$';
 alter table public.nexo_analytics_events enable row level security;
 drop policy if exists "nexo_analytics_insert" on public.nexo_analytics_events;
 create policy "nexo_analytics_insert"
@@ -19,7 +24,10 @@ create policy "nexo_analytics_insert"
   to anon, authenticated
   with check (
     event_type in ('visit','login','signup','study_session')
-    and char_length(visitor_id) between 8 and 80
+    and visitor_id ~ '^[A-Za-z0-9-]{8,80}$'
+    and source ~ '^[a-z0-9_-]{1,60}$'
+    and ((event_type = 'study_session' and value between 0 and 1440)
+         or (event_type <> 'study_session' and value = 0))
     and (user_id is null or user_id = auth.uid())
   );
 -- Sem policy de SELECT: ninguém lê eventos crus pelo cliente.
@@ -78,9 +86,6 @@ revoke all on function public.nexo_admin_metrics() from public;
 grant execute on function public.nexo_admin_metrics() to authenticated;
 
 -- Atualização 19/12/2026: origem agregada + exclusão da própria conta.
-alter table public.nexo_analytics_events
-  add column if not exists source text not null default 'direto'
-  check (char_length(source) between 1 and 80);
 create index if not exists nexo_analytics_events_source_created_idx
   on public.nexo_analytics_events (source, created_at desc);
 -- Limpeza periódica simples ao consultar métricas: eventos com mais de 180 dias.
@@ -102,3 +107,30 @@ end;
 $$;
 revoke all on function public.nexo_delete_own_account() from public;
 grant execute on function public.nexo_delete_own_account() to authenticated;
+
+-- Endurecimento 19/12/2026 (auditoria): formato, valor por tipo e anti-spam.
+do $$ begin
+  alter table public.nexo_analytics_events
+    add constraint nexo_analytics_source_format check (source ~ '^[a-z0-9_-]{1,60}$');
+exception when duplicate_object then null; end $$;
+do $$ begin
+  alter table public.nexo_analytics_events
+    add constraint nexo_analytics_visitor_format check (visitor_id ~ '^[A-Za-z0-9-]{8,80}$');
+exception when duplicate_object then null; end $$;
+do $$ begin
+  alter table public.nexo_analytics_events
+    add constraint nexo_analytics_value_by_type check (
+      (event_type = 'study_session' and value between 0 and 1440)
+      or (event_type <> 'study_session' and value = 0));
+exception when duplicate_object then null; end $$;
+-- Remove visitas duplicadas do mesmo navegador no mesmo dia (mantém a 1ª),
+-- para a contagem não inflar e o índice único poder ser criado.
+delete from public.nexo_analytics_events a
+  using public.nexo_analytics_events b
+  where a.event_type = 'visit' and b.event_type = 'visit'
+    and a.visitor_id = b.visitor_id
+    and (a.created_at at time zone 'utc')::date = (b.created_at at time zone 'utc')::date
+    and a.id > b.id;
+create unique index if not exists nexo_analytics_visit_unique_day
+  on public.nexo_analytics_events (visitor_id, ((created_at at time zone 'utc')::date))
+  where event_type = 'visit';
