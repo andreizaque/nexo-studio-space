@@ -1469,8 +1469,8 @@ button:focus-visible .btnRollIn{transform:translateY(-1.35em)}
  filter:blur(24px) saturate(0);opacity:calc(.6 + var(--descent,0)*.4);transform:scale(1.05);
  animation:wallpaperDrift 38s ease-in-out infinite alternate}
 #wallpaper svg{width:100%;height:100%;display:block}
-#wallpaper .wpA{fill:#0d0d0d}#wallpaper .wpB{fill:#565656}
-#wallpaper .wpC{fill:#b0b0b0}#wallpaper .wpD{fill:#2a2a2a}
+#wallpaper .wpA{fill:#050505}#wallpaper .wpB{fill:#2f2f2f}
+#wallpaper .wpC{fill:#8a8a8a}#wallpaper .wpD{fill:#171717}
 body.dark #wallpaper{opacity:calc(.52 + var(--descent,0)*.48)}
 body.dark #wallpaper .wpA{fill:#f5f5f5}body.dark #wallpaper .wpB{fill:#a8a8a8}
 body.dark #wallpaper .wpC{fill:#333333}body.dark #wallpaper .wpD{fill:#e2e2e2}
@@ -3801,6 +3801,172 @@ body.dark .cycleCard,body.dark .reviewCard{background-color:rgba(255,255,255,.04
 @media(prefers-reduced-motion:reduce){.cycleCard,.reviewCard{animation:none}}
 @media(prefers-reduced-transparency:reduce){.cycleCard,.reviewCard{background:Canvas;color:CanvasText}}
 @media(forced-colors:active){.cycleCard,.reviewCard{background:Canvas;color:CanvasText;border:1px solid CanvasText;outline:none;box-shadow:none}}
+
+/* ===== Acrílico reforçado (19/12/2026, retorno do André) =====
+   Diagnóstico: o material existia, mas sumia no aparelho dele.
+   Causas somadas: véus claros lavando o fluido, tint quase zero
+   (.045) sobre fundo claro, blur sobre fundo já borrado e cartões
+   novos (Ciclo/Revisões) sem backdrop-filter. Correção: fluido com
+   contraste atrás, véu recuado, uma camada de vidro com tint leve,
+   brilho especular, borda luminosa + fio escuro de refração e
+   backdrop mais forte. Continua transparente, nunca leitoso. */
+#wallpaper{opacity:calc(.78 + var(--descent,0)*.22)}
+body.dark #wallpaper{opacity:calc(.68 + var(--descent,0)*.32)}
+#wallpaperVeil{opacity:calc(.82 - var(--descent,0)*.55);
+ background:radial-gradient(118% 92% at 50% 32%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.18) 52%,rgba(255,255,255,0) 100%),
+ linear-gradient(180deg,rgba(255,255,255,.52) 0%,rgba(255,255,255,.34) 34%,rgba(255,255,255,.20) 66%,rgba(255,255,255,.10) 100%)}
+body.dark #wallpaperVeil{opacity:calc(.86 - var(--descent,0)*.42);
+ background:radial-gradient(118% 92% at 50% 32%,rgba(10,10,10,.40) 0%,rgba(10,10,10,.20) 52%,rgba(10,10,10,0) 100%),
+ linear-gradient(180deg,rgba(10,10,10,.56) 0%,rgba(10,10,10,.38) 34%,rgba(10,10,10,.24) 66%,rgba(10,10,10,.14) 100%)}
+#readingVeil{opacity:calc(.08 + var(--descent-read,0)*.72);
+ background:radial-gradient(ellipse 96% 74% at 50% 42%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.16) 48%,rgba(255,255,255,0) 78%)}
+body.dark #readingVeil{
+ background:radial-gradient(ellipse 96% 74% at 50% 42%,rgba(0,0,0,.36) 0%,rgba(0,0,0,.18) 48%,rgba(0,0,0,0) 78%)}
+:root{
+ --acrylic-tint:rgba(255,255,255,.17);
+ --acrylic-bg:
+  radial-gradient(125% 72% at 14% 0%,rgba(255,255,255,.58) 0%,rgba(255,255,255,.14) 42%,rgba(255,255,255,0) 68%),
+  linear-gradient(118deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,0) 36%),
+  linear-gradient(155deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.05) 48%,rgba(0,0,0,.16) 100%);
+ --acrylic-border:rgba(255,255,255,.96);
+ --acrylic-edge:rgba(0,0,0,.30);
+ --acrylic-shadow:
+  inset 0 1.5px 0 rgba(255,255,255,1),
+  inset 0 -1.5px 0 rgba(255,255,255,.58),
+  inset 1.5px 0 0 rgba(255,255,255,.52),
+  inset -1.5px 0 0 rgba(0,0,0,.14),
+  inset 0 30px 42px -34px rgba(255,255,255,.95),
+  inset 0 -30px 44px -34px rgba(0,0,0,.34),
+  0 30px 70px rgba(0,0,0,.26);
+ --acrylic-blur:blur(18px) saturate(0) contrast(1.18) brightness(1.03);
+}
+body.dark{
+ --acrylic-tint:rgba(255,255,255,.075);
+ --acrylic-bg:
+  radial-gradient(125% 72% at 14% 0%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.08) 42%,rgba(255,255,255,0) 68%),
+  linear-gradient(118deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 36%),
+  linear-gradient(155deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 48%,rgba(0,0,0,.30) 100%);
+ --acrylic-border:rgba(255,255,255,.62);
+ --acrylic-edge:rgba(255,255,255,.20);
+ --acrylic-shadow:
+  inset 0 1.5px 0 rgba(255,255,255,.72),
+  inset 0 -1.5px 0 rgba(255,255,255,.28),
+  inset 1.5px 0 0 rgba(255,255,255,.30),
+  inset -1.5px 0 0 rgba(0,0,0,.42),
+  inset 0 30px 42px -34px rgba(255,255,255,.55),
+  inset 0 -30px 44px -34px rgba(0,0,0,.72),
+  0 30px 70px rgba(0,0,0,.58);
+}
+.timerCard,.card.black:not(.flash),.authCard,.dashAccount,.accountBanner,
+.syncBanner,.flash,#calc,#menuOverlay,#celebrate .box,.block,.adminStat,
+.adminSetup,.profileHero,.profileGlass,.profileChip,.choiceCard,.subjCard,
+.day,.tableWrap,.emptyState,.retroStage,.cycleCard,.reviewCard,.legalSheet,
+.consentBar,.authMsg,.statCard,.heroStat{
+ background-color:var(--acrylic-tint)!important;
+ background-image:var(--acrylic-bg)!important;
+ border:1px solid var(--acrylic-border)!important;
+ outline:1px solid var(--acrylic-edge);outline-offset:-1px;
+ box-shadow:var(--acrylic-shadow)!important;
+ -webkit-backdrop-filter:var(--acrylic-blur);
+ backdrop-filter:var(--acrylic-blur)}
+.statCard,.heroStat{border-radius:1.6rem!important;padding:1.35rem!important}
+.adminHero{
+ background-color:rgba(10,10,10,.46)!important;
+ background-image:radial-gradient(125% 72% at 14% 0%,rgba(255,255,255,.34) 0%,rgba(255,255,255,.08) 44%,rgba(255,255,255,0) 70%),
+  linear-gradient(155deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.03) 50%,rgba(0,0,0,.28) 100%)!important;
+ border:1px solid rgba(255,255,255,.68)!important;
+ outline:1px solid rgba(0,0,0,.34);outline-offset:-1px;
+ box-shadow:var(--acrylic-shadow)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(0) contrast(1.16) brightness(1.04);
+ backdrop-filter:blur(18px) saturate(0) contrast(1.16) brightness(1.04)}
+body.dark .adminHero{background-color:rgba(255,255,255,.09)!important;border-color:rgba(255,255,255,.54)!important}
+@media(min-width:1024px){
+ #deskSide{
+  background-color:rgba(255,255,255,.20)!important;
+  background-image:radial-gradient(130% 60% at 50% 0%,rgba(255,255,255,.62) 0%,rgba(255,255,255,.14) 52%,rgba(0,0,0,.10) 100%)!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  outline:1px solid rgba(0,0,0,.28);outline-offset:-1px;
+  box-shadow:var(--acrylic-shadow)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(0) contrast(1.18) brightness(1.03);
+  backdrop-filter:blur(18px) saturate(0) contrast(1.18) brightness(1.03)}
+ body.dark #deskSide{background-color:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.56)!important}
+}
+#bottomNav,.themeToggle,.retroSeg{
+ background-color:var(--acrylic-tint)!important;
+ background-image:var(--acrylic-bg)!important;
+ border:1px solid var(--acrylic-border)!important;
+ outline:1px solid var(--acrylic-edge);outline-offset:-1px;
+ box-shadow:var(--acrylic-shadow)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(0) contrast(1.18) brightness(1.03);
+ backdrop-filter:blur(16px) saturate(0) contrast(1.18) brightness(1.03)}
+.toast,.syncBar,#calcBtn{
+ background-color:rgba(10,10,10,.58)!important;
+ background-image:radial-gradient(125% 80% at 18% 0%,rgba(255,255,255,.40) 0%,rgba(255,255,255,.08) 46%,rgba(255,255,255,0) 72%),
+  linear-gradient(155deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 52%,rgba(0,0,0,.24) 100%)!important;
+ border:1px solid rgba(255,255,255,.66)!important;
+ outline:1px solid rgba(0,0,0,.34);outline-offset:-1px;
+ box-shadow:var(--acrylic-shadow)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(0) contrast(1.16) brightness(1.05);
+ backdrop-filter:blur(18px) saturate(0) contrast(1.16) brightness(1.05)}
+body.dark .toast,body.dark .syncBar,body.dark #calcBtn{
+ background-color:rgba(255,255,255,.66)!important;color:#0a0a0a!important;border-color:rgba(255,255,255,.92)!important}
+@media(max-width:1023px){
+ :root{--acrylic-blur:blur(14px) saturate(0) contrast(1.16) brightness(1.03)}
+ #wallpaper{opacity:calc(.66 + var(--descent,0)*.34)}
+ body.dark #wallpaper{opacity:calc(.60 + var(--descent,0)*.40)}
+ #wallpaperVeil{background:radial-gradient(130% 95% at 50% 30%,rgba(255,255,255,.42) 0%,rgba(255,255,255,.20) 55%,rgba(255,255,255,.06) 100%),
+  linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.42) 36%,rgba(255,255,255,.24) 100%)}
+ body.dark #wallpaperVeil{background:radial-gradient(130% 95% at 50% 30%,rgba(10,10,10,.48) 0%,rgba(10,10,10,.26) 55%,rgba(10,10,10,.10) 100%),
+  linear-gradient(180deg,rgba(10,10,10,.66) 0%,rgba(10,10,10,.48) 36%,rgba(10,10,10,.30) 100%)}
+}
+/* Sem backdrop-filter: vidro desenhado com fluido próprio, não placa sólida */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .timerCard,.card.black:not(.flash),.authCard,.dashAccount,.accountBanner,
+ .syncBanner,.flash,#calc,#menuOverlay,#celebrate .box,.block,.adminStat,
+ .adminSetup,.profileHero,.profileGlass,.profileChip,.choiceCard,.subjCard,
+ .day,.tableWrap,.emptyState,.retroStage,.cycleCard,.reviewCard,.legalSheet,
+ .consentBar,.authMsg,.statCard,.heroStat,#bottomNav,.themeToggle,.retroSeg{
+  background-color:rgba(255,255,255,.78)!important;
+  background-image:radial-gradient(90% 70% at 12% 0%,rgba(255,255,255,.96) 0%,rgba(255,255,255,0) 58%),
+   radial-gradient(80% 90% at 92% 100%,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 62%),
+   radial-gradient(70% 80% at 78% 8%,rgba(90,90,90,.30) 0%,rgba(90,90,90,0) 60%),
+   linear-gradient(155deg,rgba(255,255,255,.72),rgba(210,210,210,.42) 55%,rgba(120,120,120,.40))!important}
+ body.dark .timerCard,body.dark .card.black:not(.flash),body.dark .authCard,
+ body.dark .dashAccount,body.dark .accountBanner,body.dark .syncBanner,
+ body.dark .flash,body.dark #calc,body.dark #menuOverlay,body.dark #celebrate .box,
+ body.dark .block,body.dark .adminStat,body.dark .adminSetup,body.dark .profileHero,
+ body.dark .profileGlass,body.dark .profileChip,body.dark .choiceCard,
+ body.dark .subjCard,body.dark .day,body.dark .tableWrap,body.dark .emptyState,
+ body.dark .retroStage,body.dark .cycleCard,body.dark .reviewCard,
+ body.dark .legalSheet,body.dark .consentBar,body.dark .authMsg,
+ body.dark .statCard,body.dark .heroStat,body.dark #bottomNav,
+ body.dark .themeToggle,body.dark .retroSeg{
+  background-color:rgba(18,18,18,.82)!important;
+  background-image:radial-gradient(90% 70% at 12% 0%,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 58%),
+   radial-gradient(80% 90% at 92% 100%,rgba(255,255,255,.24) 0%,rgba(255,255,255,0) 62%),
+   linear-gradient(155deg,rgba(70,70,70,.58),rgba(18,18,18,.42) 58%,rgba(0,0,0,.55))!important}
+}
+@media(prefers-reduced-transparency:reduce){
+ .timerCard,.card.black:not(.flash),.authCard,.dashAccount,.accountBanner,
+ .syncBanner,.flash,#calc,#menuOverlay,#celebrate .box,.block,.adminHero,
+ .adminStat,.adminSetup,.profileHero,.profileGlass,.profileChip,.choiceCard,
+ .subjCard,.day,.tableWrap,.emptyState,.retroStage,.cycleCard,.reviewCard,
+ .legalSheet,.consentBar,.authMsg,.statCard,.heroStat,#bottomNav,.themeToggle,
+ .retroSeg,.toast,.syncBar,#calcBtn,#deskSide{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+@media(forced-colors:active){
+ .timerCard,.card.black:not(.flash),.authCard,.dashAccount,.accountBanner,
+ .syncBanner,.flash,#calc,#menuOverlay,#celebrate .box,.block,.adminHero,
+ .adminStat,.adminSetup,.profileHero,.profileGlass,.profileChip,.choiceCard,
+ .subjCard,.day,.tableWrap,.emptyState,.retroStage,.cycleCard,.reviewCard,
+ .legalSheet,.consentBar,.authMsg,.statCard,.heroStat,#bottomNav,.themeToggle,
+ .retroSeg,.toast,.syncBar,#calcBtn,#deskSide{
+  background:Canvas!important;background-image:none!important;color:CanvasText!important;
+  border:1px solid CanvasText!important;outline:none!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ #wallpaper,#wallpaperVeil,#descentShade,#readingVeil{display:none!important}
+}
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
@@ -6315,7 +6481,13 @@ $('#graphZoomOut').onclick=()=>{graphScale=Math.max(8,graphScale/1.5);drawGraph(
 function askAssistant(q){if(!q)return;S.assistantLog.push({from:'user',text:String(q)},{from:'nss',text:assistantReply(q)});
  S.assistantLog=S.assistantLog.slice(-40);save();if(view!=='assistente')view='assistente';render()}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
- navigator.serviceWorker.register('sw.js').catch(()=>{})}
+ let swReloaded=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(swReloaded||sessionStorage.getItem('nexo_sw_reloaded')==='1')return;
+  swReloaded=true;try{sessionStorage.setItem('nexo_sw_reloaded','1')}catch(e){}
+  location.reload()});
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
+  .then(reg=>{reg.update().catch(()=>{})}).catch(()=>{})}
 /* Link de recuperação: depois de validar o token, a pessoa define a nova
    senha aqui (PUT /auth/v1/user com a sessão de recuperação). */
 function showRecoveryPasswordForm(){
