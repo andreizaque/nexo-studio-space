@@ -3833,6 +3833,7 @@ body.dark .cycleCard,body.dark .reviewCard{background-color:rgba(255,255,255,.04
 .cycleDays input{width:auto}
 .reviewDue{font-weight:900}.reviewLate{color:var(--fg);text-decoration:underline;text-underline-offset:.25rem}
 .cycleNext{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:900;letter-spacing:-.035em;line-height:1.05}
+#montarCiclo{scroll-margin-top:6rem}.cycleStartHint{font-weight:700}
 @media(prefers-reduced-motion:reduce){.cycleCard,.reviewCard{animation:none}}
 @media(prefers-reduced-transparency:reduce){.cycleCard,.reviewCard{background:Canvas;color:CanvasText}}
 @media(forced-colors:active){.cycleCard,.reviewCard{background:Canvas;color:CanvasText;border:1px solid CanvasText;outline:none;box-shadow:none}}
@@ -5203,7 +5204,7 @@ function vCiclo(){
    <p class="mt"><span class="cycleTime">${next.start} – ${next.end}</span> · ${fmtMin(next.minutes)} de estudo</p>
    <div class="row mt"><button type="button" class="pill dark" data-cycle-study="${next.block.id}">Estudar este bloco <span class="arrow">→</span></button>
    <button type="button" class="pill light" data-cycle-done="${next.block.id}">Concluir bloco ✓</button></div>`
-   :`<p class="mt"><b>Seu ciclo ainda está vazio.</b></p><p class="muted">Adicione a primeira matéria abaixo, com quantas horas ela entra no ciclo.</p>`}
+   :`<p class="mt"><b>Seu ciclo ainda está vazio.</b></p><p class="muted">${S.subjects.length?'Escolha uma matéria em “Montar o ciclo”, diga as horas e toque em Adicionar.':'Você ainda não tem matérias cadastradas. Crie a primeira direto em “Montar o ciclo”: escreva o nome, diga as horas e toque no botão.'}</p><div class="row mt"><button type="button" class="pill dark" data-cycle-start>${S.subjects.length?'Adicionar matéria ao ciclo':'Criar matéria e montar o ciclo'} <span class="arrow">↓</span></button></div>`}
    <p class="muted mt">Ciclo completo: ${fmtMin(totalCycle)} · meta do dia: ${fmtMin(c.dailyMin)} · pausa de ${c.breakMin}min entre blocos</p>
   </section>
   <section class="reviewCard" style="--i:1" aria-label="Revisões de hoje">
@@ -5218,16 +5219,17 @@ function vCiclo(){
   ${plan.length?plan.map((p,i)=>`<div class="cycleRow"><span><span class="swissNum">${String(i+1).padStart(2,'0')}</span> &nbsp;<span class="subjDot" style="${subjStyle(subj(p.block.subjectId))}" aria-hidden="true"></span> <b>${esc(subjName(p.block.subjectId))}</b></span>
    <span class="cycleTime">${p.start} – ${p.end}</span><span>${fmtMin(p.minutes)}</span>
    ${i<plan.length-1?`<span class="muted">pausa ${c.breakMin}min</span>`:''}</div>`).join('')
-  :'<p class="muted mt">Nenhum bloco ainda. Monte o ciclo abaixo.</p>'}
+  :'<p class="muted mt">Nenhum bloco ainda. Assim que você adicionar a primeira matéria, o plano de hoje aparece aqui com os horários.</p>'}
  </section>
  <div class="cycleGrid mt">
-  <section class="cycleCard" style="--i:3" aria-label="Montar o ciclo">
+  <section class="cycleCard" id="montarCiclo" style="--i:3" aria-label="Montar o ciclo">
    <h3>Montar o ciclo</h3>
+   <p class="muted mt cycleStartHint">${S.subjects.length?'Escolha uma matéria já cadastrada ou escreva uma nova. Depois diga as horas do bloco.':'Primeira vez aqui? Escreva o nome da matéria, diga as horas do bloco e toque no botão. Ela é criada e já entra no ciclo.'}</p>
    <form class="inline mt" id="cycleBlockForm"><div class="cols">
-    <div><label>Matéria</label><select name="subjectId">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
-    <div><label>Horas no ciclo</label><input name="hours" type="number" min="0.25" step="0.25" value="1" required></div></div>
-    <button class="pill dark">Adicionar ao ciclo <span class="arrow">→</span></button></form>
-   ${S.subjects.length?'':'<p class="muted mt">Cadastre uma matéria primeiro em Matérias.</p>'}
+    ${S.subjects.length?`<div><label for="cycleSubjectId">Matéria já cadastrada</label><select id="cycleSubjectId" name="subjectId">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>`:''}
+    <div><label for="cycleNewSubject">${S.subjects.length?'Ou crie uma matéria nova':'Nome da matéria'}</label><input id="cycleNewSubject" name="newSubjectName" ${S.subjects.length?'':'required'} maxlength="120" autocomplete="off" placeholder="Ex.: Matemática"></div>
+    <div><label for="cycleHours">Horas no ciclo</label><input id="cycleHours" name="hours" type="number" inputmode="decimal" min="0.25" max="24" step="0.25" value="1" required></div></div>
+    <button type="submit" class="pill dark">${S.subjects.length?'Adicionar ao ciclo':'Criar matéria e adicionar ao ciclo'} <span class="arrow">→</span></button></form>
    <div class="mt">${c.blocks.map((b,i)=>`<div class="cycleRow"><span><span class="swissNum">${String(i+1).padStart(2,'0')}</span> &nbsp;<span class="subjDot" style="${subjStyle(subj(b.subjectId))}" aria-hidden="true"></span> <b>${esc(subjName(b.subjectId))}</b> · ${fmtMin(b.minutes)}${i===c.cursor?' · <b>próximo</b>':''}</span>
     <span class="row"><button type="button" class="pill light" data-cycle-up="${b.id}" aria-label="Subir no ciclo">↑</button>
     <button type="button" class="pill light" data-cycle-down="${b.id}" aria-label="Descer no ciclo">↓</button>
@@ -6059,10 +6061,17 @@ function bind(){
  $$('.block').forEach(b=>{b.title='Arraste para outro dia';b.addEventListener('dragstart',e=>{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',b.dataset.block)});b.addEventListener('dragend',()=>$$('.day').forEach(d=>d.classList.remove('dragOver')))});
  $$('.day').forEach(d=>{d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('dragOver')});d.addEventListener('dragleave',()=>d.classList.remove('dragOver'));d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('dragOver');const id=e.dataTransfer.getData('text/plain'),blk=S.schedule.find(x=>x.id===id);if(blk){blk.day=+d.dataset.day;save();render();toast('Bloco movido ✓')}})});
 
+ $$('[data-cycle-start]').forEach(b=>b.onclick=()=>{const target=$('#montarCiclo');target?.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'});
+   setTimeout(()=>($('#cycleNewSubject')||$('#cycleSubjectId'))?.focus({preventScroll:true}),REDUCED?0:450)});
  on('#cycleBlockForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);
-   if(!f.get('subjectId')){toast('Cadastre uma matéria primeiro');return}
-   S.cycle.blocks.push({id:uid(),subjectId:f.get('subjectId'),minutes:Math.max(5,Math.round((+f.get('hours')||1)*60))});
-   save();render();toast('Bloco adicionado ao ciclo ✓')});
+   const newName=String(f.get('newSubjectName')||'').trim().slice(0,120);
+   let subject=newName?S.subjects.find(s=>s.name.trim().toLowerCase()===newName.toLowerCase()):S.subjects.find(s=>s.id===f.get('subjectId'));
+   if(!subject&&newName){subject={id:uid(),name:newName,priority:'Médio baixo',colorTone:'#0a0a0a',color:'#0a0a0a',topics:[]};S.subjects.push(subject)}
+   if(!subject){toast('Escolha uma matéria ou escreva o nome de uma nova');($('#cycleNewSubject')||$('#cycleSubjectId'))?.focus();return}
+   const hours=Math.min(24,Math.max(.25,Number(String(f.get('hours')||'1').replace(',','.'))||1));
+   S.cycle.blocks.push({id:uid(),subjectId:subject.id,minutes:Math.round(hours*60)});
+   save();render();toast(subject.name+' entrou no ciclo ✓ O plano de hoje foi atualizado.');
+   setTimeout(()=>$('#montarCiclo')?.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'}),60)});
  on('#cyclePrefsForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);
    const days=[...new Set(String(f.get('reviewDays')||'').split(/[,\s]+/).map(v=>Math.round(+v)).filter(v=>v>=1&&v<=365))].sort((a,b)=>a-b);
    S.cycle={...S.cycle,startTime:f.get('startTime')||'15:00',
