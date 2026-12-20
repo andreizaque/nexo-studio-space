@@ -37,6 +37,7 @@ begin
     raise exception 'Acesso restrito ao administrador do Nexo' using errcode = '42501';
   end if;
 
+  delete from public.nexo_analytics_events where created_at < now() - interval '180 days';
   select jsonb_build_object(
     'visits_today', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= date_trunc('day', now())),
     'visits_7d', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '7 days'),
@@ -52,6 +53,15 @@ begin
     'study_sessions_synced', (select coalesce(sum(case when jsonb_typeof(data->'sessions')='array' then jsonb_array_length(data->'sessions') else 0 end),0) from public.nss_data),
     'study_minutes_synced', (select coalesce(sum(coalesce((select sum(case when jsonb_typeof(s->'minutes')='number' then (s->>'minutes')::numeric else 0 end) from jsonb_array_elements(case when jsonb_typeof(data->'sessions')='array' then data->'sessions' else '[]'::jsonb end) s),0)),0) from public.nss_data),
     'study_sessions_events_30d', (select count(*) from public.nexo_analytics_events where event_type='study_session' and created_at >= now() - interval '30 days'),
+    'sources', (
+      select coalesce(jsonb_agg(jsonb_build_object('source', source, 'visits', visits) order by visits desc), '[]'::jsonb)
+      from (
+        select coalesce(nullif(source,''),'direto') as source, count(*) as visits
+        from public.nexo_analytics_events
+        where event_type='visit' and created_at >= now() - interval '30 days'
+        group by 1 order by 2 desc limit 12
+      ) src
+    ),
     'daily', (
       select coalesce(jsonb_agg(jsonb_build_object(
         'day', to_char(d.day,'YYYY-MM-DD'),
@@ -66,3 +76,29 @@ end;
 $$;
 revoke all on function public.nexo_admin_metrics() from public;
 grant execute on function public.nexo_admin_metrics() to authenticated;
+
+-- Atualização 19/12/2026: origem agregada + exclusão da própria conta.
+alter table public.nexo_analytics_events
+  add column if not exists source text not null default 'direto'
+  check (char_length(source) between 1 and 80);
+create index if not exists nexo_analytics_events_source_created_idx
+  on public.nexo_analytics_events (source, created_at desc);
+-- Limpeza periódica simples ao consultar métricas: eventos com mais de 180 dias.
+create or replace function public.nexo_delete_own_account()
+returns void
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then
+    raise exception 'Entre na conta para excluir' using errcode = '42501';
+  end if;
+  delete from public.nss_data where user_id = uid;
+  delete from public.nexo_analytics_events where user_id = uid;
+  delete from auth.users where id = uid;
+end;
+$$;
+revoke all on function public.nexo_delete_own_account() from public;
+grant execute on function public.nexo_delete_own_account() to authenticated;

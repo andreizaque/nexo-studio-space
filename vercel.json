@@ -3,25 +3,45 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "estudanexo\\.vercel\\.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "estudanexo\\.vercel\\.app"
+        }
+      ],
       "destination": "https://nexospace.vercel.app/",
       "permanent": true
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "nexo-studio-space\\.vercel\\.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "nexo-studio-space\\.vercel\\.app"
+        }
+      ],
       "destination": "https://nexospace.vercel.app/",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "estudanexo\\.vercel\\.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "estudanexo\\.vercel\\.app"
+        }
+      ],
       "destination": "https://nexospace.vercel.app/:path*",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "nexo-studio-space\\.vercel\\.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "nexo-studio-space\\.vercel\\.app"
+        }
+      ],
       "destination": "https://nexospace.vercel.app/:path*",
       "permanent": true
     }
@@ -49,6 +69,14 @@
         {
           "key": "X-Frame-Options",
           "value": "DENY"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
         }
       ]
     },
@@ -78,6 +106,21 @@
           "value": "no-cache, no-store, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/og.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, immutable"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/og.png",
+      "destination": "/api/og"
     }
   ]
 }
