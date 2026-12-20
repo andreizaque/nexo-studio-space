@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nexo Studio Space</title><meta name="description" content="Nexo Studio Space: app de estudos. Cronômetro, matérias, notas, flashcards, cronograma, provas, metas, retrospectiva, calculadora e foco.">
+<title>Nexo Studio Space</title><link rel="canonical" href="https://nexospace.vercel.app/"><script>/* URL única: endereços antigos caem no principal preservando caminho, busca e o # do link de confirmação. */if(location.hostname==='estudanexo.vercel.app'||location.hostname==='nexo-studio-space.vercel.app'){location.replace('https://nexospace.vercel.app'+location.pathname+location.search+location.hash)}</script><meta name="description" content="Nexo Studio Space: app de estudos. Cronômetro, matérias, notas, flashcards, cronograma, provas, metas, retrospectiva, calculadora e foco.">
 <meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -3659,6 +3659,86 @@ body.motion-paused .loaderFluid,body.motion-paused .loaderVeil,body.is-scrolling
 @keyframes adminRise{from{opacity:0;transform:translateY(34px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes adminBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.adminHero .adminMark,.adminStat,.adminBar i{animation:none!important}}
+
+/* ===== Acrílico transparente em tudo que é box (19/12/2026) =====
+   André pediu o visual de acrílico no Nexo. Regra: caixa só onde tem
+   função; onde tem, vidro líquido transparente estilo Apple — uma
+   camada translúcida, borda luminosa, brilho no topo e o fluido
+   aparecendo borrado através da superfície. Nunca placa branca
+   leitosa nem bloco sólido. Blur contido (11–14px) para não lagar. */
+.adminHero{
+ background-color:rgba(10,10,10,.36);
+ background-image:var(--apple-glass-dark-bg);
+ border:1px solid rgba(255,255,255,.55);
+ box-shadow:var(--apple-glass-shadow);
+ -webkit-backdrop-filter:blur(14px) saturate(0) contrast(1.08);
+ backdrop-filter:blur(14px) saturate(0) contrast(1.08)}
+body.dark .adminHero{background-color:rgba(255,255,255,.06);border-color:rgba(255,255,255,.42)}
+.adminStat,.adminSetup{
+ background-color:var(--apple-glass-tint);
+ background-image:var(--apple-glass-bg);
+ border:1px solid var(--apple-glass-border);
+ outline:1px solid var(--apple-glass-edge);outline-offset:-1px;
+ box-shadow:var(--apple-glass-shadow);
+ -webkit-backdrop-filter:blur(12px) saturate(0) contrast(1.07);
+ backdrop-filter:blur(12px) saturate(0) contrast(1.07)}
+.profileHero,.profileGlass,.profileChip,.choiceCard{
+ background-color:var(--apple-glass-tint);
+ background-image:var(--apple-glass-bg);
+ border:1px solid var(--apple-glass-border);
+ outline:1px solid var(--apple-glass-edge);outline-offset:-1px;
+ box-shadow:var(--apple-glass-shadow);
+ -webkit-backdrop-filter:blur(13px) saturate(0) contrast(1.07);
+ backdrop-filter:blur(13px) saturate(0) contrast(1.07)}
+body.dark .profileHero,body.dark .profileGlass,body.dark .profileChip,body.dark .choiceCard{
+ background-color:rgba(255,255,255,.045);background-image:var(--apple-glass-bg);
+ border-color:rgba(255,255,255,.5)}
+.subjCard,.day,.tableWrap,.dashAccount,.syncBanner,.accountBanner,.emptyState,
+.retroStage,.retroSeg,.themeToggle{
+ background-color:var(--apple-glass-tint);
+ background-image:var(--apple-glass-bg);
+ border:1px solid var(--apple-glass-border);
+ outline:1px solid var(--apple-glass-edge);outline-offset:-1px;
+ box-shadow:var(--apple-glass-shadow)}
+body.dark .subjCard,body.dark .day,body.dark .tableWrap,body.dark .dashAccount,
+body.dark .syncBanner,body.dark .accountBanner,body.dark .emptyState,
+body.dark .retroStage,body.dark .retroSeg,body.dark .themeToggle{
+ background-color:rgba(255,255,255,.045);background-image:var(--apple-glass-bg);
+ border-color:rgba(255,255,255,.5)}
+.toast,.syncBar{
+ background-color:rgba(10,10,10,.72);
+ background-image:var(--apple-glass-dark-bg);
+ border:1px solid rgba(255,255,255,.55);
+ box-shadow:var(--apple-glass-shadow)}
+body.dark .toast,body.dark .syncBar{
+ background-color:rgba(255,255,255,.78);color:#0a0a0a;
+ border-color:rgba(255,255,255,.9)}
+#calcBtn{
+ background-color:rgba(10,10,10,.78);
+ background-image:var(--apple-glass-dark-bg);
+ border:1px solid rgba(255,255,255,.55)}
+body.dark #calcBtn{background-color:rgba(255,255,255,.82);color:#0a0a0a}
+@media(prefers-reduced-transparency:reduce){
+ .adminHero,.adminStat,.adminSetup,.profileHero,.profileGlass,.profileChip,
+ .choiceCard,.subjCard,.day,.tableWrap,.dashAccount,.syncBanner,
+ .accountBanner,.emptyState,.retroStage,.retroSeg,.themeToggle,
+ .toast,.syncBar,#calcBtn{
+  -webkit-backdrop-filter:none;backdrop-filter:none;background-image:none}
+ .adminStat,.adminSetup,.profileHero,.profileGlass,.subjCard,.day,
+ .tableWrap,.dashAccount,.syncBanner,.accountBanner,.emptyState,.retroStage{
+  background-color:var(--card)}
+ .adminHero,.toast,.syncBar,#calcBtn{background-color:#0a0a0a}
+ body.dark .toast,body.dark .syncBar,body.dark #calcBtn{background-color:#ffffff}
+}
+@media(forced-colors:active){
+ .adminHero,.adminStat,.adminSetup,.profileHero,.profileGlass,.profileChip,
+ .choiceCard,.subjCard,.day,.tableWrap,.dashAccount,.syncBanner,
+ .accountBanner,.emptyState,.retroStage,.retroSeg,.themeToggle,
+ .toast,.syncBar,#calcBtn{
+  background:Canvas;color:CanvasText;border:1px solid CanvasText;
+  outline:none;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+}
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
