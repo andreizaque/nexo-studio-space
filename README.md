@@ -3,7 +3,7 @@
 App de estudos do André, construído do zero sem depender dos créditos do Lovable.
 Site principal: https://nexospace.vercel.app
 
-Visual inspirado no estilo que o André escolheu, redesenhado para celular em 13/12/2026 depois que ele achou a primeira versão feia e não achou o botão de criar conta; na noite do mesmo dia o André definiu que **o foco passa a ser computador**, com o celular como secundário: fonte Onest, paleta **branco e preto com branco principal** (correção do André em 13/12/2026) e **Swiss Design** (número 2 do reel de estilos que ele mandou): grade rígida, tipografia grande em caixa-baixa, labels em caixa-alta, números 01/02/03 como elemento gráfico, filetes de 1px, cantos retos, sem gradiente/blur/sombra decorativa e movimento mínimo. Loader branco 000→100, sidebar fixa no computador, menu floating descolado das bordas e barra inferior chapada no celular. Sem marca, textos ou imagens do site de referência.
+Visual inspirado no estilo que o André escolheu, redesenhado para celular em 13/12/2026 depois que ele achou a primeira versão feia e não achou o botão de criar conta; na noite do mesmo dia o André definiu que **o foco passa a ser computador**, com o celular como secundário: fonte do sistema do aparelho (sem Google Fonts desde 20/12/2026), paleta **branco e preto com branco principal** (correção do André em 13/12/2026) e **Swiss Design** (número 2 do reel de estilos que ele mandou): grade rígida, tipografia grande em caixa-baixa, labels em caixa-alta, números 01/02/03 como elemento gráfico, filetes de 1px, cantos retos, sem gradiente/blur/sombra decorativa e movimento mínimo. Loader branco 000→100, sidebar fixa no computador, menu floating descolado das bordas e barra inferior chapada no celular. Sem marca, textos ou imagens do site de referência.
 
 ## O que funciona
 - Painel com horas de hoje, questões, streak, próxima prova, metas e horas por matéria
@@ -78,3 +78,33 @@ Sirva a pasta com qualquer servidor estático (ex.: `python3 -m http.server`) e 
 ## Comunidades
 
 Salas por objetivo/matéria, presença agregada opt-in, desafio da semana, ranking saudável opt-in sem nota, chat por sala (sem conversa privada), flashcards públicos importáveis, ciclo compartilhado copiável e dupla de estudo por objetivo/horário. Regras do chat nos Termos/Privacidade. Sem localização, e-mail ou foto obrigatória. Ativação do banco: `comunidades-supabase.sql` no SQL Editor do Supabase.
+
+
+## Segurança — 20 requisitos mínimos (reel, 20/12/2026)
+
+Revisão item a item do reel de 20 requisitos. Cache PWA `nexo-v62`.
+
+| # | Requisito | Estado no Nexo |
+|---|---|---|
+| 1 | HTTPS | ✅ Vercel força HTTPS + HSTS (`Strict-Transport-Security`) no `vercel.json` |
+| 2 | Senhas com hash | ✅ Supabase Auth guarda só hash da senha; o Nexo nunca salva senha |
+| 3 | MFA | ✅ **Novo:** TOTP opcional via Supabase Auth REST — ativar em Configurações → Segurança da conta (QR + chave manual, confirma com código), desafio no login quando a sessão nasce `aal1` e existe fator verificado (vira `aal2`), listar/remover fator, cancelar ativação. Quem não ativou entra igual; a tela do código sempre tem “Cancelar e sair”. Ninguém é ativado automaticamente |
+| 4 | Rate limit | ✅ Supabase limita login/e-mail no servidor; cliente trava após 5 erros (login e código MFA) e espaça reenvio/recuperação |
+| 5 | Validação de inputs | ✅ `normalizeState` valida/limita tudo que entra (import, nuvem, formulários), tetos de tamanho e formato |
+| 6 | Sanitização | ✅ Saída escapada (`esc`) em toda renderização; sem `eval` (calculadora tem interpretador próprio) |
+| 7 | SQL injection | ✅ Sem SQL montado no cliente: PostgREST parametrizado + RPCs fixas; policies RLS no banco |
+| 8 | Migrations | ✅ SQL versionado no repo (`admin-supabase.sql`, `comunidades-supabase.sql`) e SQL da tabela em Conta → Avançado |
+| 9 | Rollback | ✅ **Novo:** snapshots locais automáticos (máx. 5, ~1,2 MB) antes de importar, baixar da nuvem, resolver conflito, enviar por cima, apagar e excluir conta; restaurar/apagar em Configurações → Backup local. Rollback do site = deploy anterior na Vercel/commit anterior no GitHub |
+| 10 | Controle de acesso | ✅ RLS por usuário (`auth.uid()`), Admin só para a conta do André conferida no JWT dentro da função SQL |
+| 11 | Expiração de sessão | ✅ Access token curto com refresh; sessão vencida pede login de novo sem apagar dados locais |
+| 12 | Secrets | ✅ Só chave pública publishable no cliente (protegida por RLS); `service_role`/secret recusados na tela Avançado; backup/log sem chave, senha ou token |
+| 13 | CORS | ✅ Navegador só fala com `*.supabase.co` (CSP `connect-src`); PostgREST responde CORS só para a API |
+| 14 | Logs | ✅ **Novo:** registro local de erros JS/promessas/CSP (teto 50, sanitizado: sem e-mail, senha, token ou código), ver/exportar/limpar em Configurações. Logs do servidor ficam na Vercel/Supabase |
+| 15 | Backup | ⚠️ Local ✅ (item 9) + exportar JSON. Backup automático do banco depende do plano do Supabase (Free não tem backup diário/PITR) — exportar JSON de vez em quando continua sendo a cópia do André |
+| 16 | Criptografia | ✅ TLS em trânsito (HTTPS) e criptografia em repouso do Supabase/Vercel; dados locais ficam no navegador do aparelho |
+| 17 | Dependências | ✅ **Novo:** Google Fonts removido (fonte do sistema), zero biblioteca JS externa; CSP fechada sem domínios de fonte (`font-src 'self'`) |
+| 18 | PMP/observabilidade (item incerto do reel) | ⚠️ Interpretado como gestão/observabilidade: Admin com métricas agregadas consentidas + logs locais (item 14). Sem ferramenta paga externa |
+| 19 | Observabilidade | ✅ Admin agregado (acessos/contas/ativos, sem dado pessoal) + registro local de erros + logs da Vercel/Supabase no provedor |
+| 20 | Plano de recuperação | ✅ Conta: recuperação de senha por e-mail; MFA perdido: admin remove o fator no Supabase (Authentication → Users); dados: restaurar backup local ou importar JSON; site: redeploy do commit anterior |
+
+**Depende do provedor/usuário:** backup do banco no Supabase (plano), ativar o MFA (escolha de cada pessoa, com o aplicativo autenticador dela) e, se um dia quiser travar a API para sessões `aal1` de quem tem MFA, policy RLS restritiva exigindo `aal2` — hoje a trava do código é no app, antes de abrir/sincronizar, para nunca prender uma conta sem saída.

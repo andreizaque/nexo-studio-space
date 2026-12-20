@@ -12,14 +12,37 @@
 <meta name="twitter:image" content="https://nexospace.vercel.app/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Nexo Studio Space","url":"https://nexospace.vercel.app/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
 <meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>/* Logs locais de erro (observabilidade sem servidor): só neste aparelho,
+   teto de 50, sem e-mail, senha, token ou código. Ver/limpar/exportar em
+   Configurações. Roda cedo para pegar erro até da abertura. */
+(function(){var K='nexo_error_log_v1';
+function clean(v){return String(v==null?'':v)
+ .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,'[email]')
+ .replace(/Bearer\s+[A-Za-z0-9._-]+/gi,'Bearer [token]')
+ .replace(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g,'[jwt]')
+ .replace(/sb_(publishable|secret)_[A-Za-z0-9_-]+/g,'[chave]')
+ .replace(/([?&](?:access_token|refresh_token|token|code|password)=)[^&\s]+/gi,'$1[oculto]')
+ .replace(/\b\d{6}\b/g,'[codigo]').slice(0,500)}
+window.__nexoLog=function(type,msg,src){try{
+ var a=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(a))a=[];
+ var m=clean(msg),last=a[a.length-1];
+ if(last&&last.type===type&&last.msg===m){last.n=(last.n||1)+1;last.at=new Date().toISOString()}
+ else a.push({at:new Date().toISOString(),type:String(type||'erro').slice(0,30),msg:m,src:clean(src||'').slice(0,120),n:1});
+ localStorage.setItem(K,JSON.stringify(a.slice(-50)))}catch(e){}};
+addEventListener('error',function(e){var st=e.error&&e.error.stack?String(e.error.stack).split('\n')[1]||'':'';
+ window.__nexoLog('erro-js',(e.message||'Erro')+(st?' · '+st.trim():''),
+  (e.filename?String(e.filename).split('/').pop():'')+(e.lineno?':'+e.lineno:''))});
+addEventListener('unhandledrejection',function(e){var r=e.reason;
+ window.__nexoLog('promessa-rejeitada',r&&r.message?r.message:String(r||'rejeição sem detalhe'))});
+addEventListener('securitypolicyviolation',function(e){
+ window.__nexoLog('csp','Bloqueio CSP: '+(e.violatedDirective||'diretiva desconhecida'))});
+})();</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:16px;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
 :root{--bg:#ffffff;--fg:#111111;--ink:#0a0a0a;--muted:#5f5f5f;--line:#e5e5e5;--surface:#f4f4f4;--surface2:#e8e8e8;--accent:#0a0a0a;--accent2:#2b2b2b;--accent-dark:#000000;--card:#ffffff;--shadow:0 18px 45px rgba(0,0,0,.08);--radius:1.75rem}
 body.dark{--bg:#0a0a0a;--fg:#ffffff;--ink:#ffffff;--muted:#b5b5b5;--line:#2b2b2b;--surface:#171717;--surface2:#232323;--card:#141414;--shadow:0 18px 45px rgba(0,0,0,.35)}
-body{background:var(--bg);color:var(--fg);font-family:Onest,system-ui,-apple-system,sans-serif;overflow-x:hidden;transition:background .4s,color .4s;line-height:1.5}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;overflow-x:hidden;transition:background .4s,color .4s;line-height:1.5}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 input,select,textarea{font:inherit;font-size:16px;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:1rem;padding:.85rem 1rem;width:100%;min-height:3.25rem;transition:border-color .2s,box-shadow .2s,background .2s}
@@ -4084,6 +4107,15 @@ body.dark .chatMsg.mine{background:#fff;color:#0a0a0a}
 @media(prefers-reduced-motion:reduce){.communityCard{animation:none}.chatBox{scroll-behavior:auto}}
 @media(prefers-reduced-transparency:reduce){.communityCard,.communityHero{backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(forced-colors:active){.communityCard,.communityHero{background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText!important;box-shadow:none!important}}
+.secRow{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.8rem 0;border-top:1px solid var(--line)}
+.secRow:first-of-type{border-top:0}
+.mfaQr{width:11rem;height:11rem;max-width:70vw;background:#fff;padding:.6rem;border-radius:1rem;border:1px solid var(--line)}
+.mfaSecret{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:.7rem .9rem}
+.codeInput{letter-spacing:.35em;font-size:1.3rem!important;text-align:center;font-weight:700;max-width:14rem}
+.logList{max-height:16rem;overflow:auto}
+.logRow{padding:.55rem 0;border-top:1px solid var(--line);font-size:.92rem;overflow-wrap:anywhere}
+.logRow:first-child{border-top:0}
+@media(prefers-reduced-motion:reduce){.secRow{animation:none}}
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
@@ -4333,6 +4365,45 @@ function save(opts={}){
   if(typeof cloudSession!=='undefined'&&cloudSession)scheduleAutoSync();
  }else if(syncMeta.pending&&typeof cloudSession!=='undefined'&&cloudSession)scheduleAutoSync();
 }
+/* ===== Backup local (rollback) + logs locais =====
+   Snapshots só neste aparelho, teto de 5 e ~1,2 MB no total, sem chave
+   pública, sem senha e sem token. Criados automaticamente antes de
+   importar, baixar da nuvem, resolver conflito e apagar; restaurar fica
+   em Configurações. Não substituem o backup do provedor (Supabase). */
+const BACKUP_KEY='nexo_backups_v1',BACKUP_MAX=5,BACKUP_MAX_BYTES=1200000;
+function listBackups(){try{const a=JSON.parse(localStorage.getItem(BACKUP_KEY)||'[]');
+ return Array.isArray(a)?a.filter(b=>b&&b.id&&b.data):[]}catch(e){return[]}}
+function backupReasonLabel(r){return {'manual':'Backup manual',
+ 'antes-de-importar':'Antes de importar JSON','antes-de-baixar-da-nuvem':'Antes de baixar da nuvem',
+ 'antes-de-conflito':'Antes de resolver conflito','antes-de-apagar':'Antes de apagar tudo',
+ 'antes-de-excluir-conta':'Antes de excluir a conta','antes-de-restaurar':'Antes de restaurar backup',
+ 'antes-de-enviar-para-nuvem':'Versão da nuvem antes de enviar por cima'}[r]||r}
+function createBackup(reason,state){
+ try{const src=state||S;
+  if(syncIsEmpty(src)&&reason!=='manual')return null;
+  const data=JSON.parse(JSON.stringify({...src,cloud:{...(src.cloud||{}),anonKey:''}}));
+  let payload=JSON.stringify(data);
+  if(payload.length>600000&&data.profile){data.profile={...data.profile,avatarData:''};payload=JSON.stringify(data)}
+  const hash=syncHash(data),list=listBackups(),last=list[list.length-1];
+  if(last&&last.hash===hash&&Date.now()-new Date(last.at).getTime()<10*60*1000)return last;
+  const entry={id:uid()+Date.now().toString(36),at:new Date().toISOString(),reason,hash,bytes:payload.length,data};
+  list.push(entry);
+  while(list.length>BACKUP_MAX)list.shift();
+  while(list.length>1&&JSON.stringify(list).length>BACKUP_MAX_BYTES)list.shift();
+  localStorage.setItem(BACKUP_KEY,JSON.stringify(list));
+  return entry;
+ }catch(e){if(window.__nexoLog)window.__nexoLog('backup','Falha ao criar backup local');return null}}
+function deleteBackup(id){try{localStorage.setItem(BACKUP_KEY,
+ JSON.stringify(listBackups().filter(b=>b.id!==id)))}catch(e){}}
+function restoreBackup(id){
+ const b=listBackups().find(x=>x.id===id);if(!b)return false;
+ const parsed=normalizeState(b.data);if(!parsed)return false;
+ createBackup('antes-de-restaurar');
+ const keepCloud=S.cloud;S=parsed;S.cloud=keepCloud;save();
+ return true}
+function listErrorLog(){try{const a=JSON.parse(localStorage.getItem('nexo_error_log_v1')||'[]');
+ return Array.isArray(a)?a:[]}catch(e){return[]}}
+function logLocal(type,msg){if(window.__nexoLog)window.__nexoLog(type,msg)}
 let toastTimer=null;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');t.style.display='block';clearTimeout(toastTimer);
  toastTimer=setTimeout(()=>{if(REDUCED){t.classList.remove('show');t.style.display='none';return}
@@ -4684,7 +4755,8 @@ function displayName(){
 }
 function render(){
  const authGate=!cloudSession&&!guestMode;
- document.body.classList.toggle('authGate',authGate);
+ const mfaGate=typeof mfaGateActive==='function'&&mfaGateActive();
+ document.body.classList.toggle('authGate',authGate||mfaGate);
  $$('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.go===view);b.setAttribute('aria-current',b.dataset.go===view?'page':'false')});
  $$('#bottomNav button').forEach(b=>{b.classList.toggle('on',b.dataset.go===view);b.setAttribute('aria-current',b.dataset.go===view?'page':'false')});
  $$('#deskNav button[data-go]').forEach(b=>{b.classList.toggle('on',b.dataset.go===view);b.setAttribute('aria-current',b.dataset.go===view?'page':'false')});
@@ -4699,6 +4771,7 @@ function render(){
  const hs=$('#headerSignup'),hl=$('#headerLogin');
  if(hs&&hl){if(cloudSession){hs.textContent='Conta ✓';hl.style.display='none'}else{hs.textContent='Criar conta';hl.style.display=''}}
  const app=$('#app'); if(view==='admin'&&!isAdmin())view='painel'; if(view!=='admin'&&!VIEWS.some(([k])=>k===view))view='painel';
+ if(mfaGate){app.innerHTML=`<section class="view on">${vMfaChallenge()}</section>`;bind();updateSyncUi();enhanceButtons();return}
  if(authGate){app.innerHTML=`<section class="view on">${vEntrada()}</section>`;bind();updateSyncUi();enhanceButtons();return}
  const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,ciclo:vCiclo,comunidades:vComunidades,provas:vProvas,retrospectiva:vRetro,assistente:vAssistente,foco:vFoco,perfil:vPerfil,conta:vConta,config:vConfig,admin:vAdmin}[view];
  app.innerHTML=`<section class="view on">${fn()}</section>`;
@@ -5603,6 +5676,7 @@ function vConfig(){
  <button class="pill outline" data-go="conta" data-auth="login">${cloudSession?'Enviar / baixar dados':'Entrar'}</button></div></div>
  <div class="card mt"><h3>Dados</h3><p class="muted mt">Os dados ficam salvos neste navegador e, estando na sua conta, sincronizam automaticamente com a nuvem. Exporte um JSON de vez em quando para ter uma cópia sua.</p>
  <div class="row mt"><button class="pill light" id="exportBtn">Exportar JSON</button><label class="pill light" style="text-transform:none;letter-spacing:0">Importar JSON<input id="importFile" type="file" accept="application/json" hidden></label><button class="pill outline" id="resetBtn">Apagar tudo e recomeçar</button></div></div>
+ ${securityCardsHtml()}
  <div class="card mt"><h3>Privacidade e seus direitos</h3><p class="muted mt">Você pode exportar seus dados, recusar a medição opcional e apagar os dados deste aparelho. Com conta, também pode pedir a exclusão definitiva da conta e dos dados da nuvem.</p>
  <div class="row mt"><button type="button" class="pill light" data-legal="privacidade">Privacidade e LGPD</button><button type="button" class="pill light" data-legal="termos">Termos de uso</button><button type="button" class="pill light" id="consentResetBtn">Rever medição opcional</button>${cloudSession?'<button type="button" class="pill outline" id="deleteAccountBtn">Excluir minha conta</button>':''}</div></div>`;
 }
@@ -5987,7 +6061,7 @@ function bind(){
  on('#cfgForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.settings={...S.settings,approval:Math.min(10,Math.max(0,+f.get('approval')||6)),pomodoro:Math.min(120,Math.max(5,+f.get('pomodoro')||25)),theme:f.get('theme')};save();document.body.classList.toggle('dark',S.settings.theme==='dark');toast('Ajustes salvos');render();flashBtnState($('#cfgSaveBtn'),'success','✓ Salvo','Salvar <span class="arrow">→</span>')});
  on('#exportBtn','click',async e=>{await runAsyncButton(e.currentTarget,{busy:'Exportando…',success:'✓ Exportado',error:'Erro ao exportar'},async()=>{const safe={...S,cloud:{...S.cloud,anonKey:''}};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(safe,null,2)],{type:'application/json'}));a.download='nexo-studio-space.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)})});
  on('#importFile','change',async e=>{const label=e.target.closest('label');const orig=label?btnOriginal(label):null;if(label)setBtnState(label,'busy','Importando…',orig);
-   try{const file=e.target.files[0];if(!file||file.size>2*1024*1024)throw new Error('tamanho');if(!confirm('Importar substitui os dados deste aparelho'+(cloudSession?' e depois sincroniza por cima da sua conta na nuvem':'')+'. Continuar? Exporte antes se quiser guardar a versão atual.')){e.target.value='';if(label)setBtnState(label,null,null,orig);return}const parsed=normalizeState(JSON.parse(await file.text()));if(!parsed)throw new Error('forma');const keepCloud=S.cloud;S=parsed;S.cloud=keepCloud;save();if(label)setBtnState(label,'success','✓ Importado',orig);toast(cloudSession?'Dados importados. Sincronizando com a nuvem…':'Dados importados neste aparelho.');setTimeout(()=>location.reload(),cloudSession?1800:300)}
+   try{const file=e.target.files[0];if(!file||file.size>2*1024*1024)throw new Error('tamanho');if(!confirm('Importar substitui os dados deste aparelho'+(cloudSession?' e depois sincroniza por cima da sua conta na nuvem':'')+'. Continuar? Exporte antes se quiser guardar a versão atual.')){e.target.value='';if(label)setBtnState(label,null,null,orig);return}const parsed=normalizeState(JSON.parse(await file.text()));if(!parsed)throw new Error('forma');createBackup('antes-de-importar');const keepCloud=S.cloud;S=parsed;S.cloud=keepCloud;save();if(label)setBtnState(label,'success','✓ Importado',orig);toast(cloudSession?'Dados importados. Sincronizando com a nuvem…':'Dados importados neste aparelho.');setTimeout(()=>location.reload(),cloudSession?1800:300)}
    catch(err){if(label)flashBtnState(label,'error','Arquivo inválido',orig?orig.html:null,1600);toast('Arquivo inválido: nada foi alterado')}});
  $$('[data-ask]').forEach(b=>b.onclick=()=>askAssistant(b.dataset.ask));
  on('#askForm','submit',e=>{e.preventDefault();askAssistant(new FormData(e.target).get('q'))});
@@ -6027,7 +6101,10 @@ function bind(){
    if(sub)setBtnState(sub,'busy',mode==='signup'?'Criando sua conta…':'Entrando…',btnOriginal(sub));
    showAuthMsg(mode==='signup'?'Criando sua conta… não feche esta tela.':'Entrando na sua conta…','info');
    try{const r=await cloudAuth(mode,email,password,name);authOk();
-    if(r==='login'||r==='signup-login'){guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}trackAnalytics(mode==='signup'?'signup':'login');const syncResult=await reconcileSync('login');
+    if(r==='login'||r==='signup-login'){const needsMfa=mode==='signup'?false:await mfaCheckAfterLogin();
+     if(needsMfa){guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}render();
+      toast('Falta o código do aplicativo autenticador para entrar.');return}
+     guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}trackAnalytics(mode==='signup'?'signup':'login');const syncResult=await reconcileSync('login');
      const needsProfile=S.profile?.onboardingStatus==='pending';
      profileOnboarding=needsProfile;profileEditing=false;profileStep=0;profileAvatarDraft=null;view=needsProfile?'perfil':'painel';render();flashBtnState($('#sideAccount'),'success','✓ Entrou','Meu perfil');
      showAuthMsg(syncResult==='conflict'?'Você entrou, mas este aparelho e a nuvem mudaram ao mesmo tempo. Escolha abaixo qual versão manter — nada foi apagado.':'Pronto, você entrou ✓ A sincronização automática está ligada: seus dados já foram comparados com a nuvem e as próximas alterações salvam sozinhas.',syncResult==='conflict'?'info':'success');
@@ -6063,7 +6140,7 @@ function bind(){
    await cloudLogout();guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}authMode='login';view='painel';toast('Você saiu da conta. Os dados continuam neste aparelho.');render()});
  (()=>{const b=$('#copySqlBtn');if(b)b.querySelector('.iconSwap').innerHTML=ICONS.copy})();
  on('#copySqlBtn','click',async e=>{const b=e.currentTarget,ic=b.querySelector('.iconSwap'),lb=b.querySelector('span:last-child');try{await navigator.clipboard.writeText(CLOUD_SQL);swapIcon(ic,ICONS.check);lb.textContent='Copiado';toast('SQL copiado');setTimeout(()=>{swapIcon(ic,ICONS.copy);lb.textContent='Copiar SQL'},1900)}catch(err){toast('Selecione e copie o SQL manualmente')}});
- on('#resetBtn','click',()=>{if(confirm('Apagar todos os dados do Nexo neste navegador e sair da conta aqui? O que já está salvo na nuvem NÃO é apagado.')){['nss_v1','nss_cloud_session','nss_sync_meta','nss_timer_v1','nss_focus_timer_v1','nexo_visitor_id','nexo_analytics_consent'].forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>k.startsWith('nexo_visit_')).forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nexo_guest');location.reload()}});
+ on('#resetBtn','click',()=>{if(confirm('Apagar todos os dados do Nexo neste navegador e sair da conta aqui? O que já está salvo na nuvem NÃO é apagado. Um backup local automático fica neste aparelho para você restaurar em Configurações; apague os backups lá se quiser apagar de vez.')){createBackup('antes-de-apagar');['nss_v1','nss_cloud_session','nss_sync_meta','nss_timer_v1','nss_focus_timer_v1','nexo_visitor_id','nexo_analytics_consent','nexo_error_log_v1'].forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>k.startsWith('nexo_visit_')).forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nexo_guest');location.reload()}});
 }
 /* ===== Conta e banco na nuvem (Supabase) =====
    Projeto padrão já ativado (São Paulo). A chave pública vai no cliente e
@@ -6091,6 +6168,11 @@ function cloudError(data,status){
  if(code==='email_address_invalid'||code==='validation_failed'||/invalid email|unable to validate email/i.test(msg))return 'Confira o e-mail: ele precisa ser um e-mail de verdade, tipo voce@email.com.';
  if(code==='email_exists')return 'Essa conta já existe. Toque em Entrar com o mesmo e-mail e senha. Se esqueceu a senha, toque em Esqueci minha senha.';
  if(code==='captcha_failed'||/captcha/i.test(msg))return 'A verificação de segurança falhou. Recarregue a página e tente de novo.';
+ if(code==='mfa_verification_failed'||/invalid (totp )?code|verification failed/i.test(msg))return 'Código incorreto ou vencido. Confira o aplicativo autenticador e tente o código atual.';
+ if(code==='mfa_challenge_expired'||/challenge.*expired/i.test(msg))return 'O código venceu. Peça um novo código no aplicativo autenticador e tente de novo.';
+ if(code==='mfa_factor_not_found')return 'Esse autenticador não existe mais na conta. Saia e entre de novo.';
+ if(code==='mfa_verified_factor_exists'||/verified factor.*exists/i.test(msg))return 'Já existe um autenticador ativo nesta conta. Remova o atual antes de ativar outro.';
+ if(code==='insufficient_aal'||/aal2/i.test(msg))return 'Para isso, confirme primeiro o código do aplicativo autenticador.';
  if(code==='signup_disabled'||/signups? (are )?disabled/i.test(msg))return 'A criação de contas está desativada neste projeto. Avise o Muse.';
  if(status===401||status===403)return 'Sua sessão venceu ou não tem permissão. Saia e entre de novo na sua conta.';
  if(status>=500)return 'O banco na nuvem falhou agora. Tente de novo em alguns minutos; seus dados locais estão a salvo.';
@@ -6113,7 +6195,8 @@ const metaName=String(data.user?.user_metadata?.name||data.user?.user_metadata?.
  cloudSession={access_token:data.access_token,refresh_token:data.refresh_token||cloudSession?.refresh_token||'',
   expires_at:data.expires_at||(Date.now()/1000+(data.expires_in||3600)),
   user_id:data.user?.id||cloudSession?.user_id,email:email||data.user?.email||cloudSession?.email||S.cloud.email,
-  name:metaName||cloudSession?.name||''};
+  name:metaName||cloudSession?.name||'',mfa_required:!!cloudSession?.mfa_required,
+  mfa_factor_id:cloudSession?.mfa_factor_id||''};
  try{localStorage.setItem('nss_cloud_session',JSON.stringify(cloudSession))}catch(e){}
  sessionStorage.removeItem('nss_cloud_session');
  if(cloudSession.email){S.cloud.email=cloudSession.email;
@@ -6158,6 +6241,246 @@ async function cloudLogout(){
  cloudSession=null;guestMode=false;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nexo_guest');
  setSyncUi('idle','');
 }
+/* ===== MFA opcional (TOTP) via Supabase Auth REST =====
+   Quem não ativou entra igual. Quem ativou: depois da senha, a sessão
+   nasce aal1 e o Nexo pede o código do autenticador (challenge+verify)
+   para virar aal2 antes de abrir o app/sincronizar. A tela do código
+   sempre tem saída (Sair da conta) — erro de MFA nunca prende a conta.
+   Nada é ativado automaticamente: ativar é escolha da pessoa, em
+   Configurações, escaneando o QR e confirmando um código. */
+let mfaState={status:'idle',factors:[],enroll:null,error:''};
+let mfaPendingFactor=null;
+function jwtAal(token){try{const p=JSON.parse(atob(String(token||'').split('.')[1]
+ .replace(/-/g,'+').replace(/_/g,'/')));return p.aal||'aal1'}catch(e){return 'aal1'}}
+function currentAal(){return cloudSession?jwtAal(cloudSession.access_token):'aal1'}
+function mfaGateActive(){return !!(cloudSession&&cloudSession.mfa_required&&currentAal()!=='aal2')}
+function persistCloudSession(){try{localStorage.setItem('nss_cloud_session',JSON.stringify(cloudSession))}catch(e){}}
+function mfaVerifiedFactors(factors){return (factors||[]).filter(f=>f&&f.factor_type==='totp'&&f.status==='verified')}
+async function mfaListFactors(){
+ await cloudEnsureSession();
+ const user=await cloudFetch('/auth/v1/user');
+ const factors=Array.isArray(user?.factors)?user.factors:[];
+ mfaState.factors=factors;return factors}
+/* true = precisa do código agora. Falha de rede não tranca quem não tem
+   MFA; se a trava já estava ligada, ela continua (com saída pela tela). */
+async function mfaCheckAfterLogin(){
+ if(!cloudSession)return false;
+ if(currentAal()==='aal2'){cloudSession.mfa_required=false;persistCloudSession();return false}
+ try{const verified=mfaVerifiedFactors(await mfaListFactors());
+  if(verified.length){mfaPendingFactor=verified[0].id;
+   cloudSession.mfa_required=true;cloudSession.mfa_factor_id=verified[0].id;
+   persistCloudSession();return true}
+  cloudSession.mfa_required=false;cloudSession.mfa_factor_id='';persistCloudSession();
+  return false;
+ }catch(e){logLocal('mfa','Não foi possível conferir a verificação em duas etapas');
+  return mfaGateActive()}}
+async function mfaChallengeVerify(factorId,code){
+ await cloudEnsureSession();
+ const ch=await cloudFetch('/auth/v1/factors/'+encodeURIComponent(factorId)+'/challenge',
+  {method:'POST',body:'{}'});
+ if(!ch?.id)throw new Error('Não foi possível iniciar a verificação. Tente de novo.');
+ const data=await cloudFetch('/auth/v1/factors/'+encodeURIComponent(factorId)+'/verify',
+  {method:'POST',body:JSON.stringify({challenge_id:ch.id,code})});
+ if(data?.access_token){saveCloudSession(data);
+  cloudSession.mfa_required=false;cloudSession.mfa_factor_id='';persistCloudSession();
+  save({sync:false})}
+ mfaPendingFactor=null;return data}
+async function mfaEnroll(){
+ await cloudEnsureSession();
+ const data=await cloudFetch('/auth/v1/factors',{method:'POST',
+  body:JSON.stringify({factor_type:'totp',friendly_name:'Nexo',issuer:'Nexo Studio Space'})});
+ mfaState.enroll=data;return data}
+async function mfaUnenroll(factorId){
+ await cloudEnsureSession();
+ await cloudFetch('/auth/v1/factors/'+encodeURIComponent(factorId),{method:'DELETE'})}
+function mfaQrSrc(enroll){const qr=String(enroll?.totp?.qr_code||'');
+ if(!qr)return '';
+ if(qr.startsWith('data:'))return qr;
+ if(qr.trim().startsWith('<svg'))return 'data:image/svg+xml;utf-8,'+encodeURIComponent(qr);
+ return ''}
+function vMfaChallenge(){
+ return `<div class="entry">
+  <section class="entryBrand" aria-label="Nexo Studio Space">
+   <span class="eyebrow">✦ nexo studio space</span>
+   <h1><span>quase</span><span>lá.</span></h1>
+   <p class="lead">Sua senha foi aceita. Como você ativou a verificação em duas etapas, falta o código do aplicativo autenticador.</p>
+  </section>
+  <section class="entryForm" aria-labelledby="mfaTitle">
+   <span class="eyebrow">verificação em duas etapas</span>
+   <h2 id="mfaTitle">código.</h2>
+   <p class="lead">Abra seu aplicativo autenticador e digite o código de 6 números do Nexo.</p>
+   <form id="mfaLoginForm" novalidate>
+    <div class="field"><label for="mfaLoginCode">Código de 6 números</label>
+    <input id="mfaLoginCode" class="codeInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div>
+    <div class="authMsg" id="mfaLoginMsg" role="alert" aria-live="assertive"></div>
+    <button class="btnPrimary accent" id="mfaLoginSubmit" type="submit">Confirmar código →</button>
+   </form>
+   <button type="button" class="entryGuest" id="mfaLogoutBtn">Cancelar e sair da conta</button>
+   <p class="entryNote">Perdeu o autenticador? Saia e fale com quem administra o Nexo para remover a verificação da sua conta. Seus dados não são apagados.</p>
+  </section>
+ </div>`}
+function securityCardsHtml(){
+ const backups=listBackups().slice().reverse(),logs=listErrorLog().slice().reverse();
+ let mfaHtml='';
+ if(!cloudSession){
+  mfaHtml=`<p class="muted mt">Entre na sua conta para ativar a verificação em duas etapas (código do aplicativo autenticador, além da senha). É opcional: sem ativar, você entra só com a senha, como hoje.</p>
+  <div class="row mt"><button type="button" class="pill light" data-go="conta" data-auth="login">Entrar para ativar</button></div>`;
+ }else if(mfaState.enroll){
+  const en=mfaState.enroll,qr=mfaQrSrc(en);
+  mfaHtml=`<p class="muted mt"><b>1.</b> Escaneie o QR com seu aplicativo autenticador (Google Authenticator, Authy, 1Password etc.). <b>2.</b> Digite o código de 6 números para confirmar. Só depois disso a verificação passa a valer.</p>
+  <div class="row mt" style="align-items:flex-start;gap:1.2rem">
+   ${qr?`<img class="mfaQr" src="${qr}" alt="QR code para ativar a verificação em duas etapas" width="176" height="176">`:''}
+   <div style="flex:1;min-width:min(100%,16rem)"><label>Ou digite esta chave no aplicativo</label>
+   <p class="mfaSecret">${esc(en.totp?.secret||'')}</p>
+   <p class="muted mt" style="font-size:.92rem">Guarde essa chave num lugar seguro: ela é o caminho de volta se você trocar de celular. Não mande para ninguém.</p></div></div>
+  <form id="mfaEnrollForm" class="mt" novalidate>
+   <div class="field"><label for="mfaEnrollCode">Código de 6 números</label>
+   <input id="mfaEnrollCode" class="codeInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div>
+   <div class="authMsg" id="mfaEnrollMsg" role="alert" aria-live="assertive"></div>
+   <div class="row"><button class="pill dark" type="submit" id="mfaEnrollSubmit">Confirmar e ativar</button>
+   <button type="button" class="pill outline" data-mfa-enroll-cancel>Cancelar ativação</button></div></form>`;
+ }else{
+  if(mfaState.status==='idle'){mfaState.status='loading';
+   mfaListFactors().then(()=>{mfaState.status='ready';if(view==='config')render()})
+    .catch(e=>{mfaState.status='error';mfaState.error=e.message;if(view==='config')render()})}
+  const verified=mfaVerifiedFactors(mfaState.factors);
+  const pending=(mfaState.factors||[]).filter(f=>f&&f.factor_type==='totp'&&f.status!=='verified');
+  if(mfaState.status==='loading')mfaHtml=`<p class="muted mt">Conferindo a segurança da sua conta…</p>`;
+  else if(mfaState.status==='error')mfaHtml=`<p class="muted mt">Não foi possível conferir agora (${esc(mfaState.error||'sem conexão')}). Nada mudou na sua conta.</p>
+   <div class="row mt"><button type="button" class="pill light" data-mfa-retry>Tentar de novo</button></div>`;
+  else if(verified.length)mfaHtml=`<p class="muted mt"><b>Verificação em duas etapas ativa ✓</b> Ao entrar com a senha, o Nexo pede também o código do aplicativo autenticador. Sessão atual: ${currentAal()==='aal2'?'confirmada com código':'só senha'}.</p>
+   ${verified.map(f=>`<div class="secRow"><div><b>${esc(f.friendly_name||'Aplicativo autenticador')}</b><br><span class="muted">Ativado${f.created_at?' em '+esc(fmtSyncTime(f.created_at)):''}</span></div>
+   <button type="button" class="pill outline" data-mfa-unenroll="${esc(f.id)}">Remover</button></div>`).join('')}`;
+  else mfaHtml=`<p class="muted mt">Verificação em duas etapas <b>desligada</b>. Ativando, entrar no Nexo pede a senha <b>e</b> um código de 6 números do aplicativo autenticador. É opcional e dá para remover depois aqui mesmo.</p>
+   ${pending.map(f=>`<div class="secRow"><span class="muted">Ativação não concluída${f.created_at?' ('+esc(fmtSyncTime(f.created_at))+')':''} — ela não protege nem trava sua conta.</span>
+   <button type="button" class="pill outline" data-mfa-unenroll="${esc(f.id)}">Descartar</button></div>`).join('')}
+   <div class="row mt"><button type="button" class="pill dark" data-mfa-enroll>Ativar verificação em duas etapas</button></div>`;
+ }
+ const backupRows=backups.length?backups.map(b=>`<div class="secRow">
+   <div><b>${esc(backupReasonLabel(b.reason))}</b><br><span class="muted">${esc(fmtSyncTime(b.at))} · ${Math.max(1,Math.round((b.bytes||0)/1024))} KB · só neste aparelho</span></div>
+   <div class="row"><button type="button" class="pill light" data-backup-restore="${esc(b.id)}">Restaurar</button>
+   <button type="button" class="pill outline" data-backup-delete="${esc(b.id)}">Apagar</button></div></div>`).join('')
+  :`<p class="muted mt">Nenhum backup local ainda. O primeiro nasce sozinho antes de importar, baixar da nuvem, resolver conflito ou apagar — ou crie um agora.</p>`;
+ const logRows=logs.length?`<div class="logList mt">${logs.slice(0,8).map(l=>`<div class="logRow">
+   <span class="muted">${esc(fmtSyncTime(l.at))} · ${esc(l.type||'erro')}${l.n>1?' · '+l.n+'x':''}</span><br>${esc(l.msg||'')}</div>`).join('')}</div>`
+  :`<p class="muted mt">Nenhum erro registrado neste aparelho.</p>`;
+ return `<div class="card mt"><h3>Segurança da conta</h3>${mfaHtml}</div>
+ <div class="card mt"><h3>Backup local e restauração</h3>
+ <p class="muted mt">Cópias automáticas dos seus dados <b>só neste aparelho</b> (no máximo ${BACKUP_MAX}), criadas antes de importar, baixar da nuvem, resolver conflito e apagar. Sem senha e sem chave. Restaurar substitui os dados atuais deste aparelho — e cria um backup do estado atual antes, para dar para voltar.</p>
+ ${backupRows}
+ <div class="row mt"><button type="button" class="pill light" id="backupCreateBtn">Criar backup agora</button></div></div>
+ <div class="card mt"><h3>Erros registrados neste aparelho</h3>
+ <p class="muted mt">Registro local de erros do Nexo para diagnosticar problema, com teto de 50 e <b>sem</b> e-mail, senha, token ou código. Fica só neste aparelho; exporte se um dia precisar mostrar para quem cuida do Nexo.</p>
+ ${logRows}
+ <div class="row mt"><button type="button" class="pill light" id="logsExportBtn" ${logs.length?'':'disabled'}>Exportar registro</button>
+ <button type="button" class="pill outline" id="logsClearBtn" ${logs.length?'':'disabled'}>Limpar registro</button></div></div>`;
+}
+/* Ações de segurança/backup/logs: delegação única, funciona após
+   qualquer re-render sem precisar religar botão por botão. */
+document.addEventListener('submit',async e=>{
+ if(e.target.id==='mfaLoginForm'){
+  e.preventDefault();
+  const code=String($('#mfaLoginCode')?.value||'').replace(/\D/g,'');
+  const msg=$('#mfaLoginMsg'),sub=$('#mfaLoginSubmit');
+  const show=t=>{if(msg){msg.textContent=t;msg.className='authMsg show error'}};
+  let gate={};try{gate=JSON.parse(sessionStorage.getItem('nexo_mfa_gate')||'{}')}catch(err){}
+  if(gate.until&&gate.until>Date.now()){show('Muitas tentativas seguidas. Aguarde '+Math.ceil((gate.until-Date.now())/1000)+'s e tente de novo.');return}
+  if(code.length!==6){show('Digite o código de 6 números do aplicativo autenticador.');$('#mfaLoginCode')?.focus();return}
+  if(sub)setBtnState(sub,'busy','Conferindo código…',btnOriginal(sub));
+  try{
+   let factorId=cloudSession?.mfa_factor_id||mfaPendingFactor;
+   if(!factorId){const v=mfaVerifiedFactors(await mfaListFactors());factorId=v[0]?.id}
+   if(!factorId){cloudSession.mfa_required=false;persistCloudSession();render();return}
+   await mfaChallengeVerify(factorId,code);
+   try{sessionStorage.removeItem('nexo_mfa_gate')}catch(err){}
+   guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(err){}
+   trackAnalytics('login');
+   const syncResult=await reconcileSync('login');
+   const needsProfile=S.profile?.onboardingStatus==='pending';
+   profileOnboarding=needsProfile;profileEditing=false;profileStep=0;profileAvatarDraft=null;
+   view=needsProfile?'perfil':'painel';render();
+   toast(syncResult==='conflict'?'Você entrou ✓ Escolha qual versão dos dados manter.':'Você entrou ✓');
+  }catch(err){
+   gate.fails=(gate.fails||0)+1;if(gate.fails>=5){gate.until=Date.now()+60000;gate.fails=0}
+   try{sessionStorage.setItem('nexo_mfa_gate',JSON.stringify(gate))}catch(e2){}
+   logLocal('mfa','Código de verificação recusado ou erro ao conferir');
+   show(err.message);
+   if(sub)setBtnState(sub,null,null,{html:'Confirmar código →',width:0});
+   const inp=$('#mfaLoginCode');if(inp){inp.value='';inp.focus()}
+  }
+  return;
+ }
+ if(e.target.id==='mfaEnrollForm'){
+  e.preventDefault();
+  const code=String($('#mfaEnrollCode')?.value||'').replace(/\D/g,'');
+  const msg=$('#mfaEnrollMsg'),sub=$('#mfaEnrollSubmit');
+  const show=t=>{if(msg){msg.textContent=t;msg.className='authMsg show error'}};
+  if(!mfaState.enroll?.id){show('A ativação venceu. Cancele e comece de novo.');return}
+  if(code.length!==6){show('Digite o código de 6 números que o aplicativo autenticador mostra.');$('#mfaEnrollCode')?.focus();return}
+  if(sub)setBtnState(sub,'busy','Ativando…',btnOriginal(sub));
+  try{
+   await mfaChallengeVerify(mfaState.enroll.id,code);
+   mfaState.enroll=null;mfaState.status='idle';
+   toast('Verificação em duas etapas ativa ✓ Da próxima entrada, o Nexo pede o código.');
+   render();
+  }catch(err){logLocal('mfa','Falha ao confirmar ativação da verificação em duas etapas');
+   show(err.message);
+   if(sub)setBtnState(sub,null,null,{html:'Confirmar e ativar',width:0});
+   const inp=$('#mfaEnrollCode');if(inp){inp.value='';inp.focus()}}
+ }
+});
+document.addEventListener('click',async e=>{
+ const enrollBtn=e.target.closest('[data-mfa-enroll]');
+ if(enrollBtn){const out=await runAsyncButton(enrollBtn,{busy:'Preparando…',success:'✓ QR pronto',error:'Erro ao preparar'},async()=>{
+   await mfaEnroll();render()});
+  if(!out.ok&&out.error.message!=='busy'){logLocal('mfa','Falha ao iniciar ativação da verificação em duas etapas');toast(out.error.message)}
+  return}
+ if(e.target.closest('[data-mfa-retry]')){mfaState.status='idle';render();return}
+ if(e.target.closest('[data-mfa-enroll-cancel]')){
+  const id=mfaState.enroll?.id;mfaState.enroll=null;
+  if(id){try{await mfaUnenroll(id)}catch(err){/* fator não confirmado não trava nada */}}
+  mfaState.status='idle';render();toast('Ativação cancelada. Sua conta continua como estava.');return}
+ const unenrollBtn=e.target.closest('[data-mfa-unenroll]');
+ if(unenrollBtn){
+  const id=unenrollBtn.dataset.mfaUnenroll;
+  const factor=(mfaState.factors||[]).find(f=>f.id===id);
+  if(factor?.status==='verified'&&!confirm('Remover a verificação em duas etapas? Depois disso, entrar no Nexo volta a pedir só a senha.'))return;
+  const out=await runAsyncButton(unenrollBtn,{busy:'Removendo…',success:'✓ Removido',error:'Erro ao remover'},async()=>{
+   await mfaUnenroll(id);mfaState.status='idle';render()});
+  if(out.ok)toast(factor?.status==='verified'?'Verificação em duas etapas removida.':'Ativação descartada.');
+  else if(out.error.message!=='busy')toast(out.error.message);
+  return}
+ if(e.target.closest('#mfaLogoutBtn')){
+  await cloudLogout();guestMode=false;
+  try{sessionStorage.removeItem('nexo_guest')}catch(err){}
+  authMode='login';view='painel';render();
+  toast('Você saiu da conta. Seus dados continuam neste aparelho.');return}
+ if(e.target.closest('#backupCreateBtn')){
+  const b=createBackup('manual');
+  toast(b?'Backup local criado ✓':'Não foi possível criar o backup neste aparelho.');
+  render();return}
+ const restoreBtn=e.target.closest('[data-backup-restore]');
+ if(restoreBtn){
+  if(!confirm('Restaurar este backup? Os dados atuais deste aparelho são substituídos'+(cloudSession?' e depois sincronizam com a sua conta':'')+'. Um backup do estado atual é criado antes, para dar para voltar.'))return;
+  if(restoreBackup(restoreBtn.dataset.backupRestore)){render();toast('Backup restaurado ✓'+(cloudSession?' Sincronizando com a nuvem…':''))}
+  else toast('Não foi possível restaurar este backup. Nada foi alterado.');
+  return}
+ const delBackupBtn=e.target.closest('[data-backup-delete]');
+ if(delBackupBtn){
+  if(!confirm('Apagar este backup local? Não dá para desfazer.'))return;
+  deleteBackup(delBackupBtn.dataset.backupDelete);render();toast('Backup apagado.');return}
+ if(e.target.closest('#logsExportBtn')){
+  const payload={exportado_em:new Date().toISOString(),origem:'Nexo Studio Space (registro local, sem dados pessoais)',erros:listErrorLog()};
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  a.download='nexo-erros-locais.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);return}
+ if(e.target.closest('#logsClearBtn')){
+  if(!confirm('Limpar o registro local de erros deste aparelho?'))return;
+  try{localStorage.removeItem('nexo_error_log_v1')}catch(err){}
+  render();toast('Registro de erros limpo.');return}
+});
+
 /* ===== Sincronização automática =====
    Ao abrir/entrar: compara local x nuvem x última base conhecida.
    Ao alterar logado: salva local na hora e envia com debounce, com
@@ -6211,7 +6534,7 @@ function updateSyncUi(){
  const r=$('#syncRetry');if(r)r.onclick=async()=>{const out=await runAsyncButton(r,{busy:'Sincronizando…',success:'✓ Sincronizado',error:'Erro ao sincronizar'},async()=>{await reconcileSync('retry')});if(!out.ok&&out.error.message!=='busy')toast(out.error.message)};
 }
 function scheduleAutoSync(delay=1200){
- if(!cloudSession||syncConflict)return;
+ if(!cloudSession||syncConflict||mfaGateActive())return;
  if(syncUi.status!=='offline')setSyncUi('pending');
  clearTimeout(syncTimer);
  syncTimer=setTimeout(()=>{reconcileSync('auto')},delay);
@@ -6234,6 +6557,7 @@ function markSynced(hash,cloudAt){
 function applyCloudRow(row){
  const keepCloud=S.cloud,parsed=normalizeState(row.data);
  if(!parsed)throw new Error('Dados da nuvem inválidos; nada foi alterado.');
+ createBackup('antes-de-baixar-da-nuvem');
  S=parsed;S.cloud=keepCloud;
  document.body.classList.toggle('dark',S.settings?.theme==='dark');
  syncConflict=null;
@@ -6282,6 +6606,7 @@ async function pushCloudRow(row,{force=false}={}){
  return 'pushed';
 }
 async function reconcileSync(reason='auto'){
+ if(mfaGateActive())return 'mfa-required';
  if(!cloudSession){setSyncUi('idle','');return 'logged-out'}
  if(syncConflict){updateSyncUi();return 'conflict'}
  if(syncInFlight){syncQueued=true;return 'queued'}
@@ -6309,6 +6634,7 @@ async function reconcileSync(reason='auto'){
   if(action==='pull'){applyCloudRow(row);render();return 'pulled'}
   if(action==='push'){const r=await pushCloudRow(row);if(r!=='conflict')render();return r}
   syncConflict={cloudData:row?row.data:null,cloudUpdatedAt:row?row.updated_at:''};
+  createBackup('antes-de-conflito');
   syncMeta.pending=true;saveSyncMeta();setSyncUi('conflict');render();
   return 'conflict';
  }catch(err){
@@ -6332,6 +6658,9 @@ async function reconcileSync(reason='auto'){
 }
 async function resolveSyncConflict(choice){
  if(!syncConflict)throw new Error('Não há conflito para resolver.');
+ if(choice==='local'&&syncConflict.cloudData){
+  const cloudState=normalizeState(syncConflict.cloudData);
+  if(cloudState)createBackup('antes-de-conflito',cloudState)}
  if(choice==='cloud'){
   if(!syncConflict.cloudData){
    /* nuvem vazia e ele escolheu a nuvem: mantém o local, só adota a
@@ -6346,7 +6675,12 @@ async function resolveSyncConflict(choice){
  return r;
 }
 async function cloudPush(opts={}){
- if(opts.force){const r=await pushCloudRow(null,{force:true});return r}
+ if(opts.force){
+  try{const row=await fetchCloudRow();
+   if(row){const cloudState=normalizeState(row.data);
+    if(cloudState&&syncHash(cloudState)!==syncHash(S))createBackup('antes-de-enviar-para-nuvem',cloudState)}
+  }catch(e){/* backup é rede de segurança; sem ele, o envio manual segue */}
+  const r=await pushCloudRow(null,{force:true});return r}
  return reconcileSync('manual');
 }
 async function cloudPull(opts={}){
@@ -7095,7 +7429,7 @@ function showRecoveryPasswordForm(){
   saveCloudSession({access_token:at,refresh_token:rt||'',expires_in:Number(h.get('expires_in'))||3600,user},user.email||'');
   save({sync:false});
   if(type==='recovery'){toast('Link de recuperação confirmado. Defina sua nova senha.');showRecoveryPasswordForm()}else toast('Conta confirmada ✓ Sincronizando seus dados…');
-  render();reconcileSync('auth-link');
+  const needsMfa=await mfaCheckAfterLogin();render();if(!needsMfa)reconcileSync('auth-link');
  }catch(e){/* link inválido: segue deslogado, dados locais intactos */}
 })();
 addEventListener('online',()=>{if(cloudSession)reconcileSync('online')});
@@ -7149,10 +7483,10 @@ document.addEventListener('click',e=>{
 
 /* ===== Privacidade, termos, consentimento e direitos (LGPD) ===== */
 const LEGAL_TEXT={
- privacidade:{title:'privacidade.',html:`<p><b>Atualizado em 19/12/2026.</b> O Nexo Studio Space é um projeto independente e gratuito de organização de estudos, sem vínculo oficial com escola.</p>
- <h3>Quais dados usamos</h3><ul><li><b>Conta:</b> nome de exibição, e-mail e senha protegida pelo Supabase Auth. Nunca vemos sua senha em texto aberto.</li><li><b>Estudos:</b> matérias, notas, sessões, flashcards, cronograma, metas, perfil e foto opcional que você preencher.</li><li><b>Aparelho:</b> armazenamento local para funcionar offline, lembrar tema, sessão e cronômetro.</li><li><b>Comunidades (opcional):</b> nome de exibição, objetivo, horário de estudo, salas em que você entra, mensagens do chat da sala, decks e ciclos que você compartilhar, presença agregada e estatísticas semanais somente se você ligar cada opção. As mensagens do chat ficam visíveis para quem está na sala e podem ser apagadas por você; denúncias ficam guardadas para moderação. Nunca nota, e-mail, localização ou foto obrigatória.</li><li><b>Medição opcional:</b> somente com seu aceite, tipo de evento, código aleatório do navegador, origem geral do link e data, para totais agregados no Admin.</li></ul>
+ privacidade:{title:'privacidade.',html:`<p><b>Atualizado em 20/12/2026.</b> O Nexo Studio Space é um projeto independente e gratuito de organização de estudos, sem vínculo oficial com escola.</p>
+ <h3>Quais dados usamos</h3><ul><li><b>Conta:</b> nome de exibição, e-mail e senha protegida pelo Supabase Auth. Nunca vemos sua senha em texto aberto.</li><li><b>Estudos:</b> matérias, notas, sessões, flashcards, cronograma, metas, perfil e foto opcional que você preencher.</li><li><b>Aparelho:</b> armazenamento local para funcionar offline, lembrar tema, sessão e cronômetro, guardar backups locais de restauração (no máximo 5, sem senha) e um registro local de erros sem dados pessoais. Backup e registro ficam só no aparelho e podem ser apagados em Configurações.</li><li><b>Verificação em duas etapas (opcional):</b> se você ativar, o Supabase guarda o fator do aplicativo autenticador; o código de 6 números é conferido no servidor e nunca fica salvo no Nexo.</li><li><b>Comunidades (opcional):</b> nome de exibição, objetivo, horário de estudo, salas em que você entra, mensagens do chat da sala, decks e ciclos que você compartilhar, presença agregada e estatísticas semanais somente se você ligar cada opção. As mensagens do chat ficam visíveis para quem está na sala e podem ser apagadas por você; denúncias ficam guardadas para moderação. Nunca nota, e-mail, localização ou foto obrigatória.</li><li><b>Medição opcional:</b> somente com seu aceite, tipo de evento, código aleatório do navegador, origem geral do link e data, para totais agregados no Admin.</li></ul>
  <h3>Para que usamos</h3><p>Para entrar na conta, sincronizar seus estudos entre aparelhos, mostrar seu progresso e entender quantas pessoas usam o Nexo. Não vendemos dados, não exibimos anúncios e não usamos avaliações ou promessas falsas.</p>
- <h3>Quem processa</h3><p>Vercel hospeda o site; Supabase guarda conta e sincronização em São Paulo; Google Fonts entrega a fonte. Esses serviços podem registrar dados técnicos necessários de segurança e funcionamento.</p>
+ <h3>Quem processa</h3><p>Vercel hospeda o site e o Supabase guarda conta e sincronização em São Paulo. A fonte é a do seu próprio aparelho, sem serviço externo. Esses serviços podem registrar dados técnicos necessários de segurança e funcionamento.</p>
  <h3>Seus direitos</h3><p>Você pode acessar e exportar seus dados em Configurações, corrigir o perfil, recusar a medição opcional, apagar os dados deste aparelho e, estando logado, excluir conta e dados da nuvem. Campos de perfil são opcionais e privados por padrão; preencha só o necessário.</p>
  <h3>Menores</h3><p>Se você é menor de idade, use com conhecimento do responsável. Não envie documentos, endereço completo ou dados sensíveis nos campos de estudo.</p>
  <h3>Segurança e retenção</h3><p>Usamos HTTPS, regras de acesso por conta e cabeçalhos de segurança. Dados da conta ficam até você excluir; eventos de medição são mantidos só pelo tempo necessário às estatísticas e podem ser apagados na limpeza periódica.</p>`},
@@ -7160,7 +7494,7 @@ const LEGAL_TEXT={
  <h3>Serviço gratuito</h3><p>O Nexo é gratuito nesta versão: não há cobrança, assinatura, checkout ou reembolso aplicável. Se um dia existir plano pago, preço, cancelamento e reembolso serão mostrados antes de qualquer cobrança.</p>
  <h3>Uso responsável</h3><ul><li>Use para organizar seus estudos e não tente invadir contas, sobrecarregar o serviço ou acessar dados de outra pessoa.</li><li>Você é responsável pelo conteúdo que cadastra e por não colocar material protegido por direitos autorais sem permissão.</li><li><b>Chat das Comunidades:</b> o chat é por sala, só para quem entrou nela, sem conversa privada com estranho. Converse com respeito: sem link, sem dado pessoal seu ou de outra pessoa (telefone, endereço, escola, redes sociais), sem ofensa, sem spam e sem divulgar prova ou gabarito vazado.</li>
 <li>Você pode apagar suas mensagens, denunciar e bloquear quem incomodar. Mensagens denunciadas podem ser vistas pela moderação e removidas; quem desrespeitar pode perder o acesso às Comunidades.</li>
-<li>Decks e ciclos compartilhados podem ser copiados por outras pessoas da sala. Só compartilhe o que você pode compartilhar.</li><li>Não compartilhe sua senha. Se desconfiar de acesso indevido, troque a senha pelo e-mail de recuperação.</li></ul>
+<li>Decks e ciclos compartilhados podem ser copiados por outras pessoas da sala. Só compartilhe o que você pode compartilhar.</li><li>Não compartilhe sua senha nem o código/chave do autenticador. Se desconfiar de acesso indevido, troque a senha pelo e-mail de recuperação e remova a verificação em duas etapas em Configurações.</li></ul>
  <h3>Sem promessa de resultado</h3><p>O Nexo ajuda a organizar rotina, notas e revisão, mas não garante nota, aprovação ou desempenho. Confira datas, médias e informações da sua escola.</p>
  <h3>Disponibilidade</h3><p>Por ser projeto independente, o serviço pode mudar, pausar ou encerrar recursos. Exporte seus dados de tempos em tempos para manter uma cópia sua.</p>
  <h3>Identificação</h3><p>Nexo Studio Space é um projeto independente de estudos, sem empresa, CNPJ ou vínculo oficial com escola apresentados nesta versão. O endereço oficial é nexospace.vercel.app.</p>`},
@@ -7212,11 +7546,12 @@ document.addEventListener('click',async e=>{
  if(!confirm('Tem certeza mesmo? Depois de excluir, não dá para recuperar a conta pela tela do Nexo.'))return;
  del.disabled=true;del.textContent='Excluindo conta…';
  try{
+  createBackup('antes-de-excluir-conta');
   await cloudEnsureSession();
   await cloudFetch('/rest/v1/rpc/nexo_delete_own_account',{method:'POST',body:'{}'});
-  ['nss_v1','nss_cloud_session','nss_sync_meta','nss_timer_v1','nss_focus_timer_v1','nexo_visitor_id','nexo_analytics_consent'].forEach(k=>localStorage.removeItem(k));
+  ['nss_v1','nss_cloud_session','nss_sync_meta','nss_timer_v1','nss_focus_timer_v1','nexo_visitor_id','nexo_analytics_consent','nexo_error_log_v1'].forEach(k=>localStorage.removeItem(k));
   Object.keys(localStorage).filter(k=>k.startsWith('nexo_visit_')).forEach(k=>localStorage.removeItem(k));
-  sessionStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nexo_guest');toast('Conta excluída. Obrigado por usar o Nexo.');setTimeout(()=>location.reload(),700);
+  sessionStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nexo_guest');toast('Conta excluída. Um backup local ficou neste aparelho; apague em Configurações se quiser apagar de vez.');setTimeout(()=>location.reload(),700);
  }catch(err){
   del.disabled=false;del.textContent='Excluir minha conta';
   toast('A exclusão ainda precisa ser ativada no banco. Seus dados não foram apagados agora.');
@@ -7319,7 +7654,8 @@ const _renderSidePill=render;
 render=function(){descentMax=null;syncAdminNav();_renderSidePill();syncAdminNav();syncThemeToggles();requestAnimationFrame(moveSidePill)};
 
 render();trackAnalytics('visit');
-if(cloudSession)reconcileSync('open');
+if(cloudSession)mfaCheckAfterLogin().then(needsMfa=>{
+ if(needsMfa)render();else reconcileSync('open')});
 
 </script>
 </body></html>
