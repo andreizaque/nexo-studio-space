@@ -2,6 +2,18 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "estudanexo\\.vercel\\.app" }],
+      "destination": "https://nexospace.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "nexo-studio-space\\.vercel\\.app" }],
+      "destination": "https://nexospace.vercel.app/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "estudanexo\\.vercel\\.app" }],
       "destination": "https://nexospace.vercel.app/:path*",
