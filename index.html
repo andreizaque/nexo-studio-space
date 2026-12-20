@@ -3800,6 +3800,18 @@ body.dark .consentBar{background:linear-gradient(145deg,rgba(18,18,18,.66),rgba(
 .legalCheck{display:flex!important;gap:.65rem;align-items:flex-start;text-transform:none!important;letter-spacing:0!important;font-size:.95rem!important;line-height:1.5;color:inherit!important;margin-top:1rem}
 .legalCheck input{width:1.25rem;height:1.25rem;flex:none;margin-top:.15rem}.legalInline{border:0;background:none;color:inherit;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
 @media(max-width:640px){.consentBar{align-items:stretch;flex-direction:column;bottom:max(.65rem,env(safe-area-inset-bottom))}.consentActions button{flex:1;padding-inline:.45rem;font-size:.92rem;white-space:nowrap}.legalVeil{padding:.55rem}.legalSheet{max-height:92dvh}}
+/* Skills audit 20/12: consentimento compacto nunca cobre o login */
+@keyframes consentInSide{from{opacity:0;transform:translateY(36px) scale(.97)}to{opacity:1;transform:none}}
+.consentBar{left:1rem;transform:none;width:min(30rem,calc(100% - 2rem));padding:.8rem .9rem;gap:.65rem;align-items:stretch;flex-direction:column;font-size:.93rem;animation:consentInSide .8s cubic-bezier(.16,1.25,.3,1) both}
+.consentBar p{margin:0;line-height:1.45}.consentActions button{min-height:2.65rem;padding:.55rem .8rem}
+body:has(.consentBar.open){padding-bottom:9.5rem}
+@media(max-width:640px){.consentBar{left:.65rem;width:calc(100% - 1.3rem);padding:.65rem .75rem;font-size:.86rem;gap:.55rem}.consentBar p{line-height:1.34}.consentActions{gap:.4rem;flex-wrap:nowrap}.consentActions button{flex:1;min-height:2.6rem;padding:.45rem .3rem;font-size:.82rem;white-space:nowrap}body:has(.consentBar.open){padding-bottom:10rem}}
+/* Skills audit 20/12: contraste do card escuro sobre acrílico e bordas do hero */
+.dashHero{background:linear-gradient(145deg,rgba(10,10,10,.82),rgba(10,10,10,.62))!important;color:#fff!important}
+.dashHero .eyebrow,.dashHero .countBig{color:#fff!important}.dashHero .muted,.dashHero .countBig small{color:#e8e8e8!important}
+body.dark .dashHero{background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,255,255,.66))!important;color:#0a0a0a!important}
+body.dark .dashHero .eyebrow,body.dark .dashHero .countBig{color:#0a0a0a!important}body.dark .dashHero .muted,body.dark .dashHero .countBig small{color:#333!important}
+.liquidHero{max-width:100%;box-sizing:border-box}.liquidFoot{padding-inline:.15rem}.liquidDesc .streakChip{margin-left:.15rem}.liquidCta{padding-right:.15rem}
 @media(prefers-reduced-motion:reduce){.legalSheet,.consentBar{animation:none}}
 @media(prefers-reduced-transparency:reduce){.legalSheet,.consentBar{background:Canvas;color:CanvasText;-webkit-backdrop-filter:none;backdrop-filter:none}}
 
