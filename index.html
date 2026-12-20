@@ -3967,6 +3967,109 @@ body.dark .toast,body.dark .syncBar,body.dark #calcBtn{
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
  #wallpaper,#wallpaperVeil,#descentShade,#readingVeil{display:none!important}
 }
+
+/* ===== Lateral ajeitada + Comunidades (19/12/2026) =====
+   Cápsula acrílica com geometria fechada: reserva real à esquerda,
+   ícones cabendo em qualquer altura, pílula ativa alinhada ao botão,
+   tooltip fora da cápsula sem cobrir conteúdo. */
+@media(min-width:1024px){
+ :root{--rail-w:4.9rem;--rail-left:1rem;--rail-gap:1.35rem;
+  --content-x:calc(var(--rail-left) + var(--rail-w) + var(--rail-gap))}
+ #deskSide{left:var(--rail-left)!important;top:1rem!important;bottom:1rem!important;
+  width:var(--rail-w)!important;padding:.8rem .55rem!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  overflow:visible!important;z-index:94!important;border-radius:9999px!important}
+ #deskSide .sideBrand{flex:none!important;width:3.15rem!important;height:3.15rem!important;
+  min-height:3.15rem!important;border-radius:9999px!important;display:grid!important;
+  place-items:center!important;font-family:Georgia,'Times New Roman',serif!important;
+  font-size:1.55rem!important;line-height:1!important;letter-spacing:-.04em!important}
+ #deskSide .sideSub{display:none!important}
+ #deskNav{position:relative!important;flex:1 1 auto!important;min-height:0!important;
+  width:100%!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:clamp(.14rem,.55vh,.42rem)!important;
+  margin-top:.55rem!important}
+ #deskNav button{flex:0 1 auto!important;height:min(3.05rem,calc((100dvh - 13.5rem)/16))!important;width:3.05rem!important;min-width:3.05rem!important;
+  max-width:3.05rem!important;min-height:2.05rem!important;max-height:3.05rem!important;
+  height:auto!important;padding:0!important;border-radius:9999px!important;
+  display:grid!important;place-items:center!important;color:#1c1c1c!important}
+ body.dark #deskNav button{color:#f2f2f2!important}
+ #deskNav button .ic{display:flex!important;align-items:center!important;justify-content:center!important}
+ #deskNav button .ic svg{width:1.28rem!important;height:1.28rem!important;flex:none!important}
+ #deskNav button.on{color:#ffffff!important}
+ body.dark #deskNav button.on{color:#0a0a0a!important}
+ #deskNav button:focus-visible,#deskSide .sideBrand:focus-visible,
+ #deskSide .sideAccount:focus-visible,#deskSide .themeToggle:focus-visible{
+  outline:3px solid var(--ink)!important;outline-offset:3px!important}
+ body.dark #deskNav button:focus-visible,body.dark #deskSide .sideBrand:focus-visible,
+ body.dark #deskSide .sideAccount:focus-visible{outline-color:#ffffff!important}
+ #deskNav .sidePill{left:50%!important;top:0!important;border-radius:9999px!important}
+ .sideTip{left:calc(100% + .85rem)!important;white-space:nowrap!important;z-index:120!important}
+ #deskSide .sideFoot{flex:none!important;margin-top:.45rem!important;padding-top:.45rem!important;
+  width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:.45rem!important}
+ #deskSide .sideFoot>b,#deskSide .sideFoot>.muted,#deskSide .sideFoot>.miniBar{display:none!important}
+ #deskSide .themeToggle{margin:0 auto!important}
+ #deskSide .sideAccount{width:3.05rem!important;height:3.05rem!important;min-height:3.05rem!important;
+  margin:0!important;padding:0!important;border-radius:9999px!important;display:grid!important;place-items:center!important}
+ body>header,body>main.shell,body>footer{margin-left:var(--content-x)!important;
+  width:calc(100% - var(--content-x))!important}
+}
+@media(min-width:1024px) and (max-height:760px){
+ #deskSide{top:.55rem!important;bottom:.55rem!important;padding-block:.55rem!important}
+ #deskSide .sideBrand{width:2.65rem!important;height:2.65rem!important;min-height:2.65rem!important;font-size:1.3rem!important}
+ #deskNav button{width:2.65rem!important;min-width:2.65rem!important;max-width:2.65rem!important;max-height:2.65rem!important}
+ #deskNav button .ic svg{width:1.12rem!important;height:1.12rem!important}
+ #deskSide .sideAccount{width:2.65rem!important;height:2.65rem!important;min-height:2.65rem!important}
+}
+@media(hover:hover) and (pointer:fine){
+ #deskNav button:hover{transform:scale(1.18)!important}
+}
+/* Barra inferior do celular: cápsula acrílica coerente com a lateral */
+#bottomNav{left:max(.7rem,env(safe-area-inset-left))!important;
+ right:max(.7rem,env(safe-area-inset-right))!important;
+ bottom:calc(.7rem + env(safe-area-inset-bottom))!important;
+ display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:.25rem!important;
+ padding:.45rem!important;border-radius:9999px!important;z-index:95!important}
+#bottomNav button{min-height:3.55rem!important;border-radius:9999px!important;border-top:0!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:.12rem!important;font-size:.60rem!important;white-space:nowrap!important;padding-inline:0!important;font-weight:750!important;letter-spacing:.02em!important;
+ text-transform:none!important;color:#2b2b2b!important;background:transparent!important;box-shadow:none!important}
+body.dark #bottomNav button{color:#e8e8e8!important}
+#bottomNav button .ic{display:flex!important}#bottomNav button .ic svg{width:1.35rem;height:1.35rem}
+#bottomNav button.on{background:#0a0a0a!important;color:#ffffff!important;box-shadow:0 12px 28px rgba(0,0,0,.30)!important}
+body.dark #bottomNav button.on{background:#ffffff!important;color:#0a0a0a!important}
+#bottomNav button.on .ic{color:inherit!important}
+@media(min-width:1024px){#bottomNav{display:none!important}}
+/* Comunidades */
+.communityHero{position:relative;overflow:hidden;border-radius:2rem;padding:clamp(1.6rem,4vw,3.2rem);
+ background-color:rgba(10,10,10,.46);color:#fff;border:1px solid rgba(255,255,255,.68);
+ outline:1px solid rgba(0,0,0,.34);outline-offset:-1px;box-shadow:var(--acrylic-shadow);
+ -webkit-backdrop-filter:blur(18px) saturate(0) contrast(1.16);backdrop-filter:blur(18px) saturate(0) contrast(1.16)}
+body.dark .communityHero{background-color:rgba(255,255,255,.09)}
+.communityHero h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;
+ font-size:clamp(2.8rem,7vw,5.8rem);line-height:.95;margin:.4rem 0}
+.communityGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem}
+.communityCard{background-color:var(--acrylic-tint);background-image:var(--acrylic-bg);
+ border:1px solid var(--acrylic-border);outline:1px solid var(--acrylic-edge);outline-offset:-1px;
+ box-shadow:var(--acrylic-shadow);border-radius:1.75rem;padding:clamp(1.2rem,2.5vw,1.8rem);
+ -webkit-backdrop-filter:var(--acrylic-blur);backdrop-filter:var(--acrylic-blur);
+ animation:cycleRise 1.25s cubic-bezier(.16,1.2,.3,1) both;animation-delay:calc(min(var(--i,0),8)*82ms)}
+.roomGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem}
+.roomCard{text-align:left;width:100%;cursor:pointer;color:inherit}
+.roomCard.on{outline:3px solid var(--ink);outline-offset:2px}
+body.dark .roomCard.on{outline-color:#fff}
+.communityRow{display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;
+ padding:.95rem 0;border-bottom:1px solid var(--line)}
+.communityRow:last-child{border-bottom:0}
+.communityMeta{color:var(--muted);font-size:.9rem;line-height:1.5}
+.communityActions{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+.communityActions .pill{min-height:2.6rem}
+.rankNum{font-family:Georgia,'Times New Roman',serif;font-size:2rem;line-height:1}
+.communityCheck{display:flex!important;gap:.65rem;align-items:flex-start;text-transform:none!important;
+ letter-spacing:0!important;font-size:.98rem!important;line-height:1.5;color:inherit!important}
+.communityCheck input{width:1.25rem;height:1.25rem;flex:none;margin-top:.15rem}
+@media(prefers-reduced-motion:reduce){.communityCard{animation:none}}
+@media(prefers-reduced-transparency:reduce){.communityCard,.communityHero{backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(forced-colors:active){.communityCard,.communityHero{background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText!important;box-shadow:none!important}}
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
@@ -4058,7 +4161,7 @@ function validPublicKey(v){const k=String(v||'');if(!k||k.length>500||/service_r
 function defaultState(){return {v:2,subjects:[],sessions:[],grades:{},decks:[],schedule:[],exams:[],goals:[],
 focusActivities:['Leitura','Exercício físico','Música','Desenho','Programação','Idiomas','Descanso ativo'].map(n=>({id:uid(),name:n,goalMin:0})),
 focusSessions:[],flashReviews:[],calcHistory:[],assistantLog:[],
-cycle:{startTime:'15:00',breakMin:10,dailyMin:180,days:[0,1,2,3,4],blocks:[],cursor:0,reviewDays:[1,3,7,15,30]},reviews:[],
+cycle:{startTime:'15:00',breakMin:10,dailyMin:180,days:[0,1,2,3,4],blocks:[],cursor:0,reviewDays:[1,3,7,15,30]},reviews:[],community:{rulesAccepted:false,presenceOptIn:false,rankingOptIn:false,duoOptIn:false,joinedRooms:[],blocked:[],localPosts:[],localAnswers:[]},
 settings:{approval:6,theme:'light',pomodoro:25,dailyGoalMin:120,weeklyGoalMin:600,breakMin:10,studyStart:'15:00',studyEnd:'18:30'},
 cloud:{...DEFAULT_CLOUD,email:'',lastSync:''},profile:{name:'',email:'',displayName:'',educationLevel:'',gradeYear:'',goal:'',hardSubjects:[],studyGoal:'',schoolType:'',city:'',state:'',visibility:'private',shareStats:false,onboardingStatus:'pending',onboardedAt:'',updatedAt:'',avatarData:''}}}
 function normalizeState(x){
@@ -4120,6 +4223,15 @@ function normalizeState(x){
  o.reviews=arr(x.reviews,2000).filter(a=>a&&typeof a==='object'&&str(a.title,300).trim()).map(a=>({id:safeId(a.id),
   subjectId:mapSubj(a.subjectId),title:str(a.title,300),stage:Math.round(num(a.stage,0,0,20)),
   due:dateOk(a.due),done:!!a.done,created:dateOk(a.created),lastDone:a.lastDone?dateOk(a.lastDone):''}));
+ const cm=x.community&&typeof x.community==='object'&&!Array.isArray(x.community)?x.community:{};
+ o.community={rulesAccepted:!!cm.rulesAccepted,presenceOptIn:!!cm.presenceOptIn,
+  rankingOptIn:!!cm.rankingOptIn,duoOptIn:!!cm.duoOptIn,
+  joinedRooms:arr(cm.joinedRooms,30).map(v=>str(v,60)).filter(v=>/^[a-z0-9-]{2,60}$/.test(v)),
+  blocked:arr(cm.blocked,200).map(v=>str(v,80)).filter(Boolean),
+  localPosts:arr(cm.localPosts,100).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(a.id),room_id:str(a.room_id,60),
+   kind:['duvida','flashcards','ciclo'].includes(a.kind)?a.kind:'duvida',title:str(a.title,120),body:str(a.body,1200),
+   subject:str(a.subject,80),resolved:!!a.resolved,created_at:str(a.created_at,40),payload:a.payload&&typeof a.payload==='object'?a.payload:{}})),
+  localAnswers:arr(cm.localAnswers,300).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(a.id),post_id:str(a.post_id,80),body:str(a.body,1000),created_at:str(a.created_at,40)}))};
  const st=x.settings&&typeof x.settings==='object'?x.settings:{};
  o.settings={approval:num(st.approval,6,0,10),theme:st.theme==='dark'?'dark':'light',pomodoro:num(st.pomodoro,25,5,120),
   dailyGoalMin:num(st.dailyGoalMin,120,10,1440),weeklyGoalMin:num(st.weeklyGoalMin,600,30,10080),
@@ -4337,6 +4449,7 @@ const ICONS={
  retrospectiva:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M9.3 20V4M14.6 20v-8M20 20V7"/><path d="m3.5 7.5 5-3 5.3 3.4L20 4"/></svg>',
  config:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2 18 18M18 6l-1.8 1.8M7.8 16.2 6 18"/></svg>',
  ciclo:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/><path d="M12 8v4l2.5 1.8"/></svg>',
+ comunidades:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.4"/><path d="M3.5 20c.9-3.2 2.9-4.8 5.5-4.8s4.6 1.6 5.5 4.8"/><circle cx="17.2" cy="9.5" r="2.7"/><path d="M16.4 15.4c2 .3 3.4 1.8 4.1 4.1"/></svg>',
  admin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M9.3 20V4M14.6 20v-8M20 20V7"/><path d="M3 3.5h18"/></svg>',
  copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'};
 /* 3 Tons neutros: cor salva antiga vira tom de cinza na apresentação, dado intacto */
@@ -4376,17 +4489,17 @@ function tickClock(){const d=new Date();const t=d.toLocaleTimeString('pt-BR',{ho
  if(txt!==clockShown){clockShown=txt;$('#clock').textContent=txt}}
 tickClock();setInterval(tickClock,1000);
 /* loader: saída independente logo após o HTML do carregamento */
-const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['ciclo','Ciclo e Revisões'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['assistente','Assistente'],['foco','Foco'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
+const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['ciclo','Ciclo e Revisões'],['comunidades','Comunidades'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['assistente','Assistente'],['foco','Foco'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
 let view='painel';
 let profileEditing=false,profileOnboarding=false,profileStep=0,profileAvatarDraft=null,profileDraft=null;
 let authMode='login';
 let guestMode=false;try{guestMode=sessionStorage.getItem('nexo_guest')==='1'}catch(e){}
 $('#tabs').innerHTML=VIEWS.map(([k,n])=>`<button data-go="${k}">${n}</button>`).join('');
-const MENU=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['ciclo','Ciclo e Revisões'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['calculadora','Calculadora'],['foco','Foco'],['assistente','Assistente'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
+const MENU=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['ciclo','Ciclo e Revisões'],['comunidades','Comunidades'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['calculadora','Calculadora'],['foco','Foco'],['assistente','Assistente'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
 $('#menuLinks').innerHTML=MENU.map(([k,n],i)=>k==='calculadora'
  ?`<button data-open-calc style="--i:${i}"><span class="ic" aria-hidden="true">${ICONS[k]}</span>${n}</button>`
  :`<button data-go="${k}" style="--i:${i}" ${['estudo','foco','provas'].includes(k)?'data-reveal':''}><span class="ic" aria-hidden="true">${ICONS[k]||''}</span>${n}</button>`).join('');
-const BOTTOM=[['painel','Início'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['perfil','Perfil']];
+const BOTTOM=[['painel','Início'],['estudo','Estudo'],['ciclo','Ciclo'],['comunidades','Comunidades'],['perfil','Perfil']];
 $('#deskNav').innerHTML=MENU.filter(([k])=>k!=='conta').map(([k,n])=>k==='calculadora'
  ?`<button data-open-calc-desk aria-label="Abrir calculadora" title="Calculadora"><span class="ic" aria-hidden="true">${ICONS[k]}</span><span class="sideTip" aria-hidden="true">${n}</span></button>`
  :`<button data-go="${k}" aria-label="Ir para ${n}" title="${n}"><span class="ic" aria-hidden="true">${ICONS[k]||''}</span><span class="sideTip" aria-hidden="true">${n}</span></button>`).join('');
@@ -4573,7 +4686,7 @@ function render(){
  if(hs&&hl){if(cloudSession){hs.textContent='Conta ✓';hl.style.display='none'}else{hs.textContent='Criar conta';hl.style.display=''}}
  const app=$('#app'); if(view==='admin'&&!isAdmin())view='painel'; if(view!=='admin'&&!VIEWS.some(([k])=>k===view))view='painel';
  if(authGate){app.innerHTML=`<section class="view on">${vEntrada()}</section>`;bind();updateSyncUi();enhanceButtons();return}
- const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,ciclo:vCiclo,provas:vProvas,retrospectiva:vRetro,assistente:vAssistente,foco:vFoco,perfil:vPerfil,conta:vConta,config:vConfig,admin:vAdmin}[view];
+ const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,ciclo:vCiclo,comunidades:vComunidades,provas:vProvas,retrospectiva:vRetro,assistente:vAssistente,foco:vFoco,perfil:vPerfil,conta:vConta,config:vConfig,admin:vAdmin}[view];
  app.innerHTML=`<section class="view on">${fn()}</section>`;
  $$('#app .hero,#app .card,#app .accountBanner,#app .syncBanner,#app .heroStat,#app .dashCard,#app .statCard,#app .dashAccount').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,9)));
  $$('#app .stackCard').forEach((el,i)=>el.style.setProperty('--stack-i',Math.min(i,4)));
@@ -4995,6 +5108,188 @@ function vCiclo(){
   ${pend.length?'':'<p class="muted mt">Nenhuma revisão agendada ainda. Estude um tópico e ela aparece aqui.</p>'}
  </section>`;
 }
+
+/* ===== Comunidades seguras por objetivo =====
+   Salas, presença agregada opt-in, desafio, ranking saudável opt-in,
+   dúvidas, flashcards/ciclo compartilhados e dupla por objetivo/horário.
+   Sem chat aberto, localização, nota, e-mail ou foto obrigatória. */
+const COMMUNITY_SQL="-- Nexo Comunidades: salas por objetivo, sem chat aberto e sem dado privado.\n-- Execute uma vez no Supabase > SQL Editor do projeto do Nexo.\n-- Requer as tabelas existentes de conta/sincroniza\u00e7\u00e3o; n\u00e3o usa chave secreta no cliente.\n\ncreate extension if not exists pgcrypto;\n\ncreate table if not exists public.nexo_community_profiles (\n  user_id uuid primary key references auth.users(id) on delete cascade,\n  display_name text not null check (char_length(display_name) between 2 and 40),\n  goal text not null default '' check (char_length(goal) <= 80),\n  study_window text not null default '' check (study_window ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' or study_window = ''),\n  visibility text not null default 'private' check (visibility in ('private','community')),\n  share_stats boolean not null default false,\n  duo_opt_in boolean not null default false,\n  rules_accepted_at timestamptz,\n  updated_at timestamptz not null default now()\n);\n\ncreate table if not exists public.nexo_community_rooms (\n  id text primary key check (id ~ '^[a-z0-9-]{2,60}$'),\n  title text not null check (char_length(title) between 2 and 80),\n  kind text not null check (kind in ('objetivo','materia')),\n  subject text not null default '' check (char_length(subject) <= 80),\n  sort_order int not null default 0\n);\n\ninsert into public.nexo_community_rooms (id,title,kind,subject,sort_order) values\n  ('enem','ENEM e vestibular','objetivo','',1),\n  ('escola','Passar de ano','objetivo','',2),\n  ('notas','Melhorar as notas','objetivo','',3),\n  ('concurso','Concurso','objetivo','',4),\n  ('matematica','Matem\u00e1tica','materia','Matem\u00e1tica',5),\n  ('portugues','Portugu\u00eas','materia','Portugu\u00eas',6),\n  ('ciencias','Ci\u00eancias','materia','Ci\u00eancias',7),\n  ('humanas','Humanas','materia','Humanas',8),\n  ('ingles','Ingl\u00eas','materia','Ingl\u00eas',9)\non conflict (id) do update set title=excluded.title, kind=excluded.kind,\n  subject=excluded.subject, sort_order=excluded.sort_order;\n\ncreate table if not exists public.nexo_community_members (\n  room_id text not null references public.nexo_community_rooms(id) on delete cascade,\n  user_id uuid not null references auth.users(id) on delete cascade,\n  joined_at timestamptz not null default now(),\n  primary key (room_id,user_id)\n);\n\ncreate table if not exists public.nexo_community_presence (\n  user_id uuid primary key references auth.users(id) on delete cascade,\n  room_id text references public.nexo_community_rooms(id) on delete set null,\n  studying boolean not null default false,\n  updated_at timestamptz not null default now()\n);\n\ncreate table if not exists public.nexo_community_posts (\n  id uuid primary key default gen_random_uuid(),\n  room_id text not null references public.nexo_community_rooms(id) on delete cascade,\n  user_id uuid not null references auth.users(id) on delete cascade,\n  kind text not null check (kind in ('duvida','flashcards','ciclo')),\n  title text not null check (char_length(title) between 3 and 120),\n  body text not null default '' check (char_length(body) <= 1200),\n  subject text not null default '' check (char_length(subject) <= 80),\n  payload jsonb not null default '{}'::jsonb check (pg_column_size(payload) <= 65536),\n  resolved boolean not null default false,\n  created_at timestamptz not null default now(),\n  check (title !~* '(https?://|www\\.)' and body !~* '(https?://|www\\.)')\n);\n\ncreate table if not exists public.nexo_community_answers (\n  id uuid primary key default gen_random_uuid(),\n  post_id uuid not null references public.nexo_community_posts(id) on delete cascade,\n  user_id uuid not null references auth.users(id) on delete cascade,\n  body text not null check (char_length(body) between 2 and 1000),\n  created_at timestamptz not null default now(),\n  check (body !~* '(https?://|www\\.)')\n);\n\ncreate table if not exists public.nexo_community_reports (\n  id uuid primary key default gen_random_uuid(),\n  reporter_id uuid not null references auth.users(id) on delete cascade,\n  post_id uuid references public.nexo_community_posts(id) on delete cascade,\n  answer_id uuid references public.nexo_community_answers(id) on delete cascade,\n  reason text not null check (reason in ('spam','ofensa','dado-pessoal','outro')),\n  created_at timestamptz not null default now(),\n  check ((post_id is null) <> (answer_id is null))\n);\n\ncreate table if not exists public.nexo_community_blocks (\n  blocker_id uuid not null references auth.users(id) on delete cascade,\n  blocked_id uuid not null references auth.users(id) on delete cascade,\n  created_at timestamptz not null default now(),\n  primary key (blocker_id,blocked_id),\n  check (blocker_id <> blocked_id)\n);\n\ncreate table if not exists public.nexo_community_stats (\n  user_id uuid primary key references auth.users(id) on delete cascade,\n  week_key text not null check (week_key ~ '^[0-9]{4}-W[0-9]{2}$'),\n  minutes int not null default 0 check (minutes between 0 and 10080),\n  questions int not null default 0 check (questions between 0 and 100000),\n  reviews int not null default 0 check (reviews between 0 and 10000),\n  streak int not null default 0 check (streak between 0 and 3650),\n  updated_at timestamptz not null default now()\n);\n\ncreate table if not exists public.nexo_community_duo_requests (\n  requester_id uuid not null references auth.users(id) on delete cascade,\n  target_id uuid not null references auth.users(id) on delete cascade,\n  created_at timestamptz not null default now(),\n  primary key (requester_id,target_id),\n  check (requester_id <> target_id)\n);\n\ncreate index if not exists nexo_community_posts_room_created_idx\n  on public.nexo_community_posts(room_id,created_at desc);\ncreate index if not exists nexo_community_answers_post_created_idx\n  on public.nexo_community_answers(post_id,created_at);\ncreate index if not exists nexo_community_presence_updated_idx\n  on public.nexo_community_presence(updated_at desc) where studying;\n\nalter table public.nexo_community_profiles enable row level security;\nalter table public.nexo_community_rooms enable row level security;\nalter table public.nexo_community_members enable row level security;\nalter table public.nexo_community_presence enable row level security;\nalter table public.nexo_community_posts enable row level security;\nalter table public.nexo_community_answers enable row level security;\nalter table public.nexo_community_reports enable row level security;\nalter table public.nexo_community_blocks enable row level security;\nalter table public.nexo_community_stats enable row level security;\nalter table public.nexo_community_duo_requests enable row level security;\n\n-- Perfis: privado por padr\u00e3o; s\u00f3 aparece para logados se visibility='community'.\ndrop policy if exists \"community_profiles_read\" on public.nexo_community_profiles;\ncreate policy \"community_profiles_read\" on public.nexo_community_profiles\n  for select to authenticated\n  using (user_id = auth.uid() or visibility = 'community');\ndrop policy if exists \"community_profiles_write_own\" on public.nexo_community_profiles;\ncreate policy \"community_profiles_write_own\" on public.nexo_community_profiles\n  for all to authenticated\n  using (user_id = auth.uid()) with check (user_id = auth.uid());\n\ndrop policy if exists \"community_rooms_read\" on public.nexo_community_rooms;\ncreate policy \"community_rooms_read\" on public.nexo_community_rooms\n  for select to authenticated using (true);\n\ndrop policy if exists \"community_members_own\" on public.nexo_community_members;\ncreate policy \"community_members_own\" on public.nexo_community_members\n  for all to authenticated\n  using (user_id = auth.uid()) with check (user_id = auth.uid());\n\n-- Presen\u00e7a crua nunca \u00e9 lida pelo cliente; s\u00f3 o total agregado pela fun\u00e7\u00e3o abaixo.\ndrop policy if exists \"community_presence_own\" on public.nexo_community_presence;\ncreate policy \"community_presence_own\" on public.nexo_community_presence\n  for all to authenticated\n  using (user_id = auth.uid()) with check (user_id = auth.uid());\n\ndrop policy if exists \"community_posts_read\" on public.nexo_community_posts;\ncreate policy \"community_posts_read\" on public.nexo_community_posts\n  for select to authenticated\n  using (not exists (\n    select 1 from public.nexo_community_blocks b\n    where b.blocker_id = auth.uid() and b.blocked_id = user_id));\ndrop policy if exists \"community_posts_insert_own\" on public.nexo_community_posts;\ncreate policy \"community_posts_insert_own\" on public.nexo_community_posts\n  for insert to authenticated with check (\n    user_id = auth.uid()\n    and exists (select 1 from public.nexo_community_profiles p\n      where p.user_id = auth.uid() and p.rules_accepted_at is not null)\n    and exists (select 1 from public.nexo_community_members m\n      where m.room_id = room_id and m.user_id = auth.uid()));\ndrop policy if exists \"community_posts_update_own\" on public.nexo_community_posts;\ncreate policy \"community_posts_update_own\" on public.nexo_community_posts\n  for update to authenticated\n  using (user_id = auth.uid()) with check (user_id = auth.uid());\ndrop policy if exists \"community_posts_delete_own\" on public.nexo_community_posts;\ncreate policy \"community_posts_delete_own\" on public.nexo_community_posts\n  for delete to authenticated using (user_id = auth.uid());\n\ndrop policy if exists \"community_answers_read\" on public.nexo_community_answers;\ncreate policy \"community_answers_read\" on public.nexo_community_answers\n  for select to authenticated\n  using (not exists (\n    select 1 from public.nexo_community_blocks b\n    where b.blocker_id = auth.uid() and b.blocked_id = user_id));\ndrop policy if exists \"community_answers_insert_own\" on public.nexo_community_answers;\ncreate policy \"community_answers_insert_own\" on public.nexo_community_answers\n  for insert to authenticated with check (\n    user_id = auth.uid()\n    and exists (select 1 from public.nexo_community_profiles p\n      where p.user_id = auth.uid() and p.rules_accepted_at is not null));\ndrop policy if exists \"community_answers_delete_own\" on public.nexo_community_answers;\ncreate policy \"community_answers_delete_own\" on public.nexo_community_answers\n  for delete to authenticated using (user_id = auth.uid());\n\n-- Den\u00fancias: cliente s\u00f3 cria; leitura fica para modera\u00e7\u00e3o no painel.\ndrop policy if exists \"community_reports_insert_own\" on public.nexo_community_reports;\ncreate policy \"community_reports_insert_own\" on public.nexo_community_reports\n  for insert to authenticated with check (reporter_id = auth.uid());\n\ndrop policy if exists \"community_blocks_own\" on public.nexo_community_blocks;\ncreate policy \"community_blocks_own\" on public.nexo_community_blocks\n  for all to authenticated\n  using (blocker_id = auth.uid()) with check (blocker_id = auth.uid());\n\n-- Estat\u00edsticas cruas s\u00f3 do dono; ranking sai pela fun\u00e7\u00e3o agregada/opt-in.\ndrop policy if exists \"community_stats_own\" on public.nexo_community_stats;\ncreate policy \"community_stats_own\" on public.nexo_community_stats\n  for all to authenticated\n  using (user_id = auth.uid()) with check (user_id = auth.uid());\n\ndrop policy if exists \"community_duo_own\" on public.nexo_community_duo_requests;\ncreate policy \"community_duo_own\" on public.nexo_community_duo_requests\n  for all to authenticated\n  using (requester_id = auth.uid() or target_id = auth.uid())\n  with check (requester_id = auth.uid());\n\n-- Anti-spam no banco, mesmo se algu\u00e9m chamar a API direto.\ncreate or replace function public.nexo_community_rate_limit()\nreturns trigger language plpgsql security definer set search_path = public as $$\ndeclare recent int; max_allowed int;\nbegin\n  if tg_table_name = 'nexo_community_posts' then\n    max_allowed := 5;\n    select count(*) into recent from public.nexo_community_posts\n      where user_id = new.user_id and created_at >= now() - interval '1 hour';\n  elsif tg_table_name = 'nexo_community_answers' then\n    max_allowed := 20;\n    select count(*) into recent from public.nexo_community_answers\n      where user_id = new.user_id and created_at >= now() - interval '1 hour';\n  else\n    max_allowed := 20;\n    select count(*) into recent from public.nexo_community_reports\n      where reporter_id = new.reporter_id and created_at >= now() - interval '1 hour';\n  end if;\n  if recent >= max_allowed then\n    raise exception 'Limite tempor\u00e1rio atingido. Tente de novo mais tarde.' using errcode = 'P0001';\n  end if;\n  return new;\nend; $$;\n\ndrop trigger if exists nexo_community_posts_rate on public.nexo_community_posts;\ncreate trigger nexo_community_posts_rate before insert on public.nexo_community_posts\n  for each row execute function public.nexo_community_rate_limit();\ndrop trigger if exists nexo_community_answers_rate on public.nexo_community_answers;\ncreate trigger nexo_community_answers_rate before insert on public.nexo_community_answers\n  for each row execute function public.nexo_community_rate_limit();\ndrop trigger if exists nexo_community_reports_rate on public.nexo_community_reports;\ncreate trigger nexo_community_reports_rate before insert on public.nexo_community_reports\n  for each row execute function public.nexo_community_rate_limit();\n\n-- Quem est\u00e1 estudando agora: s\u00f3 totais por sala, sem nomes.\ncreate or replace function public.nexo_community_presence_counts()\nreturns jsonb language sql security definer set search_path = public as $$\n  select coalesce(jsonb_object_agg(room_id,total),'{}'::jsonb)\n  from (\n    select room_id,count(*)::int as total\n    from public.nexo_community_presence\n    where studying and room_id is not null and updated_at >= now() - interval '15 minutes'\n    group by room_id\n  ) counts;\n$$;\nrevoke all on function public.nexo_community_presence_counts() from public;\ngrant execute on function public.nexo_community_presence_counts() to authenticated;\n\n-- Ranking saud\u00e1vel e desafio: s\u00f3 quem ligou share_stats e perfil comunit\u00e1rio.\ncreate or replace function public.nexo_community_week(p_week text)\nreturns jsonb language plpgsql security definer set search_path = public as $$\ndeclare result jsonb;\nbegin\n  if p_week !~ '^[0-9]{4}-W[0-9]{2}$' then\n    raise exception 'Semana inv\u00e1lida' using errcode = '22023';\n  end if;\n  select jsonb_build_object(\n    'ranking', coalesce((\n      select jsonb_agg(row_to_json(r)::jsonb order by r.minutes desc,r.questions desc)\n      from (\n        select p.display_name,s.minutes,s.questions,s.reviews,s.streak\n        from public.nexo_community_stats s\n        join public.nexo_community_profiles p on p.user_id = s.user_id\n        where s.week_key = p_week and p.visibility = 'community' and p.share_stats\n          and not exists (select 1 from public.nexo_community_blocks b\n            where b.blocker_id = auth.uid() and b.blocked_id = s.user_id)\n        order by s.minutes desc,s.questions desc limit 20\n      ) r),'[]'::jsonb),\n    'challenge', jsonb_build_object(\n      'people',(select count(*) from public.nexo_community_stats s\n        join public.nexo_community_profiles p on p.user_id=s.user_id\n        where s.week_key=p_week and p.visibility='community' and p.share_stats),\n      'minutes',(select coalesce(sum(s.minutes),0) from public.nexo_community_stats s\n        join public.nexo_community_profiles p on p.user_id=s.user_id\n        where s.week_key=p_week and p.visibility='community' and p.share_stats),\n      'questions',(select coalesce(sum(s.questions),0) from public.nexo_community_stats s\n        join public.nexo_community_profiles p on p.user_id=s.user_id\n        where s.week_key=p_week and p.visibility='community' and p.share_stats),\n      'reviews',(select coalesce(sum(s.reviews),0) from public.nexo_community_stats s\n        join public.nexo_community_profiles p on p.user_id=s.user_id\n        where s.week_key=p_week and p.visibility='community' and p.share_stats)\n    )\n  ) into result;\n  return result;\nend; $$;\nrevoke all on function public.nexo_community_week(text) from public;\ngrant execute on function public.nexo_community_week(text) to authenticated;\n";
+const COMMUNITY_ROOMS=[
+ ['enem','ENEM e vestibular','objetivo',''],['escola','Passar de ano','objetivo',''],
+ ['notas','Melhorar as notas','objetivo',''],['concurso','Concurso','objetivo',''],
+ ['matematica','Matemática','materia','Matemática'],['portugues','Português','materia','Português'],
+ ['ciencias','Ciências','materia','Ciências'],['humanas','Humanas','materia','Humanas'],
+ ['ingles','Inglês','materia','Inglês']];
+let communityState={status:'idle',room:'enem',presence:{},posts:[],answers:[],profiles:[],week:null,error:''};
+let communityLastPost=0;
+function communityWeekKey(){const d=new Date(),day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+3);
+ const first=new Date(d.getFullYear(),0,4),fday=(first.getDay()+6)%7;first.setDate(first.getDate()-fday+3);
+ return d.getFullYear()+'-W'+String(1+Math.round((d-first)/6048e5)).padStart(2,'0')}
+function communityWeekStats(){const days=dashDays(7),from=days[0];
+ const sessions=S.sessions.filter(x=>x.date>=from);
+ return {week_key:communityWeekKey(),minutes:Math.min(10080,sessions.reduce((a,x)=>a+(+x.minutes||0),0)),
+  questions:sessions.reduce((a,x)=>a+(+x.questions||0),0),
+  reviews:S.flashReviews.filter(x=>x.date>=from).length+S.reviews.filter(x=>x.lastDone>=from).length,
+  streak:streak()}}
+function communityLocalSeed(){
+ if(S.community.localPosts.length)return;
+ S.community.localPosts=[
+  {id:'seed-deck',room_id:'enem',kind:'flashcards',title:'Deck exemplo: revisão rápida',body:'Exemplo local para testar importar. Nada foi publicado.',subject:'Geral',resolved:false,created_at:new Date().toISOString(),
+   payload:{deck:{name:'Revisão rápida (exemplo)',cards:[{front:'O que é revisão espaçada?',back:'Revisar em intervalos crescentes: 1, 3, 7, 15 e 30 dias.'},{front:'Qual o próximo bloco do ciclo?',back:'O Nexo mostra na tela Ciclo e Revisões.'}]}}},
+  {id:'seed-cycle',room_id:'escola',kind:'ciclo',title:'Ciclo exemplo: base da semana',body:'Exemplo local para testar copiar e adaptar as horas.',subject:'Geral',resolved:false,created_at:new Date().toISOString(),
+   payload:{cycle:{startTime:'15:00',breakMin:10,dailyMin:180,blocks:[{name:'Matemática',minutes:90},{name:'Português',minutes:60},{name:'Ciências',minutes:60}]}}}];
+}
+async function loadCommunity(){
+ if(!cloudSession){communityState={...communityState,status:'guest'};return}
+ if(communityState.status==='loading')return;
+ communityState={...communityState,status:'loading',error:''};
+ try{
+  await cloudEnsureSession();
+  const room=communityState.room;
+  const [presence,posts,answers,profiles,week]=await Promise.all([
+   cloudFetch('/rest/v1/rpc/nexo_community_presence_counts',{method:'POST',body:'{}'}),
+   cloudFetch('/rest/v1/nexo_community_posts?room_id=eq.'+encodeURIComponent(room)+'&select=*&order=created_at.desc&limit=50'),
+   cloudFetch('/rest/v1/nexo_community_answers?select=*&order=created_at.asc&limit=300'),
+   cloudFetch('/rest/v1/nexo_community_profiles?visibility=eq.community&select=user_id,display_name,goal,study_window,duo_opt_in,share_stats&limit=100'),
+   cloudFetch('/rest/v1/rpc/nexo_community_week',{method:'POST',body:JSON.stringify({p_week:communityWeekKey()})})]);
+  communityState={...communityState,status:'ready',presence:presence||{},posts:posts||[],
+   answers:answers||[],profiles:profiles||[],week:week||null,error:''};
+ }catch(err){
+  communityLocalSeed();
+  const missing=err.status===404||/PGRST205|does not exist|Could not find/i.test(err.message||'');
+  communityState={...communityState,status:missing?'setup':'error',error:err.message||'Não foi possível carregar as Comunidades.'};
+ }
+ if(view==='comunidades')render();
+}
+async function communityUpsertProfile(){
+ if(!cloudSession?.user_id)throw new Error('Entre na sua conta primeiro.');
+ await cloudEnsureSession();
+ const body={user_id:cloudSession.user_id,
+  display_name:(displayName()||'Aluno do Nexo').slice(0,40),
+  goal:String(S.profile?.goal||'').slice(0,80),study_window:S.cycle?.startTime||'',
+  visibility:(S.community.rankingOptIn||S.community.duoOptIn||S.profile?.visibility==='community')?'community':'private',
+  share_stats:!!S.community.rankingOptIn,duo_opt_in:!!S.community.duoOptIn,
+  rules_accepted_at:S.community.rulesAccepted?new Date().toISOString():null,
+  updated_at:new Date().toISOString()};
+ await cloudFetch('/rest/v1/nexo_community_profiles?on_conflict=user_id',
+  {method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(body)});
+}
+async function communityPublishStats(){
+ if(!S.community.rankingOptIn||communityState.status!=='ready')return;
+ await communityUpsertProfile();
+ await cloudFetch('/rest/v1/nexo_community_stats?on_conflict=user_id',
+  {method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
+   body:JSON.stringify({user_id:cloudSession.user_id,...communityWeekStats(),updated_at:new Date().toISOString()})});
+}
+function communityAuthor(id){const p=communityState.profiles.find(x=>x.user_id===id);
+ return id===cloudSession?.user_id?'você':(p?.display_name||'aluno do Nexo')}
+function communityPostHtml(post,local){
+ const answers=(local?S.community.localAnswers:communityState.answers).filter(a=>a.post_id===post.id);
+ const mine=local||post.user_id===cloudSession?.user_id;
+ const kind={duvida:'dúvida',flashcards:'flashcards',ciclo:'ciclo'}[post.kind]||post.kind;
+ return `<article class="communityRow"><div style="flex:1;min-width:min(100%,18rem)">
+  <span class="eyebrow">${esc(kind)} · ${esc(post.subject||'geral')} · ${esc(local?'neste aparelho':communityAuthor(post.user_id))}</span>
+  <h3>${esc(post.title)} ${post.resolved?'✓ resolvida':''}</h3>
+  ${post.body?`<p class="communityMeta mt">${esc(post.body)}</p>`:''}
+  ${answers.map(a=>`<p class="communityMeta mt"><b>${esc(local?'você':communityAuthor(a.user_id))}:</b> ${esc(a.body)}
+   ${!local&&a.user_id!==cloudSession?.user_id?` <button type="button" class="pill outline" data-community-report-answer="${a.id}">Denunciar</button>`:''}</p>`).join('')}
+  <form class="inline mt" data-community-answer="${post.id}"><div class="cols">
+   <div><label>Responder sem link nem dado pessoal</label><input name="body" maxlength="1000" required placeholder="Resposta curta e útil"></div></div>
+   <button class="pill light">Responder</button></form></div>
+  <div class="communityActions">
+   ${post.kind==='flashcards'?`<button type="button" class="pill dark" data-community-import-deck="${post.id}">Importar deck</button>`:''}
+   ${post.kind==='ciclo'?`<button type="button" class="pill dark" data-community-import-cycle="${post.id}">Copiar ciclo</button>`:''}
+   ${mine&&post.kind==='duvida'?`<button type="button" class="pill light" data-community-resolve="${post.id}">${post.resolved?'Reabrir':'Marcar resolvida ✓'}</button>`:''}
+   ${mine?`<button type="button" class="pill outline" data-community-delete="${post.id}">Apagar</button>`
+    :`<button type="button" class="pill outline" data-community-report="${post.id}">Denunciar</button>
+      <button type="button" class="pill outline" data-community-block="${post.user_id}">Bloquear</button>`}
+  </div></article>`;
+}
+function vComunidades(){
+ if(!cloudSession)return `<span class="eyebrow">comunidades</span><h2 class="mt">comunidades.</h2>
+  <div class="communityCard mt"><h3>Entre para participar com segurança</h3>
+  <p class="communityMeta mt">Comunidades são por objetivo e matéria, sem chat aberto com estranho. Seu perfil continua privado por padrão.</p>
+  <button type="button" class="pill dark mt" data-go="conta" data-auth="login">Entrar na conta →</button></div>`;
+ if(communityState.status==='idle')setTimeout(loadCommunity,0);
+ const local=communityState.status==='setup'||communityState.status==='error';
+ const room=communityState.room;
+ const joined=S.community.joinedRooms.includes(room);
+ const posts=(local?S.community.localPosts:communityState.posts).filter(p=>p.room_id===room&&!S.community.blocked.includes(p.user_id));
+ const week=communityState.week||{},challenge=week.challenge||{},ranking=Array.isArray(week.ranking)?week.ranking:[];
+ const myStats=communityWeekStats();
+ const duos=communityState.profiles.filter(p=>p.user_id!==cloudSession.user_id&&p.duo_opt_in&&!S.community.blocked.includes(p.user_id));
+ return `<div class="communityHero"><span class="eyebrow" style="color:#fff">comunidades · por objetivo</span>
+  <h2>estudar junto.</h2><p>Salas por objetivo e matéria, desafio da semana e ajuda sem chat aberto. Nada de nota, e-mail, localização ou foto obrigatória.</p>
+  <div class="row mt"><button type="button" class="btnMainPill" id="communityRefresh">Atualizar</button>
+  <span>${local?'modo local até ativar o banco':'comunidade ligada ao banco'}</span></div></div>
+ ${local?`<div class="communityCard mt" style="--i:0"><h3>Banco das Comunidades ainda não ativado</h3>
+  <p class="communityMeta mt">A tela funciona neste aparelho para testar, mas <b>nada aqui é publicado</b> ainda. ${isAdmin()?'Copie o SQL e execute uma vez no Supabase para ligar salas, ranking e mural de verdade.':'Quando o administrador ativar, suas salas passam a valer para todo mundo.'}</p>
+  ${isAdmin()?'<button type="button" class="pill dark mt" id="communityCopySql">Copiar SQL das Comunidades</button>':''}</div>`:''}
+ <div class="communityGrid mt">
+  <section class="communityCard" style="--i:1"><span class="eyebrow">desafio da semana</span>
+   <p class="cycleNext mt">${fmtMin(Number(challenge.minutes||myStats.minutes))} juntos</p>
+   <p class="communityMeta">${Number(challenge.people||0)} pessoa(s) no ranking opt-in · ${Number(challenge.questions||0)} questões · ${Number(challenge.reviews||0)} revisões. Meta coletiva: 100h na semana.</p>
+   <p class="communityMeta mt">Você nesta semana: ${fmtMin(myStats.minutes)} · ${myStats.questions} questões · sequência de ${myStats.streak} dia(s).</p></section>
+  <section class="communityCard" style="--i:2"><span class="eyebrow">suas escolhas</span>
+   <form class="inline mt" id="communityPrefs">
+    <label class="communityCheck"><input type="checkbox" name="rules" ${S.community.rulesAccepted?'checked':''}> Aceito as regras: sem link, dado pessoal, ofensa ou spam; posso denunciar, bloquear e apagar o que eu publicar.</label>
+    <label class="communityCheck"><input type="checkbox" name="presence" ${S.community.presenceOptIn?'checked':''}> Mostrar só o total agregado de quem está estudando agora, sem meu nome.</label>
+    <label class="communityCheck"><input type="checkbox" name="ranking" ${S.community.rankingOptIn?'checked':''}> Entrar no ranking saudável com nome de exibição, horas, questões, revisões e sequência. Sem nota.</label>
+    <label class="communityCheck"><input type="checkbox" name="duo" ${S.community.duoOptIn?'checked':''}> Aparecer para dupla de estudo com meu objetivo e horário ${esc(S.cycle.startTime)}, sem contato direto.</label>
+    <button class="pill dark">Salvar escolhas ✓</button></form></section>
+ </div>
+ <section class="communityCard mt" style="--i:3"><h3>Salas de estudo</h3>
+  <p class="communityMeta mt">Entre numa sala pelo objetivo ou matéria. Presença é só número agregado de quem ligou a opção.</p>
+  <div class="roomGrid mt">${COMMUNITY_ROOMS.map(([id,title,kind])=>`<button type="button" class="communityCard roomCard ${id===room?'on':''}" data-community-room="${id}">
+   <span class="eyebrow">${kind==='objetivo'?'objetivo':'matéria'}</span><h3>${esc(title)}</h3>
+   <p class="communityMeta">${Number(communityState.presence?.[id]||0)} estudando agora · ${S.community.joinedRooms.includes(id)?'você está nesta sala':'toque para abrir'}</p></button>`).join('')}</div>
+  <div class="row mt"><button type="button" class="pill ${joined?'light':'dark'}" id="communityJoin">${joined?'Sair desta sala':'Entrar nesta sala ✓'}</button>
+  <button type="button" class="pill light" id="communityPresence">${S.community.presenceOptIn?'Estou estudando nesta sala':'Ligar presença agregada'}</button></div></section>
+ <div class="communityGrid mt">
+  <section class="communityCard" style="--i:4"><h3>Ranking saudável</h3>
+   ${ranking.length?ranking.map((r,i)=>`<div class="communityRow"><span><span class="rankNum">${i+1}</span> <b>${esc(r.display_name||'aluno do Nexo')}</b></span>
+    <span>${fmtMin(Number(r.minutes||0))} · ${Number(r.questions||0)} questões · ${Number(r.streak||0)} dia(s)</span></div>`).join('')
+    :'<p class="communityMeta mt">Ninguém no ranking ainda. Ligue a opção acima para aparecer, só com horas, questões, revisões e sequência.</p>'}</section>
+  <section class="communityCard" style="--i:5"><h3>Dupla de estudo</h3>
+   <p class="communityMeta mt">Mesmo objetivo e horário parecido, sem chat nem contato. O pedido só sinaliza interesse dentro do Nexo.</p>
+   ${duos.length?duos.slice(0,12).map(p=>`<div class="communityRow"><span><b>${esc(p.display_name)}</b><br><span class="communityMeta">${esc(p.goal||'objetivo não informado')} · começa ${esc(p.study_window||'—')}</span></span>
+    <button type="button" class="pill light" data-community-duo="${p.user_id}">Quero estudar junto</button></div>`).join('')
+    :'<p class="communityMeta mt">Nenhuma dupla opt-in ainda. Ligue sua opção e volte depois.</p>'}</section>
+ </div>
+ <section class="communityCard mt" style="--i:6"><h3>Mural da sala</h3>
+  <p class="communityMeta mt">Dúvida por matéria, deck público importável ou ciclo copiável. Sem link e sem dado pessoal.</p>
+  <form class="inline mt" id="communityPostForm"><div class="cols">
+   <div><label>Tipo</label><select name="kind"><option value="duvida">Dúvida</option><option value="flashcards">Compartilhar um deck meu</option><option value="ciclo">Compartilhar meu ciclo</option></select></div>
+   <div><label>Matéria</label><input name="subject" maxlength="80" placeholder="Ex.: Matemática"></div>
+   <div><label>Título</label><input name="title" maxlength="120" required placeholder="Ex.: Como revisar funções?"></div></div>
+   <div><label>Texto curto</label><textarea name="body" maxlength="1200" rows="3" placeholder="Explique sem colocar nome completo, escola, endereço, telefone ou link."></textarea></div>
+   <div><label>Deck para compartilhar, se escolheu flashcards</label><select name="deckId"><option value="">—</option>${S.decks.map(d=>`<option value="${d.id}">${esc(d.name)} (${d.cards.length} cards)</option>`).join('')}</select></div>
+   <button class="pill dark">Publicar na sala →</button></form>
+  <div class="mt">${posts.length?posts.map(p=>communityPostHtml(p,local)).join(''):'<p class="communityMeta">Nada nesta sala ainda. Faça a primeira dúvida ou compartilhe um deck/ciclo.</p>'}</div>
+ </section>`;
+}
+function communityFindPost(id){return [...communityState.posts,...S.community.localPosts].find(p=>p.id===id)}
+function communityImportDeck(post){
+ const deck=post?.payload?.deck;if(!deck||!Array.isArray(deck.cards)){toast('Este deck não tem cards para importar.');return}
+ const cards=deck.cards.slice(0,2000).map(c=>({id:uid(),front:String(c.front||'').slice(0,2000),back:String(c.back||'').slice(0,2000)})).filter(c=>c.front||c.back);
+ if(!cards.length){toast('Este deck está vazio.');return}
+ S.decks.push({id:uid(),name:String(deck.name||post.title).slice(0,160),cards});save();toast('Deck importado para seus Flashcards ✓');
+}
+function communityImportCycle(post){
+ const cy=post?.payload?.cycle;if(!cy||!Array.isArray(cy.blocks)){toast('Este ciclo não tem blocos para copiar.');return}
+ const blocks=[];
+ for(const b of cy.blocks.slice(0,50)){
+  let subject=S.subjects.find(s=>s.name.toLowerCase()===String(b.name||'').trim().toLowerCase());
+  if(!subject&&String(b.name||'').trim()){subject={id:uid(),name:String(b.name).slice(0,120),priority:'Médio baixo',color:'#0a0a0a',topics:[]};S.subjects.push(subject)}
+  if(subject)blocks.push({id:uid(),subjectId:subject.id,minutes:Math.min(1440,Math.max(5,Number(b.minutes)||50))});
+ }
+ if(!blocks.length){toast('Este ciclo está vazio.');return}
+ if(!confirm('Copiar este ciclo substitui os blocos do seu ciclo atual. Continuar?'))return;
+ S.cycle={...S.cycle,startTime:/^([01]\d|2[0-3]):[0-5]\d$/.test(cy.startTime||'')?cy.startTime:S.cycle.startTime,
+  breakMin:Math.min(120,Math.max(0,Number(cy.breakMin)||10)),dailyMin:Math.min(1440,Math.max(10,Number(cy.dailyMin)||180)),
+  blocks,cursor:0};save();toast('Ciclo copiado. Ajuste as horas do seu jeito ✓');go('ciclo');
+}
+
 function vProvas(){
  return `<span class="eyebrow">06 — provas e metas</span><h2 class="mt">provas.</h2>
  <div class="grid g2 mt"><div class="card"><h3>Nova prova</h3><form class="inline mt" id="examForm"><div><label>Título</label><input name="title" required></div><div class="cols"><div><label>Data</label><input name="date" type="date" required></div><div><label>Matéria</label><select name="subjectId"><option value="">—</option>${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div></div><button class="pill dark">Adicionar <span class="arrow">→</span></button></form>
@@ -5089,7 +5384,7 @@ function profileFormHtml(onboarding=false){
   </div>
   <div><label>Visibilidade do perfil</label><div class="choiceGrid">
    <label class="choiceCard"><input type="radio" name="visibility" value="private" ${p.visibility!=='community'?'checked':''}><span><b>Privado — recomendado</b><small>Só você vê seu perfil. Nada aparece para outros alunos.</small></span></label>
-   <label class="choiceCard"><input type="radio" name="visibility" value="community" ${p.visibility==='community'?'checked':''}><span><b>Preparar para comunidade</b><small>Quando as comunidades existirem, poderão aparecer nome de exibição, foto/iniciais, escolaridade, ano, objetivo e matérias difíceis. Nesta versão, nada é publicado.</small></span></label>
+   <label class="choiceCard"><input type="radio" name="visibility" value="community" ${p.visibility==='community'?'checked':''}><span><b>Preparar para comunidade</b><small>Nas Comunidades, só aparece o que você ligar lá: nome de exibição, objetivo, horário e estatísticas sem nota. Privado continua sendo o padrão.</small></span></label>
   </div></div>
   <label class="choiceCard"><input type="checkbox" name="shareStats" ${p.shareStats?'checked':''}><span><b>Permitir mostrar meu resumo de estudo no futuro</b><small>Sequência e horas só apareceriam em comunidade se você deixar ligado. Notas e sessões detalhadas continuam privadas.</small></span></label>
   <p class="profileNote"><b>Privado sempre:</b> e-mail, senha, notas, sessões detalhadas, cidade/estado e tipo de escola. Você pode mudar tudo depois.</p>`)}
@@ -5138,7 +5433,7 @@ function vPerfil(){
    <section class="profileGlass"><span class="eyebrow">sobre você</span><dl class="profileFacts">${facts.map(([k,v])=>`<div class="profileFact"><dt>${esc(k)}</dt><dd>${esc(v||'Não respondido')}</dd></div>`).join('')}</dl></section>
    <section class="profileGlass"><span class="eyebrow">conta e futuro</span>
     <h3 style="font-size:1.7rem;margin-top:.6rem">Comunidades, sem pressa.</h3>
-    <p class="profileNote mt">Seu perfil já guarda escolaridade, objetivo e dificuldades de forma organizada para comunidades futuras. <b>Nesta versão nada é público.</b> Se um dia você escolher aparecer, só entram nome de exibição, foto/iniciais, escolaridade, ano, objetivo e matérias difíceis${p.shareStats?', além do resumo de estudo que você autorizou':''}.</p>
+    <p class="profileNote mt">Seu perfil continua <b>privado por padrão</b>. Nas Comunidades, você escolhe separadamente presença agregada, ranking saudável e dupla; só entram nome de exibição, objetivo, horário e estatísticas autorizadas${p.shareStats?', além do resumo de estudo que você autorizou':''}.</p>
     <p class="profileNote mt"><b>Conta:</b> ${esc(cloudSession.email||S.cloud.email||'conectada')}<br><b>Sincronização:</b> <span data-sync-status>${esc(syncStatusText())}</span></p>
     <div class="profileActions mt"><button type="button" class="pill outline" data-go="conta">Conta e sincronização</button><button type="button" class="pill outline" id="profileLogout">Sair da conta</button></div>
    </section>
@@ -5260,6 +5555,96 @@ function bind(){
   box.querySelectorAll('[data-study-subj]').forEach(b=>b.onclick=()=>{T.subjectId=b.dataset.studySubj;view='estudo';render();window.scrollTo({top:0,behavior:'instant'})});
  });
  const on=(id,ev,fn)=>{const e=$(id);if(e)e.addEventListener(ev,fn)};
+
+ /* Comunidades */
+ on('#communityRefresh','click',()=>{communityState.status='idle';loadCommunity()});
+ on('#communityCopySql','click',async()=>{try{await navigator.clipboard.writeText(COMMUNITY_SQL);toast('SQL das Comunidades copiado ✓')}catch(e){toast('Não foi possível copiar neste navegador')}});
+ $$('[data-community-room]').forEach(b=>b.onclick=()=>{communityState.room=b.dataset.communityRoom;communityState.status='idle';loadCommunity();render()});
+ on('#communityJoin','click',async()=>{
+  const room=communityState.room,joined=S.community.joinedRooms.includes(room);
+  S.community.joinedRooms=joined?S.community.joinedRooms.filter(r=>r!==room):[...new Set([...S.community.joinedRooms,room])];
+  save();
+  if(communityState.status==='ready'){try{await cloudEnsureSession();
+   if(joined)await cloudFetch('/rest/v1/nexo_community_members?room_id=eq.'+encodeURIComponent(room)+'&user_id=eq.'+cloudSession.user_id,{method:'DELETE',headers:{Prefer:'return=minimal'}});
+   else await cloudFetch('/rest/v1/nexo_community_members?on_conflict=room_id,user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({room_id:room,user_id:cloudSession.user_id})});
+  }catch(e){toast(e.message)}}
+  render();toast(joined?'Você saiu da sala.':'Você entrou na sala ✓')});
+ on('#communityPresence','click',async()=>{
+  if(!S.community.rulesAccepted){toast('Aceite as regras das Comunidades primeiro.');return}
+  S.community.presenceOptIn=true;save();
+  if(communityState.status==='ready'){try{await communityUpsertProfile();
+   await cloudFetch('/rest/v1/nexo_community_presence?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
+    body:JSON.stringify({user_id:cloudSession.user_id,room_id:communityState.room,studying:true,updated_at:new Date().toISOString()})});
+   communityState.status='idle';await loadCommunity();
+  }catch(e){toast(e.message)}}
+  render();toast('Presença agregada ligada, sem seu nome ✓')});
+ on('#communityPrefs','submit',async e=>{e.preventDefault();const f=new FormData(e.target);
+  S.community.rulesAccepted=!!f.get('rules');S.community.presenceOptIn=!!f.get('presence');
+  S.community.rankingOptIn=!!f.get('ranking');S.community.duoOptIn=!!f.get('duo');
+  if(S.community.rankingOptIn||S.community.duoOptIn)S.profile={...S.profile,visibility:'community',shareStats:S.community.rankingOptIn};
+  save();
+  if(communityState.status==='ready'){try{await communityUpsertProfile();await communityPublishStats();
+   if(!S.community.presenceOptIn)await cloudFetch('/rest/v1/nexo_community_presence?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:cloudSession.user_id,room_id:null,studying:false,updated_at:new Date().toISOString()})});
+   communityState.status='idle';await loadCommunity();
+  }catch(err){toast(err.message)}}
+  render();toast('Escolhas das Comunidades salvas ✓')});
+ on('#communityPostForm','submit',async e=>{e.preventDefault();
+  if(!S.community.rulesAccepted){toast('Aceite as regras das Comunidades primeiro.');return}
+  if(Date.now()-communityLastPost<30000){toast('Espere um pouco antes de publicar de novo.');return}
+  const f=new FormData(e.target),kind=String(f.get('kind')),title=String(f.get('title')||'').trim().slice(0,120),
+   body=String(f.get('body')||'').trim().slice(0,1200),subject=String(f.get('subject')||'').trim().slice(0,80);
+  if(/(https?:\/\/|www\.)/i.test(title+' '+body)){toast('Sem links nas Comunidades, por segurança.');return}
+  let payload={};
+  if(kind==='flashcards'){const deck=S.decks.find(d=>d.id===String(f.get('deckId')));
+   if(!deck){toast('Escolha um deck seu para compartilhar.');return}
+   payload={deck:{name:deck.name,cards:deck.cards.slice(0,200).map(c=>({front:c.front,back:c.back}))}}}
+  if(kind==='ciclo'){if(!S.cycle.blocks.length){toast('Monte seu ciclo primeiro.');return}
+   payload={cycle:{startTime:S.cycle.startTime,breakMin:S.cycle.breakMin,dailyMin:S.cycle.dailyMin,
+    blocks:S.cycle.blocks.map(b=>({name:subjName(b.subjectId),minutes:b.minutes}))}}}
+  communityLastPost=Date.now();
+  const local=communityState.status!=='ready';
+  if(local){S.community.localPosts.unshift({id:uid(),room_id:communityState.room,kind,title,body,subject,resolved:false,created_at:new Date().toISOString(),payload});save();render();toast('Salvo neste aparelho. Ainda não foi publicado.');return}
+  try{if(!S.community.joinedRooms.includes(communityState.room)){toast('Entre nesta sala antes de publicar.');return}
+   await communityUpsertProfile();
+   await cloudFetch('/rest/v1/nexo_community_posts',{method:'POST',headers:{Prefer:'return=minimal'},
+    body:JSON.stringify({room_id:communityState.room,user_id:cloudSession.user_id,kind,title,body,subject,payload})});
+   communityState.status='idle';await loadCommunity();toast('Publicado na sala ✓');
+  }catch(err){toast(err.message)}});
+ $$('[data-community-answer]').forEach(form=>form.onsubmit=async e=>{e.preventDefault();
+  if(!S.community.rulesAccepted){toast('Aceite as regras das Comunidades primeiro.');return}
+  const body=String(new FormData(form).get('body')||'').trim().slice(0,1000),postId=form.dataset.communityAnswer;
+  if(/(https?:\/\/|www\.)/i.test(body)){toast('Sem links nas Comunidades, por segurança.');return}
+  if(communityState.status!=='ready'){S.community.localAnswers.push({id:uid(),post_id:postId,body,created_at:new Date().toISOString()});save();render();return}
+  try{await communityUpsertProfile();
+   await cloudFetch('/rest/v1/nexo_community_answers',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({post_id:postId,user_id:cloudSession.user_id,body})});
+   communityState.status='idle';await loadCommunity();
+  }catch(err){toast(err.message)}});
+ $$('[data-community-import-deck]').forEach(b=>b.onclick=()=>communityImportDeck(communityFindPost(b.dataset.communityImportDeck)));
+ $$('[data-community-import-cycle]').forEach(b=>b.onclick=()=>communityImportCycle(communityFindPost(b.dataset.communityImportCycle)));
+ $$('[data-community-resolve]').forEach(b=>b.onclick=async()=>{const post=communityFindPost(b.dataset.communityResolve);if(!post)return;
+  if(communityState.status!=='ready'){post.resolved=!post.resolved;save();render();return}
+  try{await cloudFetch('/rest/v1/nexo_community_posts?id=eq.'+post.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({resolved:!post.resolved})});
+   communityState.status='idle';await loadCommunity()}catch(e){toast(e.message)}});
+ $$('[data-community-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('Apagar esta publicação?'))return;const id=b.dataset.communityDelete;
+  if(communityState.status!=='ready'){S.community.localPosts=S.community.localPosts.filter(p=>p.id!==id);save();render();return}
+  try{await cloudFetch('/rest/v1/nexo_community_posts?id=eq.'+id,{method:'DELETE',headers:{Prefer:'return=minimal'}});
+   communityState.status='idle';await loadCommunity()}catch(e){toast(e.message)}});
+ $$('[data-community-report]').forEach(b=>b.onclick=async()=>{
+  if(communityState.status!=='ready'){toast('Denúncia vale quando o banco das Comunidades estiver ativado.');return}
+  try{await cloudFetch('/rest/v1/nexo_community_reports',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({reporter_id:cloudSession.user_id,post_id:b.dataset.communityReport,reason:'outro'})});toast('Denúncia enviada para moderação ✓')}catch(e){toast(e.message)}});
+ $$('[data-community-report-answer]').forEach(b=>b.onclick=async()=>{
+  try{await cloudFetch('/rest/v1/nexo_community_reports',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({reporter_id:cloudSession.user_id,answer_id:b.dataset.communityReportAnswer,reason:'outro'})});toast('Denúncia enviada para moderação ✓')}catch(e){toast(e.message)}});
+ $$('[data-community-block]').forEach(b=>b.onclick=async()=>{const id=b.dataset.communityBlock;
+  S.community.blocked=[...new Set([...S.community.blocked,id])];save();
+  if(communityState.status==='ready'){try{await cloudFetch('/rest/v1/nexo_community_blocks?on_conflict=blocker_id,blocked_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({blocker_id:cloudSession.user_id,blocked_id:id})})}catch(e){}}
+  render();toast('Pessoa bloqueada. Você não vê mais o conteúdo dela.')});
+ $$('[data-community-duo]').forEach(b=>b.onclick=async()=>{
+  if(!S.community.rulesAccepted||!S.community.duoOptIn){toast('Ligue a dupla de estudo nas suas escolhas primeiro.');return}
+  if(communityState.status!=='ready'){toast('Dupla vale quando o banco das Comunidades estiver ativado.');return}
+  try{await communityUpsertProfile();
+   await cloudFetch('/rest/v1/nexo_community_duo_requests?on_conflict=requester_id,target_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({requester_id:cloudSession.user_id,target_id:b.dataset.communityDuo})});
+   toast('Pedido de dupla enviado dentro do Nexo ✓')}catch(e){toast(e.message)}});
+
  on('#adminRefresh','click',async e=>{adminState={status:'idle',data:null,error:''};render()});
  on('#adminCopySql','click',async e=>{try{await navigator.clipboard.writeText(ADMIN_SQL);toast('SQL do Admin copiado ✓')}catch(err){toast('Selecione e copie o SQL manualmente')}});
  const captureProfileDraft=()=>{const form=$('#profileForm');if(!form)return;const f=new FormData(form);
@@ -6592,7 +6977,7 @@ document.addEventListener('click',e=>{
 /* ===== Privacidade, termos, consentimento e direitos (LGPD) ===== */
 const LEGAL_TEXT={
  privacidade:{title:'privacidade.',html:`<p><b>Atualizado em 19/12/2026.</b> O Nexo Studio Space é um projeto independente e gratuito de organização de estudos, sem vínculo oficial com escola.</p>
- <h3>Quais dados usamos</h3><ul><li><b>Conta:</b> nome de exibição, e-mail e senha protegida pelo Supabase Auth. Nunca vemos sua senha em texto aberto.</li><li><b>Estudos:</b> matérias, notas, sessões, flashcards, cronograma, metas, perfil e foto opcional que você preencher.</li><li><b>Aparelho:</b> armazenamento local para funcionar offline, lembrar tema, sessão e cronômetro.</li><li><b>Medição opcional:</b> somente com seu aceite, tipo de evento, código aleatório do navegador, origem geral do link e data, para totais agregados no Admin.</li></ul>
+ <h3>Quais dados usamos</h3><ul><li><b>Conta:</b> nome de exibição, e-mail e senha protegida pelo Supabase Auth. Nunca vemos sua senha em texto aberto.</li><li><b>Estudos:</b> matérias, notas, sessões, flashcards, cronograma, metas, perfil e foto opcional que você preencher.</li><li><b>Aparelho:</b> armazenamento local para funcionar offline, lembrar tema, sessão e cronômetro.</li><li><b>Comunidades (opcional):</b> nome de exibição, objetivo, horário de estudo, salas, dúvidas/respostas, decks e ciclos que você publicar, presença agregada e estatísticas semanais somente se você ligar cada opção. Nunca nota, e-mail, localização ou foto obrigatória.</li><li><b>Medição opcional:</b> somente com seu aceite, tipo de evento, código aleatório do navegador, origem geral do link e data, para totais agregados no Admin.</li></ul>
  <h3>Para que usamos</h3><p>Para entrar na conta, sincronizar seus estudos entre aparelhos, mostrar seu progresso e entender quantas pessoas usam o Nexo. Não vendemos dados, não exibimos anúncios e não usamos avaliações ou promessas falsas.</p>
  <h3>Quem processa</h3><p>Vercel hospeda o site; Supabase guarda conta e sincronização em São Paulo; Google Fonts entrega a fonte. Esses serviços podem registrar dados técnicos necessários de segurança e funcionamento.</p>
  <h3>Seus direitos</h3><p>Você pode acessar e exportar seus dados em Configurações, corrigir o perfil, recusar a medição opcional, apagar os dados deste aparelho e, estando logado, excluir conta e dados da nuvem. Campos de perfil são opcionais e privados por padrão; preencha só o necessário.</p>
@@ -6600,7 +6985,7 @@ const LEGAL_TEXT={
  <h3>Segurança e retenção</h3><p>Usamos HTTPS, regras de acesso por conta e cabeçalhos de segurança. Dados da conta ficam até você excluir; eventos de medição são mantidos só pelo tempo necessário às estatísticas e podem ser apagados na limpeza periódica.</p>`},
  termos:{title:'termos de uso.',html:`<p><b>Atualizado em 19/12/2026.</b> Ao criar conta ou usar o Nexo, você aceita estes termos simples.</p>
  <h3>Serviço gratuito</h3><p>O Nexo é gratuito nesta versão: não há cobrança, assinatura, checkout ou reembolso aplicável. Se um dia existir plano pago, preço, cancelamento e reembolso serão mostrados antes de qualquer cobrança.</p>
- <h3>Uso responsável</h3><ul><li>Use para organizar seus estudos e não tente invadir contas, sobrecarregar o serviço ou acessar dados de outra pessoa.</li><li>Você é responsável pelo conteúdo que cadastra e por não colocar material protegido por direitos autorais sem permissão.</li><li>Não compartilhe sua senha. Se desconfiar de acesso indevido, troque a senha pelo e-mail de recuperação.</li></ul>
+ <h3>Uso responsável</h3><ul><li>Use para organizar seus estudos e não tente invadir contas, sobrecarregar o serviço ou acessar dados de outra pessoa.</li><li>Você é responsável pelo conteúdo que cadastra e por não colocar material protegido por direitos autorais sem permissão.</li><li>Nas Comunidades: sem chat aberto com estranho, sem link, sem dado pessoal, sem ofensa ou spam. Você pode denunciar, bloquear e apagar o que publicou.</li><li>Não compartilhe sua senha. Se desconfiar de acesso indevido, troque a senha pelo e-mail de recuperação.</li></ul>
  <h3>Sem promessa de resultado</h3><p>O Nexo ajuda a organizar rotina, notas e revisão, mas não garante nota, aprovação ou desempenho. Confira datas, médias e informações da sua escola.</p>
  <h3>Disponibilidade</h3><p>Por ser projeto independente, o serviço pode mudar, pausar ou encerrar recursos. Exporte seus dados de tempos em tempos para manter uma cópia sua.</p>
  <h3>Identificação</h3><p>Nexo Studio Space é um projeto independente de estudos, sem empresa, CNPJ ou vínculo oficial com escola apresentados nesta versão. O endereço oficial é nexospace.vercel.app.</p>`},
