@@ -4366,103 +4366,12 @@ body.dark .landing .btnGhost,body.dark .landing .pill.outline{background:rgba(25
 @media(max-width:640px){.orbitStage{min-height:32rem;border-radius:2rem}.orbitCenter{width:min(66%,16rem);padding:1.4rem}.orbitNode{width:4rem;height:4rem}.orbitNode b{font-size:1.25rem}.orbitLabel{left:1rem;top:1rem}.orbitFoot{right:1rem;bottom:1rem;font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){.orbitStage,.orbitRing,.orbitNode{animation:none!important}}
 
-/* ===== Azul-marinho terciário (21/12/2026) =====
-   Branco continua principal e preto estrutura. O marinho entra só onde
-   precisa chamar atenção: CTA, ativo, progresso, ciclo e números-chave. */
-:root{--navy:#0a2a5e;--navy-deep:#061b3f;--navy-mid:#16407f;--navy-soft:rgba(10,42,94,.10);--navy-ring:rgba(10,42,94,.24);--navy-on:#ffffff}
-body.dark{--navy:#8fb8ff;--navy-deep:#0a2a5e;--navy-mid:#2f63b8;--navy-soft:rgba(143,184,255,.14);--navy-ring:rgba(143,184,255,.34);--navy-on:#061b3f}
-::selection{background:var(--navy);color:var(--navy-on)}
-:focus-visible{outline-color:var(--navy)}
-input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 0 4px var(--navy-ring)}
-.eyebrow{color:var(--navy)}
-body.dark .eyebrow{color:var(--navy)}
-.dashHero .eyebrow,body.dark .dashHero .eyebrow{color:inherit}
-/* CTA principal: marinho sólido; secundários continuam branco/preto */
-.btnPrimary,.btnCreate,.btnMainPill,.pill.accent,#tStart,#suggestBtn,
-.landingCtas .btnPrimary,.landingFree .btnPrimary,.entryForm .btnPrimary,.authCard .btnPrimary{
- background-color:var(--navy-deep);color:#fff;border-color:var(--navy-deep);
- background-image:linear-gradient(135deg,var(--navy-mid),var(--navy-deep));
- background-size:100% 100%;box-shadow:0 16px 34px rgba(6,27,63,.30)}
-body.dark .btnPrimary,body.dark .btnCreate,body.dark .btnMainPill,body.dark .pill.accent,
-body.dark #tStart,body.dark #suggestBtn,body.dark .landingCtas .btnPrimary,
-body.dark .landingFree .btnPrimary,body.dark .entryForm .btnPrimary,body.dark .authCard .btnPrimary{
- background-color:#16407f;color:#fff;border-color:#2f63b8;
- background-image:linear-gradient(135deg,#2f63b8,#0a2a5e);box-shadow:0 16px 34px rgba(10,42,94,.48)}
-.btnPrimary .arrow,.pill.accent .arrow,#tStart .arrow{background:#fff;color:var(--navy-deep)}
-@media(hover:hover) and (pointer:fine){
- .btnPrimary:hover:not(:disabled),.btnCreate:hover:not(:disabled),.btnMainPill:hover:not(:disabled),
- .pill.accent:hover:not(:disabled),#tStart:hover:not(:disabled),#suggestBtn:hover:not(:disabled){
-  background-size:100% 100%;color:#fff;box-shadow:0 20px 42px rgba(6,27,63,.38)}
- .btnPrimary:hover .arrow,.pill.accent:hover .arrow,#tStart:hover .arrow{background:#fff;color:var(--navy-deep)}
-}
-.btnPrimary:focus-visible,.btnCreate:focus-visible,.btnMainPill:focus-visible,.pill.accent:focus-visible,
-#tStart:focus-visible,#suggestBtn:focus-visible{background-size:100% 100%;color:#fff}
-.btnPrimary:active:not(:disabled),.btnCreate:active:not(:disabled),.btnMainPill:active:not(:disabled),
-.pill.accent:active:not(:disabled),#tStart:active:not(:disabled),#suggestBtn:active:not(:disabled){background-size:100% 100%;color:#fff}
-button.is-busy,button.is-success,label.is-busy,label.is-success{background-color:var(--navy-deep)!important;border-color:var(--navy-deep)!important;color:#fff!important}
-/* Item ativo */
-#deskNav .sidePill{background-color:var(--navy-deep);background-image:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,0) 56%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.78),0 14px 32px rgba(6,27,63,.42)}
-body.dark #deskNav .sidePill{background-color:#16407f;background-image:linear-gradient(150deg,rgba(255,255,255,.36),rgba(255,255,255,0) 56%)}
-body.dark #deskSide nav button.on{color:#fff}
-#bottomNav button.on{background:linear-gradient(135deg,var(--navy-mid),var(--navy-deep))!important;color:#fff!important;box-shadow:0 12px 28px rgba(6,27,63,.38)!important}
-#bottomNav button.on .ic{color:#fff}
-body.dark #bottomNav button.on{background:linear-gradient(135deg,#2f63b8,#0a2a5e)!important;color:#fff!important}
-body.dark #bottomNav button.on .ic{color:#fff}
-#tabs button.on,.segmented button.on,.segPill button.on{color:var(--navy)}
-.entryForm .segmented button.on,.authCard .segmented button.on{background:var(--navy-deep);color:#fff}
-body.dark .entryForm .segmented button.on,body.dark .authCard .segmented button.on{background:#16407f;color:#fff}
-/* Progresso e gráficos: só o preenchimento ganha cor */
-.bar i,.miniBar i,#sideMetaBar i,.retroTrack i,.fill{background:linear-gradient(90deg,var(--navy-mid),var(--navy-deep))}
-body.dark .bar i,body.dark .miniBar i,body.dark #sideMetaBar i,body.dark .retroTrack i{background:linear-gradient(90deg,#8fb8ff,#2f63b8)}
-.barCol.today .bb{background:linear-gradient(180deg,var(--navy-mid),var(--navy-deep))}
-body.dark .barCol.today .bb{background:linear-gradient(180deg,#8fb8ff,#2f63b8)}
-/* Números importantes */
-.statNum{color:var(--navy-deep)}
-body.dark .statNum{color:var(--navy)}
-.statCard:first-child .statIco{color:var(--navy)}
-.landingCard .num,.landingStep .num{color:var(--navy-deep)}
-.landingStep .num{background:#fff}
-body.dark .landingCard .num{color:var(--navy)}
-/* Ciclo e revisões */
-.cycleCard,.reviewCard{border-color:color-mix(in srgb,var(--navy) 34%,transparent)}
-.cycleNext{color:var(--navy-deep)}
-body.dark .cycleNext{color:var(--navy)}
-.reviewDue,.reviewLate{color:var(--navy-deep)}
-body.dark .reviewDue,body.dark .reviewLate{color:var(--navy)}
-.cycleCard .eyebrow,.reviewCard .eyebrow{color:var(--navy)}
-/* Landing orbital: palco continua preto, marinho vira luz e assinatura */
-.orbitStage{background:radial-gradient(circle at 72% 18%,rgba(47,99,184,.52),transparent 36%),radial-gradient(circle at 18% 82%,rgba(10,42,94,.66),transparent 42%),linear-gradient(155deg,#101827,#030712 68%);border-color:rgba(143,184,255,.46);box-shadow:0 45px 100px rgba(6,27,63,.42),inset 0 1px 0 rgba(255,255,255,.45)}
-.orbitRing.r1{border-color:rgba(143,184,255,.42)}
-.orbitRing.r2{border-color:rgba(143,184,255,.58)}
-.orbitRing::before,.orbitRing::after{background:#8fb8ff;box-shadow:0 0 0 .45rem rgba(143,184,255,.18),0 0 24px rgba(47,99,184,.75)}
-.orbitNode{color:var(--navy-deep);border-color:rgba(190,214,255,.92)}
-.orbitNode small{color:#16407f}
-.orbitNode.n7{background:linear-gradient(150deg,#2f63b8,#0a2a5e);color:#fff;border-color:rgba(190,214,255,.8)}
-.orbitNode.n7 small{color:#dbeafe}
-.orbitLabel{border-color:rgba(143,184,255,.52);background:rgba(10,42,94,.34)}
-.orbitFoot{background:linear-gradient(135deg,#2f63b8,#0a2a5e);color:#fff;border:1px solid rgba(190,214,255,.55)}
-.landingHero h1 em,.landingSection h2 em{color:var(--navy-deep)}
-body.dark .landingHero h1 em,body.dark .landingSection h2 em{color:var(--navy)}
-.landingStep{background:linear-gradient(155deg,#0d244d,#050505 72%)}
-.landingFree{background:radial-gradient(circle at 82% 0,rgba(47,99,184,.5),transparent 38%),linear-gradient(155deg,#0d244d,#050505 72%)}
-.landingStrip span:first-child{color:var(--navy-deep)}
-body.dark .landingStrip span:first-child{color:var(--navy)}
-/* Pequenos sinais, sem pintar a interface */
-.statusPill:before,.syncDot{background:var(--navy-deep)}
-body.dark .statusPill:before,body.dark .syncDot{background:var(--navy)}
-.authLinks button{color:var(--navy-deep)}
-body.dark .authLinks button{color:var(--navy)}
-#calcBtn{background:linear-gradient(135deg,var(--navy-mid),var(--navy-deep))!important;color:#fff!important}
-@media(forced-colors:active){
- .btnPrimary,.btnCreate,.btnMainPill,.pill.accent,#bottomNav button.on,.orbitStage{background:Canvas;color:CanvasText;border-color:CanvasText}
-}
-
 /* Orbital minimalista: menos elementos, mais respiro */
-.orbitStage{min-height:clamp(30rem,52vw,38rem);background:radial-gradient(circle at 76% 16%,rgba(47,99,184,.34),transparent 34%),linear-gradient(155deg,#0b1220,#030712 72%)}
+.orbitStage{min-height:clamp(30rem,52vw,38rem);background:radial-gradient(circle at 76% 16%,rgba(255,255,255,.28),transparent 34%),linear-gradient(155deg,#242424,#050505 72%)}
 .orbitFluid{opacity:.42}
 .orbitVeil{background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 42%,rgba(0,0,0,.28))}
-.orbitRing.r1{width:min(76%,29rem);border-color:rgba(190,214,255,.26)}
-.orbitRing.r2{width:min(56%,21.5rem);border:1px solid rgba(190,214,255,.20);animation-duration:70s}
+.orbitRing.r1{width:min(76%,29rem);border-color:rgba(255,255,255,.26)}
+.orbitRing.r2{width:min(56%,21.5rem);border:1px solid rgba(255,255,255,.20);animation-duration:70s}
 .orbitRing.r3{display:none}
 .orbitRing::after{display:none}
 .orbitRing::before{width:.42rem;height:.42rem;top:-.21rem}
@@ -4475,7 +4384,7 @@ body.dark .authLinks button{color:var(--navy)}
 .orbitNode.n7{right:10%;bottom:25%}.orbitNode.n15{left:11%;bottom:24%}
 .orbitNode.n30{bottom:8%}
 .orbitLabel{display:none}
-.orbitFoot{right:1.2rem;bottom:1.2rem;padding:.58rem .9rem;font-size:.88rem;background:rgba(10,42,94,.72);border-color:rgba(190,214,255,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.orbitFoot{right:1.2rem;bottom:1.2rem;padding:.58rem .9rem;font-size:.88rem;background:rgba(10,10,10,.72);color:#fff;border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 @media(max-width:640px){.orbitStage{min-height:28rem}.orbitCenter{width:min(56%,14rem)}.orbitNode{width:3.15rem;height:3.15rem}.orbitNode.n1{left:8%}.orbitNode.n3{right:8%}.orbitNode.n7{right:6%}.orbitNode.n15{left:7%}}
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
@@ -5184,7 +5093,7 @@ function vPainel(){
  const donutRows=S.subjects.map(su=>({su,mins:bySub[su.id]||0})).filter(r=>r.mins>0).sort((a,b)=>b.mins-a.mins);
  const donutTotal=donutRows.reduce((a,r)=>a+r.mins,0);
  const R=64,C=2*Math.PI*R;let acc=0;
- const DONUT_SHADES=['#0a2a5e','#3d3d3d','#666666','#8f8f8f','#b5b5b5','#d4d4d4','#e8e8e8'];
+ const DONUT_SHADES=['#0a0a0a','#3d3d3d','#666666','#8f8f8f','#b5b5b5','#d4d4d4','#e8e8e8'];
  const donutSegs=donutTotal>0?donutRows.map((r,di)=>{const frac=r.mins/donutTotal,seg=`<circle cx="80" cy="80" r="${R}" fill="none" stroke="${DONUT_SHADES[di%DONUT_SHADES.length]}" stroke-width="22" stroke-dasharray="${Math.max(0,frac*C-3)} ${C}" stroke-dashoffset="${-acc*C}"><title>${esc(r.su.name)}: ${fmtMin(r.mins)}</title></circle>`;acc+=frac;return seg}).join('')
   :`<circle cx="80" cy="80" r="${R}" fill="none" stroke="rgba(160,160,160,.35)" stroke-width="22"/>`;
  const stat=(ico,num,fmt,lbl,go)=>`<button type="button" class="statCard" data-go="${go}" aria-label="${lbl}: abrir"><span class="statIco" aria-hidden="true">${ico}</span><div class="statNum" data-count="${num}" data-fmt="${fmt}">${fmt==='min'?fmtMin(num):fmt==='pct'?num+'%':num}</div><div class="statLbl">${lbl}</div></button>`;
