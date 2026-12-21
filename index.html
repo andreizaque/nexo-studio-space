@@ -4182,6 +4182,146 @@ body.dark .chatMsg.mine{background:#fff;color:#0a0a0a}
  #deskNav button .ic svg{width:1.1rem!important;height:1.1rem!important}
  #deskSide .sideAccount{width:2.45rem!important;height:2.45rem!important;min-height:2.45rem!important}
 }
+
+/* ===== Apresentação pública + boxes redondos (21/12/2026) =====
+   Antes da conta: landing de site profissional. O app continua
+   fechado sem login. Todos os boxes ganham cantos redondos. */
+:root{--r-box:1.75rem;--r-card:1.5rem;--r-inner:1.15rem;--r-input:1.1rem}
+.card,.hero,.liquidHero,.dash,.dashCard,.statCard,.dashAccount,.dashPanel,
+.subjCard,.day,.tableWrap,.accountBanner,.syncBanner,.emptyState,.timerCard,
+.cycleCard,.cycleNext,.profileHero,.profileGlass,.choiceCard,.retroStage,
+.adminHero,.adminStat,.communityCard,.communityHero,.authCard,.entryForm,
+#calc,#menuOverlay,.legalSheet,.consentBar,.toast,.syncBar,#celebrate .box,
+details,pre,.diagramWrap,.donutBox,.flash,.deckPill,.histItem,.logRow{
+ border-radius:var(--r-box)!important}
+.dashRow,.block,.heroStat,.profileStat,.cycleRow,.communityRow,.chatMsg,
+.authMsg,.digit,.calcgrid button,.barCol .bb,.adminBars i{
+ border-radius:var(--r-inner)!important}
+input,select,textarea{border-radius:var(--r-input)!important}
+button{border-radius:9999px}
+.btnPrimary,.btnWhite,.btnOutlineWhite,.btnBlackPill,.btnMainPill,.pill,
+.btnGhost,.btnCreate,.chip,.tag,.statusPill,.badgePill,.streakChip,
+.profileChip,.segmented,.segPill,.legalLinks button,.showPass,
+nav.tabs button,#deskNav button,#bottomNav,#bottomNav button,
+.themeToggle,.retroSeg,.entryPoints span{border-radius:9999px!important}
+.segmented button,.segPill button{border-radius:9999px!important}
+.tableWrap{overflow:hidden}
+img,canvas,video{border-radius:var(--r-inner)}
+#loader{border-radius:0 0 2.5rem 2.5rem}
+footer{border-radius:2.5rem 2.5rem 0 0}
+.bar,.miniBar,.bar i,.miniBar i,.track,.fill{border-radius:9999px!important}
+
+/* Landing */
+body.authGate>main.shell{padding:0!important}
+.landing{max-width:78rem;margin-inline:auto;padding:1rem clamp(1rem,4vw,2.5rem) 4rem;color:var(--fg)}
+.landingNav{position:sticky;top:.8rem;z-index:60;display:flex;align-items:center;gap:1rem;
+ padding:.65rem .8rem .65rem 1.2rem;border-radius:9999px;
+ background:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.12));
+ border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 45px rgba(0,0,0,.14);
+ backdrop-filter:blur(16px) saturate(0);-webkit-backdrop-filter:blur(16px) saturate(0)}
+body.dark .landingNav{background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border-color:rgba(255,255,255,.28)}
+.landingLogo{font-size:1.45rem;font-weight:800;letter-spacing:-.05em;margin-right:auto;white-space:nowrap}
+.landingLogo b{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600}
+.landingNavLinks{display:flex;gap:.25rem}
+.landingNavLinks button{min-height:2.75rem;padding:.6rem 1rem;font-weight:700;color:inherit;background:transparent}
+.landingNav .btnGhost,.landingNav .btnCreate{min-height:2.85rem}
+@media(max-width:760px){.landingNavLinks{display:none}.landingNav .btnGhost{display:none}}
+.landingHero{display:grid;gap:2.5rem;align-items:center;padding:clamp(2.5rem,7vw,5.5rem) 0 clamp(2rem,5vw,4rem)}
+@media(min-width:980px){.landingHero{grid-template-columns:1.02fr .98fr}}
+.landingHero h1{font-size:clamp(2.8rem,6.2vw,5.1rem);line-height:.94;letter-spacing:-.055em;font-weight:800;margin-top:1rem}
+.landingHero h1 em{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;letter-spacing:-.03em}
+.landingLead{font-size:clamp(1.08rem,2vw,1.3rem);line-height:1.55;color:var(--muted);margin-top:1.4rem;max-width:34rem}
+.landingCtas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.landingCtas .btnPrimary,.landingCtas .pill{width:auto;min-height:3.7rem;padding:.95rem 1.7rem;font-size:1.05rem}
+.landingProof{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1.4rem}
+.landingProof span{padding:.55rem .95rem;border-radius:9999px;font-weight:700;font-size:.9rem;
+ background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(12px) saturate(0);-webkit-backdrop-filter:blur(12px) saturate(0)}
+body.dark .landingProof span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)}
+@keyframes landingIn{from{opacity:0;transform:translateY(46px) scale(.985)}to{opacity:1;transform:none}}
+.landingIn{animation:landingIn .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*110ms)}
+@keyframes landingFloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-12px) rotate(.4deg)}}
+.mockWrap{position:relative}
+.mockApp{position:relative;border-radius:2.2rem;padding:1.4rem;color:#fff;background:linear-gradient(155deg,#262626,#050505 65%);
+ border:1px solid rgba(255,255,255,.35);box-shadow:0 40px 90px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.35);
+ animation:landingFloat 7s ease-in-out infinite}
+.mockTop{display:flex;align-items:center;gap:.45rem;margin-bottom:1.2rem}
+.mockTop i{width:.72rem;height:.72rem;border-radius:50%;background:rgba(255,255,255,.45)}
+.mockTop span{margin-left:auto;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.mockEyebrow{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.mockNext{margin-top:.7rem;border-radius:1.6rem;padding:1.3rem;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mockNext b{display:block;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.04em;line-height:1.05}
+.mockNext p{color:rgba(255,255,255,.75);margin-top:.45rem;line-height:1.45}
+.mockRows{display:grid;gap:.65rem;margin-top:1rem}
+.mockRow{display:flex;justify-content:space-between;gap:1rem;padding:.95rem 1.1rem;border-radius:1.25rem;
+ background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);font-weight:650}
+.mockRow span{color:rgba(255,255,255,.65);font-weight:600;white-space:nowrap}
+.mockChips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.1rem}
+.mockChips span{padding:.5rem .9rem;border-radius:9999px;background:#fff;color:#0a0a0a;font-weight:800;font-size:.88rem}
+.mockFloat{position:absolute;z-index:2;padding:1rem 1.2rem;border-radius:1.5rem;font-weight:800;line-height:1.3;
+ background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.18));color:#0a0a0a;
+ border:1px solid rgba(255,255,255,.8);box-shadow:0 24px 55px rgba(0,0,0,.25);
+ backdrop-filter:blur(16px) saturate(0);-webkit-backdrop-filter:blur(16px) saturate(0)}
+.mockFloat small{display:block;font-weight:650;color:#444}
+.mockFloat.a{left:-1rem;bottom:2.2rem;transform:rotate(-3deg)}
+.mockFloat.b{right:-.6rem;top:-1.2rem;transform:rotate(3deg)}
+@media(max-width:640px){.mockFloat.a{left:0}.mockFloat.b{right:0}}
+.landingStrip{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;padding:1.2rem;border-radius:9999px;
+ background:rgba(255,255,255,.30);border:1px solid rgba(255,255,255,.6);font-weight:800;
+ backdrop-filter:blur(14px) saturate(0);-webkit-backdrop-filter:blur(14px) saturate(0)}
+body.dark .landingStrip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22)}
+.landingStrip span{padding:.35rem .6rem}
+.landingSection{padding:clamp(3rem,7vw,5.5rem) 0 0}
+.landingSection h2{font-size:clamp(2.2rem,5.5vw,4rem);line-height:1;letter-spacing:-.05em;font-weight:800;margin-top:.8rem;max-width:46rem}
+.landingSection h2 em{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:500}
+.landingGrid{display:grid;gap:1rem;margin-top:2rem}
+@media(min-width:760px){.landingGrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.landingGrid{grid-template-columns:repeat(3,1fr)}}
+.landingCard{border-radius:2rem;padding:1.7rem;min-height:12.5rem;
+ background:linear-gradient(150deg,rgba(255,255,255,.36),rgba(255,255,255,.08));
+ border:1px solid rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 22px 50px rgba(0,0,0,.10);
+ backdrop-filter:blur(16px) saturate(0);-webkit-backdrop-filter:blur(16px) saturate(0);
+ transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.landingCard:hover{transform:translateY(-6px) scale(1.012)}
+body.dark .landingCard{background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border-color:rgba(255,255,255,.24)}
+.landingCard .num{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:1.15rem;color:var(--muted)}
+.landingCard h3{font-size:1.55rem;letter-spacing:-.03em;margin:.7rem 0 .55rem}
+.landingCard p{color:var(--muted);line-height:1.55}
+.landingSteps{display:grid;gap:1rem;margin-top:2rem}
+@media(min-width:900px){.landingSteps{grid-template-columns:repeat(3,1fr)}}
+.landingStep{border-radius:2rem;padding:1.7rem;background:#0a0a0a;color:#fff;border:1px solid rgba(255,255,255,.25)}
+.landingStep .num{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;background:#fff;color:#0a0a0a;font-weight:800;font-size:1.15rem}
+.landingStep h3{font-size:1.45rem;margin:1rem 0 .5rem;letter-spacing:-.03em}
+.landingStep p{color:rgba(255,255,255,.72);line-height:1.55}
+.landingFree{margin-top:clamp(3rem,7vw,5.5rem);border-radius:2.6rem;padding:clamp(2rem,6vw,4rem);text-align:center;
+ background:linear-gradient(155deg,#262626,#050505 70%);color:#fff;border:1px solid rgba(255,255,255,.3);
+ box-shadow:0 40px 90px rgba(0,0,0,.35)}
+.landingFree h2{margin-inline:auto}
+.landingFree p{color:rgba(255,255,255,.75);line-height:1.6;max-width:38rem;margin:1.2rem auto 0}
+.landingFree .landingCtas{justify-content:center}
+.landingFree .btnPrimary{background:#fff;color:#0a0a0a}
+.landingAuth{display:grid;gap:2.5rem;align-items:center;padding:clamp(3rem,7vw,5.5rem) 0 1rem}
+@media(min-width:980px){.landingAuth{grid-template-columns:1fr 1fr}}
+.landingAuth h2{font-size:clamp(2.4rem,6vw,4.4rem);line-height:.98;letter-spacing:-.05em;font-weight:800;margin-top:.8rem}
+.landingAuth .entryForm{width:100%;max-width:34rem;margin-inline:auto}
+.landingFoot{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between;
+ padding-top:2rem;margin-top:2rem;border-top:1px solid color-mix(in srgb,var(--fg) 16%,transparent);color:var(--muted)}
+@media(prefers-reduced-motion:reduce){
+ .landingIn,.mockApp{animation:none!important}
+ .landingCard{transition:none}
+}
+@media(forced-colors:active){
+ .landingNav,.landingCard,.landingStrip,.landingProof span{background:Canvas;color:CanvasText;border-color:CanvasText}
+}
+
+.landing h1,.landing h2{animation:none!important}
+.landingHero>div:first-child{border-radius:2.4rem;padding:clamp(1.6rem,4vw,2.8rem);
+ background:linear-gradient(150deg,rgba(255,255,255,.44),rgba(255,255,255,.14));
+ border:1px solid rgba(255,255,255,.68);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 28px 65px rgba(0,0,0,.14);
+ backdrop-filter:blur(18px) saturate(0);-webkit-backdrop-filter:blur(18px) saturate(0)}
+body.dark .landingHero>div:first-child{background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.04));border-color:rgba(255,255,255,.28)}
+.landingLead{color:var(--fg);opacity:.78}
+.landingNav .btnGhost{background:transparent;box-shadow:none}
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
@@ -5759,7 +5899,7 @@ function authFormHtml(){
   <div class="passWrap"><input id="authPassword" name="password" type="password" autocomplete="${authMode==='signup'?'new-password':'current-password'}" placeholder="${authMode==='signup'?'Mínimo 8 letras ou números':'Sua senha do Nexo'}">
   <button type="button" class="showPass" id="showPassBtn" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div>
   <p class="muted" id="authHelp" style="margin-top:.5rem;font-size:.92rem">${authMode==='signup'?'Invente uma senha só para o Nexo. Depois confirme no seu e-mail, se ele pedir.':'Use o mesmo e-mail e a senha que você criou para o Nexo.'}</p></div>
-  ${authMode==='signup'?`<label class="legalCheck"><input type="checkbox" id="authLegalConsent"><span>Li e aceito os <button type="button" class="legalInline" data-legal="termos">Termos de uso</button> e a <button type="button" class="legalInline" data-legal="privacidade">Política de privacidade</button>. Se eu for menor de idade, uso com conhecimento do meu responsável.</span></label>`:''}
+  <label class="legalCheck" id="authLegalWrap" ${authMode==='signup'?'':'hidden'}><input type="checkbox" id="authLegalConsent"><span>Li e aceito os <button type="button" class="legalInline" data-legal="termos">Termos de uso</button> e a <button type="button" class="legalInline" data-legal="privacidade">Política de privacidade</button>. Se eu for menor de idade, uso com conhecimento do meu responsável.</span></label>
   <div class="authMsg" id="authMsg" role="alert" aria-live="assertive"></div>
   <button class="btnPrimary accent" id="authSubmit" type="submit">${authMode==='signup'?'Criar conta grátis →':'Entrar →'}</button>
   <div class="authLinks"><button type="button" id="resendBtn">Reenviar confirmação</button>
@@ -5769,22 +5909,100 @@ function authFormHtml(){
 }
 function vEntrada(){
  const expired=syncUi.status==='error'&&syncUi.message;
- return `<div class="entry">
-  <section class="entryBrand" aria-label="Nexo Studio Space">
-   <span class="eyebrow">✦ nexo studio space</span>
-   <h1><span>estudar.</span><span>focar.</span><span>revisar.</span></h1>
-   <p class="lead">Entre para ver seu painel e sincronizar seus estudos. Seus dados deste aparelho continuam aqui e são comparados com a nuvem depois do login — nada é apagado.</p>
-   <div class="entryPoints" aria-hidden="true"><span>cronômetro</span><span>matérias</span><span>notas</span><span>flashcards</span></div>
+ const feat=[
+  ['01','Ciclo que decide','Matéria, horas e que hora começar. O Nexo monta o plano de hoje e mostra o próximo bloco sem você pensar.'],
+  ['02','Revisão sozinha','Estudou, revisou. O Nexo agenda 1, 3, 7, 15 e 30 dias e avisa o que vence hoje.'],
+  ['03','Cronômetro de verdade','Pomodoro e Flowtime, pausa que congela, modo bônus e contagem de questões em tempo real.'],
+  ['04','Notas sem conta de cabeça','Mensal, bimestral e qualitativa. A média sai sozinha e vazio nunca conta como zero.'],
+  ['05','Flashcards e cronograma','Decks para revisar rápido e semana montada pela prioridade de cada matéria.'],
+  ['06','Retrospectiva','Seu mês, semestre e ano de estudo em telas bonitas, para ver o quanto você avançou.']
+ ];
+ return `<div class="landing">
+  <nav class="landingNav" aria-label="Apresentação do Nexo">
+   <span class="landingLogo">n. <b>nexo</b></span>
+   <span class="landingNavLinks">
+    <button type="button" data-scrollto="como-funciona">Como funciona</button>
+    <button type="button" data-scrollto="funcoes">Funções</button>
+   </span>
+   <button type="button" class="btnGhost" data-landing-auth="login">Entrar</button>
+   <button type="button" class="btnCreate" data-landing-auth="signup">Criar conta grátis</button>
+  </nav>
+
+  <section class="landingHero">
+   <div class="landingIn" style="--i:0">
+    <span class="eyebrow">✦ nexo studio space · grátis</span>
+    <h1>o que estudar hoje? <em>o nexo decide.</em></h1>
+    <p class="landingLead">Ciclo de estudos, revisão automática, cronômetro, notas e flashcards num lugar só. Você cria a conta grátis, monta suas matérias e o Nexo organiza o resto.</p>
+    <div class="landingCtas">
+     <button type="button" class="btnPrimary accent" data-landing-auth="signup">Criar conta grátis →</button>
+     <button type="button" class="pill outline" data-landing-auth="login">Já tenho conta</button>
+    </div>
+    <div class="landingProof"><span>Sem cartão</span><span>Sincroniza entre aparelhos</span><span>Perfil privado</span></div>
+   </div>
+   <div class="mockWrap landingIn" style="--i:1" aria-label="Prévia da tela Ciclo e Revisões do Nexo">
+    <div class="mockFloat b">revisão de hoje<small>1 · 3 · 7 · 15 · 30 dias</small></div>
+    <div class="mockApp">
+     <div class="mockTop"><i></i><i></i><i></i><span>ciclo e revisões</span></div>
+     <p class="mockEyebrow">próximo bloco de hoje</p>
+     <div class="mockNext"><b>Matemática</b><p>15:00 às 16:30 · 1h30 de estudo, depois pausa.</p></div>
+     <div class="mockRows">
+      <div class="mockRow">Português <span>16:45 · 1h</span></div>
+      <div class="mockRow">Revisão de Ciências <span>hoje</span></div>
+      <div class="mockRow">Questões do dia <span>contando…</span></div>
+     </div>
+     <div class="mockChips"><span>estudar este bloco →</span><span>plano de hoje pronto</span></div>
+    </div>
+    <div class="mockFloat a">plano montado<small>sem montar na mão</small></div>
+   </div>
   </section>
-  <section class="entryForm" aria-labelledby="entryTitle">
-   <span class="eyebrow">sua conta</span>
-   <h2 id="entryTitle">${authMode==='signup'?'criar conta.':'entrar.'}</h2>
-   <p class="lead">${authMode==='signup'?'Leva menos de um minuto.':'Bem-vindo de volta ao Nexo.'}</p>
-   ${expired?`<p class="authMsg show error" role="alert">${esc(syncUi.message)}</p>`:''}
-   ${authFormHtml()}
-   <p class="entryNote">Para usar o Nexo, entre ou crie sua conta grátis.</p>
-   <nav class="legalLinks" aria-label="Informações legais"><button type="button" data-legal="privacidade">Privacidade e LGPD</button><button type="button" data-legal="termos">Termos de uso</button><button type="button" data-legal="cookies">Cookies e medição</button></nav>
+
+  <div class="landingStrip" aria-hidden="true"><span>ciclo</span><span>·</span><span>revisões</span><span>·</span><span>cronômetro</span><span>·</span><span>notas</span><span>·</span><span>flashcards</span><span>·</span><span>cronograma</span><span>·</span><span>retrospectiva</span></div>
+
+  <section class="landingSection" id="funcoes">
+   <span class="eyebrow">por que o nexo</span>
+   <h2>menos montar planilha. <em>mais estudar.</em></h2>
+   <div class="landingGrid">${feat.map(f=>`<article class="landingCard"><span class="num">${f[0]}</span><h3>${f[1]}</h3><p>${f[2]}</p></article>`).join('')}</div>
   </section>
+
+  <section class="landingSection" id="como-funciona">
+   <span class="eyebrow">como funciona</span>
+   <h2>três passos e <em>o dia anda.</em></h2>
+   <div class="landingSteps">
+    <article class="landingStep"><span class="num">1</span><h3>Crie sua conta</h3><p>Grátis, em menos de um minuto. Seus estudos sincronizam e ficam privados.</p></article>
+    <article class="landingStep"><span class="num">2</span><h3>Monte seu ciclo</h3><p>Escolha as matérias, as horas de cada bloco e que horas você começa.</p></article>
+    <article class="landingStep"><span class="num">3</span><h3>Estude e revise</h3><p>O Nexo mostra o próximo bloco e agenda as revisões sozinho.</p></article>
+   </div>
+  </section>
+
+  <section class="landingFree">
+   <span class="eyebrow" style="color:rgba(255,255,255,.65)">grátis de verdade</span>
+   <h2>sem cartão. sem pegadinha.</h2>
+   <p>O Nexo é gratuito nesta versão. Nada de assinatura escondida: você cria a conta e usa tudo.</p>
+   <div class="landingCtas"><button type="button" class="btnPrimary" data-landing-auth="signup">Começar agora →</button></div>
+  </section>
+
+  <section class="landingAuth" id="criar-conta">
+   <div>
+    <span class="eyebrow">sua conta</span>
+    <h2>pronto para <em>começar?</em></h2>
+    <p class="landingLead">Entre ou crie sua conta grátis para abrir o Nexo. Seus dados deste aparelho continuam aqui e são comparados com a nuvem depois do login — nada é apagado.</p>
+    <div class="landingProof"><span>Leva menos de um minuto</span><span>Senha só sua</span></div>
+   </div>
+   <section class="entryForm" aria-labelledby="entryTitle">
+    <span class="eyebrow">sua conta</span>
+    <h2 id="entryTitle">${authMode==='signup'?'criar conta.':'entrar.'}</h2>
+    <p class="lead">${authMode==='signup'?'Leva menos de um minuto.':'Bem-vindo de volta ao Nexo.'}</p>
+    ${expired?`<p class="authMsg show error" role="alert">${esc(syncUi.message)}</p>`:''}
+    ${authFormHtml()}
+    <p class="entryNote">Para usar o Nexo, entre ou crie sua conta grátis.</p>
+    <nav class="legalLinks" aria-label="Informações legais"><button type="button" data-legal="privacidade">Privacidade e LGPD</button><button type="button" data-legal="termos">Termos de uso</button><button type="button" data-legal="cookies">Cookies e medição</button></nav>
+   </section>
+  </section>
+
+  <footer class="landingFoot">
+   <span><b>n. nexo</b> · estudar. focar. revisar.</span>
+   <nav class="legalLinks" style="margin:0" aria-label="Informações legais"><button type="button" data-legal="privacidade">Privacidade</button><button type="button" data-legal="termos">Termos</button><button type="button" data-legal="cookies">Cookies</button></nav>
+  </footer>
  </div>`;
 }
 function vConta(){
@@ -5826,6 +6044,7 @@ function setAuthMode(mode){
  $$('[data-authmode]').forEach(b=>{const on=b.dataset.authmode===mode;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
  const sub=$('#authSubmit'),help=$('#authHelp'),pass=$('#authPassword'),nameWrap=$('#authNameWrap'),title=$('#entryTitle');
  if(nameWrap)nameWrap.hidden=mode!=='signup';
+ const legalWrap=$('#authLegalWrap');if(legalWrap)legalWrap.hidden=mode!=='signup';
  if(title){title.textContent=mode==='signup'?'criar conta.':'entrar.';const lead=title.nextElementSibling;if(lead)lead.textContent=mode==='signup'?'Leva menos de um minuto.':'Bem-vindo de volta ao Nexo.'}
  if(sub)sub.textContent=mode==='signup'?'Criar conta grátis →':'Entrar →';
  if(help)help.textContent=mode==='signup'?'Invente uma senha só para o Nexo. Depois confirme no seu e-mail, se ele pedir.':'Use o mesmo e-mail e a senha que você criou para o Nexo.';
@@ -6148,6 +6367,8 @@ function bind(){
  on('#cloudResetCfgBtn','click',()=>{if(!cloudIsDefault()){cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:syncHash(S),localChangedAt:syncMeta.localChangedAt,pending:syncMeta.pending,lastSyncAt:''};saveSyncMeta()}S.cloud={...S.cloud,...DEFAULT_CLOUD};save({sync:false});toast('Projeto padrão do Nexo restaurado');render()});
  on('#painelPushBtn','click',async e=>{const out=await runAsyncButton(e.currentTarget,{busy:'Sincronizando…',success:'✓ Sincronizado',error:'Erro ao sincronizar',refind:'#painelPushBtn'},async()=>{const r=await reconcileSync('manual');toast(r==='conflict'?'Há um conflito para você escolher abaixo.':'Sincronizado ✓');render();return r==='conflict'?'Escolher versão abaixo':null});if(!out.ok&&out.error.message!=='busy')toast(out.error.message)});
  $$('[data-authmode]').forEach(b=>b.onclick=()=>setAuthMode(b.dataset.authmode));
+ $$('[data-landing-auth]').forEach(b=>b.onclick=()=>{setAuthMode(b.dataset.landingAuth);const t=$('#criar-conta');if(t)t.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'});setTimeout(()=>$('#authEmail')?.focus({preventScroll:true}),REDUCED?50:650)});
+ $$('[data-scrollto]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.scrollto);if(t)t.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'})});
  on('#showPassBtn','click',e=>{const pass=$('#authPassword');const show=pass.type==='password';pass.type=show?'text':'password';e.currentTarget.textContent=show?'Ocultar':'Mostrar';e.currentTarget.setAttribute('aria-pressed',show?'true':'false');e.currentTarget.setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');pass.focus()});
  /* Limite local de tentativas (complemento ao limite do servidor Supabase):
     5 erros seguidos travam o formulário por 60s neste aparelho; reenviar/
