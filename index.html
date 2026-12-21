@@ -4644,7 +4644,7 @@ const VIEWS=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['
 let view='painel';
 let profileEditing=false,profileOnboarding=false,profileStep=0,profileAvatarDraft=null,profileDraft=null;
 let authMode='login';
-let guestMode=false;try{guestMode=sessionStorage.getItem('nexo_guest')==='1'}catch(e){}
+let guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){} /* login obrigatorio: sem acesso visitante */
 $('#tabs').innerHTML=VIEWS.map(([k,n])=>`<button data-go="${k}">${n}</button>`).join('');
 const MENU=[['painel','Painel'],['estudo','Estudo'],['materias','Matérias'],['notas','Notas'],['flashcards','Flashcards'],['cronograma','Cronograma'],['ciclo','Ciclo e Revisões'],['provas','Provas e Metas'],['retrospectiva','Retrospectiva'],['calculadora','Calculadora'],['foco','Foco'],['assistente','Assistente'],['perfil','Perfil'],['conta','Conta'],['config','Configurações']];
 $('#menuLinks').innerHTML=MENU.map(([k,n],i)=>k==='calculadora'
@@ -4820,7 +4820,7 @@ function displayName(){
  return S.profile?.displayName||cloudSession.name||S.profile?.name||fromEmail||'Sua conta';
 }
 function render(){
- const authGate=!cloudSession&&!guestMode;
+ const authGate=!cloudSession;
  const mfaGate=typeof mfaGateActive==='function'&&mfaGateActive();
  document.body.classList.toggle('authGate',authGate||mfaGate);
  $$('#tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.go===view);b.setAttribute('aria-current',b.dataset.go===view?'page':'false')});
@@ -5782,8 +5782,8 @@ function vEntrada(){
    <p class="lead">${authMode==='signup'?'Leva menos de um minuto.':'Bem-vindo de volta ao Nexo.'}</p>
    ${expired?`<p class="authMsg show error" role="alert">${esc(syncUi.message)}</p>`:''}
    ${authFormHtml()}
-   <button type="button" class="entryGuest" id="guestBtn">Continuar sem conta neste aparelho</button>
-   <p class="entryNote">Sem conta, os dados ficam só neste aparelho e nenhum nome pessoal é mostrado.</p>
+   <p class="entryNote">Para usar o Nexo, entre ou crie sua conta grátis.</p>
+   <nav class="legalLinks" aria-label="Informações legais"><button type="button" data-legal="privacidade">Privacidade e LGPD</button><button type="button" data-legal="termos">Termos de uso</button><button type="button" data-legal="cookies">Cookies e medição</button></nav>
   </section>
  </div>`;
 }
@@ -6148,7 +6148,6 @@ function bind(){
  on('#cloudResetCfgBtn','click',()=>{if(!cloudIsDefault()){cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:syncHash(S),localChangedAt:syncMeta.localChangedAt,pending:syncMeta.pending,lastSyncAt:''};saveSyncMeta()}S.cloud={...S.cloud,...DEFAULT_CLOUD};save({sync:false});toast('Projeto padrão do Nexo restaurado');render()});
  on('#painelPushBtn','click',async e=>{const out=await runAsyncButton(e.currentTarget,{busy:'Sincronizando…',success:'✓ Sincronizado',error:'Erro ao sincronizar',refind:'#painelPushBtn'},async()=>{const r=await reconcileSync('manual');toast(r==='conflict'?'Há um conflito para você escolher abaixo.':'Sincronizado ✓');render();return r==='conflict'?'Escolher versão abaixo':null});if(!out.ok&&out.error.message!=='busy')toast(out.error.message)});
  $$('[data-authmode]').forEach(b=>b.onclick=()=>setAuthMode(b.dataset.authmode));
- on('#guestBtn','click',()=>{guestMode=true;try{sessionStorage.setItem('nexo_guest','1')}catch(e){}view='painel';render();window.scrollTo({top:0,behavior:'instant'})});
  on('#showPassBtn','click',e=>{const pass=$('#authPassword');const show=pass.type==='password';pass.type=show?'text':'password';e.currentTarget.textContent=show?'Ocultar':'Mostrar';e.currentTarget.setAttribute('aria-pressed',show?'true':'false');e.currentTarget.setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');pass.focus()});
  /* Limite local de tentativas (complemento ao limite do servidor Supabase):
     5 erros seguidos travam o formulário por 60s neste aparelho; reenviar/
