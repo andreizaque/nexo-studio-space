@@ -4415,7 +4415,7 @@ focusActivities:['Leitura','Exercício físico','Música','Desenho','Programaç�
 focusSessions:[],flashReviews:[],calcHistory:[],assistantLog:[],
 cycle:{startTime:'15:00',breakMin:10,dailyMin:180,days:[0,1,2,3,4],blocks:[],cursor:0,reviewDays:[1,3,7,15,30]},reviews:[],community:{rulesAccepted:false,presenceOptIn:false,rankingOptIn:false,duoOptIn:false,joinedRooms:[],blocked:[],localPosts:[],localAnswers:[]},
 settings:{approval:6,theme:'light',pomodoro:25,dailyGoalMin:120,weeklyGoalMin:600,breakMin:10,studyStart:'15:00',studyEnd:'18:30'},
-cloud:{...DEFAULT_CLOUD,email:'',lastSync:''},profile:{name:'',email:'',displayName:'',educationLevel:'',gradeYear:'',goal:'',hardSubjects:[],studyGoal:'',schoolType:'',city:'',state:'',visibility:'private',shareStats:false,onboardingStatus:'pending',onboardedAt:'',updatedAt:'',avatarData:''}}}
+cloud:{...DEFAULT_CLOUD,email:'',lastSync:''},profile:{name:'',email:'',displayName:'',educationLevel:'',gradeYear:'',goal:'',hardSubjects:[],studyGoal:'',schoolType:'',city:'',state:'',visibility:'private',shareStats:false,onboardingStatus:'pending',onboardedAt:'',updatedAt:'',avatarData:'',ageBand:'',guardianConfirmedAt:''}}}
 function normalizeState(x){
  if(!x||typeof x!=='object'||Array.isArray(x))return null;
  const d=defaultState(),o={...d};
@@ -4506,7 +4506,8 @@ function normalizeState(x){
   city:str(pr.city||'',80),state:str(pr.state||'',40).toUpperCase(),
   visibility:pr.visibility==='community'?'community':'private',shareStats:!!pr.shareStats,
   onboardingStatus:['pending','skipped','completed','legacy'].includes(pr.onboardingStatus)?pr.onboardingStatus:'legacy',
-  onboardedAt:str(pr.onboardedAt||'',40),updatedAt:str(pr.updatedAt||'',40),avatarData:avatar};
+  onboardedAt:str(pr.onboardedAt||'',40),updatedAt:str(pr.updatedAt||'',40),avatarData:avatar,
+  ageBand:oneOf(pr.ageBand,['menor','maior']),guardianConfirmedAt:str(pr.guardianConfirmedAt||'',40)};
  return o}
 let S; try{S=normalizeState(JSON.parse(localStorage.getItem('nss_v1')))}catch(e){}
 if(!S){S=defaultState()}
@@ -5883,7 +5884,7 @@ function vConfig(){
  <div class="row mt"><button class="pill light" id="exportBtn">Exportar JSON</button><label class="pill light" style="text-transform:none;letter-spacing:0">Importar JSON<input id="importFile" type="file" accept="application/json" hidden></label><button class="pill outline" id="resetBtn">Apagar tudo e recomeçar</button></div></div>
  ${securityCardsHtml()}
  <div class="card mt"><h3>Privacidade e seus direitos</h3><p class="muted mt">Você pode exportar seus dados, recusar a medição opcional e apagar os dados deste aparelho. Com conta, também pode pedir a exclusão definitiva da conta e dos dados da nuvem.</p>
- <div class="row mt"><button type="button" class="pill light" data-legal="privacidade">Privacidade e LGPD</button><button type="button" class="pill light" data-legal="termos">Termos de uso</button><button type="button" class="pill light" id="consentResetBtn">Rever medição opcional</button>${cloudSession?'<button type="button" class="pill outline" id="deleteAccountBtn">Excluir minha conta</button>':''}</div></div>`;
+ <div class="row mt"><button type="button" class="pill light" data-legal="privacidade">Privacidade e LGPD</button><button type="button" class="pill light" data-legal="termos">Termos de uso</button><button type="button" class="pill light" id="consentResetBtn">Rever medição opcional</button><a class="pill light" href="https://github.com/andreizaque/nexo-studio-space/issues" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Denunciar uso de obra minha</a>${cloudSession?'<button type="button" class="pill outline" id="deleteAccountBtn">Excluir minha conta</button>':''}</div></div>`;
 }
 
 function authFormHtml(){
@@ -5893,13 +5894,17 @@ function authFormHtml(){
  <form id="cloudAuthForm" novalidate>
   <div class="field" id="authNameWrap" ${authMode==='signup'?'':'hidden'}><label for="authName">Seu nome</label>
   <input id="authName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Como você quer ser chamado"></div>
+  <div class="field" id="authBirthWrap" ${authMode==='signup'?'':'hidden'}><label for="authBirthYear">Ano em que você nasceu</label>
+  <input id="authBirthYear" name="birthYear" type="number" inputmode="numeric" autocomplete="bday-year" min="1920" max="2100" placeholder="Ex.: 2012">
+  <p class="muted" style="margin-top:.5rem;font-size:.92rem">É só para saber se você é menor de idade. O ano não fica guardado.</p></div>
+  <label class="legalCheck" id="authGuardianWrap" hidden><input type="checkbox" id="authGuardianConsent"><span>Sou menor de idade e meu responsável sabe que estou criando esta conta e concorda com o uso do Nexo.</span></label>
   <div class="field"><label for="authEmail">Seu e-mail</label>
   <input id="authEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="voce@email.com" value=""></div>
   <div class="field"><label for="authPassword">Senha do Nexo</label>
   <div class="passWrap"><input id="authPassword" name="password" type="password" autocomplete="${authMode==='signup'?'new-password':'current-password'}" placeholder="${authMode==='signup'?'Mínimo 8 letras ou números':'Sua senha do Nexo'}">
   <button type="button" class="showPass" id="showPassBtn" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div>
   <p class="muted" id="authHelp" style="margin-top:.5rem;font-size:.92rem">${authMode==='signup'?'Invente uma senha só para o Nexo. Depois confirme no seu e-mail, se ele pedir.':'Use o mesmo e-mail e a senha que você criou para o Nexo.'}</p></div>
-  <label class="legalCheck" id="authLegalWrap" ${authMode==='signup'?'':'hidden'}><input type="checkbox" id="authLegalConsent"><span>Li e aceito os <button type="button" class="legalInline" data-legal="termos">Termos de uso</button> e a <button type="button" class="legalInline" data-legal="privacidade">Política de privacidade</button>. Se eu for menor de idade, uso com conhecimento do meu responsável.</span></label>
+  <label class="legalCheck" id="authLegalWrap" ${authMode==='signup'?'':'hidden'}><input type="checkbox" id="authLegalConsent"><span>Li e aceito os <button type="button" class="legalInline" data-legal="termos">Termos de uso</button> e a <button type="button" class="legalInline" data-legal="privacidade">Política de privacidade</button>. </span></label>
   <div class="authMsg" id="authMsg" role="alert" aria-live="assertive"></div>
   <button class="btnPrimary accent" id="authSubmit" type="submit">${authMode==='signup'?'Criar conta grátis →':'Entrar →'}</button>
   <div class="authLinks"><button type="button" id="resendBtn">Reenviar confirmação</button>
@@ -6045,6 +6050,8 @@ function setAuthMode(mode){
  const sub=$('#authSubmit'),help=$('#authHelp'),pass=$('#authPassword'),nameWrap=$('#authNameWrap'),title=$('#entryTitle');
  if(nameWrap)nameWrap.hidden=mode!=='signup';
  const legalWrap=$('#authLegalWrap');if(legalWrap)legalWrap.hidden=mode!=='signup';
+ const birthWrap=$('#authBirthWrap');if(birthWrap)birthWrap.hidden=mode!=='signup';
+ const guardianWrap=$('#authGuardianWrap');if(guardianWrap&&mode!=='signup')guardianWrap.hidden=true;
  if(title){title.textContent=mode==='signup'?'criar conta.':'entrar.';const lead=title.nextElementSibling;if(lead)lead.textContent=mode==='signup'?'Leva menos de um minuto.':'Bem-vindo de volta ao Nexo.'}
  if(sub)sub.textContent=mode==='signup'?'Criar conta grátis →':'Entrar →';
  if(help)help.textContent=mode==='signup'?'Invente uma senha só para o Nexo. Depois confirme no seu e-mail, se ele pedir.':'Use o mesmo e-mail e a senha que você criou para o Nexo.';
@@ -6367,6 +6374,11 @@ function bind(){
  on('#cloudResetCfgBtn','click',()=>{if(!cloudIsDefault()){cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:syncHash(S),localChangedAt:syncMeta.localChangedAt,pending:syncMeta.pending,lastSyncAt:''};saveSyncMeta()}S.cloud={...S.cloud,...DEFAULT_CLOUD};save({sync:false});toast('Projeto padrão do Nexo restaurado');render()});
  on('#painelPushBtn','click',async e=>{const out=await runAsyncButton(e.currentTarget,{busy:'Sincronizando…',success:'✓ Sincronizado',error:'Erro ao sincronizar',refind:'#painelPushBtn'},async()=>{const r=await reconcileSync('manual');toast(r==='conflict'?'Há um conflito para você escolher abaixo.':'Sincronizado ✓');render();return r==='conflict'?'Escolher versão abaixo':null});if(!out.ok&&out.error.message!=='busy')toast(out.error.message)});
  $$('[data-authmode]').forEach(b=>b.onclick=()=>setAuthMode(b.dataset.authmode));
+ const birthYearEl=$('#authBirthYear');
+ if(birthYearEl)birthYearEl.addEventListener('input',()=>{
+  const y=+birthYearEl.value,minor=y>=1920&&(new Date().getFullYear()-y)<18;
+  const gw=$('#authGuardianWrap');if(gw)gw.hidden=!minor;
+ });
  $$('[data-landing-auth]').forEach(b=>b.onclick=()=>{setAuthMode(b.dataset.landingAuth);const t=$('#criar-conta');if(t)t.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'});setTimeout(()=>$('#authEmail')?.focus({preventScroll:true}),REDUCED?50:650)});
  $$('[data-scrollto]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.scrollto);if(t)t.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'})});
  on('#showPassBtn','click',e=>{const pass=$('#authPassword');const show=pass.type==='password';pass.type=show?'text':'password';e.currentTarget.textContent=show?'Ocultar':'Mostrar';e.currentTarget.setAttribute('aria-pressed',show?'true':'false');e.currentTarget.setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');pass.focus()});
@@ -6387,11 +6399,16 @@ function bind(){
    const email=authEmail(),password=String($('#authPassword')?.value||''),name=String($('#authName')?.value||'').trim().slice(0,80),mode=authMode,sub=$('#authSubmit');
    if(!validEmail(email)){showAuthMsg('Confira o e-mail: ele precisa ser um e-mail de verdade, tipo voce@email.com.','error');$('#authEmail')?.focus();return}
    if(mode==='signup'&&name.length<2){showAuthMsg('Escreva seu nome para criar a conta.','error');$('#authName')?.focus();return}
+   const birthYear=+($('#authBirthYear')?.value||0),thisYear=new Date().getFullYear();
+   if(mode==='signup'&&(!birthYear||birthYear<1920||birthYear>thisYear)){showAuthMsg('Escreva o ano em que você nasceu, tipo 2012. É só para saber se você é menor de idade; o ano não fica guardado.','error');$('#authBirthYear')?.focus();return}
+   const isMinor=mode==='signup'&&(thisYear-birthYear)<18;
+   if(isMinor&&!$('#authGuardianConsent')?.checked){const gw=$('#authGuardianWrap');if(gw)gw.hidden=false;showAuthMsg('Como você é menor de idade, confirme que seu responsável sabe e concorda com a criação da conta.','error');$('#authGuardianConsent')?.focus();return}
    if(mode==='signup'&&!$('#authLegalConsent')?.checked){showAuthMsg('Para criar a conta, confirme que leu os Termos de uso e a Política de privacidade.','error');$('#authLegalConsent')?.focus();return}
    if(mode==='signup'&&password.length<8){showAuthMsg('A senha precisa ter pelo menos 8 letras ou números. Invente uma senha só para o Nexo.','error');$('#authPassword')?.focus();return}
    if(mode!=='signup'&&password.length<6){showAuthMsg('Confira sua senha e tente de novo.','error');$('#authPassword')?.focus();return}
    if(sub)setBtnState(sub,'busy',mode==='signup'?'Criando sua conta…':'Entrando…',btnOriginal(sub));
    showAuthMsg(mode==='signup'?'Criando sua conta… não feche esta tela.':'Entrando na sua conta…','info');
+   if(mode==='signup'){S.profile={...S.profile,ageBand:isMinor?'menor':'maior',guardianConfirmedAt:isMinor?new Date().toISOString():''};save({sync:false})}
    try{const r=await cloudAuth(mode,email,password,name);authOk();
     if(r==='login'||r==='signup-login'){const needsMfa=mode==='signup'?false:await mfaCheckAfterLogin();
      if(needsMfa){guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}render();
@@ -7775,22 +7792,24 @@ document.addEventListener('click',e=>{
 
 /* ===== Privacidade, termos, consentimento e direitos (LGPD) ===== */
 const LEGAL_TEXT={
- privacidade:{title:'privacidade.',html:`<p><b>Atualizado em 20/12/2026.</b> O Nexo Studio Space é um projeto independente e gratuito de organização de estudos, sem vínculo oficial com escola.</p>
+ privacidade:{title:'privacidade.',html:`<p><b>Atualizado em 21/12/2026.</b> O Nexo Studio Space é um projeto independente e gratuito de organização de estudos, sem vínculo oficial com escola.</p>
  <h3>Quais dados usamos</h3><ul><li><b>Conta:</b> nome de exibição, e-mail e senha protegida pelo Supabase Auth. Nunca vemos sua senha em texto aberto.</li><li><b>Estudos:</b> matérias, notas, sessões, flashcards, cronograma, metas, perfil e foto opcional que você preencher.</li><li><b>Aparelho:</b> armazenamento local para funcionar offline, lembrar tema, sessão e cronômetro, guardar backups locais de restauração (no máximo 5, sem senha) e um registro local de erros sem dados pessoais. Backup e registro ficam só no aparelho e podem ser apagados em Configurações.</li><li><b>Verificação em duas etapas (opcional):</b> se você ativar, o Supabase guarda o fator do aplicativo autenticador; o código de 6 números é conferido no servidor e nunca fica salvo no Nexo.</li><li><b>Medição opcional:</b> somente com seu aceite, tipo de evento, código aleatório do navegador, origem geral do link e data, para totais agregados no Admin.</li></ul>
  <h3>Para que usamos</h3><p>Para entrar na conta, sincronizar seus estudos entre aparelhos, mostrar seu progresso e entender quantas pessoas usam o Nexo. Não vendemos dados, não exibimos anúncios e não usamos avaliações ou promessas falsas.</p>
  <h3>Quem processa</h3><p>Vercel hospeda o site e o Supabase guarda conta e sincronização em São Paulo. A fonte é a do seu próprio aparelho, sem serviço externo. Esses serviços podem registrar dados técnicos necessários de segurança e funcionamento.</p>
  <h3>Seus direitos</h3><p>Você pode acessar e exportar seus dados em Configurações, corrigir o perfil, recusar a medição opcional, apagar os dados deste aparelho e, estando logado, excluir conta e dados da nuvem. Campos de perfil são opcionais e privados por padrão; preencha só o necessário.</p>
- <h3>Menores</h3><p>Se você é menor de idade, use com conhecimento do responsável. Não envie documentos, endereço completo ou dados sensíveis nos campos de estudo.</p>
+ <h3>Menores</h3><p>No cadastro pedimos o ano de nascimento só para saber se você é menor de idade; o ano não fica guardado, guardamos apenas se a conta é de menor ou maior e, para menor, a confirmação de que o responsável sabe e concorda. Não envie documentos, endereço completo ou dados sensíveis nos campos de estudo.</p>
+ <h3>Sem gravação de sessão e sem marketing</h3><p>O Nexo não grava sua tela, não registra o que você digita e não usa ferramentas de replay de sessão. Também não enviamos e-mail de marketing: os únicos e-mails são os de conta, como confirmação e recuperação de senha.</p>
  <h3>Segurança e retenção</h3><p>Usamos HTTPS, regras de acesso por conta e cabeçalhos de segurança. Dados da conta ficam até você excluir; eventos de medição são mantidos só pelo tempo necessário às estatísticas e podem ser apagados na limpeza periódica.</p>`},
- termos:{title:'termos de uso.',html:`<p><b>Atualizado em 19/12/2026.</b> Ao criar conta ou usar o Nexo, você aceita estes termos simples.</p>
- <h3>Serviço gratuito</h3><p>O Nexo é gratuito nesta versão: não há cobrança, assinatura, checkout ou reembolso aplicável. Se um dia existir plano pago, preço, cancelamento e reembolso serão mostrados antes de qualquer cobrança.</p>
+ termos:{title:'termos de uso.',html:`<p><b>Atualizado em 21/12/2026.</b> Ao criar conta ou usar o Nexo, você aceita estes termos simples.</p>
+ <h3>Serviço gratuito</h3><p>O Nexo é gratuito nesta versão: não há cobrança, assinatura, renovação, checkout ou reembolso aplicável. Se um dia existir plano pago, preço, periodicidade, regra de renovação e cancelamento serão mostrados ao lado do botão de assinar, com aviso antes de qualquer renovação.</p>
+ <h3>Direitos autorais e denúncia</h3><p>Se você acredita que algum conteúdo do Nexo usa sua obra sem permissão, denuncie pelo canal público do projeto em <a href="https://github.com/andreizaque/nexo-studio-space/issues" target="_blank" rel="noopener noreferrer">github.com/andreizaque/nexo-studio-space/issues</a>, indicando qual conteúdo é e onde ele aparece. Depois de uma notificação válida, o conteúdo apontado é analisado e removido ou ajustado se a denúncia fizer sentido. Não envie documentos nem dados pessoais na denúncia pública.</p>
  <h3>Uso responsável</h3><ul><li>Use para organizar seus estudos e não tente invadir contas, sobrecarregar o serviço ou acessar dados de outra pessoa.</li><li>Você é responsável pelo conteúdo que cadastra e por não colocar material protegido por direitos autorais sem permissão.</li>
 <li>Não compartilhe sua senha nem o código/chave do autenticador. Se desconfiar de acesso indevido, troque a senha pelo e-mail de recuperação e remova a verificação em duas etapas em Configurações.</li></ul>
  <h3>Sem promessa de resultado</h3><p>O Nexo ajuda a organizar rotina, notas e revisão, mas não garante nota, aprovação ou desempenho. Confira datas, médias e informações da sua escola.</p>
  <h3>Disponibilidade</h3><p>Por ser projeto independente, o serviço pode mudar, pausar ou encerrar recursos. Exporte seus dados de tempos em tempos para manter uma cópia sua.</p>
  <h3>Identificação</h3><p>Nexo Studio Space é um projeto independente de estudos, sem empresa, CNPJ ou vínculo oficial com escola apresentados nesta versão. O endereço oficial é nexospace.vercel.app.</p>`},
  cookies:{title:'cookies e medição.',html:`<p>O Nexo usa armazenamento local essencial para login, tema, dados offline, cronômetro e sua escolha neste aviso. Isso não é anúncio.</p>
- <h3>Medição opcional</h3><p>Se você aceitar, registramos visitas uma vez por dia por navegador, login/cadastro e sessões em totais agregados, com origem geral como direto, WhatsApp, Instagram ou outro site. Não usamos pixel de anúncio nem vendemos dados.</p>
+ <h3>Medição opcional</h3><p>Se você aceitar, registramos visitas uma vez por dia por navegador, login/cadastro e sessões em totais agregados, com origem geral como direto, WhatsApp, Instagram ou outro site. Não usamos pixel de anúncio, não gravamos sua sessão nem vendemos dados.</p>
  <p>Você pode recusar e continuar usando tudo. Para mudar depois, abra <b>Configurações → Privacidade e seus direitos → Rever medição opcional</b>.</p>`}
 };
 let legalReturnFocus=null;
