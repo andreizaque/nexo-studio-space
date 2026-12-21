@@ -4456,6 +4456,27 @@ body.dark .authLinks button{color:var(--navy)}
 @media(forced-colors:active){
  .btnPrimary,.btnCreate,.btnMainPill,.pill.accent,#bottomNav button.on,.orbitStage{background:Canvas;color:CanvasText;border-color:CanvasText}
 }
+
+/* Orbital minimalista: menos elementos, mais respiro */
+.orbitStage{min-height:clamp(30rem,52vw,38rem);background:radial-gradient(circle at 76% 16%,rgba(47,99,184,.34),transparent 34%),linear-gradient(155deg,#0b1220,#030712 72%)}
+.orbitFluid{opacity:.42}
+.orbitVeil{background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 42%,rgba(0,0,0,.28))}
+.orbitRing.r1{width:min(76%,29rem);border-color:rgba(190,214,255,.26)}
+.orbitRing.r2{width:min(56%,21.5rem);border:1px solid rgba(190,214,255,.20);animation-duration:70s}
+.orbitRing.r3{display:none}
+.orbitRing::after{display:none}
+.orbitRing::before{width:.42rem;height:.42rem;top:-.21rem}
+.orbitCenter{width:min(46%,15.5rem);padding:1.6rem;background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.05));border-color:rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 28px 65px rgba(0,0,0,.34)}
+.orbitCenter small,.orbitCenter span{display:none}
+.orbitCenter b{margin:0;font-size:clamp(4.4rem,8vw,6.2rem)}
+.orbitNode{width:3.55rem;height:3.55rem;background:linear-gradient(150deg,rgba(255,255,255,.58),rgba(255,255,255,.20));box-shadow:inset 0 1px 0 #fff,0 18px 42px rgba(0,0,0,.28)}
+.orbitNode b{font-size:1.12rem}.orbitNode small{font-size:.58rem}
+.orbitNode.n1{left:13%;top:18%}.orbitNode.n3{right:12%;top:20%}
+.orbitNode.n7{right:10%;bottom:25%}.orbitNode.n15{left:11%;bottom:24%}
+.orbitNode.n30{bottom:8%}
+.orbitLabel{display:none}
+.orbitFoot{right:1.2rem;bottom:1.2rem;padding:.58rem .9rem;font-size:.88rem;background:rgba(10,42,94,.72);border-color:rgba(190,214,255,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media(max-width:640px){.orbitStage{min-height:28rem}.orbitCenter{width:min(56%,14rem)}.orbitNode{width:3.15rem;height:3.15rem}.orbitNode.n1{left:8%}.orbitNode.n3{right:8%}.orbitNode.n7{right:6%}.orbitNode.n15{left:7%}}
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
