@@ -1,0 +1,32 @@
+# Nexo Studio Space
+
+> App de estudos grátis, em português, para organizar o que estudar hoje: ciclo de estudos, revisões espaçadas, cronômetro, matérias, notas, flashcards, cronograma, provas, metas e retrospectiva.
+
+Site oficial: https://nexospace.vercel.app/
+
+## O que é
+
+O Nexo Studio Space é um aplicativo web de estudos gratuito. A pessoa cria uma conta, cadastra as matérias e o ciclo monta o plano do dia, com blocos de estudo e revisões agendadas (1, 3, 7, 15 e 30 dias). Funciona no computador e no celular, com sincronização entre aparelhos e uso offline básico.
+
+## Recursos
+
+- Ciclo de estudos com plano de hoje, horários e pausas
+- Revisões espaçadas automáticas
+- Cronômetro Pomodoro e Flowtime, com contagem de questões
+- Matérias, tópicos e prioridades
+- Notas e médias por período
+- Flashcards com decks
+- Cronograma semanal de estudos
+- Provas, metas e retrospectiva de mês, semestre e ano
+- Calculadora científica e área de foco
+
+## Links
+
+- Site: https://nexospace.vercel.app/
+- Instagram: https://www.instagram.com/nexostudiospace/
+- TikTok: https://www.tiktok.com/@nexostudiospace
+
+## Observações
+
+- É grátis, sem assinatura.
+- O conteúdo de estudo de cada aluno é privado e exige login; esta página descreve só o produto público.
