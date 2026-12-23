@@ -26,6 +26,13 @@ O Nexo Studio Space é um aplicativo web de estudos gratuito. A pessoa cria uma 
 - Instagram: https://www.instagram.com/nexostudiospace/
 - TikTok: https://www.tiktok.com/@nexostudiospace
 
+## Perguntas frequentes
+
+- É grátis? Sim, sem cartão e sem assinatura escondida nesta versão.
+- Como montar um ciclo de estudos? Cadastre as matérias, as horas de cada bloco e o horário de começar; o Nexo monta o plano de hoje.
+- Como funcionam as revisões? Automáticas, no padrão de 1, 3, 7, 15 e 30 dias, ajustável.
+- Funciona no computador e no celular? Sim, no navegador, com sincronização entre aparelhos e offline básico.
+
 ## Observações
 
 - É grátis, sem assinatura.

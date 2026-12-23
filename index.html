@@ -11,7 +11,7 @@
 <meta name="twitter:description" content="App de estudos grátis com cronômetro, matérias, notas, flashcards e cronograma.">
 <meta name="twitter:image" content="https://nexospace.vercel.app/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Nexo Studio Space","url":"https://nexospace.vercel.app/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"featureList":["Ciclo de estudos","Revisões espaçadas","Cronômetro Pomodoro e Flowtime","Matérias e notas","Flashcards","Cronograma de estudos","Provas e metas","Retrospectiva de estudos","Calculadora científica"],"sameAs":["https://www.instagram.com/nexostudiospace/","https://www.tiktok.com/@nexostudiospace"]}</script>
-<meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O Nexo é um app de estudos grátis?","acceptedAnswer":{"@type":"Answer","text":"Sim. O Nexo Studio Space é gratuito nesta versão, sem cartão e sem assinatura escondida. Você cria a conta e usa ciclo de estudos, revisões, cronômetro, notas e flashcards."}},{"@type":"Question","name":"Como montar um ciclo de estudos no Nexo?","acceptedAnswer":{"@type":"Answer","text":"Cadastre suas matérias, escolha quantas horas cada bloco dura e que horas você começa. O Nexo monta o plano de hoje com os blocos e as pausas."}},{"@type":"Question","name":"Como funcionam as revisões espaçadas?","acceptedAnswer":{"@type":"Answer","text":"Ao concluir um bloco, tópico ou sessão, o Nexo agenda as revisões sozinho no padrão de 1, 3, 7, 15 e 30 dias, e você pode ajustar esses prazos."}},{"@type":"Question","name":"O Nexo funciona no computador e no celular?","acceptedAnswer":{"@type":"Answer","text":"Sim. O Nexo funciona no navegador do computador e do celular, sincroniza entre aparelhos com a sua conta e tem uso offline básico."}}]}</script><meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>/* Logs locais de erro (observabilidade sem servidor): só neste aparelho,
    teto de 50, sem e-mail, senha, token ou código. Ver/limpar/exportar em
    Configurações. Roda cedo para pegar erro até da abertura. */
@@ -4293,6 +4293,7 @@ body.dark .landingCard{background:linear-gradient(150deg,rgba(255,255,255,.12),r
 .landingStep .num{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;background:#fff;color:#0a0a0a;font-weight:800;font-size:1.15rem}
 .landingStep h3{font-size:1.45rem;margin:1rem 0 .5rem;letter-spacing:-.03em}
 .landingStep p{color:rgba(255,255,255,.72);line-height:1.55}
+.landingFaq{display:grid;gap:1rem;margin-top:2rem}@media(min-width:900px){.landingFaq{grid-template-columns:repeat(2,1fr)}}.landingFaq details{border-radius:2rem;padding:1.5rem 1.7rem;background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.16));border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}.landingFaq summary{font-size:1.2rem;font-weight:800;letter-spacing:-.02em;cursor:pointer}.landingFaq p{color:var(--muted);line-height:1.6;margin-top:.7rem}body.dark .landingFaq details{background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border-color:rgba(255,255,255,.24)}
 .landingFree{margin-top:clamp(3rem,7vw,5.5rem);border-radius:2.6rem;padding:clamp(2rem,6vw,4rem);text-align:center;
  background:linear-gradient(155deg,#262626,#050505 70%);color:#fff;border:1px solid rgba(255,255,255,.3);
  box-shadow:0 40px 90px rgba(0,0,0,.35)}
@@ -5994,6 +5995,7 @@ function vEntrada(){
    <span class="landingNavLinks">
     <button type="button" data-scrollto="como-funciona">Como funciona</button>
     <button type="button" data-scrollto="funcoes">Funções</button>
+    <button type="button" data-scrollto="perguntas">Perguntas</button>
    </span>
    <button type="button" class="btnGhost" data-landing-auth="login">Entrar</button>
    <button type="button" class="btnCreate" data-landing-auth="signup">Criar conta grátis</button>
@@ -6046,6 +6048,17 @@ function vEntrada(){
     <article class="landingStep"><span class="num">1</span><h3>Crie sua conta</h3><p>Grátis, em menos de um minuto. Seus estudos sincronizam e ficam privados.</p></article>
     <article class="landingStep"><span class="num">2</span><h3>Monte seu ciclo</h3><p>Escolha as matérias, as horas de cada bloco e que horas você começa.</p></article>
     <article class="landingStep"><span class="num">3</span><h3>Estude e revise</h3><p>O Nexo mostra o próximo bloco e agenda as revisões sozinho.</p></article>
+   </div>
+  </section>
+
+  <section class="landingSection" id="perguntas">
+   <span class="eyebrow">perguntas frequentes</span>
+   <h2>antes de <em>começar.</em></h2>
+   <div class="landingFaq">
+    <details open><summary>O Nexo é um app de estudos grátis?</summary><p>Sim. O Nexo Studio Space é gratuito nesta versão, sem cartão e sem assinatura escondida. Você cria a conta e usa ciclo de estudos, revisões, cronômetro, notas e flashcards.</p></details>
+    <details><summary>Como montar um ciclo de estudos no Nexo?</summary><p>Cadastre suas matérias, escolha quantas horas cada bloco dura e que horas você começa. O Nexo monta o plano de hoje com os blocos e as pausas.</p></details>
+    <details><summary>Como funcionam as revisões espaçadas?</summary><p>Ao concluir um bloco, tópico ou sessão, o Nexo agenda as revisões sozinho no padrão de 1, 3, 7, 15 e 30 dias, e você pode ajustar esses prazos.</p></details>
+    <details><summary>O Nexo funciona no computador e no celular?</summary><p>Sim. O Nexo funciona no navegador do computador e do celular, sincroniza entre aparelhos com a sua conta e tem uso offline básico.</p></details>
    </div>
   </section>
 
@@ -7951,7 +7964,7 @@ function analyticsVisitorId(){
  try{let id=localStorage.getItem('nexo_visitor_id');
   if(!id){id=(crypto.randomUUID?crypto.randomUUID():'v-'+Date.now()+'-'+Math.random().toString(36).slice(2));localStorage.setItem('nexo_visitor_id',id)}
   return id}catch(e){return 'visitante-sem-armazenamento'}}
-function analyticsSource(){try{const q=new URLSearchParams(location.search),utm=String(q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);if(utm)return utm;if(!document.referrer)return 'direto';const host=new URL(document.referrer).hostname.toLowerCase();if(host===location.hostname)return 'direto';if(host.includes('instagram'))return 'instagram';if(host.includes('whatsapp'))return 'whatsapp';if(host.includes('google'))return 'google';if(host.includes('tiktok'))return 'tiktok';return 'outro'}catch(e){return 'direto'}}
+function analyticsSource(){try{const q=new URLSearchParams(location.search),utm=String(q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40);let src='';if(utm)src=utm;else if(document.referrer){const host=new URL(document.referrer).hostname.toLowerCase();if(host!==location.hostname){if(host.includes('instagram'))src='instagram';else if(host.includes('whatsapp'))src='whatsapp';else if(host.includes('google'))src='google';else if(host.includes('tiktok'))src='tiktok';else if(host.includes('youtube'))src='youtube';else if(host.includes('facebook'))src='facebook';else if(host.includes('threads'))src='threads';else if(host.includes('discord'))src='discord';else src='outro'}}if(src){try{sessionStorage.setItem('nexo_source',src)}catch(e){}return src}try{return sessionStorage.getItem('nexo_source')||'direto'}catch(e){return 'direto'}}catch(e){return 'direto'}}
 async function trackAnalytics(eventType,value=0){
  try{
   if(analyticsConsent()!=='accepted')return;
@@ -8025,7 +8038,7 @@ function vAdmin(){
   <div class="adminStat" style="--i:${stats.length}"><b>${fmtMin(Number(d.study_minutes_synced||0))}</b><span>tempo de estudo sincronizado</span></div></div>
   <div class="card mt"><h3>Acessos por dia</h3><p class="muted">Últimos 14 dias. Acesso conta uma vez por dia em cada navegador.</p>
   <div class="adminBars" role="img" aria-label="Gráfico de acessos dos últimos 14 dias">${bars}</div></div>
-  ${Array.isArray(d.sources)&&d.sources.length?`<div class="card mt"><h3>De onde vieram</h3><p class="muted">Origem geral dos acessos com medição aceita, últimos 30 dias.</p><div class="adminGrid">${d.sources.map((x,i)=>`<div class="adminStat" style="--i:${i}"><b>${Number(x.visits||0).toLocaleString('pt-BR')}</b><span>${esc(x.source||'direto')}</span></div>`).join('')}</div></div>`:''}
+  <div class="card mt"><h3>De onde vieram</h3><p class="muted">Origem geral dos acessos com medição aceita, últimos 30 dias. Medição própria do Nexo, sem Pixel nem rastreador de terceiro.</p>${Array.isArray(d.sources)&&d.sources.length?`<div class="adminGrid">${d.sources.map((x,i)=>`<div class="adminStat" style="--i:${i}"><b>${Number(x.visits||0).toLocaleString('pt-BR')}</b><span>${esc(x.source||'direto')}</span></div>`).join('')}</div>`:'<p class="muted">Ainda sem origem registrada — aparece aqui quando alguém aceitar a medição e entrar.</p>'}<p class="muted mt">Links prontos para divulgar e saber de onde veio: <b>nexospace.vercel.app/?utm_source=instagram</b> · <b>?utm_source=tiktok</b> · <b>?utm_source=whatsapp</b></p></div>
   <div class="card mt"><h3>Privacidade</h3><p class="muted">Aqui não aparecem e-mails, senhas, notas, matérias nem conteúdo de nenhum aluno. O banco guarda só o tipo do evento, um código aleatório do navegador, a origem geral e a data, e só de quem aceitou a medição; a leitura é só de totais e só para a sua conta.</p></div>`;
 }
 
