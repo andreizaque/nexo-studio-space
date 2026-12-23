@@ -4514,6 +4514,72 @@ body:not(.dark) .syncBar .syncDot{background:#0a0a0a}
 body.dark .syncBar button{background:#fff!important;color:#0a0a0a!important}
 .syncBar button.alt{background:transparent!important;color:var(--fg)!important;border:1.5px solid color-mix(in srgb,var(--fg) 45%,transparent)!important}
 @media(max-width:860px){.syncBar{max-height:9rem;overflow:auto}}
+/* ===== Topo sem branco sólido (foto real do André, 23/12/2026) =====
+   O header e o cabeçalho de cada tela ficavam tudo branco: véu claro
+   forte no topo + gradiente quase branco lavavam o fluido. Agora o
+   fluido preto/branco atravessa também o topo, o header é acrílico
+   iPhone transparente de verdade e o título fica sobre o fluido,
+   com véu só o bastante pra leitura. Branco/preto, sem azul. */
+html{background:#dcdcdc}
+body{background:linear-gradient(180deg,#e3e3e3 0%,#d6d6d6 26%,#bdbdbd 52%,#8a8a8a 76%,#3a3a3a 92%,#111 100%)!important}
+body.dark{background:linear-gradient(180deg,#232323 0%,#1a1a1a 30%,#111 62%,#050505 100%)!important}
+#wallpaper{opacity:calc(.92 + var(--descent,0)*.08)!important;filter:blur(14px) saturate(0) contrast(1.22)!important}
+body.dark #wallpaper{opacity:calc(.8 + var(--descent,0)*.2)!important;filter:blur(14px) saturate(0) contrast(1.15)!important}
+#wallpaperVeil{opacity:.55!important;
+ background:radial-gradient(125% 90% at 50% 26%,rgba(255,255,255,.30) 0%,rgba(255,255,255,.12) 55%,rgba(255,255,255,0) 100%),
+ linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.16) 34%,rgba(255,255,255,.06) 100%)!important}
+body.dark #wallpaperVeil{opacity:.6!important;
+ background:radial-gradient(125% 90% at 50% 26%,rgba(10,10,10,.34) 0%,rgba(10,10,10,.14) 55%,rgba(10,10,10,0) 100%),
+ linear-gradient(180deg,rgba(10,10,10,.36) 0%,rgba(10,10,10,.20) 34%,rgba(10,10,10,.08) 100%)!important}
+header{background:linear-gradient(150deg,rgba(255,255,255,.26),rgba(255,255,255,.05) 55%,rgba(255,255,255,.14))!important;
+ border-bottom:1px solid rgba(255,255,255,.55)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -14px 28px rgba(0,0,0,.05),0 18px 42px rgba(0,0,0,.12)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(0) contrast(1.18) brightness(1.04)!important;
+ backdrop-filter:blur(18px) saturate(0) contrast(1.18) brightness(1.04)!important}
+body.dark header{background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 55%,rgba(255,255,255,.07))!important;
+ border-bottom-color:rgba(255,255,255,.26)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 18px 42px rgba(0,0,0,.45)!important}
+/* cabeçalho de cada tela sobre o fluido: sombra de leitura leve, sem placa */
+section.view>.eyebrow,section.view>h2,section.view>h1,section.view>.muted{
+ text-shadow:0 1px 14px rgba(255,255,255,.75),0 0 2px rgba(255,255,255,.6)}
+body.dark section.view>.eyebrow,body.dark section.view>h2,body.dark section.view>h1,body.dark section.view>.muted{
+ text-shadow:0 1px 14px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.65)}
+@media(prefers-reduced-transparency:reduce){
+ header{background:Canvas!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ section.view>.eyebrow,section.view>h2,section.view>.muted{text-shadow:none}}
+/* Cards/formulários legíveis sobre o acrílico (foto Cronograma, 23/12) */
+body{background:linear-gradient(180deg,#eaeaea 0%,#dedede 26%,#c6c6c6 52%,#939393 76%,#3d3d3d 92%,#111 100%)!important}
+:root{--lg-bg:linear-gradient(150deg,rgba(255,255,255,.30),rgba(255,255,255,.07) 55%,rgba(255,255,255,.15));
+ --lg-border:1px solid rgba(255,255,255,.55)}
+.card.soft{background:var(--lg-bg)!important;border:var(--lg-border)!important;
+ border-radius:var(--lg-radius)!important;box-shadow:var(--lg-shadow)!important;
+ -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);color:var(--fg)!important}
+label,.field label{color:color-mix(in srgb,var(--fg) 82%,transparent)!important;font-weight:750}
+.muted{color:color-mix(in srgb,var(--fg) 74%,transparent)!important}
+.eyebrow{color:color-mix(in srgb,var(--fg) 78%,transparent)!important}
+input,select,textarea{background:linear-gradient(150deg,rgba(255,255,255,.50),rgba(255,255,255,.22))!important;
+ border:1.5px solid color-mix(in srgb,var(--fg) 38%,rgba(255,255,255,.6))!important;
+ color:var(--fg)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 2px 10px rgba(0,0,0,.10),0 6px 18px rgba(0,0,0,.07)!important}
+body.dark input,body.dark select,body.dark textarea{
+ background:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.07))!important;
+ border-color:rgba(255,255,255,.48)!important}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--fg) 58%,transparent)!important;opacity:1}
+select option{color:#0a0a0a;background:#fff}
+input[type=checkbox],input[type=radio]{accent-color:#0a0a0a}
+body.dark input[type=checkbox],body.dark input[type=radio]{accent-color:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--fg)!important;outline-offset:2px}
+/* botão principal nunca branco no branco */
+.pill.dark,.btnPrimary,.btnBlackPill,.btnMainPill{
+ background:#0a0a0a!important;color:#fff!important;border:1.5px solid #0a0a0a!important;
+ border-radius:9999px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 36px rgba(0,0,0,.30)!important}
+body.dark .pill.dark,body.dark .btnPrimary,body.dark .btnBlackPill,body.dark .btnMainPill{
+ background:#fff!important;color:#0a0a0a!important;border-color:#fff!important}
+.pill.dark .arrow,.btnPrimary .arrow{color:inherit!important;background:transparent!important}
+.btnGhost,.pill.outline,.pill.light,.chip,.btnSecondary{
+ border:1.5px solid color-mix(in srgb,var(--fg) 42%,rgba(255,255,255,.55))!important;color:var(--fg)!important}
+th{color:color-mix(in srgb,var(--fg) 80%,transparent)!important}
+
+
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
