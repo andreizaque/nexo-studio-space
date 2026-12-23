@@ -4388,6 +4388,132 @@ body.dark #deskSide .sideAccount .sideInitials{background:#fff;color:#0a0a0a}
    sobre o vidro transparente. Só a cor muda; o vidro fica igual. */
 .card.black.flash{color:var(--fg)}
 body.dark .card.black.flash{color:var(--fg)}
+
+/* ===== Liquid Glass estilo iPhone no Nexo inteiro (23/12/2026) =====
+   Vidro transparente de verdade: o fluido preto/branco atravessa,
+   brilho especular no topo, borda luminosa e fio de refração.
+   Nunca placa branca leitosa; branco/preto, sem cor. */
+:root{
+ --lg-blur:blur(22px) saturate(0) contrast(1.14) brightness(1.05);
+ --lg-bg:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(255,255,255,.18));
+ --lg-border:1px solid rgba(255,255,255,.62);
+ --lg-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -18px 34px rgba(0,0,0,.06),inset 1px 0 0 rgba(255,255,255,.35),0 24px 55px rgba(0,0,0,.16);
+ --lg-radius:2rem;
+}
+body.dark{
+ --lg-bg:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 55%,rgba(255,255,255,.09));
+ --lg-border:1px solid rgba(255,255,255,.30);
+ --lg-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -18px 34px rgba(0,0,0,.35),inset 1px 0 0 rgba(255,255,255,.16),0 24px 55px rgba(0,0,0,.5);
+}
+.card,.dashCard,.statCard,.subjCard,.cycleCard,.cycleNext,.profileGlass,
+.adminStat,.landingCard,.landingFaq details,.entryForm,.authCard,.flash,
+.weekDay,.block,.dashAccount,.profileInvite,.emptyState,.tableWrap{
+ background:var(--lg-bg)!important;border:var(--lg-border)!important;
+ border-radius:var(--lg-radius)!important;box-shadow:var(--lg-shadow)!important;
+ -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
+ color:var(--fg)}
+.card.black,.hero,.adminHero,.landingStep,.landingFree,.planStage{border-radius:2.4rem}
+header,.landingNav,#bottomNav,#deskSide,#menuOverlay,.toast,.syncBar,
+.consentBar,.legalSheet,#calc,.landingStrip,.landingProof span{
+ background:var(--lg-bg)!important;border:var(--lg-border)!important;
+ box-shadow:var(--lg-shadow)!important;
+ -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur)}
+#bottomNav{border-radius:2rem}
+#bottomNav button{color:var(--fg);border-radius:1.5rem;min-height:3.3rem}
+#bottomNav button.on{background:#0a0a0a;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 28px rgba(0,0,0,.35)}
+body.dark #bottomNav button.on{background:#fff;color:#0a0a0a}
+#calcBtn{background:var(--lg-bg)!important;border:var(--lg-border)!important;
+ box-shadow:var(--lg-shadow)!important;color:var(--fg)!important;
+ -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur)}
+input,select,textarea{
+ background:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.14))!important;
+ border:1px solid rgba(255,255,255,.66)!important;border-radius:1.15rem!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 2px 10px rgba(0,0,0,.05)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(0);backdrop-filter:blur(14px) saturate(0);
+ color:var(--fg)}
+body.dark input,body.dark select,body.dark textarea{
+ background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.05))!important;
+ border-color:rgba(255,255,255,.32)!important}
+.btnGhost,.pill.outline,.chip,.btnSecondary{
+ background:var(--lg-bg)!important;border:var(--lg-border)!important;
+ box-shadow:var(--lg-shadow)!important;color:var(--fg)!important;
+ -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur)}
+.btnPrimary,.btnBlackPill,.btnMainPill{border-radius:9999px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 16px 36px rgba(0,0,0,.30)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .card,.dashCard,.statCard,.subjCard,.cycleCard,.adminStat,.landingCard,
+ header,#bottomNav,#deskSide,.toast,.syncBar,.consentBar,.legalSheet,#calc{
+  background:linear-gradient(150deg,rgba(255,255,255,.88),rgba(230,230,230,.72))!important}
+ body.dark .card,body.dark .dashCard,body.dark header,body.dark #bottomNav{
+  background:linear-gradient(150deg,rgba(40,40,40,.92),rgba(12,12,12,.85))!important}
+}
+@media(prefers-reduced-transparency:reduce){
+ .card,.dashCard,.statCard,header,#bottomNav,.toast,.syncBar,#calc{
+  background:Canvas!important;color:CanvasText!important;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* ===== Celular usável de verdade ===== */
+@media(max-width:860px){
+ html{-webkit-text-size-adjust:100%}
+ body{overflow-x:hidden}
+ main.shell,body>main.shell{padding-inline:1rem!important}
+ section.view{padding-block:1.4rem calc(7.5rem + env(safe-area-inset-bottom))}
+ input,select,textarea{font-size:16px!important;min-height:3rem}
+ button{min-height:2.75rem}
+ .btnPrimary,.btnGhost,.btnBlackPill,.btnMainPill,.pill{min-height:3.1rem}
+ /* aviso de sincronização compacto, sem cobrir a tela */
+ .syncBar{left:.8rem!important;right:.8rem!important;width:auto!important;max-width:none!important;
+  bottom:calc(6.1rem + env(safe-area-inset-bottom))!important;
+  display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem!important;
+  border-radius:1.4rem!important;font-size:.86rem;line-height:1.35}
+ .syncBar p,.syncBar span{flex:1;min-width:0}
+ .syncBar button{flex:none;min-height:2.6rem;padding:.5rem .9rem;border-radius:9999px;white-space:nowrap}
+ .syncBar.conflict{flex-wrap:wrap}
+ .toast{left:.8rem;right:.8rem;bottom:calc(6.1rem + env(safe-area-inset-bottom));border-radius:1.4rem}
+ #calcBtn{bottom:calc(6.3rem + env(safe-area-inset-bottom))!important;right:.9rem!important;
+  width:3.4rem;height:3.4rem}
+ #calc{left:.7rem!important;right:.7rem!important;width:auto!important;
+  bottom:calc(10.2rem + env(safe-area-inset-bottom))!important;
+  max-height:min(72dvh,calc(100dvh - 11rem));overflow:auto;border-radius:1.8rem}
+ #menuOverlay{width:calc(100vw - 1.6rem)!important;max-width:24rem;
+  max-height:calc(100dvh - env(safe-area-inset-top) - 6rem);overflow:auto;border-radius:1.8rem}
+ .legalSheet{max-height:calc(100dvh - 1.2rem);border-radius:1.8rem}
+ .liquidHero{padding:1.3rem 1.15rem!important;border-radius:2rem}
+ .liquidTitle{font-size:clamp(2.5rem,13.5vw,3.9rem)}
+ .liquidDesc{max-width:100%}
+ .liquidFoot{gap:.9rem}
+ .dashTop{flex-wrap:wrap;gap:.6rem}
+ .dashSearch{flex:1 1 10rem;min-width:0}
+ .g2,.g3,.cols,.adminGrid,.landingFaq,.landingSteps{grid-template-columns:1fr!important}
+ .statGrid,.dashStats{grid-template-columns:repeat(2,1fr)!important}
+ .tableWrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .tableWrap table{min-width:34rem}
+ .week{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(72vw,1fr);
+  overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:.6rem}
+ .week>*{scroll-snap-align:start}
+ .landing{padding-inline:1rem}
+ .landingNav{top:calc(.6rem + env(safe-area-inset-top));border-radius:9999px;padding:.55rem .7rem .55rem 1.1rem}
+ .landingCtas .btnPrimary,.landingCtas .pill{flex:1 1 100%;justify-content:center}
+ .planNext h3{font-size:clamp(2.4rem,12vw,3.15rem)}
+ .consentBar{bottom:calc(.65rem + env(safe-area-inset-bottom))}
+ footer{padding-bottom:calc(7rem + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+ .liquidTitle{font-size:clamp(2.2rem,13vw,2.9rem)}
+ .statGrid,.dashStats{grid-template-columns:1fr!important}
+ #bottomNav{left:.5rem;right:.5rem}
+ #bottomNav button{font-size:.72rem}
+}
+
+/* contraste do vidro: texto acompanha o tema */
+.toast,.syncBar,.consentBar,.legalSheet,#menuOverlay,#calc{color:var(--fg)!important}
+.syncBar .syncDot{flex:none!important;width:.65rem!important;height:.65rem}
+body:not(.dark) .syncBar .syncDot{background:#0a0a0a}
+.syncBar button{background:#0a0a0a!important;color:#fff!important}
+body.dark .syncBar button{background:#fff!important;color:#0a0a0a!important}
+.syncBar button.alt{background:transparent!important;color:var(--fg)!important;border:1.5px solid color-mix(in srgb,var(--fg) 45%,transparent)!important}
+@media(max-width:860px){.syncBar{max-height:9rem;overflow:auto}}
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
@@ -7957,7 +8083,7 @@ showConsentIfNeeded();
    fica no Supabase: eventos não têm SELECT pelo cliente e a função de
    métricas confere o e-mail do JWT antes de devolver só agregados. */
 const ADMIN_EMAIL='andre.paixao1844@gmail.com';
-const ADMIN_SQL="-- Nexo Admin: métricas agregadas, sem expor dados pessoais.\n-- Execute uma vez no Supabase > SQL Editor do projeto do Nexo.\ncreate table if not exists public.nexo_analytics_events (\n  id bigint generated always as identity primary key,\n  event_type text not null check (event_type in ('visit','login','signup','study_session')),\n  visitor_id text not null check (char_length(visitor_id) between 8 and 80),\n  user_id uuid references auth.users(id) on delete set null,\n  value numeric not null default 0 check (value >= 0 and value <= 100000),\n  created_at timestamptz not null default now()\n);\ncreate index if not exists nexo_analytics_events_created_idx\n  on public.nexo_analytics_events (created_at desc);\ncreate index if not exists nexo_analytics_events_type_created_idx\n  on public.nexo_analytics_events (event_type, created_at desc);\nalter table public.nexo_analytics_events\n  add column if not exists source text not null default 'direto';\n-- Origens antigas fora do formato viram 'outro' (sem guardar host arbitrário).\nupdate public.nexo_analytics_events set source='outro'\n  where source !~ '^[a-z0-9_-]{1,60}$';\nalter table public.nexo_analytics_events enable row level security;\ndrop policy if exists \"nexo_analytics_insert\" on public.nexo_analytics_events;\ncreate policy \"nexo_analytics_insert\"\n  on public.nexo_analytics_events for insert\n  to anon, authenticated\n  with check (\n    event_type in ('visit','login','signup','study_session')\n    and visitor_id ~ '^[A-Za-z0-9-]{8,80}$'\n    and source ~ '^[a-z0-9_-]{1,60}$'\n    and ((event_type = 'study_session' and value between 0 and 1440)\n         or (event_type <> 'study_session' and value = 0))\n    and (user_id is null or user_id = auth.uid())\n  );\n-- Sem policy de SELECT: ninguém lê eventos crus pelo cliente.\n\ncreate or replace function public.nexo_admin_metrics()\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public, auth\nas $$\ndeclare\n  result jsonb;\nbegin\n  if lower(coalesce(auth.jwt() ->> 'email','')) <> 'andre.paixao1844@gmail.com' then\n    raise exception 'Acesso restrito ao administrador do Nexo' using errcode = '42501';\n  end if;\n\n  delete from public.nexo_analytics_events where created_at < now() - interval '180 days';\n  select jsonb_build_object(\n    'visits_today', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= date_trunc('day', now())),\n    'visits_7d', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '7 days'),\n    'visits_30d', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '30 days'),\n    'unique_visitors_30d', (select count(distinct visitor_id) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '30 days'),\n    'users_total', (select count(*) from auth.users),\n    'signups_today', (select count(*) from auth.users where created_at >= date_trunc('day', now())),\n    'signups_7d', (select count(*) from auth.users where created_at >= now() - interval '7 days'),\n    'signups_30d', (select count(*) from auth.users where created_at >= now() - interval '30 days'),\n    'active_users_7d', (select count(*) from auth.users where last_sign_in_at >= now() - interval '7 days'),\n    'syncing_users', (select count(*) from public.nss_data),\n    'synced_recently_7d', (select count(*) from public.nss_data where updated_at >= now() - interval '7 days'),\n    'study_sessions_synced', (select coalesce(sum(case when jsonb_typeof(data->'sessions')='array' then jsonb_array_length(data->'sessions') else 0 end),0) from public.nss_data),\n    'study_minutes_synced', (select coalesce(sum(coalesce((select sum(case when jsonb_typeof(s->'minutes')='number' then (s->>'minutes')::numeric else 0 end) from jsonb_array_elements(case when jsonb_typeof(data->'sessions')='array' then data->'sessions' else '[]'::jsonb end) s),0)),0) from public.nss_data),\n    'study_sessions_events_30d', (select count(*) from public.nexo_analytics_events where event_type='study_session' and created_at >= now() - interval '30 days'),\n    'sources', (\n      select coalesce(jsonb_agg(jsonb_build_object('source', source, 'visits', visits) order by visits desc), '[]'::jsonb)\n      from (\n        select coalesce(nullif(source,''),'direto') as source, count(*) as visits\n        from public.nexo_analytics_events\n        where event_type='visit' and created_at >= now() - interval '30 days'\n        group by 1 order by 2 desc limit 12\n      ) src\n    ),\n    'daily', (\n      select coalesce(jsonb_agg(jsonb_build_object(\n        'day', to_char(d.day,'YYYY-MM-DD'),\n        'visits', (select count(*) from public.nexo_analytics_events e where e.event_type='visit' and e.created_at >= d.day and e.created_at < d.day + interval '1 day'),\n        'signups', (select count(*) from auth.users u where u.created_at >= d.day and u.created_at < d.day + interval '1 day')\n      ) order by d.day), '[]'::jsonb)\n      from generate_series(date_trunc('day',now()) - interval '13 days', date_trunc('day',now()), interval '1 day') as d(day)\n    )\n  ) into result;\n  return result;\nend;\n$$;\nrevoke all on function public.nexo_admin_metrics() from public;\ngrant execute on function public.nexo_admin_metrics() to authenticated;\n\n-- Atualização 19/12/2026: origem agregada + exclusão da própria conta.\ncreate index if not exists nexo_analytics_events_source_created_idx\n  on public.nexo_analytics_events (source, created_at desc);\n-- Limpeza periódica simples ao consultar métricas: eventos com mais de 180 dias.\ncreate or replace function public.nexo_delete_own_account()\nreturns void\nlanguage plpgsql\nsecurity definer\nset search_path = public, auth\nas $$\ndeclare uid uuid := auth.uid();\nbegin\n  if uid is null then\n    raise exception 'Entre na conta para excluir' using errcode = '42501';\n  end if;\n  delete from public.nss_data where user_id = uid;\n  delete from public.nexo_analytics_events where user_id = uid;\n  delete from auth.users where id = uid;\nend;\n$$;\nrevoke all on function public.nexo_delete_own_account() from public;\ngrant execute on function public.nexo_delete_own_account() to authenticated;\n\n-- Endurecimento 19/12/2026 (auditoria): formato, valor por tipo e anti-spam.\ndo $$ begin\n  alter table public.nexo_analytics_events\n    add constraint nexo_analytics_source_format check (source ~ '^[a-z0-9_-]{1,60}$');\nexception when duplicate_object then null; end $$;\ndo $$ begin\n  alter table public.nexo_analytics_events\n    add constraint nexo_analytics_visitor_format check (visitor_id ~ '^[A-Za-z0-9-]{8,80}$');\nexception when duplicate_object then null; end $$;\ndo $$ begin\n  alter table public.nexo_analytics_events\n    add constraint nexo_analytics_value_by_type check (\n      (event_type = 'study_session' and value between 0 and 1440)\n      or (event_type <> 'study_session' and value = 0));\nexception when duplicate_object then null; end $$;\n-- Remove visitas duplicadas do mesmo navegador no mesmo dia (mantém a 1ª),\n-- para a contagem não inflar e o índice único poder ser criado.\ndelete from public.nexo_analytics_events a\n  using public.nexo_analytics_events b\n  where a.event_type = 'visit' and b.event_type = 'visit'\n    and a.visitor_id = b.visitor_id\n    and (a.created_at at time zone 'utc')::date = (b.created_at at time zone 'utc')::date\n    and a.id > b.id;\ncreate unique index if not exists nexo_analytics_visit_unique_day\n  on public.nexo_analytics_events (visitor_id, ((created_at at time zone 'utc')::date))\n  where event_type = 'visit';\n";
+const ADMIN_SQL="-- Nexo Admin: métricas agregadas, sem expor dados pessoais.\n-- Execute uma vez no Supabase > SQL Editor do projeto do Nexo.\ncreate table if not exists public.nexo_analytics_events (\n  id bigint generated always as identity primary key,\n  event_type text not null check (event_type in ('visit','login','signup','study_session')),\n  visitor_id text not null check (char_length(visitor_id) between 8 and 80),\n  user_id uuid references auth.users(id) on delete set null,\n  value numeric not null default 0 check (value >= 0 and value <= 100000),\n  created_at timestamptz not null default now()\n);\ncreate index if not exists nexo_analytics_events_created_idx\n  on public.nexo_analytics_events (created_at desc);\ncreate index if not exists nexo_analytics_events_type_created_idx\n  on public.nexo_analytics_events (event_type, created_at desc);\nalter table public.nexo_analytics_events\n  add column if not exists source text not null default 'direto';\n-- Origens antigas fora do formato viram 'outro' (sem guardar host arbitrário).\nupdate public.nexo_analytics_events set source='outro'\n  where source !~ '^[a-z0-9_-]{1,60}$';\nalter table public.nexo_analytics_events enable row level security;\ndrop policy if exists \"nexo_analytics_insert\" on public.nexo_analytics_events;\ncreate policy \"nexo_analytics_insert\"\n  on public.nexo_analytics_events for insert\n  to anon, authenticated\n  with check (\n    event_type in ('visit','login','signup','study_session')\n    and visitor_id ~ '^[A-Za-z0-9-]{8,80}$'\n    and source ~ '^[a-z0-9_-]{1,60}$'\n    and ((event_type = 'study_session' and value between 0 and 1440)\n         or (event_type <> 'study_session' and value = 0))\n    and (user_id is null or user_id = auth.uid())\n  );\n-- Sem policy de SELECT: ninguém lê eventos crus pelo cliente.\n\ncreate or replace function public.nexo_admin_metrics()\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public, auth\nas $$\ndeclare\n  result jsonb;\nbegin\n  if lower(coalesce(auth.jwt() ->> 'email','')) <> 'andre.paixao1844@gmail.com' then\n    raise exception 'Acesso restrito ao administrador do Nexo' using errcode = '42501';\n  end if;\n\n  delete from public.nexo_analytics_events where created_at < now() - interval '180 days';\n  select jsonb_build_object(\n    'visits_today', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= (date_trunc('day', now() at time zone 'America/Sao_Paulo') at time zone 'America/Sao_Paulo')),\n    'visits_7d', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '7 days'),\n    'visits_30d', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '30 days'),\n    'unique_visitors_30d', (select count(distinct visitor_id) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '30 days'),\n    'users_total', (select count(*) from auth.users),\n    'signups_today', (select count(*) from auth.users where created_at >= (date_trunc('day', now() at time zone 'America/Sao_Paulo') at time zone 'America/Sao_Paulo')),\n    'signups_7d', (select count(*) from auth.users where created_at >= now() - interval '7 days'),\n    'signups_30d', (select count(*) from auth.users where created_at >= now() - interval '30 days'),\n    'active_users_7d', (select count(*) from auth.users where last_sign_in_at >= now() - interval '7 days'),\n    'syncing_users', (select count(*) from public.nss_data),\n    'synced_recently_7d', (select count(*) from public.nss_data where updated_at >= now() - interval '7 days'),\n    'study_sessions_synced', (select coalesce(sum(case when jsonb_typeof(data->'sessions')='array' then jsonb_array_length(data->'sessions') else 0 end),0) from public.nss_data),\n    'study_minutes_synced', (select coalesce(sum(coalesce((select sum(case when jsonb_typeof(s->'minutes')='number' then (s->>'minutes')::numeric else 0 end) from jsonb_array_elements(case when jsonb_typeof(data->'sessions')='array' then data->'sessions' else '[]'::jsonb end) s),0)),0) from public.nss_data),\n    'study_sessions_events_30d', (select count(*) from public.nexo_analytics_events where event_type='study_session' and created_at >= now() - interval '30 days'),\n    'sources', (\n      select coalesce(jsonb_agg(jsonb_build_object('source', source, 'visits', visits) order by visits desc), '[]'::jsonb)\n      from (\n        select coalesce(nullif(source,''),'direto') as source, count(*) as visits\n        from public.nexo_analytics_events\n        where event_type='visit' and created_at >= now() - interval '30 days'\n        group by 1 order by 2 desc limit 12\n      ) src\n    ),\n    'daily', (\n      select coalesce(jsonb_agg(jsonb_build_object(\n        'day', to_char(d.day at time zone 'America/Sao_Paulo','YYYY-MM-DD'),\n        'visits', (select count(*) from public.nexo_analytics_events e where e.event_type='visit' and e.created_at >= d.day and e.created_at < d.day + interval '1 day'),\n        'signups', (select count(*) from auth.users u where u.created_at >= d.day and u.created_at < d.day + interval '1 day')\n      ) order by d.day), '[]'::jsonb)\n      from generate_series((date_trunc('day', now() at time zone 'America/Sao_Paulo') at time zone 'America/Sao_Paulo') - interval '13 days', (date_trunc('day', now() at time zone 'America/Sao_Paulo') at time zone 'America/Sao_Paulo'), interval '1 day') as d(day)\n    )\n  ) into result;\n  return result;\nend;\n$$;\nrevoke all on function public.nexo_admin_metrics() from public;\ngrant execute on function public.nexo_admin_metrics() to authenticated;\n\n-- Atualização 19/12/2026: origem agregada + exclusão da própria conta.\ncreate index if not exists nexo_analytics_events_source_created_idx\n  on public.nexo_analytics_events (source, created_at desc);\n-- Limpeza periódica simples ao consultar métricas: eventos com mais de 180 dias.\ncreate or replace function public.nexo_delete_own_account()\nreturns void\nlanguage plpgsql\nsecurity definer\nset search_path = public, auth\nas $$\ndeclare uid uuid := auth.uid();\nbegin\n  if uid is null then\n    raise exception 'Entre na conta para excluir' using errcode = '42501';\n  end if;\n  delete from public.nss_data where user_id = uid;\n  delete from public.nexo_analytics_events where user_id = uid;\n  delete from auth.users where id = uid;\nend;\n$$;\nrevoke all on function public.nexo_delete_own_account() from public;\ngrant execute on function public.nexo_delete_own_account() to authenticated;\n\n-- Endurecimento 19/12/2026 (auditoria): formato, valor por tipo e anti-spam.\ndo $$ begin\n  alter table public.nexo_analytics_events\n    add constraint nexo_analytics_source_format check (source ~ '^[a-z0-9_-]{1,60}$');\nexception when duplicate_object then null; end $$;\ndo $$ begin\n  alter table public.nexo_analytics_events\n    add constraint nexo_analytics_visitor_format check (visitor_id ~ '^[A-Za-z0-9-]{8,80}$');\nexception when duplicate_object then null; end $$;\ndo $$ begin\n  alter table public.nexo_analytics_events\n    add constraint nexo_analytics_value_by_type check (\n      (event_type = 'study_session' and value between 0 and 1440)\n      or (event_type <> 'study_session' and value = 0));\nexception when duplicate_object then null; end $$;\n-- Remove visitas duplicadas do mesmo navegador no mesmo dia (mantém a 1ª),\n-- para a contagem não inflar e o índice único poder ser criado.\ndelete from public.nexo_analytics_events a\n  using public.nexo_analytics_events b\n  where a.event_type = 'visit' and b.event_type = 'visit'\n    and a.visitor_id = b.visitor_id\n    and (a.created_at at time zone 'America/Sao_Paulo')::date = (b.created_at at time zone 'America/Sao_Paulo')::date\n    and a.id > b.id;\ncreate unique index if not exists nexo_analytics_visit_unique_day\n  on public.nexo_analytics_events (visitor_id, ((created_at at time zone 'America/Sao_Paulo')::date))\n  where event_type = 'visit';\n\n-- Correção 23/12/2026: dia do Admin em America/Sao_Paulo (antes UTC virava\n-- às 21h de Brasília e o cartão 'acessos hoje' divergia do gráfico).\n-- Recria o índice único de visita/dia no fuso certo em bancos já ativados.\ndrop index if exists public.nexo_analytics_visit_unique_day;\ndelete from public.nexo_analytics_events a\n  using public.nexo_analytics_events b\n  where a.event_type = 'visit' and b.event_type = 'visit'\n    and a.visitor_id = b.visitor_id\n    and (a.created_at at time zone 'America/Sao_Paulo')::date = (b.created_at at time zone 'America/Sao_Paulo')::date\n    and a.id > b.id;\ncreate unique index nexo_analytics_visit_unique_day\n  on public.nexo_analytics_events (visitor_id, ((created_at at time zone 'America/Sao_Paulo')::date))\n  where event_type = 'visit';\n";
 let adminState={status:'idle',data:null,error:''};
 function isAdmin(){try{return !!cloudSession&&cloudIsDefault()&&String(cloudSession.email||S.cloud.email||'').trim().toLowerCase()===ADMIN_EMAIL}catch(e){return false}}
 function analyticsVisitorId(){
@@ -8022,14 +8148,18 @@ function vAdmin(){
    <p class="muted">Detalhe técnico: ${esc(adminState.error)}</p>
    <button class="btnMainPill" id="adminCopySql" type="button">Copiar SQL do Admin</button>
    <pre class="adminSetup mt">${esc(ADMIN_SQL)}</pre></div>`;
- const d=adminState.data||{},num=k=>Number(d[k]||0).toLocaleString('pt-BR');
+ const d={...(adminState.data||{})};
+ const dailyAll=Array.isArray(d.daily)?d.daily:[];
+ const daily=dailyAll.filter(x=>String(x.day||'')<=today());
+ const todayEntry=daily.find(x=>String(x.day||'')===today());
+ if(todayEntry){d.visits_today=Number(todayEntry.visits||0);d.signups_today=Number(todayEntry.signups||0)}
+ const num=k=>Number(d[k]||0).toLocaleString('pt-BR');
  const stats=[
   ['visits_today','acessos hoje'],['visits_7d','acessos em 7 dias'],['visits_30d','acessos em 30 dias'],
   ['unique_visitors_30d','visitantes únicos em 30 dias'],['users_total','contas criadas'],
   ['signups_today','contas hoje'],['signups_7d','contas em 7 dias'],['active_users_7d','usuários ativos em 7 dias'],
   ['syncing_users','contas sincronizando'],['synced_recently_7d','sincronizaram em 7 dias'],
   ['study_sessions_synced','sessões de estudo sincronizadas']];
- const daily=Array.isArray(d.daily)?d.daily:[];
  const max=Math.max(1,...daily.map(x=>Number(x.visits||0)));
  const bars=daily.map((x,i)=>`<div class="adminBar" title="${esc(x.day)}: ${Number(x.visits||0)} acessos, ${Number(x.signups||0)} contas">
    <b>${Number(x.visits||0)}</b><i style="--i:${i};height:${Math.max(3,Math.round(Number(x.visits||0)/max*150))}px"></i>

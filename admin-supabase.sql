@@ -47,12 +47,12 @@ begin
 
   delete from public.nexo_analytics_events where created_at < now() - interval '180 days';
   select jsonb_build_object(
-    'visits_today', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= date_trunc('day', now())),
+    'visits_today', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= (date_trunc('day', now() at time zone 'America/Sao_Paulo') at time zone 'America/Sao_Paulo')),
     'visits_7d', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '7 days'),
     'visits_30d', (select count(*) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '30 days'),
     'unique_visitors_30d', (select count(distinct visitor_id) from public.nexo_analytics_events where event_type='visit' and created_at >= now() - interval '30 days'),
     'users_total', (select count(*) from auth.users),
-    'signups_today', (select count(*) from auth.users where created_at >= date_trunc('day', now())),
+    'signups_today', (select count(*) from auth.users where created_at >= (date_trunc('day', now() at time zone 'America/Sao_Paulo') at time zone 'America/Sao_Paulo')),
     'signups_7d', (select count(*) from auth.users where created_at >= now() - interval '7 days'),
     'signups_30d', (select count(*) from auth.users where created_at >= now() - interval '30 days'),
     'active_users_7d', (select count(*) from auth.users where last_sign_in_at >= now() - interval '7 days'),
@@ -72,11 +72,11 @@ begin
     ),
     'daily', (
       select coalesce(jsonb_agg(jsonb_build_object(
-        'day', to_char(d.day,'YYYY-MM-DD'),
+        'day', to_char(d.day at time zone 'America/Sao_Paulo','YYYY-MM-DD'),
         'visits', (select count(*) from public.nexo_analytics_events e where e.event_type='visit' and e.created_at >= d.day and e.created_at < d.day + interval '1 day'),
         'signups', (select count(*) from auth.users u where u.created_at >= d.day and u.created_at < d.day + interval '1 day')
       ) order by d.day), '[]'::jsonb)
-      from generate_series(date_trunc('day',now()) - interval '13 days', date_trunc('day',now()), interval '1 day') as d(day)
+      from generate_series((date_trunc('day', now() at time zone 'America/Sao_Paulo') at time zone 'America/Sao_Paulo') - interval '13 days', (date_trunc('day', now() at time zone 'America/Sao_Paulo') at time zone 'America/Sao_Paulo'), interval '1 day') as d(day)
     )
   ) into result;
   return result;
@@ -129,8 +129,22 @@ delete from public.nexo_analytics_events a
   using public.nexo_analytics_events b
   where a.event_type = 'visit' and b.event_type = 'visit'
     and a.visitor_id = b.visitor_id
-    and (a.created_at at time zone 'utc')::date = (b.created_at at time zone 'utc')::date
+    and (a.created_at at time zone 'America/Sao_Paulo')::date = (b.created_at at time zone 'America/Sao_Paulo')::date
     and a.id > b.id;
 create unique index if not exists nexo_analytics_visit_unique_day
-  on public.nexo_analytics_events (visitor_id, ((created_at at time zone 'utc')::date))
+  on public.nexo_analytics_events (visitor_id, ((created_at at time zone 'America/Sao_Paulo')::date))
+  where event_type = 'visit';
+
+-- Correção 23/12/2026: dia do Admin em America/Sao_Paulo (antes UTC virava
+-- às 21h de Brasília e o cartão 'acessos hoje' divergia do gráfico).
+-- Recria o índice único de visita/dia no fuso certo em bancos já ativados.
+drop index if exists public.nexo_analytics_visit_unique_day;
+delete from public.nexo_analytics_events a
+  using public.nexo_analytics_events b
+  where a.event_type = 'visit' and b.event_type = 'visit'
+    and a.visitor_id = b.visitor_id
+    and (a.created_at at time zone 'America/Sao_Paulo')::date = (b.created_at at time zone 'America/Sao_Paulo')::date
+    and a.id > b.id;
+create unique index nexo_analytics_visit_unique_day
+  on public.nexo_analytics_events (visitor_id, ((created_at at time zone 'America/Sao_Paulo')::date))
   where event_type = 'visit';
