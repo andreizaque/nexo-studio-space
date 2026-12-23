@@ -4580,6 +4580,74 @@ body.dark .pill.dark,body.dark .btnPrimary,body.dark .btnBlackPill,body.dark .bt
 th{color:color-mix(in srgb,var(--fg) 80%,transparent)!important}
 
 
+/* ===== Sem barra em cima + texto respirável (foto real do André, 23/12/2026) =====
+   A barra do topo continuava: a camada Liquid Glass reaplicou fundo,
+   borda e sombra no header inteiro. Agora o header NÃO é uma barra:
+   fundo transparente, sem borda, sem sombra, sem blur de faixa e sem
+   sticky — o fluido atravessa o topo e só os controles flutuam em
+   vidro individual. Texto ganha respiro: padding interno maior nos
+   boxes, títulos alinhados com o inset dos cards e entrelinha solta. */
+body>header,body.dark>header{position:relative!important;top:auto!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body>header .shell{background:transparent!important;border:0!important;box-shadow:none!important}
+.hbar{padding-block:1.1rem .4rem;min-height:0}
+#menuBtn,#clock,.hbar .logo{
+ background:var(--lg-bg)!important;border:var(--lg-border)!important;
+ box-shadow:var(--lg-shadow)!important;border-radius:9999px!important;
+ -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
+ padding:.55rem 1.15rem!important;color:var(--fg)}
+.hbar .logo{text-shadow:none}
+#clock{font-weight:700;letter-spacing:.06em}
+nav.tabs{border:0!important;background:transparent!important;padding-block:.6rem}
+nav.tabs button{border-radius:9999px!important;padding:.6rem 1.1rem!important}
+/* respiro do conteúdo: margem equilibrada, sem colar na esquerda */
+body>main.shell{padding-inline:1.4rem}
+body>header .shell,body>footer .shell{padding-inline:1.4rem}
+section.view{padding-block:1.8rem 6rem}
+section.view>.eyebrow,section.view>h1,section.view>h2,section.view>.muted{
+ padding-inline:1.5rem;max-width:72ch}
+section.view>h1,section.view>h2{line-height:1.04;margin-block:.35rem .9rem}
+section.view>.muted{line-height:1.7;margin-bottom:1.6rem}
+.card,.dashCard,.statCard,.subjCard,.cycleCard,.cycleNext,.profileGlass,
+.adminStat,.dashAccount,.emptyState,.entryForm,.authCard,.landingCard{
+ padding:1.9rem 1.7rem!important;line-height:1.65}
+.card p,.dashCard p,.statCard p,.cycleCard p,.profileGlass p,.emptyState p{
+ line-height:1.7;margin-block:.55rem}
+.card h3,.dashCard h3,.cycleCard h3{margin-bottom:.8rem;line-height:1.25}
+th,td{padding:1rem 1.15rem!important;line-height:1.5}
+th:first-child,td:first-child{padding-left:1.7rem!important}
+th:last-child,td:last-child{padding-right:1.7rem!important}
+.dashRow,.histItem,.cycleRow,.legendRow{padding:1.05rem 1.4rem!important}
+input,select,textarea{padding:.95rem 1.25rem!important;line-height:1.5}
+label,.field label{margin-bottom:.5rem;display:block}
+.grid,.g2,.g3,.dashCols{gap:1.6rem}
+@media(min-width:1024px){
+ body>main.shell{padding-inline:clamp(3.5rem,5vw,6rem)!important}
+ body>header .shell,body>footer .shell{padding-inline:clamp(3.5rem,5vw,6rem)!important}
+ section.view{padding-block:2.4rem 5.5rem}
+ section.view>.eyebrow,section.view>h1,section.view>h2,section.view>.muted{
+  padding-inline:clamp(2.2rem,3vw,3rem)}
+ .card,.dashCard,.statCard,.subjCard,.cycleCard,.cycleNext,.profileGlass,
+ .adminStat,.dashAccount,.emptyState,.entryForm,.authCard,.landingCard{
+  padding:clamp(2.3rem,3vw,3rem) clamp(2.2rem,3vw,3rem)!important}
+ .liquidHero{padding:2.8rem clamp(2.2rem,3.5vw,3.5rem)!important}
+ .grid,.g2,.g3,.dashCols{gap:2.2rem}
+}
+@media(max-width:860px){
+ body>main.shell{padding-inline:1.15rem!important}
+ body>header .shell,body>footer .shell{padding-inline:1.15rem!important}
+ section.view>.eyebrow,section.view>h1,section.view>h2,section.view>.muted{padding-inline:1.35rem}
+ .card,.dashCard,.statCard,.subjCard,.cycleCard,.cycleNext,.profileGlass,
+ .adminStat,.dashAccount,.emptyState,.entryForm,.authCard,.landingCard{
+  padding:1.7rem 1.45rem!important}
+ th:first-child,td:first-child{padding-left:1.45rem!important}
+}
+@media(prefers-reduced-transparency:reduce){
+ body>header{background:transparent!important}
+ #menuBtn,#clock,.hbar .logo{background:Canvas!important;color:CanvasText!important;
+  -webkit-backdrop-filter:none;backdrop-filter:none}}
+
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
@@ -4670,7 +4738,7 @@ function validPublicKey(v){const k=String(v||'');if(!k||k.length>500||/service_r
  try{const p=JSON.parse(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/')));return p.role==='anon'}catch(e){return false}}
 function defaultState(){return {v:2,subjects:[],sessions:[],grades:{},decks:[],schedule:[],exams:[],goals:[],
 focusActivities:['Leitura','Exercício físico','Música','Desenho','Programação','Idiomas','Descanso ativo'].map(n=>({id:uid(),name:n,goalMin:0})),
-focusSessions:[],flashReviews:[],calcHistory:[],assistantLog:[],
+focusSessions:[],flashReviews:[],calcHistory:[],assistantLog:[],errorLog:[],dayCloses:[],
 cycle:{startTime:'15:00',breakMin:10,dailyMin:180,days:[0,1,2,3,4],blocks:[],cursor:0,reviewDays:[1,3,7,15,30]},reviews:[],community:{rulesAccepted:false,presenceOptIn:false,rankingOptIn:false,duoOptIn:false,joinedRooms:[],blocked:[],localPosts:[],localAnswers:[]},
 settings:{approval:6,theme:'light',pomodoro:25,dailyGoalMin:120,weeklyGoalMin:600,breakMin:10,studyStart:'15:00',studyEnd:'18:30'},
 cloud:{...DEFAULT_CLOUD,email:'',lastSync:''},profile:{name:'',email:'',displayName:'',educationLevel:'',gradeYear:'',goal:'',hardSubjects:[],studyGoal:'',schoolType:'',city:'',state:'',visibility:'private',shareStats:false,onboardingStatus:'pending',onboardedAt:'',updatedAt:'',avatarData:'',ageBand:'',guardianConfirmedAt:''}}}
@@ -4696,7 +4764,7 @@ function normalizeState(x){
  const mapSubj=id=>subjMap.get(id)||(o.subjects.some(a=>a.id===id)?id:'');
  o.sessions=arr(x.sessions,10000).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(a.id),date:dateOk(a.date),subjectId:mapSubj(a.subjectId),
   category:str(a.category||'Teoria',60),minutes:num(a.minutes,0,0,100000),questions:Math.round(num(a.questions,0,0,1000000)),
-  mode:str(a.mode||'manual',30),bonus:!!a.bonus})).filter(a=>a.minutes>0);
+  mode:str(a.mode||'manual',30),bonus:!!a.bonus,correct:Math.round(num(a.correct,0,0,1000000)),wrong:Math.round(num(a.wrong,0,0,1000000)),note:str(a.note||'',300)})).filter(a=>a.minutes>0);
  o.grades={};
  if(x.grades&&typeof x.grades==='object'&&!Array.isArray(x.grades)){
   for(const [rawId,g] of Object.entries(x.grades).slice(0,300)){
@@ -4742,6 +4810,8 @@ function normalizeState(x){
    kind:['duvida','flashcards','ciclo'].includes(a.kind)?a.kind:'duvida',title:str(a.title,120),body:str(a.body,1200),
    subject:str(a.subject,80),resolved:!!a.resolved,created_at:str(a.created_at,40),payload:a.payload&&typeof a.payload==='object'?a.payload:{}})),
   localAnswers:arr(cm.localAnswers,300).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(a.id),post_id:str(a.post_id,80),body:str(a.body,1000),created_at:str(a.created_at,40)}))};
+ o.errorLog=arr(x.errorLog,2000).filter(a=>a&&typeof a==='object'&&str(a.note,300).trim()).map(a=>({id:safeId(a.id),date:dateOk(a.date),subjectId:mapSubj(a.subjectId),note:str(a.note,300),done:!!a.done}));
+ o.dayCloses=arr(x.dayCloses,1000).filter(a=>a&&typeof a==='object').map(a=>({date:dateOk(a.date),note:str(a.note||'',300)}));
  const st=x.settings&&typeof x.settings==='object'?x.settings:{};
  o.settings={approval:num(st.approval,6,0,10),theme:st.theme==='dark'?'dark':'light',pomodoro:num(st.pomodoro,25,5,120),
   dailyGoalMin:num(st.dailyGoalMin,120,10,1440),weeklyGoalMin:num(st.weeklyGoalMin,600,30,10080),
@@ -5212,7 +5282,7 @@ addEventListener('keydown',e=>{
   else if(!$('#menuOverlay').contains(document.activeElement)){e.preventDefault();first.focus()}
  }});
 const subj=id=>S.subjects.find(x=>x.id===id), subjName=id=>subj(id)?.name||'Sem matéria';
-function streak(){const days=new Set(S.sessions.map(s=>s.date));let n=0,d=new Date();if(!days.has(today()))d.setDate(d.getDate()-1);while(days.has(fmtDate(d))){n++;d.setDate(d.getDate()-1)}return n}
+function streak(){const days=new Set(S.sessions.map(s=>s.date));const rest=new Set((S.cycle?.days||[0,1,2,3,4]).length?[0,1,2,3,4,5,6].filter(i=>!S.cycle.days.includes(i)):[]);let n=0,freeze=1,d=new Date();if(!days.has(today()))d.setDate(d.getDate()-1);for(let guard=0;guard<400;guard++){const ds=fmtDate(d),idx=(d.getDay()+6)%7;if(days.has(ds)){n++;if(n%7===0)freeze=1}else if(rest.has(idx)){}else if(freeze>0&&n>0){freeze--}else break;d.setDate(d.getDate()-1)}return n}
 function displayName(){
  if(!cloudSession)return '';
  const fromEmail=String(cloudSession.email||S.cloud.email||'').split('@')[0].replace(/[._-]+/g,' ').trim();
@@ -5261,6 +5331,26 @@ function countUpAll(){
   const t0=performance.now(),dur=800;
   const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);show(target*e);if(p<1&&el.isConnected)requestAnimationFrame(step);else show(target)};
   requestAnimationFrame(step)})}
+function reviewsToday(cap=5){const due=pendingReviews().filter(r=>r.due<=today());return{list:due.slice(0,cap),total:due.length,rest:Math.max(0,due.length-cap)}}
+function gradeNeeded(g){const ap=+S.settings.approval||6;let b=g?.bimestral;if(g?.recuperacao!=null&&g.recuperacao!==''&&b!=null&&b!==''&&+g.recuperacao>+b)b=+g.recuperacao;const vals=[g?.mensal,b,g?.qualitativa].map(v=>v===null||v===undefined||v===''?null:Math.min(10,Math.max(0,+v))).filter(v=>v!==null&&Number.isFinite(v));if(!vals.length)return null;const sum=vals.reduce((a,v)=>a+v,0),left=3-vals.length;if(!left)return sum/3>=ap?{done:true}:{impossible:true,need:ap};const need=(ap*3-sum)/left;return need<=0?{done:true}:need>10?{impossible:true,need}:{need}}
+function subjectAccuracy(){return S.subjects.map(su=>{const ss=S.sessions.filter(x=>x.subjectId===su.id);const c=ss.reduce((a,x)=>a+(x.correct||0),0),w=ss.reduce((a,x)=>a+(x.wrong||0),0);return{su,c,w,rate:c+w?Math.round(c/(c+w)*100):null}}).filter(r=>r.c+r.w>0)}
+function hojeCard(mins,dailyGoal){
+ const rt=reviewsToday(5),nb=nextCycleBlock(),todayIdx=(new Date().getDay()+6)%7,isStudyDay=(S.cycle.days||[]).includes(todayIdx);
+ const closed=(S.dayCloses||[]).find(x=>x.date===today());
+ const tomorrowRev=pendingReviews().filter(r=>r.due===addDays(today(),1)).length;
+ const nextAction=!S.subjects.length?{label:'Criar minhas matérias',go:'materias',why:'Primeiro passo: cadastrar as matérias. O ciclo nasce daí.'}
+  :rt.total?{label:'Continuar · revisar '+rt.list.length+' de '+rt.total,go:'ciclo',why:'Revisão primeiro: tentar lembrar é o que fixa. Só estas '+rt.list.length+' hoje'+(rt.rest?', o resto espera sem virar dívida.':'.')}
+  :nb&&isStudyDay?{label:'Continuar · '+subjName(nb.block.subjectId),go:'estudo',subj:nb.block.subjectId,why:'Próximo bloco do ciclo: '+fmtMin(nb.minutes)+' a partir das '+nb.start+'.'}
+  :!isStudyDay?{label:'Hoje é descanso',go:'ciclo',why:'Dia fora do ciclo não quebra sua sequência. Se quiser, um bloco leve.'}
+  :{label:'Continuar · estudar',go:'estudo',why:'Um bloco de cada vez, sem pressa.'};
+ return `<div class="dashCard hojeCard" style="margin-top:.9rem" aria-label="Hoje">
+  <span class="eyebrow">hoje · o que eu faço agora?</span>
+  <p style="font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin-top:.4rem">${esc(nextAction.why)}</p>
+  <p class="muted mt">${fmtMin(mins)} de ${fmtMin(dailyGoal)} hoje · ${rt.total} revisão(ões) na fila${rt.rest?' (teto de 5 por dia)':''} · amanhã: ${tomorrowRev} revisão(ões)${nb?', bloco de '+esc(subjName(nb.block.subjectId)):''}</p>
+  <div class="row mt"><button type="button" class="btnMainPill" data-continue data-go="${nextAction.go}" ${nextAction.subj?`data-continue-subj="${nextAction.subj}"`:''}>${esc(nextAction.label)} →</button></div>
+  ${closed?`<p class="muted mt">Dia fechado ✓ ${closed.note?'Onde você parou: <b>'+esc(closed.note)+'</b>':''} Amanhã você continua daqui.</p>`
+   :mins>0?`<form id="dayCloseForm" class="row mt" style="flex-wrap:wrap"><input name="note" maxlength="300" placeholder="Onde você parou? (ex.: função do 2º grau, pág. 42)" aria-label="Onde você parou" style="flex:1;min-width:14rem"><button type="submit" class="pill dark">Fechar o dia ✓</button></form>`:''}
+ </div>`}
 function vPainel(){
  const t=S.sessions.filter(x=>x.date===today()), mins=t.reduce((a,x)=>a+(+x.minutes||0),0), qs=t.reduce((a,x)=>a+(x.questions||0),0);
  const st=streak();
@@ -5337,6 +5427,7 @@ function vPainel(){
       <button class="btnMainPill" data-go="estudo" data-reveal>＋ Estudar agora</button></div>
     </div>
    </section>
+   ${hojeCard(mins,dailyGoal)}
    <div class="dashCard dashHero" style="margin-top:1rem">
     <div><span class="eyebrow">Próxima prova</span>
     ${next?`<div class="countBig" style="margin-top:.4rem"><span data-count="${daysUntil(next.date)}" data-fmt="days">${daysUntil(next.date)}</span> <small>${daysUntil(next.date)===1?'dia':'dias'}</small></div>
@@ -5421,7 +5512,7 @@ function vPainel(){
  </div></div>`;
 }
 /* Cronômetro */
-let T={mode:'pomodoro',running:false,acc:0,started:0,questions:0,bonus:false,int:null,subjectId:'',category:'Teoria'};
+let T={mode:'pomodoro',running:false,acc:0,started:0,questions:0,correct:0,wrong:0,bonus:false,int:null,subjectId:'',category:'Teoria'};
 /* TIMER_PERSIST_START — cronômetro que sobrevive a fechar a página,
    celular recolhido ou bateria acabar. Guarda só neste aparelho
    (fora dos dados sincronizados). Ao voltar, a sessão reaparece
@@ -5433,7 +5524,7 @@ function persistTimer(){
  try{
   if(!T.running&&T.acc<1&&!T.questions){localStorage.removeItem('nss_timer_v1');return}
   localStorage.setItem('nss_timer_v1',JSON.stringify({mode:T.mode,running:T.running,acc:T.acc,
-   started:T.started,questions:T.questions,bonus:T.bonus,subjectId:T.subjectId,
+   started:T.started,questions:T.questions,correct:T.correct||0,wrong:T.wrong||0,bonus:T.bonus,subjectId:T.subjectId,
    category:T.category,lastSeen:Date.now()}));
  }catch(e){}
 }
@@ -5447,7 +5538,7 @@ function persistTimer(){
    acc=cap(acc+(Number(x.lastSeen)-Number(x.started))/1000);
   const questions=Math.min(100000,Math.max(0,Math.round(Number(x.questions)||0)));
   if(acc<1&&!questions)return;
-  T={mode:x.mode==='flow'?'flow':'pomodoro',running:false,acc,started:0,questions,
+  T={mode:x.mode==='flow'?'flow':'pomodoro',running:false,acc,started:0,questions,correct:Math.max(0,Math.round(Number(x.correct)||0)),wrong:Math.max(0,Math.round(Number(x.wrong)||0)),
    bonus:!!x.bonus,int:null,
    subjectId:S.subjects.some(a=>a.id===x.subjectId)?x.subjectId:(S.subjects[0]?.id||''),
    category:['Teoria','Questões','Revisão','Leitura'].includes(x.category)?x.category:'Teoria'};
@@ -5468,7 +5559,7 @@ function drawTimer(){
  const h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');
  setDigits(el,h,m,s);
  const st=$('#timerState');if(st)st.textContent=T.bonus?'Modo bônus (+ tempo extra) — continue e encerre para salvar':T.running?'Estudando…':timerRestored?'Sessão restaurada e pausada — retome ou encerre para salvar':'Pausado / pronto';
- const q=$('#qCount');if(q)q.textContent=T.questions;
+ const q=$('#qCount');if(q)q.textContent=T.questions;const qr=$('#qRight');if(qr)qr.textContent=T.correct||0;const qw=$('#qWrong');if(qw)qw.textContent=T.wrong||0;
 }
 function timerTick(){checkBonus();drawTimer();if(Date.now()-lastTimerPersist>5000)persistTimer()}
 function vEstudo(){
@@ -5481,6 +5572,8 @@ function vEstudo(){
   <div><label>Categoria</label><select id="tCat">${['Teoria','Questões','Revisão','Leitura'].map(c=>`<option ${T.category===c?'selected':''}>${c}</option>`).join('')}</select></div></div>
   <div class="row mt" style="justify-content:center">
    <button class="pill dark" id="tStart" data-momentum aria-pressed="${T.running}"><span class="iconSwap swapIn" aria-hidden="true">${T.running?ICONS.pause:ICONS.play}</span><span>${T.running?'Pausar':'Iniciar / Retomar'}</span> <span class="arrow">→</span></button>
+   <button class="pill light" id="tRight" data-momentum>✓ Acertei (<span id="qRight">0</span>)</button>
+   <button class="pill light" id="tWrong" data-momentum>✕ Errei (<span id="qWrong">0</span>)</button>
    <button class="pill light" id="tQ" data-momentum>+ Questão (<span id="qCount">0</span>)</button>
    <button class="pill light" id="tFinish" data-momentum>Encerrar e salvar</button><button class="pill outline" id="tReset" data-momentum>Zerar</button></div>
   <p class="kbdHints"><span><kbd>Espaço</kbd> iniciar / pausar</span><span><kbd>Q</kbd> ou <kbd>+</kbd> contar questão</span><span><kbd>Esc</kbd> fechar menu e calculadora</span></p>
@@ -5489,8 +5582,18 @@ function vEstudo(){
   <div><label>Matéria</label><select name="subjectId">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
   <div><label>Minutos</label><input name="minutes" type="number" min="1" required></div>
   <div><label>Questões</label><input name="questions" type="number" min="0" value="0"></div>
+  <div><label>Acertos</label><input name="correct" type="number" min="0" value="0"></div>
+  <div><label>Erros</label><input name="wrong" type="number" min="0" value="0"></div>
   <div><label>Categoria</label><input name="category" value="Teoria"></div></div>
   <button class="pill dark">Adicionar sessão <span class="arrow">→</span></button></form></div>
+ <div class="card mt"><h3>Caderno de erros</h3>
+ <p class="muted mt">Errou? Anota o que foi. Revisar o erro é o que transforma questão em aprendizado.${subjectAccuracy().length?' Taxa de acerto: '+subjectAccuracy().map(r=>esc(r.su.name)+' '+r.rate+'% ('+r.c+'/'+(r.c+r.w)+')').join(' · '):''}</p>
+ <form class="inline mt" id="errorForm"><div class="cols">
+  <div><label>Matéria</label><select name="subjectId">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
+  <div><label>O que você errou / onde travou</label><input name="note" maxlength="300" required placeholder="Ex.: sinal na fórmula de Bhaskara"></div></div>
+  <button class="pill dark">Anotar erro <span class="arrow">→</span></button></form>
+ ${(S.errorLog||[]).filter(e=>!e.done).slice(-10).reverse().map(e=>`<div class="cycleRow"><span><b>${esc(e.note)}</b><br><span class="muted">${esc(subjName(e.subjectId))} · ${e.date}</span></span><span class="row"><button type="button" class="pill dark" data-error-done="${e.id}">Já entendi ✓</button><button type="button" class="pill outline" data-error-del="${e.id}" aria-label="Excluir anotação">✕</button></span></div>`).join('')||'<p class="muted mt">Nenhum erro anotado. Quando travar numa questão, anota aqui.</p>'}
+ </div>
  <div class="card mt"><h3>Sessões recentes</h3>${[...S.sessions].slice(-8).reverse().map((s,si)=>`<p class="mt"><span class="swissNum">${String(si+1).padStart(2,'0')}</span> &nbsp;${s.date} · <b>${esc(subjName(s.subjectId))}</b> · ${fmtMin(s.minutes)} · ${s.questions||0} questões · ${esc(s.category||'')}</p>`).join('')||'<p class="muted mt">Nenhuma sessão ainda.</p>'}</div>`;
 }
 function vMaterias(){
@@ -5510,8 +5613,8 @@ function gradeAvg(g){if(!g)return null;let b=g.bimestral;if(g.recuperacao!=null&
  const vals=[g.mensal,b,g.qualitativa].filter(v=>v!==null&&v!==undefined&&v!=='').map(Number).filter(Number.isFinite).map(v=>Math.min(10,Math.max(0,v)));return vals.length?vals.reduce((a,v)=>a+v,0)/vals.length:null}
 function vNotas(){
  return `<span class="eyebrow">03 — notas</span><h2 class="mt">notas.</h2><p class="muted mt">Média parcial usa só os tipos preenchidos. Vazio não conta como zero. Recuperação só substitui a bimestral se for maior. Aprovação: ${S.settings.approval}.</p>
- <div class="card mt tableWrap fadeX" aria-label="Tabela de notas, deslize para o lado para ver todas as colunas"><table><tr><th>Matéria</th><th>Mensal</th><th>Bimestral</th><th>Qualitativa</th><th>Recuperação</th><th>Média</th><th>Situação</th></tr>
- ${S.subjects.map(s=>{const g=S.grades[s.id]||{},a=gradeAvg(g);return `<tr><td><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> <b>${esc(s.name)}</b></td>${['mensal','bimestral','qualitativa','recuperacao'].map(k=>`<td><input type="number" min="0" max="10" step="0.1" data-grade="${s.id}:${k}" value="${g[k]??''}"></td>`).join('')}<td><b>${a==null?'—':a.toFixed(2)}</b></td><td>${a==null?'—':a>=S.settings.approval?'✓ Aprovado':'Abaixo de '+S.settings.approval}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">Cadastre uma matéria primeiro. <button type="button" class="pill dark" data-go="materias">Cadastrar matéria →</button></td></tr>'}</table></div>
+ <div class="card mt tableWrap fadeX" aria-label="Tabela de notas, deslize para o lado para ver todas as colunas"><table><tr><th>Matéria</th><th>Mensal</th><th>Bimestral</th><th>Qualitativa</th><th>Recuperação</th><th>Média</th><th>Situação</th><th>Precisa tirar</th></tr>
+ ${S.subjects.map(s=>{const g=S.grades[s.id]||{},a=gradeAvg(g);return `<tr><td><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> <b>${esc(s.name)}</b></td>${['mensal','bimestral','qualitativa','recuperacao'].map(k=>`<td><input type="number" min="0" max="10" step="0.1" data-grade="${s.id}:${k}" value="${g[k]??''}" aria-label="Nota ${k} de ${esc(s.name)}"></td>`).join('')}<td><b>${a==null?'—':a.toFixed(2)}</b></td><td>${a==null?'—':a>=S.settings.approval?'✓ Aprovado':'Abaixo de '+S.settings.approval}</td><td>${(()=>{const nd=gradeNeeded(g);return !nd?'—':nd.done?'já fechou ✓':nd.impossible?'nem 10 fecha':'<b>'+nd.need.toFixed(1).replace('.',',')+'</b> no que falta'})()}</td></tr>`}).join('')||'<tr><td colspan="8" class="muted">Cadastre uma matéria primeiro. <button type="button" class="pill dark" data-go="materias">Cadastrar matéria →</button></td></tr>'}</table></div>
  <div class="card mt"><h3>Calculadora de média ponderada</h3><form class="inline mt" id="wForm"><div class="cols"><div><label>Notas (separadas por vírgula)</label><input name="notes" placeholder="7, 8, 9"></div><div><label>Pesos</label><input name="weights" placeholder="1, 2, 3"></div></div><button class="pill dark">Calcular <span class="arrow">→</span></button><p id="wOut"></p></form></div>`;
 }
 let flash={deck:null,idx:0,show:false};
@@ -5609,8 +5712,8 @@ function vCiclo(){
   </section>
   <section class="reviewCard" style="--i:1" aria-label="Revisões de hoje">
    <span class="eyebrow">revisões</span>
-   <p class="cycleNext mt">${late.length+dueToday.length} para hoje</p>
-   <p class="muted mt">${late.length} atrasada(s) · ${dueToday.length} de hoje · ${upcoming.length} próxima(s)</p>
+   <p class="cycleNext mt">Faça estas ${Math.min(5,late.length+dueToday.length)} hoje</p>
+   <p class="muted mt">${late.length} atrasada(s) · ${dueToday.length} de hoje · ${upcoming.length} próxima(s)${late.length+dueToday.length>5?' · teto de 5 por dia, o resto espera sem virar dívida':''}</p>
    <p class="muted">Dias de revisão: ${c.reviewDays.join(', ')} dias depois de estudar.</p>
   </section>
  </div>
@@ -5656,8 +5759,7 @@ function vCiclo(){
    <div><label>Matéria</label><select name="subjectId"><option value="">—</option>${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
    <div><label>Dia da revisão</label><input name="due" type="date" value="${addDays(today(),c.reviewDays[0]||1)}"></div></div>
    <button class="pill dark">Agendar revisão <span class="arrow">→</span></button></form>
-  ${late.length?`<h3 class="mt">Atrasadas</h3>${late.map(reviewRow).join('')}`:''}
-  ${dueToday.length?`<h3 class="mt">Hoje</h3>${dueToday.map(reviewRow).join('')}`:''}
+  ${(()=>{const due=[...late,...dueToday];return due.length?`<h3 class="mt">Faça estas ${Math.min(5,due.length)} hoje</h3>${due.slice(0,5).map(reviewRow).join('')}${due.length>5?'<p class="muted mt">E mais '+(due.length-5)+' esperando — sem culpa, elas entram nos próximos dias.</p>':''}`:''})()}
   ${upcoming.length?`<h3 class="mt">Próximas</h3>${upcoming.slice(0,20).map(reviewRow).join('')}`:''}
   ${pend.length?'':'<p class="muted mt">Nenhuma revisão agendada ainda. Estude um tópico e ela aparece aqui.</p>'}
  </section>`;
@@ -6489,6 +6591,14 @@ function bind(){
     visibility:f.get('visibility')?(f.get('visibility')==='community'?'community':'private'):(S.profile.visibility||'private'),shareStats:f.has('shareStats')?!!f.get('shareStats'):!!S.profile.shareStats,
     onboardingStatus:'completed',onboardedAt:S.profile.onboardedAt||now,updatedAt:now,
     avatarData:profileAvatarDraft!==null?profileAvatarDraft:(S.profile.avatarData||'')};
+   if(!S.subjects.length){
+    const hard=S.profile.hardSubjects||[];
+    const names=(hard.length?hard:['Matemática','Português','Ciências']).slice(0,6);
+    S.subjects=names.map(n=>({id:uid(),name:n.replace(' / Biologia',''),priority:hard.includes(n)?'Difícil':'Médio alto',colorTone:'#0a0a0a',color:'#0a0a0a',topics:[]}));
+    if(!S.cycle.blocks.length)S.cycle.blocks=S.subjects.map(su=>({id:uid(),subjectId:su.id,minutes:40}));
+    const goalMin={'30 minutos por dia':30,'1 hora por dia':60,'2 horas por dia':120,'3 horas ou mais por dia':180}[S.profile.studyGoal];
+    if(goalMin){S.settings.dailyGoalMin=goalMin;S.cycle.dailyMin=Math.max(40,goalMin);S.settings.weeklyGoalMin=goalMin*5}
+   }
    const wasOnboarding=profileOnboarding;
    profileOnboarding=false;profileEditing=false;profileAvatarDraft=null;profileDraft=null;save();view='perfil';render();
    toast(wasOnboarding?'Perfil pronto ✓ Bem-vindo ao Nexo.':'Perfil salvo e sincronizando ✓');
@@ -6516,11 +6626,18 @@ function bind(){
    T.subjectId=$('#tSubject')?.value||T.subjectId;T.category=$('#tCat')?.value||T.category;
    timerRestored=false;if(T.running){T.acc=elapsed();T.running=false;clearInterval(T.int)}else{T.running=true;T.started=Date.now();clearInterval(T.int);T.int=setInterval(timerTick,250)}persistTimer();render()});
  on('#tQ','click',e=>{T.questions++;persistTimer();drawTimer();flyArc(e.currentTarget,$('#qCount'),'+1')});
- on('#tReset','click',()=>{clearInterval(T.int);timerRestored=false;T={mode:T.mode,running:false,acc:0,started:0,questions:0,bonus:false,int:null,subjectId:T.subjectId,category:T.category};persistTimer();render()});
+ on('#tRight','click',e=>{T.questions++;T.correct=(T.correct||0)+1;persistTimer();drawTimer();flyArc(e.currentTarget,$('#qRight'),'✓')});
+ on('#tWrong','click',e=>{T.questions++;T.wrong=(T.wrong||0)+1;persistTimer();drawTimer();flyArc(e.currentTarget,$('#qWrong'),'✕');toast('Errou? Anota no caderno de erros aqui embaixo — é assim que fixa.')});
+ on('#errorForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.errorLog=S.errorLog||[];S.errorLog.push({id:uid(),date:today(),subjectId:f.get('subjectId')||'',note:String(f.get('note')||'').trim().slice(0,300),done:false});save();render();toast('Erro anotado ✓ Revisa ele na próxima sessão.')});
+ $$('[data-error-done]').forEach(b=>b.onclick=()=>{const e=(S.errorLog||[]).find(x=>x.id===b.dataset.errorDone);if(e)e.done=true;save();render();toast('Boa! Erro resolvido ✓')});
+ $$('[data-error-del]').forEach(b=>b.onclick=()=>{S.errorLog=(S.errorLog||[]).filter(x=>x.id!==b.dataset.errorDel);save();render()});
+ on('#dayCloseForm','submit',e=>{e.preventDefault();const note=String(new FormData(e.target).get('note')||'').trim().slice(0,300);S.dayCloses=(S.dayCloses||[]).filter(x=>x.date!==today());S.dayCloses.push({date:today(),note});save();render();celebrate('Dia fechado!','Amanhã você continua de onde parou.')});
+ $$('[data-continue-subj]').forEach(b=>b.addEventListener('click',()=>{T.subjectId=b.dataset.continueSubj;T.category='Teoria'}));
+ on('#tReset','click',()=>{clearInterval(T.int);timerRestored=false;T={mode:T.mode,running:false,acc:0,started:0,questions:0,correct:0,wrong:0,bonus:false,int:null,subjectId:T.subjectId,category:T.category};persistTimer();render()});
  on('#tFinish','click',()=>{const sec=elapsed();if(sec<10){toast('Sessão muito curta para salvar');return}
-   trackAnalytics('study_session',Math.round(sec/60*10)/10);S.sessions.push({id:uid(),date:today(),subjectId:T.subjectId||$('#tSubject')?.value,category:T.category||$('#tCat')?.value,minutes:Math.round(sec/60*10)/10,questions:T.questions,mode:T.mode,bonus:T.bonus});if((T.category||$('#tCat')?.value)!=='Revisão')scheduleReview(T.subjectId||$('#tSubject')?.value,subjName(T.subjectId||$('#tSubject')?.value));save();
-   const doneMin=Math.round(sec/60*10)/10,qDone=T.questions;clearInterval(T.int);timerRestored=false;T={mode:T.mode,running:false,acc:0,started:0,questions:0,bonus:false,int:null,subjectId:T.subjectId,category:T.category};persistTimer();render();flashBtnState($('#tFinish'),'success','✓ Salvo','Encerrar e salvar');celebrate('Sessão concluída!',fmtMin(doneMin)+' de estudo'+(qDone?' e '+qDone+' questões':'')+' salvos'+(cloudSession?'. Sincronizando com a nuvem…':'.'))});
- on('#manualForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);if(!f.get('subjectId')){toast('Cadastre uma matéria primeiro');return}if(!( +f.get('minutes')>0)){toast('Informe minutos válidos');return}trackAnalytics('study_session',+f.get('minutes')||0);S.sessions.push({id:uid(),date:today(),subjectId:f.get('subjectId'),category:f.get('category'),minutes:+f.get('minutes'),questions:+f.get('questions')||0,mode:'manual'});if(f.get('category')!=='Revisão')scheduleReview(f.get('subjectId'),subjName(f.get('subjectId')));save();render();celebrate('Sessão adicionada','Seu estudo foi registrado'+(cloudSession?' e está sincronizando.':'.'))});
+   trackAnalytics('study_session',Math.round(sec/60*10)/10);S.sessions.push({id:uid(),date:today(),subjectId:T.subjectId||$('#tSubject')?.value,category:T.category||$('#tCat')?.value,minutes:Math.round(sec/60*10)/10,questions:T.questions,correct:T.correct||0,wrong:T.wrong||0,mode:T.mode,bonus:T.bonus});if((T.category||$('#tCat')?.value)!=='Revisão')scheduleReview(T.subjectId||$('#tSubject')?.value,subjName(T.subjectId||$('#tSubject')?.value));save();
+   const doneMin=Math.round(sec/60*10)/10,qDone=T.questions;clearInterval(T.int);timerRestored=false;T={mode:T.mode,running:false,acc:0,started:0,questions:0,correct:0,wrong:0,bonus:false,int:null,subjectId:T.subjectId,category:T.category};persistTimer();render();flashBtnState($('#tFinish'),'success','✓ Salvo','Encerrar e salvar');celebrate('Sessão concluída!',fmtMin(doneMin)+' de estudo'+(qDone?' e '+qDone+' questões':'')+' salvos'+(cloudSession?'. Sincronizando com a nuvem…':'.'))});
+ on('#manualForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);if(!f.get('subjectId')){toast('Cadastre uma matéria primeiro');return}if(!( +f.get('minutes')>0)){toast('Informe minutos válidos');return}trackAnalytics('study_session',+f.get('minutes')||0);S.sessions.push({id:uid(),date:today(),subjectId:f.get('subjectId'),category:f.get('category'),minutes:+f.get('minutes'),questions:Math.max(+f.get('questions')||0,(+f.get('correct')||0)+(+f.get('wrong')||0)),correct:+f.get('correct')||0,wrong:+f.get('wrong')||0,mode:'manual'});if(f.get('category')!=='Revisão')scheduleReview(f.get('subjectId'),subjName(f.get('subjectId')));save();render();celebrate('Sessão adicionada','Seu estudo foi registrado'+(cloudSession?' e está sincronizando.':'.'))});
  on('#subjForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.subjects.push({id:uid(),name:f.get('name'),priority:f.get('priority'),colorTone:f.get('colorTone')||'#0a0a0a',color:f.get('colorTone')||'#0a0a0a',topics:[]});save();render();toast('Matéria criada ✓ Agora adicione os tópicos dela.')});
  $$('.topicForm').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const s=subj(f.dataset.id);s.topics.push({id:uid(),title:new FormData(f).get('title'),done:false});save();render()}));
  $$('[data-topic]').forEach(c=>c.addEventListener('change',()=>{const [sid,tid]=c.dataset.topic.split(':');const t=subj(sid).topics.find(x=>x.id===tid);t.done=c.checked;if(c.checked)scheduleReview(sid,t.title);save();if(c.checked){popEl(c.closest('p'));toast('Tópico concluído ✓ Revisão agendada para '+dateBR(addDays(today(),S.cycle.reviewDays[0]||1)))}}));
@@ -6591,9 +6708,11 @@ function bind(){
    if(blk){T.subjectId=blk.subjectId;T.category='Teoria'}view='estudo';render();window.scrollTo({top:0,behavior:'instant'})});
  $$('[data-cycle-done]').forEach(b=>b.onclick=()=>{const i=S.cycle.blocks.findIndex(x=>x.id===b.dataset.cycleDone);
    if(i<0)return;const blk=S.cycle.blocks[i];
+   S.sessions.push({id:uid(),date:today(),subjectId:blk.subjectId,category:'Ciclo',minutes:blk.minutes,questions:0,correct:0,wrong:0,mode:'cycle'});
+   trackAnalytics('study_session',blk.minutes);
    scheduleReview(blk.subjectId,subjName(blk.subjectId));
    S.cycle.cursor=S.cycle.blocks.length?(i+1)%S.cycle.blocks.length:0;save();render();
-   toast('Bloco concluído ✓ Revisão agendada para '+dateBR(addDays(today(),S.cycle.reviewDays[0]||1)))});
+   toast('Bloco concluído e sessão registrada ✓ Revisão agendada para '+dateBR(addDays(today(),S.cycle.reviewDays[0]||1)))});
  on('#cycleReset','click',()=>{S.cycle.cursor=0;save();render();toast('Ciclo recomeçado do primeiro bloco')});
  on('#cycleToSchedule','click',()=>{
    if(!S.cycle.blocks.length){toast('Monte o ciclo primeiro');return}
