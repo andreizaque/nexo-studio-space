@@ -4648,6 +4648,60 @@ label,.field label{margin-bottom:.5rem;display:block}
  #menuBtn,#clock,.hbar .logo{background:Canvas!important;color:CanvasText!important;
   -webkit-backdrop-filter:none;backdrop-filter:none}}
 
+
+/* ===== 24/12: teste tudo + reel ícones + cronograma novo ===== */
+/* bug: botão gerar branco no branco no escuro (text-roll) */
+body.dark #suggestBtn .btnRollLine,body.dark .pill.dark .btnRollLine,body.dark .btnMainPill .btnRollLine{color:#0a0a0a!important}
+#suggestBtn .btnRollLine{color:inherit}
+/* avatar/busca cortados na direita */
+.dashTop,.dashHead,.searchRow{max-width:100%;box-sizing:border-box}
+.dashAvatar{margin-right:.35rem;overflow:visible;flex:none;background:#0a0a0a!important;color:#fff!important}body.dark .dashAvatar{background:#fff!important;color:#0a0a0a!important}.dashTop{padding:.35rem .45rem .35rem .25rem;overflow:visible}.dashSearch input{padding-left:2.7rem!important}
+.dashSearch input{box-sizing:border-box;width:100%}
+/* ciclo 320px overflow */
+@media(max-width:380px){.cycleGrid,.cols{grid-template-columns:minmax(0,1fr)!important}.cycleCard{min-width:0;box-sizing:border-box}.pill{max-width:100%;white-space:normal;text-align:center}.card{padding-inline:1rem}input,select{max-width:100%;box-sizing:border-box}}
+/* ícones que morfam (reel Faros: morph/action/feedback/state) */
+#menuBtn .icMorph{position:relative;width:1.25rem;height:1.25rem;display:block}
+#menuBtn .icMorph i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:currentColor;transition:transform .38s cubic-bezier(.34,1.56,.64,1),opacity .25s}
+#menuBtn .icMorph i:nth-child(1){top:2px}#menuBtn .icMorph i:nth-child(2){top:9px}#menuBtn .icMorph i:nth-child(3){top:16px}
+body.menuOpen #menuBtn .icMorph i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.menuOpen #menuBtn .icMorph i:nth-child(2){opacity:0;transform:scaleX(.2)}
+body.menuOpen #menuBtn .icMorph i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.iconPop{animation:iconPop .45s cubic-bezier(.34,1.8,.64,1)}
+@keyframes iconPop{0%{transform:scale(.7) rotate(-8deg)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.iconSpin{animation:iconSpin .7s cubic-bezier(.34,1.3,.64,1)}
+@keyframes iconSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.iconShake{animation:iconShake .4s ease}
+@keyframes iconShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px) rotate(-4deg)}75%{transform:translateX(3px) rotate(4deg)}}
+button:active .ic,button:active svg{transform:scale(.88)}
+.ic svg,button svg{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+/* play/pause morph no cronômetro */
+.playMorph{display:inline-flex;width:1.1rem;height:1.1rem;position:relative;vertical-align:-.15rem;margin-right:.45rem}
+.playMorph i{position:absolute;top:1px;width:4px;height:16px;border-radius:2px;background:currentColor;transition:all .35s cubic-bezier(.34,1.56,.64,1)}
+.playMorph i:first-child{left:2px;clip-path:polygon(0 0,100% 50%,0 100%);width:14px}
+.playMorph i:last-child{right:2px;opacity:0;transform:scaleY(.4)}
+.playMorph.paused i:first-child{clip-path:none;width:4px}
+.playMorph.paused i:last-child{opacity:1;transform:none}
+/* cronograma novo */
+.schedSummary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}
+.schedSummary .sumCard{padding:1rem 1.1rem;border-radius:22px}
+.schedSummary .sumNum{font-size:1.7rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.schedSummary .sumLbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;opacity:.65;margin-top:.35rem}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.6rem;overflow:visible}.week .day{border-radius:24px;padding:.9rem .7rem;min-height:180px;min-width:0}.blockTools{flex-wrap:wrap}@media(max-width:900px){.week{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.week .day{flex:0 0 72vw;scroll-snap-align:start}}
+.week .day.today{outline:2px solid currentColor;outline-offset:-2px}
+.week .day .dayHead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.6rem}
+.week .day .dayDate{font-size:1.25rem;font-weight:800}
+.week .day .dayTotal{font-size:.7rem;opacity:.6;text-transform:uppercase;letter-spacing:.08em}
+.week .day .rest{opacity:.55;font-size:.85rem;padding:.6rem .2rem}
+.block{border-radius:16px;padding:.65rem .7rem;margin-bottom:.5rem;position:relative}
+.block .blockTime{font-variant-numeric:tabular-nums;opacity:.85}
+.block .blockTools{display:flex;gap:.25rem;margin-top:.45rem}
+.block .blockTools button{min-width:28px;min-height:28px;padding:0;border-radius:99px;border:1px solid currentColor;background:transparent;color:inherit;font-size:.8rem;cursor:pointer}
+.block.nowBlock{box-shadow:0 0 0 2px currentColor}
+.nowLine{height:2px;background:currentColor;border-radius:2px;margin:.4rem 0;position:relative}
+.nowLine span{position:absolute;right:0;top:-.55rem;font-size:.65rem;font-weight:800;letter-spacing:.1em}
+.dayChips{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.3rem;scrollbar-width:none}
+.dayChips button{flex:none;min-height:44px;padding:.5rem 1rem;border-radius:99px}
+@media(prefers-reduced-motion:reduce){.iconPop,.iconSpin,.iconShake{animation:none}}
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
@@ -4682,7 +4736,7 @@ setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?2600:5600)
 </aside>
 
 <header><div class="shell"><div class="hbar">
-<button class="chip" id="menuBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menuOverlay" aria-label="Abrir menu"><span class="btnIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><span class="menuWord"> Menu</span></button>
+<button class="chip" id="menuBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menuOverlay" aria-label="Abrir menu"><span class="icMorph" aria-hidden="true"><i></i><i></i><i></i></span><span class="menuWord"> Menu</span></button>
 <button class="logo" data-go="painel" aria-label="Nexo, ir para o início"><span class="spark">n.</span> Nexo</button>
 <div class="chip" id="clock">—</div>
 <div class="accountActions"><button type="button" class="themeToggle" data-theme-toggle role="switch" aria-checked="false" aria-label="Alternar tema claro e escuro" title="Claro / escuro"><span class="ttKnob" aria-hidden="true"><span class="ttSun"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="ttMoon"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></span></span></button>
@@ -5648,7 +5702,14 @@ function vCron(){
  <div><label>Duração (min)</label><input name="dur" type="number" value="50" min="10"></div>
  <div><label>Matéria</label><select name="subjectId">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div></div>
  <div class="row"><button class="pill dark">Adicionar bloco <span class="arrow">→</span></button><button type="button" class="pill light" id="suggestBtn">Gerar cronograma inteligente</button></div></form></div>
- <p class="scrollHint weekHint">Deslize para o lado para ver os outros dias →</p><div class="week fadeX mt" aria-label="Grade semanal, deslize para o lado">${DAYS.map((d,i)=>`<div class="day" data-day="${i}"><b>${d}</b>${S.schedule.filter(b=>b.day===i).sort((a,b)=>a.start.localeCompare(b.start)).map(b=>`<div class="block ${b.type==='break'?'breakBlock':''}" draggable="true" data-block="${b.id}" style="${b.type==='break'?'background:var(--surface2);color:var(--fg)':subjStyle(subj(b.subjectId))}"><b>${b.type==='break'?'Pausa':esc(subjName(b.subjectId))}</b><br><small>${b.start} · ${b.dur}min</small> <button data-delblock="${b.id}" aria-label="Excluir bloco" style="color:#fff;float:right">✕</button></div>`).join('')}</div>`).join('')}</div>`;
+ <div class="schedSummary mt">${(()=>{const wk=S.schedule.filter(b=>b.type!=='break').reduce((a,b)=>a+b.dur,0);const td=(new Date().getDay()+6)%7;const todayB=S.schedule.filter(b=>b.day===td&&b.type!=='break').sort((a,b)=>a.start.localeCompare(b.start));const rev=S.reviews.filter(r=>!r.done&&r.due<=today()).length;const ex=S.exams.filter(e=>e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date))[0];return `
+ <div class="sumCard card"><div class="sumNum">${fmtMin(wk)}</div><div class="sumLbl">na semana · meta ${fmtMin(S.settings.weeklyGoalMin||600)}</div></div>
+ <div class="sumCard card"><div class="sumNum">${todayB.length?todayB[0].start:'—'}</div><div class="sumLbl">hoje · ${todayB.length?esc(subjName(todayB[0].subjectId)):'descanso / livre'}</div></div>
+ <div class="sumCard card"><div class="sumNum">${rev}</div><div class="sumLbl">revisões vencendo</div></div>
+ <div class="sumCard card"><div class="sumNum">${ex?daysUntil(ex.date)+'d':'—'}</div><div class="sumLbl">${ex?'para '+esc(ex.title):'sem prova marcada'}</div></div>`})()}</div>
+ <div class="dayChips mt" role="tablist" aria-label="Ir para o dia">${DAYS.map((d,i)=>`<button type="button" class="pill ${i===(new Date().getDay()+6)%7?'dark':'light'}" data-scrollday="${i}">${i===(new Date().getDay()+6)%7?'Hoje · ':''}${d}</button>`).join('')}<button type="button" class="pill light" id="schedIcs">Exportar .ics ↓</button></div>
+ <p class="scrollHint weekHint">Arraste no computador · no celular use ‹ › para mudar de dia e −/+ para a duração. Dia vazio é descanso de propósito.</p>
+ <div class="week fadeX mt" aria-label="Grade semanal, deslize para o lado">${DAYS.map((d,i)=>{const monday=new Date();monday.setDate(monday.getDate()-((monday.getDay()+6)%7)+i);const blocks=S.schedule.filter(b=>b.day===i).sort((a,b)=>a.start.localeCompare(b.start));const tot=blocks.filter(b=>b.type!=='break').reduce((a,b)=>a+b.dur,0);const isToday=i===(new Date().getDay()+6)%7;const nowMin=new Date().getHours()*60+new Date().getMinutes();return `<div class="day ${isToday?'today':''}" data-day="${i}"><div class="dayHead"><span><b>${d}</b> <span class="dayDate">${monday.getDate()}</span>${isToday?' · hoje':''}</span><span class="dayTotal">${tot?fmtMin(tot):'folga'}</span></div>${blocks.length?blocks.map(b=>{const end=minToTime(timeToMin(b.start)+b.dur);const isNow=isToday&&nowMin>=timeToMin(b.start)&&nowMin<timeToMin(b.start)+b.dur;return `${isNow?'<div class="nowLine"><span>AGORA</span></div>':''}<div class="block ${b.type==='break'?'breakBlock':''} ${isNow?'nowBlock':''}" draggable="true" data-block="${b.id}" style="${b.type==='break'?'background:var(--surface2);color:var(--fg)':subjStyle(subj(b.subjectId))}"><b>${b.type==='break'?'Pausa · descanso':esc(subjName(b.subjectId))}</b><br><small class="blockTime">${b.start}–${end} · ${b.dur}min${b.generated?' · gerado':''}${b.source==='cycle'?' · ciclo':''}</small><div class="blockTools"><button type="button" data-moveblock="${b.id}:-1" aria-label="Mover para o dia anterior">‹</button><button type="button" data-moveblock="${b.id}:1" aria-label="Mover para o próximo dia">›</button><button type="button" data-durblock="${b.id}:-10" aria-label="Diminuir 10 minutos">−</button><button type="button" data-durblock="${b.id}:10" aria-label="Aumentar 10 minutos">+</button><button type="button" data-delblock="${b.id}" aria-label="Excluir bloco">✕</button></div></div>`}).join(''):'<p class="rest">Descanso.<br>Sem bloco — e tudo bem.</p>'}</div>`}).join('')}</div>`;
 }
 
 /* ===== Ciclo de estudos + revisões espaçadas =====
@@ -6676,6 +6737,11 @@ function bind(){
     report.map(r=>'<p class="muted">'+esc(r.name)+' · '+esc(r.priority)+' · '+(r.avg==null?'sem nota':'média '+r.avg.toFixed(2))+' · '+r.blocks+' bloco(s)</p>').join('');
    toast('Cronograma inteligente gerado')});
  $$('[data-delblock]').forEach(b=>b.onclick=()=>{S.schedule=S.schedule.filter(x=>x.id!==b.dataset.delblock);save();render()});
+ $$('[data-moveblock]').forEach(b=>b.onclick=()=>{const[id,dir]=b.dataset.moveblock.split(':');const blk=S.schedule.find(x=>x.id===id);if(blk){blk.day=Math.min(6,Math.max(0,blk.day+ +dir));save();render()}});
+ $$('[data-durblock]').forEach(b=>b.onclick=()=>{const[id,dir]=b.dataset.durblock.split(':');const blk=S.schedule.find(x=>x.id===id);if(blk){blk.dur=Math.min(480,Math.max(10,blk.dur+ +dir));save();render()}});
+ $$('[data-scrollday]').forEach(b=>b.onclick=()=>{const el=document.querySelector('.week .day[data-day="'+b.dataset.scrollday+'"]');if(el)el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
+ on('#schedIcs','click',()=>{const monday=new Date();monday.setDate(monday.getDate()-((monday.getDay()+6)%7));const fmt=(dt)=>dt.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';let ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Nexo//Cronograma//PT\r\n';S.schedule.filter(b=>b.type!=='break').forEach(b=>{const st=new Date(monday);st.setDate(st.getDate()+b.day);const[h,m]=b.start.split(':').map(Number);st.setHours(h,m,0,0);const en=new Date(st.getTime()+b.dur*60000);ics+='BEGIN:VEVENT\r\nUID:'+b.id+'@nexospace\r\nDTSTAMP:'+fmt(new Date())+'\r\nDTSTART:'+fmt(st)+'\r\nDTEND:'+fmt(en)+'\r\nSUMMARY:Estudar '+subjName(b.subjectId)+'\r\nEND:VEVENT\r\n'});ics+='END:VCALENDAR';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='nexo-cronograma.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Cronograma exportado ✓')});
+
  $$('.block').forEach(b=>{b.title='Arraste para outro dia';b.addEventListener('dragstart',e=>{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',b.dataset.block)});b.addEventListener('dragend',()=>$$('.day').forEach(d=>d.classList.remove('dragOver')))});
  $$('.day').forEach(d=>{d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('dragOver')});d.addEventListener('dragleave',()=>d.classList.remove('dragOver'));d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('dragOver');const id=e.dataTransfer.getData('text/plain'),blk=S.schedule.find(x=>x.id===id);if(blk){blk.day=+d.dataset.day;save();render();toast('Bloco movido ✓')}})});
 
@@ -8365,5 +8431,15 @@ render();trackAnalytics('visit');
 if(cloudSession)mfaCheckAfterLogin().then(needsMfa=>{
  if(needsMfa)render();else reconcileSync('open')});
 
+
+/* reel ícones: feedback imediato em concluir/copiar/excluir/mostrar senha */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const t=(b.textContent||'').toLowerCase();
+ if(/concluir|feita|já entendi|salvar|enviar/.test(t)){b.classList.remove('iconPop');void b.offsetWidth;b.classList.add('iconPop')}
+ if(/excluir|apagar/.test(t)){b.classList.remove('iconShake');void b.offsetWidth;b.classList.add('iconShake')}
+ if(/copiar|exportar|baixar/.test(t)){b.classList.remove('iconPop');void b.offsetWidth;b.classList.add('iconPop')}
+ if(b.id==='menuBtn')document.body.classList.toggle('menuOpen');
+});
 </script>
 </body></html>
