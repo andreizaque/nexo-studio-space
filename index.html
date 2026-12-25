@@ -7184,16 +7184,16 @@ function bind(){
   catch(err){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
    try{document.execCommand('copy');toast('Resumo copiado ✓')}catch(e2){toast('Não foi possível copiar neste navegador')}
    ta.remove()}});
- on('#yearMapDownload','click',()=>{const a=document.createElement('a');a.download='nexo-mapa-do-ano-'+new Date().getFullYear()+'.png';a.href=yearMapCanvas().toDataURL('image/png');a.click();toast('Mapa do ano baixado ✓')});
+ on('#yearMapDownload','click',async e=>{try{await downloadCanvasPng(yearMapCanvas(),'nexo-mapa-do-ano-'+new Date().getFullYear()+'.png');flashBtnState(e.currentTarget,'success','✓ Baixado','Baixar PNG');toast('Mapa do ano em PNG baixado ✓')}catch(err){toast('Não foi possível baixar o PNG neste navegador')}});
  on('#yearMapShare','click',async()=>{const canvas=yearMapCanvas();
   try{const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
    const file=new File([blob],'nexo-mapa-do-ano-'+new Date().getFullYear()+'.png',{type:'image/png'});
    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Meu mapa do ano no Nexo',text:'Meu ano de estudo no Nexo'});return}
    throw new Error('share-indisponivel')}catch(e){if(e&&e.name==='AbortError')return;
-   const a=document.createElement('a');a.download='nexo-mapa-do-ano-'+new Date().getFullYear()+'.png';a.href=canvas.toDataURL('image/png');a.click();
+   await downloadCanvasPng(canvas,'nexo-mapa-do-ano-'+new Date().getFullYear()+'.png');
    toast('Compartilhar direto não abriu aqui; baixei o PNG para você enviar.')}});
- on('#retroDownload','click',e=>{try{retroDownloadImage();flashBtnState(e.currentTarget,'success','✓ Baixando','Baixar imagem')}
-  catch(err){toast('Não foi possível gerar a imagem neste navegador')}});
+ $$('[data-retro-download]').forEach(b=>b.onclick=async e=>{try{await retroDownloadImage();flashBtnState(e.currentTarget,'success','✓ Baixado','⬇ Baixar PNG');toast('Retrospectiva em PNG baixada ✓')}
+  catch(err){toast('Não foi possível gerar o PNG neste navegador')}});
  on('#modePom','click',()=>{T.mode='pomodoro';persistTimer();render()});on('#modeFlow','click',()=>{T.mode='flow';T.bonus=false;persistTimer();render()});
  on('#tSubject','change',e=>{T.subjectId=e.target.value;persistTimer()});on('#tCat','change',e=>{T.category=e.target.value;persistTimer()});
  on('#tStart','click',e=>{if(!S.subjects.length){toast('Cadastre uma matéria primeiro');return}
@@ -8220,7 +8220,7 @@ function vRetro(){
    <div class="retroGiant">0<small>min</small></div>
    <p class="retroPhrase">Nenhum estudo registrado neste ${kindName} ainda. A retrospectiva nasce da primeira sessão — ela pode ser hoje.</p>
    <div class="retroActions"><button class="btnMainPill" data-go="estudo" data-reveal>＋ Estudar agora</button>
-   <button class="btnBlackPill" data-go="materias">Ver matérias</button></div></div>`];
+   <button class="btnBlackPill" data-retro-download>⬇ Baixar PNG</button><button class="btnBlackPill" data-go="materias">Ver matérias</button></div></div>`];
  }else{
   slides=[
   `<div class="retroSlide">
@@ -8272,7 +8272,7 @@ function vRetro(){
     <p class="retroPhrase">${fmtMin(st.mins)} de estudo · ${st.questions} questões · ${st.activeDays} ${st.activeDays===1?'dia ativo':'dias ativos'}${top?' · topo: '+esc(subjName(top.id)):''}.</p>
     <div class="retroActions">
      <button class="btnMainPill" id="retroCopy">Copiar resumo</button>
-     <button class="btnBlackPill" id="retroDownload">Baixar imagem</button>
+     <button class="btnBlackPill" data-retro-download>⬇ Baixar PNG</button>
      <button class="btnBlackPill" data-go="estudo" data-reveal>＋ Estudar agora</button>
     </div></div>`
   ];
@@ -8299,6 +8299,7 @@ function vRetro(){
   <span class="retroDots" role="group" aria-label="Telas da retrospectiva">
    ${slides.map((_,i)=>`<button type="button" data-retro-dot="${i}" class="${i===retro.slide?'on':''}" aria-label="Tela ${i+1} de ${slides.length}" aria-current="${i===retro.slide?'true':'false'}"></button>`).join('')}
   </span>
+  <button type="button" class="btnBlackPill" data-retro-download aria-label="Baixar esta tela da retrospectiva em PNG">⬇ Baixar PNG</button>
   <button class="btnMainPill" data-retro-slide="1" ${retro.slide>=slides.length-1?'disabled':''}>Próxima →</button>
  </div>${yearMapHtml()}`;
 }
@@ -8351,36 +8352,84 @@ function yearMapCanvas(){
  x.font='650 32px system-ui,sans-serif';x.fillText('nexospace.vercel.app',110,1175);
  return c;
 }
-function retroDownloadImage(){
+function downloadCanvasPng(canvas,name){
+ return new Promise((resolve,reject)=>{
+  const done=href=>{const a=document.createElement('a');a.download=name;a.href=href;
+   document.body.appendChild(a);a.click();a.remove();resolve()};
+  try{
+   if(canvas.toBlob){canvas.toBlob(blob=>{
+     if(!blob){try{done(canvas.toDataURL('image/png'))}catch(e){reject(e)}return}
+     const url=URL.createObjectURL(blob);done(url);setTimeout(()=>URL.revokeObjectURL(url),4000);
+    },'image/png')}
+   else done(canvas.toDataURL('image/png'));
+  }catch(e){reject(e)}})}
+function retroSlideContent(range,st,prev,slide){
+ const top=st.topSubjects[0],topCat=st.topCategories[0],topAct=st.topActivities[0];
+ const actName=id=>S.focusActivities.find(a=>a.id===id)?.name||'Atividade';
+ const gradeRows=S.subjects.map(su=>({su,avg:gradeAvg(S.grades[su.id])})).filter(r=>r.avg!=null).sort((a,b)=>b.avg-a.avg);
+ const gradeMean=gradeRows.length?gradeRows.reduce((a,r)=>a+r.avg,0)/gradeRows.length:null;
+ const goalsDone=S.goals.filter(g=>g.done).length;
+ const cardsTotal=S.decks.reduce((a,d)=>a+d.cards.length,0);
+ const all=[
+  {kicker:'sua retrospectiva · '+range.label,big:fmtMin(st.mins),
+   lines:['de estudo em '+st.sessions+' sessão(ões)',retroCompare(st,prev),
+    st.questions+' questões · '+st.activeDays+' dia(s) ativo(s)']},
+  {kicker:'seu ritmo',big:st.activeDays+(st.activeDays===1?' dia ativo':' dias ativos'),
+   lines:[st.bestDay?'Dia mais forte: '+new Date(st.bestDay+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+' · '+fmtMin(st.bestDayMins):'Sem dia ativo registrado',
+    'Média por dia ativo: '+fmtMin(st.activeDays?st.mins/st.activeDays:0),
+    'Maior sequência: '+st.longestStreak+' dia(s)']},
+  {kicker:'onde seu tempo foi',big:top?subjName(top.id):'—',
+   lines:[top?'Matéria mais estudada · '+fmtMin(top.mins):'Sem matéria registrada',
+    topCat?'Categoria campeã: '+topCat.id+' ('+fmtMin(topCat.mins)+')':'',
+    ...st.topSubjects.slice(0,3).map((r,i)=>(i+1)+'. '+subjName(r.id)+' · '+fmtMin(r.mins))]},
+  {kicker:'questões e foco',big:st.questions+' questões',
+   lines:['Foco separado do estudo: '+fmtMin(st.focusMins),
+    st.focusSessions+' sessão(ões) de foco',
+    topAct?'Topo do foco: '+actName(topAct.id)+' · '+fmtMin(topAct.mins):'Sem foco registrado']},
+  {kicker:'conquistas e revisão',big:goalsDone+(goalsDone===1?' meta':' metas'),
+   lines:['Provas neste período: '+st.examsIn,
+    gradeMean==null?'Sem notas lançadas':'Média das matérias: '+gradeMean.toFixed(2).replace('.',','),
+    st.flashReviewed?st.flashReviewed+' flashcards revisados':cardsTotal+' flashcards criados']},
+  {kicker:'para guardar · resumo',big:range.label,
+   lines:[fmtMin(st.mins)+' de estudo · '+st.questions+' questões',
+    st.activeDays+' dia(s) ativo(s)'+(top?' · topo: '+subjName(top.id):''),
+    retroCompare(st,prev)]}
+ ];
+ return all[Math.max(0,Math.min(slide,all.length-1))]}
+function retroCanvas(){
  const range=retroRange(retro.kind,retro.offset);
  const st=retroStats(S,range),prev=retroStats(S,retroRange(retro.kind,retro.offset-1));
- const top=st.topSubjects[0];
+ const slide=(st.sessions>0||st.focusSessions>0)?retro.slide:0;
+ const content=retroSlideContent(range,st,prev,slide);
  const c=document.createElement('canvas');c.width=1080;c.height=1350;
  const x=c.getContext('2d');
  const g=x.createLinearGradient(0,0,0,1350);
  g.addColorStop(0,'#ffffff');g.addColorStop(.55,'#9a9a9a');g.addColorStop(1,'#0a0a0a');
  x.fillStyle=g;x.fillRect(0,0,1080,1350);
- x.fillStyle='rgba(255,255,255,.34)';
- x.beginPath();x.roundRect(70,150,940,1050,56);x.fill();
- x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=3;x.stroke();
+ x.fillStyle='rgba(255,255,255,.36)';
+ x.beginPath();x.roundRect(70,130,940,1090,56);x.fill();
+ x.strokeStyle='rgba(255,255,255,.92)';x.lineWidth=3;x.stroke();
  x.fillStyle='#0a0a0a';x.textBaseline='top';
- x.font='800 34px system-ui,sans-serif';x.fillText('NEXO · RETROSPECTIVA',120,215);
- x.font='900 92px system-ui,sans-serif';
- const title=range.label.length>18?range.label.slice(0,18):range.label;
- x.fillText(title,120,285);
- x.font='900 190px system-ui,sans-serif';x.fillText(fmtMin(st.mins),120,430);
- x.font='700 46px system-ui,sans-serif';x.fillText('de estudo em '+st.sessions+' sessão(ões)',120,650);
- x.font='600 42px system-ui,sans-serif';
- x.fillText(st.questions+' questões · '+st.activeDays+' dia(s) ativo(s)',120,745);
- if(top)x.fillText('Topo: '+subjName(top.id).slice(0,26),120,820);
- if(st.focusMins)x.fillText('Foco: '+fmtMin(st.focusMins),120,895);
- x.font='600 36px system-ui,sans-serif';
- const cmp=retroCompare(st,prev);if(cmp)x.fillText(cmp.slice(0,44),120,985);
+ const wrap=(text,font,maxW)=>{x.font=font;const words=String(text||'').split(/\s+/).filter(Boolean);const out=[];let line='';
+  for(const w of words){const t=line?line+' '+w:w;if(x.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}
+  if(line)out.push(line);return out.slice(0,3)};
+ x.font='800 34px system-ui,sans-serif';x.fillText('NEXO · RETROSPECTIVA',120,195);
+ let y=270;
+ for(const line of wrap(content.kicker.toUpperCase(),'800 36px system-ui,sans-serif',840)){x.fillText(line,120,y);y+=48}
+ y+=36;
+ const bigSize=content.big.length>14?96:content.big.length>9?140:190;
+ for(const line of wrap(content.big,'900 '+bigSize+'px system-ui,sans-serif',840)){x.fillText(line,120,y);y+=bigSize*1.08}
+ y+=34;
+ for(const raw of content.lines.filter(Boolean)){
+  for(const line of wrap(raw,'650 44px system-ui,sans-serif',840)){x.fillText(line,120,y);y+=58}
+  y+=14;if(y>1010)break}
  x.font='800 34px system-ui,sans-serif';x.fillText('estudar. focar. revisar.',120,1090);
- const a=document.createElement('a');
- a.download='nexo-retrospectiva-'+range.start+'.png';
- a.href=c.toDataURL('image/png');a.click();
-}
+ x.font='650 32px system-ui,sans-serif';x.fillText('nexospace.vercel.app',120,1145);
+ return {canvas:c,name:'nexo-retrospectiva-'+range.start+'-tela-'+(slide+1)+'.png'}}
+async function retroDownloadImage(){
+ const {canvas,name}=retroCanvas();
+ await downloadCanvasPng(canvas,name)}
+
 function vAssistente(){
  const quick=['Plano de hoje','Qual minha matéria mais fraca?','Próxima prova','Revisão com flashcards','Como estou na semana?','Meu cronograma de hoje'];
  return `<span class="eyebrow">09 — assistente</span><h2 class="mt">perguntar.</h2>
