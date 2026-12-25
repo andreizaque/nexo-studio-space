@@ -4139,7 +4139,7 @@ body.dark .chatMsg.mine{background:#fff;color:#0a0a0a}
 @media(min-width:1024px){
  :root{--rail-w:5.25rem;--rail-left:1rem;--rail-gap:1.4rem;
   --content-x:calc(var(--rail-left) + var(--rail-w) + var(--rail-gap));
-  --side-slot:clamp(2.35rem,calc((100dvh - 16.5rem)/15),2.95rem)}
+  --side-slot:clamp(2.05rem,calc((100dvh - 17rem)/16),2.8rem)}
  #deskSide{top:.75rem!important;bottom:.75rem!important;
   padding:.75rem .6rem!important;gap:.5rem!important;
   justify-content:flex-start!important}
@@ -4771,6 +4771,55 @@ body.dark .focusCenter{background:#fff;color:#0a0a0a}
 body.dark .calDay.sel{background:#fff;color:#0a0a0a}
 .calDots{display:flex;gap:.22rem;min-height:7px}.calDots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.85}
 .calDay.empty{border:0;background:transparent}
+.miniFocus{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-top:.8rem;padding:.5rem .65rem!important;border-radius:9999px!important;border-radius:9999px;width:fit-content;max-width:100%}
+.miniFocus .mfTime{font-variant-numeric:tabular-nums;font-weight:900;font-size:1.05rem;letter-spacing:-.02em}
+.miniFocus .mfLabel{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.65}
+.miniFocus button{min-height:2.6rem;padding:.45rem .9rem;border-radius:9999px;font-weight:800}
+.miniFocus .mfGo{background:#0a0a0a;color:#fff}body.dark .miniFocus .mfGo{background:#fff;color:#0a0a0a}
+.miniFocus .mfOpen{border:1px solid currentColor;background:transparent;color:inherit}
+.dashPanel{display:flex;flex-direction:column}
+body[data-density=compact] section.view{font-size:.94rem}
+body[data-density=compact] .card,body[data-density=compact] .dashCard{padding:1rem!important}
+body[data-density=roomy] section.view{font-size:1.06rem}
+body[data-density=roomy] .card,body[data-density=roomy] .dashCard{padding:2rem!important}
+body[data-radius=square]{--r-box:.6rem;--r-card:.5rem;--r-inner:.4rem;--r-input:.45rem}
+body[data-radius=extra]{--r-box:2.6rem;--r-card:2.2rem;--r-inner:1.6rem;--r-input:1.5rem}
+body[data-font=serif] section.view h2,body[data-font=serif] section.view h3{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+body[data-font=mono] section.view{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#clock{transition:font-size .2s}
+body[data-clock=big] #clock{font-size:1.25rem;font-weight:900}
+body[data-clock=small] #clock{font-size:.72rem}
+body[data-clock=hide] #clock{display:none!important}
+body[data-mini=big] .miniFocus{transform:scale(1.18);transform-origin:left center}
+body[data-mini=small] .miniFocus{transform:scale(.86);transform-origin:left center}
+#nexoSticker{position:fixed;right:1rem;top:5.2rem;z-index:60;width:3rem;height:3rem;display:none;place-items:center;
+ background:#0a0a0a;color:#fff;font-family:Georgia,serif;font-size:1.3rem;border-radius:9999px;
+ box-shadow:0 14px 30px rgba(0,0,0,.3);pointer-events:none;transform:rotate(-8deg)}
+body.dark #nexoSticker{background:#fff;color:#0a0a0a}
+body[data-sticker=on] #nexoSticker{display:grid}
+body[data-sticker-shape=square] #nexoSticker{border-radius:.9rem;transform:rotate(6deg)}
+.customRow{display:flex;align-items:center;gap:.45rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.customRow b{flex:1;min-width:0}
+.customRow button{min-width:2.7rem;min-height:2.7rem;border-radius:9999px;border:1px solid var(--line);font-weight:900}
+.customRow button[aria-pressed=true]{background:#0a0a0a;color:#fff}
+body.dark .customRow button[aria-pressed=true]{background:#fff;color:#0a0a0a}
+/* Calculadora: sempre cabe na tela e rola por dentro até o fim */
+#calc{max-height:calc(100dvh - 1.2rem)!important;overflow-y:auto!important;overflow-x:hidden;
+ -webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;scrollbar-gutter:stable}
+#calc .calcHead{position:sticky;top:-1.35rem;z-index:2;padding-block:.6rem;
+ background:inherit;backdrop-filter:blur(14px)}
+@media(max-width:1023px){
+ #calc{left:.6rem!important;right:.6rem!important;width:auto!important;max-width:none!important;
+  top:max(.6rem,env(safe-area-inset-top))!important;
+  bottom:calc(5.6rem + env(safe-area-inset-bottom))!important;max-height:none!important}
+}
+@media(min-width:1024px){
+ #calc{width:min(26rem,calc(100vw - 2rem))!important;max-width:26rem!important;right:1.2rem;bottom:5.9rem;max-height:calc(100dvh - 6.9rem)!important}
+}
+.goalDel{flex:none;width:2.6rem;height:2.6rem;border-radius:9999px;display:grid;place-items:center;font-weight:900}
+.goalDel:hover{background:rgba(0,0,0,.08)}body.dark .goalDel:hover{background:rgba(255,255,255,.14)}
+/* Re-render na mesma tela: sem repetir animação de entrada (não parecer recarregar) */
+section.view.noAnim,section.view.noAnim *,section.view.noAnim *::before,section.view.noAnim *::after{animation:none!important}
 @media(max-width:560px){.habitCount{gap:.2rem}.habitCount button{width:38px;height:44px}.habitCount b{min-width:2.6rem}.habitWeek i{width:19px;height:19px}.calDay{min-height:46px;padding:.32rem}.plannerRing{width:88px;height:88px}.focusCenter{width:112px;height:112px}}
 </style></head><body>
 <div id="loader" role="status" aria-label="Carregando o Nexo">
@@ -4825,6 +4874,7 @@ setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?2600:5600)
 <a href="#app" class="sr-only">Pular para o conteúdo</a><main class="shell"><div class="watermark">NEXO</div><div id="app"></div></main>
 <footer><div class="shell"><p class="eyebrow">nexo — studio space</p><h2 class="mt">estudar hoje.<br>colher amanhã.</h2><p class="mt">Nexo Studio Space — projeto independente de estudos, gratuito e sem vínculo oficial com escola. Dados salvos neste aparelho e, se você entrar, sincronizados na sua conta.</p><nav class="legalLinks" aria-label="Informações legais"><button type="button" data-legal="privacidade">Privacidade e LGPD</button><button type="button" data-legal="termos">Termos de uso</button><button type="button" data-legal="cookies">Cookies e medição</button></nav><div class="wm">NEXO</div></div></footer>
 
+<div id="nexoSticker" aria-hidden="true">n.</div>
 <nav id="bottomNav" aria-label="Navegação principal"></nav>
 <button id="calcBtn" aria-label="Abrir calculadora" aria-expanded="false" aria-controls="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></button>
 <div id="calc" class="card" role="dialog" aria-label="Calculadora" aria-hidden="true"><div class="row between calcHead" id="calcHead"><h3>Calculadora</h3><button id="calcClose" aria-label="Fechar calculadora">✕</button></div>
@@ -4865,6 +4915,7 @@ focusActivities:['Leitura','Exercício físico','Música','Desenho','Programaç�
 focusSessions:[],flashReviews:[],calcHistory:[],assistantLog:[],errorLog:[],dayCloses:[],planner:{habits:[],focusAreas:[],yearGoal:''},
 cycle:{startTime:'15:00',breakMin:10,dailyMin:180,days:[0,1,2,3,4],blocks:[],cursor:0,reviewDays:[1,3,7,15,30]},reviews:[],community:{rulesAccepted:false,presenceOptIn:false,rankingOptIn:false,duoOptIn:false,joinedRooms:[],blocked:[],localPosts:[],localAnswers:[]},
 settings:{approval:6,theme:'light',pomodoro:25,dailyGoalMin:120,weeklyGoalMin:600,breakMin:10,studyStart:'15:00',studyEnd:'18:30'},
+custom:{density:'normal',radius:'round',font:'normal',clock:'normal',mini:'normal',sticker:'off',stickerShape:'round',painelOrder:[],plannerOrder:[],hidden:{}},
 cloud:{...DEFAULT_CLOUD,email:'',lastSync:''},profile:{name:'',email:'',displayName:'',educationLevel:'',gradeYear:'',goal:'',hardSubjects:[],studyGoal:'',schoolType:'',city:'',state:'',visibility:'private',shareStats:false,onboardingStatus:'pending',onboardedAt:'',updatedAt:'',avatarData:'',ageBand:'',guardianConfirmedAt:''}}}
 function normalizeState(x){
  if(!x||typeof x!=='object'||Array.isArray(x))return null;
@@ -4956,6 +5007,15 @@ function normalizeState(x){
   dailyGoalMin:num(st.dailyGoalMin,120,10,1440),weeklyGoalMin:num(st.weeklyGoalMin,600,30,10080),
   breakMin:[5,10,15].includes(+st.breakMin)?+st.breakMin:10,studyStart:timeOk(st.studyStart,'15:00'),
   studyEnd:timeOk(st.studyEnd,'18:30'),includeSaturday:!!st.includeSaturday};
+ const cu=x.custom&&typeof x.custom==='object'&&!Array.isArray(x.custom)?x.custom:{};
+ const oneC=(v,list,d)=>list.includes(v)?v:d;
+ const orderC=v=>arr(v,20).map(z=>str(z,40)).filter(z=>/^[a-z]+$/.test(z)).filter((z,i,a)=>a.indexOf(z)===i);
+ const hid={};if(cu.hidden&&typeof cu.hidden==='object'&&!Array.isArray(cu.hidden))for(const[k,v]of Object.entries(cu.hidden).slice(0,40))if(/^[a-z]+$/.test(k))hid[k]=!!v;
+ o.custom={density:oneC(cu.density,['compact','normal','roomy'],'normal'),radius:oneC(cu.radius,['square','round','extra'],'round'),
+  font:oneC(cu.font,['normal','serif','mono'],'normal'),clock:oneC(cu.clock,['small','normal','big','hide'],'normal'),
+  mini:oneC(cu.mini,['small','normal','big'],'normal'),sticker:oneC(cu.sticker,['on','off'],'off'),
+  stickerShape:oneC(cu.stickerShape,['round','square'],'round'),
+  painelOrder:orderC(cu.painelOrder),plannerOrder:orderC(cu.plannerOrder),hidden:hid};
  const cl=x.cloud&&typeof x.cloud==='object'?x.cloud:{};
  o.cloud={url:validCloudUrl(cl.url)?String(cl.url).replace(/\/+$/,''):DEFAULT_CLOUD.url,
   anonKey:validPublicKey(cl.anonKey)?String(cl.anonKey):DEFAULT_CLOUD.anonKey,
@@ -5389,11 +5449,11 @@ function closeMenu(returnFocus=true){
  const mb=$('#menuBtn');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menu');
  if(returnFocus)mb.focus({preventScroll:true});
 }
-function go(v,origin){if(origin&&origin.dataset.reveal!==undefined)clipReveal(origin);
+function go(v,origin){
  const next=(VIEWS.some(([k])=>k===v)||(v==='admin'&&isAdmin()))?v:'painel';
- const update=()=>{view=next;closeMenu(false);render();window.scrollTo({top:0,behavior:'instant'})};
- if(!REDUCED&&document.startViewTransition&&next!==view){const vt=document.startViewTransition(update);vt.finished.catch(()=>{});if(vt.ready)vt.ready.catch(()=>{});if(vt.updateCallbackDone)vt.updateCallbackDone.catch(()=>{})}
- else update()}
+ /* Navegação instantânea: sem overlay/transição interceptando o próximo
+    clique (era o que fazia Estudo parecer travado) e sem cara de reload. */
+ view=next;closeMenu(false);render();window.scrollTo({top:0,behavior:'instant'})}
 $('#menuBtn').onclick=()=>menuOpen?closeMenu():openMenu();
 $('#menuClose').onclick=()=>closeMenu();
 $('#menuVeil').onclick=()=>closeMenu();
@@ -5429,7 +5489,25 @@ function displayName(){
  const fromEmail=String(cloudSession.email||S.cloud.email||'').split('@')[0].replace(/[._-]+/g,' ').trim();
  return S.profile?.displayName||cloudSession.name||S.profile?.name||fromEmail||'Sua conta';
 }
+let lastRenderedView=null;
 function render(){
+ const sameView=lastRenderedView===view;
+ const keepScroll=sameView?window.scrollY:null;
+ const ae=document.activeElement;
+ const keepFocus=sameView&&ae&&ae!==document.body&&document.querySelector('#app')?.contains(ae)
+  ?{id:ae.id||'',name:ae.getAttribute&&ae.getAttribute('name')||'',
+    value:('value' in ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&ae.type!=='checkbox'&&ae.type!=='radio')?ae.value:null,
+    sel:(typeof ae.selectionStart==='number')?ae.selectionStart:null,
+    selEnd:(typeof ae.selectionEnd==='number')?ae.selectionEnd:null}:null;
+ const keepFields=[];
+ if(sameView){const appEl=document.querySelector('#app');
+  const submitForm=ae&&ae.closest?ae.closest('form'):null;
+  const isSubmit=ae&&(ae.type==='submit'||ae.tagName==='INPUT'||ae.tagName==='TEXTAREA');
+  appEl&&appEl.querySelectorAll('input,textarea,select').forEach(el=>{
+   if(el.type==='checkbox'||el.type==='radio'||el.type==='file'||el.type==='password')return;
+   if(isSubmit&&submitForm&&submitForm.contains(el))return;
+   const key=el.id?'#'+el.id:(el.name?((el.closest('form')?.id||'')+'[name="'+el.name+'"]'):'');
+   if(key)keepFields.push([key,el.value])})}
  const authGate=!cloudSession;
  const mfaGate=typeof mfaGateActive==='function'&&mfaGateActive();
  document.body.classList.toggle('authGate',authGate||mfaGate);
@@ -5447,14 +5525,23 @@ function render(){
  const hs=$('#headerSignup'),hl=$('#headerLogin');
  if(hs&&hl){if(cloudSession){hs.textContent='Conta ✓';hl.style.display='none'}else{hs.textContent='Criar conta';hl.style.display=''}}
  const app=$('#app'); if(view==='admin'&&!isAdmin())view='painel'; if(view!=='admin'&&!VIEWS.some(([k])=>k===view))view='painel';
- if(mfaGate){app.innerHTML=`<section class="view on">${vMfaChallenge()}</section>`;bind();updateSyncUi();enhanceButtons();return}
- if(authGate){app.innerHTML=`<section class="view on">${vEntrada()}</section>`;bind();updateSyncUi();enhanceButtons();return}
+ if(mfaGate){app.innerHTML=`<section class="view on">${vMfaChallenge()}</section>`;bind();updateSyncUi();enhanceButtons();lastRenderedView=view;return}
+ if(authGate){app.innerHTML=`<section class="view on">${vEntrada()}</section>`;bind();updateSyncUi();enhanceButtons();lastRenderedView=view;return}
  const fn={painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,cronograma:vCron,planner:vPlanner,ciclo:vCiclo,provas:vProvas,retrospectiva:vRetro,assistente:vAssistente,foco:vFoco,perfil:vPerfil,conta:vConta,config:vConfig,admin:vAdmin}[view];
- app.innerHTML=`<section class="view on">${fn()}</section>`;
+ app.innerHTML=`<section class="view on${sameView?' noAnim':''}">${fn()}</section>`;
  $$('#app .hero,#app .card,#app .accountBanner,#app .syncBanner,#app .heroStat,#app .dashCard,#app .statCard,#app .dashAccount').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,9)));
  $$('#app .stackCard').forEach((el,i)=>el.style.setProperty('--stack-i',Math.min(i,4)));
- bind(); updateSyncUi(); enhanceButtons(); enhanceCylinders(); requestAnimationFrame(updateStack); if(view==='painel')countUpAll(); watchHeroMotion();
-}
+ bind(); updateSyncUi(); enhanceButtons(); enhanceCylinders(); requestAnimationFrame(updateStack); if(view==='painel'&&!sameView)countUpAll(); watchHeroMotion();
+ lastRenderedView=view;applyCustom();
+ if(keepScroll!==null&&Math.abs(window.scrollY-keepScroll)>1)window.scrollTo({top:keepScroll,behavior:'instant'});
+ for(const [key,val] of keepFields){const el=key[0]==='#'?document.getElementById(key.slice(1)):document.querySelector('#app '+(key.includes('[name=')?(key.split('[name=')[0]?'#'+key.split('[name=')[0]+' ':'')+'[name='+key.split('[name=')[1]:key));
+  if(el&&'value' in el&&el.value!==val)el.value=val}
+ if(keepFocus&&(keepFocus.id||keepFocus.name)){
+  const el=keepFocus.id?document.getElementById(keepFocus.id)
+   :document.querySelector('#app [name="'+CSS.escape(keepFocus.name)+'"]');
+  if(el){if(keepFocus.value!==null&&'value' in el&&el.value!==keepFocus.value)el.value=keepFocus.value;
+   el.focus({preventScroll:true});
+   if(keepFocus.sel!==null&&el.setSelectionRange)try{el.setSelectionRange(keepFocus.sel,keepFocus.selEnd)}catch(e){}}}}
 let dashRange='semana';
 function dashDays(n){const out=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);out.push(fmtDate(d))}return out}
 function dashMinsOn(date){return S.sessions.filter(x=>x.date===date).reduce((a,x)=>a+(+x.minutes||0),0)}
@@ -5484,7 +5571,7 @@ function hojeCard(mins,dailyGoal){
   :nb&&isStudyDay?{label:'Continuar · '+subjName(nb.block.subjectId),go:'estudo',subj:nb.block.subjectId,why:'Próximo bloco do ciclo: '+fmtMin(nb.minutes)+' a partir das '+nb.start+'.'}
   :!isStudyDay?{label:'Hoje é descanso',go:'ciclo',why:'Dia fora do ciclo não quebra sua sequência. Se quiser, um bloco leve.'}
   :{label:'Continuar · estudar',go:'estudo',why:'Um bloco de cada vez, sem pressa.'};
- return `<div class="dashCard hojeCard" style="margin-top:.9rem" aria-label="Hoje">
+ return `<div class="dashCard hojeCard" data-widget="hoje" style="margin-top:.9rem" aria-label="Hoje">
   <span class="eyebrow">hoje · o que eu faço agora?</span>
   <p style="font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin-top:.4rem">${esc(nextAction.why)}</p>
   <p class="muted mt">${fmtMin(mins)} de ${fmtMin(dailyGoal)} hoje · ${rt.total} revisão(ões) na fila${rt.rest?' (teto de 5 por dia)':''} · amanhã: ${tomorrowRev} revisão(ões)${nb?', bloco de '+esc(subjName(nb.block.subjectId)):''}</p>
@@ -5544,7 +5631,7 @@ function vPainel(){
   </div>
   <div class="dashResults" id="dashResults" aria-live="polite"></div>
   <div class="dashPanel">
-   <section class="liquidHero" aria-label="Abertura do Nexo: estudar, focar, revisar">
+   <section class="liquidHero" style="order:-2" aria-label="Abertura do Nexo: estudar, focar, revisar">
     <div class="liquidBg" aria-hidden="true"><svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" focusable="false">
      <defs><filter id="liquidWarp" x="-20%" y="-20%" width="140%" height="140%">
       <feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/>
@@ -5568,12 +5655,13 @@ function vPainel(){
       <button class="btnMainPill" data-go="estudo" data-reveal>＋ Estudar agora</button></div>
     </div>
    </section>
+   <div style="display:flex;justify-content:flex-end;margin-top:.7rem;order:-1"><button type="button" class="pill light" data-go="config" style="min-height:2.6rem">✦ Personalizar</button></div>
    ${hojeCard(mins,dailyGoal)}
-   <button type="button" class="dashCard" data-go="planner" style="margin-top:.9rem;width:100%;text-align:left;display:flex;justify-content:space-between;gap:1rem;align-items:center">
+   <button type="button" class="dashCard" data-widget="planner" data-go="planner" style="margin-top:.9rem;width:100%;text-align:left;display:flex;justify-content:space-between;gap:1rem;align-items:center">
     <span><span class="eyebrow">planner</span><span style="display:block;font-weight:800;font-size:1.15rem;margin-top:.3rem">${esc(S.planner?.yearGoal||'Organizar o dia, a semana e o ano')}</span>
     <span class="muted">${(S.planner?.habits||[]).length?((S.planner.habits.filter(h=>(h.checks?.[today()]||0)>=h.target).length)+'/'+S.planner.habits.length+' hábitos de hoje'):'hábitos, mapa de foco e calendário num lugar só'}</span></span>
     <span class="badgePill gray">Abrir planner →</span></button>
-   <div class="dashCard dashHero" style="margin-top:1rem">
+   <div class="dashCard dashHero" data-widget="prova" style="margin-top:1rem">
     <div><span class="eyebrow">Próxima prova</span>
     ${next?`<div class="countBig" style="margin-top:.4rem"><span data-count="${daysUntil(next.date)}" data-fmt="days">${daysUntil(next.date)}</span> <small>${daysUntil(next.date)===1?'dia':'dias'}</small></div>
     <p style="font-weight:700;margin-top:.35rem">${esc(next.title)}${next.subjectId&&subj(next.subjectId)?' · '+esc(subjName(next.subjectId)):''}</p>
@@ -5585,26 +5673,26 @@ function vPainel(){
     <div class="dashCtas"><button class="btnMainPill" data-go="estudo" data-reveal>＋ Estudar agora</button>
     <button class="btnBlackPill" data-go="provas" data-reveal>${next?'Ver provas e metas':'Cadastrar prova'}</button></div>
    </div>
-   <div class="statGrid" style="margin-top:.9rem">
+   <div class="statGrid" data-widget="stats" style="margin-top:.9rem">
     ${stat(icoClock,Math.round(mins),'min','Horas de hoje','estudo')}
     ${stat(icoQ,qs,'int','Questões de hoje','estudo')}
     ${stat(icoFlame,st,'int','Dias de sequência','painel')}
     ${stat(icoTarget,weekPct,'pct','Meta da semana','provas')}
    </div>
    ${cloudSession&&S.profile?.onboardingStatus!=='completed'?`<div class="dashCard profileInvite" style="margin-top:.9rem"><div><b>Complete seu perfil</b><p class="muted">Escolaridade, objetivo e matérias difíceis ajudam o Nexo a ficar mais seu. Leva menos de um minuto e continua privado.</p></div><button type="button" class="btnBlackPill" data-profile-start>Responder perguntas →</button></div>`:''}
-   <button type="button" class="dashCard retroEntry" data-go="retrospectiva" data-reveal style="margin-top:.9rem">
+   <button type="button" class="dashCard retroEntry" data-widget="retro" data-go="retrospectiva" data-reveal style="margin-top:.9rem">
     <span><span class="eyebrow">Retrospectiva</span>
     <span style="display:block;font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin-top:.35rem">Seu mês, semestre e ano em telas.</span>
     <span class="muted">Horas, questões, matéria campeã e ritmo — período atual como prévia parcial.</span></span>
     <span class="btnMainPill" aria-hidden="true">Ver retrospectiva →</span>
    </button>
-   ${(()=>{const nb=nextCycleBlock(),pr=pendingReviews().filter(r=>r.due<=today());return `<button type="button" class="dashCard retroEntry" data-go="ciclo" data-reveal style="margin-top:.9rem">
+   ${(()=>{const nb=nextCycleBlock(),pr=pendingReviews().filter(r=>r.due<=today());return `<button type="button" class="dashCard retroEntry" data-widget="ciclo" data-go="ciclo" data-reveal style="margin-top:.9rem">
     <span><span class="eyebrow">Ciclo e revisões</span>
     <span style="display:block;font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin-top:.35rem">${nb?esc(subjName(nb.block.subjectId))+' às '+nb.start:'Monte seu ciclo de estudos.'}</span>
     <span class="muted">${nb?fmtMin(nb.minutes)+' no próximo bloco · ':''}${pr.length} revisão(ões) para hoje</span></span>
     <span class="btnMainPill" aria-hidden="true">Abrir ciclo →</span>
    </button>`})()}
-   <div class="dashCols" style="margin-top:.9rem">
+   <div class="dashCols" data-widget="graficos" style="margin-top:.9rem">
     <div class="dashCard"><div class="row between" style="gap:.6rem;flex-wrap:wrap"><h3>Horas estudadas</h3>
      <span class="segPill" role="group" aria-label="Período do gráfico">
       <button type="button" data-dash-range="semana" class="${dashRange==='semana'?'on':''}" aria-pressed="${dashRange==='semana'}">Semana</button>
@@ -5628,7 +5716,7 @@ function vPainel(){
     </div>
    </div>
    <div class="dashCols eq" style="margin-top:.9rem">
-    <div class="dashCard"><h3>Metas</h3>
+    <div class="dashCard" data-widget="metas"><h3>Metas</h3>
      ${S.goals.length?`<div style="display:grid;gap:.6rem;margin-top:.8rem">${S.goals.slice(0,5).map((g,gi)=>`<button type="button" class="dashRow" data-go="provas" data-reveal>
        <span class="ric" aria-hidden="true">${g.done?'✓':String(gi+1).padStart(2,'0')}</span>
        <span class="grow"><span class="rt">${esc(g.title)}</span><br><span class="rs">${esc(subjName(g.subjectId))}</span>
@@ -5706,7 +5794,7 @@ function drawTimer(){
  const st=$('#timerState');if(st)st.textContent=T.bonus?'Modo bônus (+ tempo extra) — continue e encerre para salvar':T.running?'Estudando…':timerRestored?'Sessão restaurada e pausada — retome ou encerre para salvar':'Pausado / pronto';
  const q=$('#qCount');if(q)q.textContent=T.questions;const qr=$('#qRight');if(qr)qr.textContent=T.correct||0;const qw=$('#qWrong');if(qw)qw.textContent=T.wrong||0;
 }
-function timerTick(){checkBonus();drawTimer();if(Date.now()-lastTimerPersist>5000)persistTimer()}
+function timerTick(){checkBonus();drawTimer();const mf=$('#miniFocusTime');if(mf)mf.textContent=miniFocusText();if(Date.now()-lastTimerPersist>5000)persistTimer()}
 function vEstudo(){
  return `<span class="eyebrow">01 — estudo</span><h2 class="mt">estudar.</h2>
  ${S.subjects.length?'':'<div class="card soft mt"><b>Primeiro cadastre uma matéria.</b><p class="muted">Sem matéria, o cronômetro de Estudo não inicia.</p><button class="pill dark mt" data-go="materias">Cadastrar matéria <span class="arrow">→</span></button></div>'}
@@ -5867,14 +5955,14 @@ function scheduleReview(subjectId,title){
  const r={id:uid(),subjectId:subjectId||'',title:clean,stage:0,due:addDays(today(),days[0]),done:false,created:today(),lastDone:'',ease:2.5,intervalDays:days[0],attempts:0,successes:0,lastResult:'',lastStudied:today()};
  S.reviews.push(r);return r;
 }
-function subjectAccuracy(subjectId){
+function subjectAccuracyRate(subjectId){
  let c=0,w=0;S.sessions.filter(x=>x.subjectId===subjectId).forEach(x=>{c+=+x.correct||0;w+=+x.wrong||0});
  return c+w>=5?{rate:c/(c+w),total:c+w}:null;
 }
 function adaptiveReviewInterval(r,grade){
  const days=S.cycle.reviewDays.length?S.cycle.reviewDays:[1,3,7,15,30];
  const base=days[Math.min(r.stage,days.length-1)]||1;
- const acc=subjectAccuracy(r.subjectId);
+ const acc=subjectAccuracyRate(r.subjectId);
  let factor=1;if(acc){if(acc.rate<.5)factor=.8;else if(acc.rate>=.85)factor=1.15}
  if(grade==='again')return {interval:1,nextStage:Math.max(0,r.stage-1),done:false,factor};
  if(grade==='hard')return {interval:Math.max(1,Math.round(Math.max(1,base*.6)*factor)),nextStage:r.stage,done:false,factor};
@@ -5890,7 +5978,7 @@ function reviewRow(r){
  return `<div class="cycleRow"><span><span class="subjDot" style="${subjStyle(subj(r.subjectId))}" aria-hidden="true"></span>
   <b>${esc(r.title)}</b><br><span class="muted">${esc(subjName(r.subjectId))} · revisão ${r.stage+1} de ${S.cycle.reviewDays.length}</span></span>
   <span class="reviewDue ${late?'reviewLate':''}">${when}</span>
-  <span><span class="reviewAdapt">Como foi lembrar? O prazo se adapta.${(()=>{const a=subjectAccuracy(r.subjectId);return a?' Matéria com '+Math.round(a.rate*100)+'% de acertos.':''})()}${r.lastResult?' Último: '+({again:'não lembrou',hard:'com esforço',good:'lembrou',easy:'fácil'}[r.lastResult])+'.':''}</span>
+  <span><span class="reviewAdapt">Como foi lembrar? O prazo se adapta.${(()=>{const a=subjectAccuracyRate(r.subjectId);return a?' Matéria com '+Math.round(a.rate*100)+'% de acertos.':''})()}${r.lastResult?' Último: '+({again:'não lembrou',hard:'com esforço',good:'lembrou',easy:'fácil'}[r.lastResult])+'.':''}</span>
   <span class="reviewGrades mt" role="group" aria-label="Resultado da revisão ${esc(r.title)}">
   <button type="button" class="pill light" data-review-grade="${r.id}:again">Não lembrei</button>
   <button type="button" class="pill light" data-review-grade="${r.id}:hard">Com esforço</button>
@@ -6294,6 +6382,7 @@ function communityImportCycle(post){
 
 
 let plannerDate=today();
+function miniFocusText(){const sec=Math.max(0,Math.floor(elapsed()));const m=String(Math.floor(sec/60)).padStart(2,'0'),x=String(sec%60).padStart(2,'0');return m+':'+x}
 function plannerWeek(){const d=new Date();const mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));return Array.from({length:7},(_,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);return fmtDate(x)})}
 function vPlanner(){
  const year=new Date().getFullYear(),week=plannerWeek(),td=today();
@@ -6308,12 +6397,18 @@ function vPlanner(){
  const nextExam=[...S.exams].filter(e=>daysUntil(e.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0];
  return `<span class="eyebrow">planner · organizar sem culpa</span><h2 class="mt">planner ${year}.</h2>
  <p class="muted" style="max-width:44rem;margin-top:.5rem">O dia, a semana e o ano no mesmo lugar: hábitos de hoje, mapa de foco, calendário e metas. Faltou um dia? Sem problema — é só continuar.</p>
+ <div style="display:flex;justify-content:flex-end;margin-top:.7rem"><button type="button" class="pill light" data-go="config" style="min-height:2.6rem">✦ Personalizar</button></div>
  <div class="plannerGrid">
-  <div class="dashCard plannerWide"><div class="plannerHero"><div><h3>Hoje</h3><p class="muted" style="margin-top:.35rem">${new Date(td+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})} · ${fmtMin(dashMinsOn(td))} de estudo${nextExam?' · próxima prova: '+esc(nextExam.title)+' em '+daysUntil(nextExam.date)+' dia(s)':''}</p>
-  <form id="yearGoalForm" class="inline mt"><div><label for="yearGoal">Foco do ano</label><input id="yearGoal" maxlength="240" value="${esc(S.planner?.yearGoal||'')}" placeholder="Ex.: passar de ano estudando todo dia um pouco"></div><button class="pill dark">Salvar foco</button></form></div>
+  <div class="dashCard plannerWide" data-widget="phoje"><div class="plannerHero"><div><h3>Hoje</h3><p class="muted" style="margin-top:.35rem">${new Date(td+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})} · ${fmtMin(dashMinsOn(td))} de estudo${nextExam?' · próxima prova: '+esc(nextExam.title)+' em '+daysUntil(nextExam.date)+' dia(s)':''}</p>
+  <form id="yearGoalForm" class="inline mt"><div><label for="yearGoal">Foco do ano</label><input id="yearGoal" maxlength="240" value="${esc(S.planner?.yearGoal||'')}" placeholder="Ex.: passar de ano estudando todo dia um pouco"></div><button class="pill dark">Salvar foco</button></form>
+  <div class="miniFocus dashCard" aria-label="Relógio de foco rápido">
+   <span class="mfLabel">foco</span><span class="mfTime" id="miniFocusTime">${miniFocusText()}</span>
+   <span class="muted" style="font-size:.85rem">${fmtMin(dashMinsOn(td))} hoje${T.subjectId?' · '+esc(subjName(T.subjectId)):''}</span>
+   <button type="button" class="mfGo" id="miniFocusBtn" aria-pressed="${T.running}">${T.running?'Pausar':'Iniciar'}</button>
+   <button type="button" class="mfOpen" data-go="estudo">Estudo →</button></div></div>
   <div class="plannerRing" style="--p:${pct}" role="img" aria-label="Hábitos de hoje: ${doneToday} de ${habits.length}"><b>${habits.length?doneToday+'/'+habits.length:'—'}</b></div></div></div>
 
-  <div class="dashCard"><h3>Hábitos de hoje</h3>
+  <div class="dashCard" data-widget="habitos"><h3>Hábitos de hoje</h3>
   ${habits.length?habits.map(h=>{const c=h.checks?.[td]||0;return `<div class="habitRow"><div><b>${esc(h.name)}</b> <span class="muted">meta ${h.target}${h.unit?' '+esc(h.unit):''}</span>
    <div class="habitWeek" aria-label="Semana de ${esc(h.name)}">${week.map((ds,i)=>`<i class="${(h.checks?.[ds]||0)>=h.target?'done':''}" title="${ds}">${'STQQSSD'[i]}</i>`).join('')}</div></div>
    <div class="habitCount"><button type="button" data-habit-minus="${h.id}" aria-label="Diminuir ${esc(h.name)}">−</button><b>${c}/${h.target}</b><button type="button" data-habit-plus="${h.id}" aria-label="Marcar ${esc(h.name)}">+</button>
@@ -6324,7 +6419,7 @@ function vPlanner(){
   <div class="cols"><div><label>Meta por dia</label><input name="target" type="number" min="1" max="99" value="1" required></div><div><label>Unidade</label><input name="unit" maxlength="24" placeholder="vez, min, páginas"></div></div>
   <button class="pill dark">Adicionar hábito</button></form></div>
 
-  <div class="dashCard"><h3>Mapa de foco</h3><p class="muted" style="margin-top:.35rem">As áreas que importam neste ano, ligadas ao centro.</p>
+  <div class="dashCard" data-widget="mapa"><h3>Mapa de foco</h3><p class="muted" style="margin-top:.35rem">As áreas que importam neste ano, ligadas ao centro.</p>
    <div class="focusMap"><div class="focusCenter">${esc(S.planner?.yearGoal||'meu ano')}</div>
    ${areas.length?`<div class="focusAreas">${areas.map(a=>`<div class="focusArea"><b>${esc(a.name)}</b>${a.note?`<p class="muted" style="margin-top:.35rem">${esc(a.note)}</p>`:''}<button type="button" data-area-del="${a.id}" aria-label="Excluir área ${esc(a.name)}">✕</button></div>`).join('')}</div>`
    :'<p class="muted" style="text-align:center">Nenhuma área ainda — ex.: estudos, saúde, família, futuro.</p>'}</div>
@@ -6332,7 +6427,7 @@ function vPlanner(){
    <div><label>Como fica boa?</label><input name="note" maxlength="240" placeholder="Ex.: ciclo 5x na semana"></div>
    <button class="pill dark">Adicionar área</button></form></div>
 
-  <div class="dashCard"><h3>Calendário · ${now.toLocaleDateString('pt-BR',{month:'long'})}</h3>
+  <div class="dashCard" data-widget="calendario"><h3>Calendário · ${now.toLocaleDateString('pt-BR',{month:'long'})}</h3>
    <div class="calGrid">${['S','T','Q','Q','S','S','D'].map(d=>`<span class="dow">${d}</span>`).join('')}
    ${calCells.map(ds=>{if(!ds)return '<span class="calDay empty"></span>';const inf=dayInfo(ds);return `<button type="button" class="calDay ${ds===td?'today':''} ${ds===sel?'sel':''}" data-cal-day="${ds}" aria-label="${ds}"><b>${+ds.slice(8)}</b><span class="calDots">${inf.study?'<i></i>':''}${inf.habit?'<i></i>':''}${inf.exam?'<i></i>':''}${inf.review?'<i></i>':''}</span></button>`}).join('')}</div>
    <p class="muted" style="margin-top:.7rem">Pontos: estudo, hábito, prova ou revisão naquele dia.</p>
@@ -6340,7 +6435,7 @@ function vPlanner(){
    <p class="muted" style="margin-top:.35rem">${selMins?fmtMin(selMins)+' de estudo. ':'Sem estudo registrado. '}${selExams.length?'Prova: '+selExams.map(e=>esc(e.title)).join(', ')+'. ':''}${selReviews.length?selReviews.length+' revisão(ões) vencendo.':''}</p></div></div>
 
   <div class="dashCard"><h3>Metas</h3>
-   ${S.goals.length?S.goals.slice(0,8).map(g=>`<p class="row between mt" style="border-bottom:1px solid var(--line);padding-bottom:.7rem"><label style="text-transform:none;letter-spacing:0;font-size:1rem;color:inherit"><input type="checkbox" data-goal="${g.id}" ${g.done?'checked':''} style="width:auto"> ${esc(g.title)}</label><span class="muted">${esc(subjName(g.subjectId))}</span></p>`).join('')
+   ${S.goals.length?S.goals.slice(0,8).map(g=>`<p class="row between mt" style="border-bottom:1px solid var(--line);padding-bottom:.7rem"><label style="text-transform:none;letter-spacing:0;font-size:1rem;color:inherit"><input type="checkbox" data-goal="${g.id}" ${g.done?'checked':''} style="width:auto"> ${esc(g.title)}</label><span class="row" style="align-items:center;gap:.4rem"><span class="muted">${esc(subjName(g.subjectId))}</span><button type="button" class="goalDel" data-delgoal="${g.id}" aria-label="Excluir meta ${esc(g.title)}" title="Excluir meta">✕</button></span></p>`).join('')
    :'<p class="muted" style="margin-top:.6rem">Nenhuma meta ainda.</p>'}
    <form id="plannerGoalForm" class="inline mt"><div><label>Nova meta</label><input name="title" required maxlength="300" placeholder="Ex.: Fechar funções até sexta"></div>
    <button class="pill dark">Adicionar meta</button></form>
@@ -6495,8 +6590,48 @@ function vPerfil(){
    </section>
   </div></div>`;
 }
+const PAINEL_WIDGETS=[['hoje','Hoje / Continuar'],['planner','Planner'],['prova','Próxima prova'],['stats','Números de hoje'],['retro','Retrospectiva'],['ciclo','Ciclo e revisões'],['graficos','Gráficos']];
+const PLANNER_WIDGETS=[['phoje','Hoje + reloginho'],['habitos','Hábitos'],['mapa','Mapa de foco'],['calendario','Calendário'],['metas','Metas']];
+function customOrder(list,saved){const ids=list.map(w=>w[0]);const ord=(saved||[]).filter(id=>ids.includes(id));ids.forEach(id=>{if(!ord.includes(id))ord.push(id)});return ord}
+function applyCustom(){
+ if(!S.custom)S.custom={density:'normal',radius:'round',font:'normal',clock:'normal',mini:'normal',sticker:'off',stickerShape:'round',painelOrder:[],plannerOrder:[],hidden:{}};
+ const c=S.custom,b=document.body;
+ b.dataset.density=c.density;b.dataset.radius=c.radius;b.dataset.font=c.font;
+ b.dataset.clock=c.clock;b.dataset.mini=c.mini;b.dataset.sticker=c.sticker;b.dataset.stickerShape=c.stickerShape;
+ const applyList=(list,saved)=>{const ord=customOrder(list,saved);
+  ord.forEach((id,i)=>{const el=document.querySelector('[data-widget="'+id+'"]');if(!el)return;
+   el.style.order=i;el.style.display=c.hidden&&c.hidden[id]?'none':''})};
+ applyList(PAINEL_WIDGETS,c.painelOrder);applyList(PLANNER_WIDGETS,c.plannerOrder);
+}
+function customWidgetRows(list,saved,scope){
+ const ord=customOrder(list,saved),names=Object.fromEntries(list);
+ return ord.map((id,i)=>`<div class="customRow"><b>${names[id]}</b>
+  <button type="button" data-custom-move="${scope}:${id}:-1" aria-label="Subir ${names[id]}" ${i===0?'disabled':''}>↑</button>
+  <button type="button" data-custom-move="${scope}:${id}:1" aria-label="Descer ${names[id]}" ${i===ord.length-1?'disabled':''}>↓</button>
+  <button type="button" data-custom-hide="${id}" aria-pressed="${!!(S.custom.hidden&&S.custom.hidden[id])}" aria-label="${S.custom.hidden&&S.custom.hidden[id]?'Mostrar':'Ocultar'} ${names[id]}">${S.custom.hidden&&S.custom.hidden[id]?'Mostrar':'Ocultar'}</button></div>`).join('');
+}
+function customizeCard(){
+ const c=S.custom||{};
+ const sel=(key,label,opts)=>`<div><label>${label}</label><select data-custom-set="${key}">${opts.map(([v,t])=>`<option value="${v}" ${c[key]===v?'selected':''}>${t}</option>`).join('')}</select></div>`;
+ return `<div class="card mt" id="personalizar"><h3>✦ Personalizar o Nexo</h3>
+ <p class="muted mt">Mexe no que quiser: posição dos cards, o que aparece, relógio, reloginho do Planner, respiro, cantos e uma coisinha bonitinha. Salva na sua conta e sincroniza.</p>
+ <div class="cols mt">
+  ${sel('density','Respiro / densidade',[['compact','Compacto'],['normal','Normal'],['roomy','Respirável']])}
+  ${sel('radius','Cantos dos boxes',[['square','Quadradinho'],['round','Redondo'],['extra','Bem redondo']])}
+  ${sel('font','Letra dos títulos',[['normal','Normal'],['serif','Elegante (serifada)'],['mono','Máquina de escrever']])}
+  ${sel('clock','Relógio do topo',[['small','Pequeno'],['normal','Normal'],['big','Grande'],['hide','Esconder']])}
+  ${sel('mini','Reloginho do Planner',[['small','Pequenininho'],['normal','Normal'],['big','Maior']])}
+  ${sel('sticker','Coisinha bonitinha (adesivo n.)',[['off','Sem adesivo'],['on','Com adesivo']])}
+  ${sel('stickerShape','Formato do adesivo',[['round','Redondo'],['square','Quadradinho']])}
+  <div><label>Tema</label><select data-custom-theme><option value="light" ${S.settings.theme==='light'?'selected':''}>Claro</option><option value="dark" ${S.settings.theme==='dark'?'selected':''}>Escuro</option></select></div>
+ </div>
+ <h3 class="mt">Cards do Painel</h3>${customWidgetRows(PAINEL_WIDGETS,c.painelOrder,'painel')}
+ <h3 class="mt">Cards do Planner</h3>${customWidgetRows(PLANNER_WIDGETS,c.plannerOrder,'planner')}
+ <div class="row mt"><button type="button" class="pill outline" id="customReset">Restaurar padrão</button>
+ <button type="button" class="pill dark" data-go="painel">Ver como ficou →</button></div></div>`;
+}
 function vConfig(){
- return `<span class="eyebrow">08 — configurações</span><h2 class="mt">ajustes.</h2><div class="card mt"><form class="inline" id="cfgForm"><div class="cols">
+ return `<span class="eyebrow">08 — configurações</span><h2 class="mt">ajustes.</h2>${customizeCard()}<div class="card mt"><form class="inline" id="cfgForm"><div class="cols">
  <div><label>Média de aprovação</label><input name="approval" type="number" step="0.1" min="0" max="10" value="${S.settings.approval}"></div>
  <div><label>Pomodoro (minutos)</label><input name="pomodoro" type="number" min="5" max="120" value="${S.settings.pomodoro}"></div>
  <div><label>Tema</label><select name="theme"><option value="light" ${S.settings.theme==='light'?'selected':''}>Claro (preto + branco)</option><option value="dark" ${S.settings.theme==='dark'?'selected':''}>Escuro</option></select></div></div>
@@ -6700,6 +6835,19 @@ function setAuthMode(mode){
 }
 
 function bind(){
+ /* Personalizar */
+ $$('[data-custom-set]').forEach(el=>el.onchange=()=>{S.custom[el.dataset.customSet]=el.value;save();applyCustom();toast('Personalização salva ✓')});
+ $$('[data-custom-theme]').forEach(el=>el.onchange=()=>{setTheme(el.value,el);save()});
+ $$('[data-custom-move]').forEach(b=>b.onclick=()=>{const[scope,id,dir]=b.dataset.customMove.split(':');
+  const list=scope==='painel'?PAINEL_WIDGETS:PLANNER_WIDGETS;
+  const key=scope==='painel'?'painelOrder':'plannerOrder';
+  const ord=customOrder(list,S.custom[key]);const i=ord.indexOf(id),j=i+ +dir;
+  if(j<0||j>=ord.length)return;[ord[i],ord[j]]=[ord[j],ord[i]];S.custom[key]=ord;save();render()});
+ $$('[data-custom-hide]').forEach(b=>b.onclick=()=>{const id=b.dataset.customHide;
+  S.custom.hidden=S.custom.hidden||{};S.custom.hidden[id]=!S.custom.hidden[id];save();render()});
+ const _cr=$('#customReset');if(_cr)_cr.onclick=()=>{if(!confirm('Voltar a personalização ao padrão? Seus dados de estudo não mudam.'))return;
+  S.custom={density:'normal',radius:'round',font:'normal',clock:'normal',mini:'normal',sticker:'off',stickerShape:'round',painelOrder:[],plannerOrder:[],hidden:{}};
+  save();render();toast('Personalização restaurada ✓')};
 
  drawTimer();drawFocus();enhanceScrollFades();flash.bounce=false;
  $$('[data-dash-range]').forEach(b=>b.onclick=()=>{dashRange=b.dataset.dashRange;render()});
@@ -6715,12 +6863,23 @@ function bind(){
  const on=(id,ev,fn)=>{const e=$(id);if(e)e.addEventListener(ev,fn)};
  /* Planner */
  if(!S.planner)S.planner={habits:[],focusAreas:[],yearGoal:''};
+ on('#miniFocusBtn','click',()=>{if(!S.subjects.length){toast('Cadastre uma matéria primeiro');go('materias');return}
+  if(!T.subjectId)T.subjectId=S.subjects[0].id;
+  timerRestored=false;
+  if(T.running){T.acc=elapsed();T.running=false;clearInterval(T.int)}
+  else{T.running=true;T.started=Date.now();clearInterval(T.int);T.int=setInterval(timerTick,250)}
+  persistTimer();
+  const btn=$('#miniFocusBtn');if(btn){btn.textContent=T.running?'Pausar':'Iniciar';btn.setAttribute('aria-pressed',T.running)}
+  const mf=$('#miniFocusTime');if(mf)mf.textContent=miniFocusText()});
  on('#yearGoalForm','submit',e=>{e.preventDefault();S.planner.yearGoal=$('#yearGoal').value.trim().slice(0,240);save();render();toast('Foco do ano salvo ✓')});
  $$('[data-habit-preset]').forEach(b=>b.onclick=()=>{const[n,t,u]=b.dataset.habitPreset.split('|');if(!S.planner.habits.some(h=>h.name.toLowerCase()===n.toLowerCase()))S.planner.habits.push({id:uid(),name:n,target:+t||1,unit:u||'',checks:{}});save();render()});
  on('#habitForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);const name=String(f.get('name')||'').trim();if(!name)return;
   S.planner.habits.push({id:uid(),name:name.slice(0,100),target:Math.min(99,Math.max(1,+f.get('target')||1)),unit:String(f.get('unit')||'').trim().slice(0,24),checks:{}});save();render();toast('Hábito adicionado ✓')});
- $$('[data-habit-plus]').forEach(b=>b.onclick=()=>{const h=S.planner.habits.find(x=>x.id===b.dataset.habitPlus);if(!h)return;h.checks=h.checks||{};h.checks[today()]=(h.checks[today()]||0)+1;save();render();if(h.checks[today()]===h.target)toast('Hábito de hoje feito ✓')});
- $$('[data-habit-minus]').forEach(b=>b.onclick=()=>{const h=S.planner.habits.find(x=>x.id===b.dataset.habitMinus);if(!h)return;h.checks=h.checks||{};h.checks[today()]=Math.max(0,(h.checks[today()]||0)-1);save();render()});
+ $$('[data-habit-plus]').forEach(b=>b.onclick=()=>{const h=S.planner.habits.find(x=>x.id===b.dataset.habitPlus);if(!h)return;h.checks=h.checks||{};h.checks[today()]=(h.checks[today()]||0)+1;save();
+  const c=b.closest('.habitCount')?.querySelector('b');if(c)c.textContent=h.checks[today()]+'/'+h.target;
+  if(h.checks[today()]===h.target)toast('Hábito de hoje feito ✓')});
+ $$('[data-habit-minus]').forEach(b=>b.onclick=()=>{const h=S.planner.habits.find(x=>x.id===b.dataset.habitMinus);if(!h)return;h.checks=h.checks||{};h.checks[today()]=Math.max(0,(h.checks[today()]||0)-1);save();
+  const c=b.closest('.habitCount')?.querySelector('b');if(c)c.textContent=h.checks[today()]+'/'+h.target});
  $$('[data-habit-del]').forEach(b=>b.onclick=()=>{if(confirm('Excluir este hábito?')){S.planner.habits=S.planner.habits.filter(x=>x.id!==b.dataset.habitDel);save();render()}});
  on('#areaForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);const name=String(f.get('name')||'').trim();if(!name)return;
   S.planner.focusAreas.push({id:uid(),name:name.slice(0,80),note:String(f.get('note')||'').trim().slice(0,240)});save();render()});
@@ -6910,7 +7069,7 @@ function bind(){
   catch(err){toast('Não foi possível gerar a imagem neste navegador')}});
  on('#modePom','click',()=>{T.mode='pomodoro';persistTimer();render()});on('#modeFlow','click',()=>{T.mode='flow';T.bonus=false;persistTimer();render()});
  on('#tSubject','change',e=>{T.subjectId=e.target.value;persistTimer()});on('#tCat','change',e=>{T.category=e.target.value;persistTimer()});
- on('#tStart','click',e=>{if(!S.subjects.length){toast('Cadastre uma matéria primeiro');return}if(!T.running&&T.acc===0)clipReveal(e.currentTarget);
+ on('#tStart','click',e=>{if(!S.subjects.length){toast('Cadastre uma matéria primeiro');return}
    T.subjectId=$('#tSubject')?.value||T.subjectId;T.category=$('#tCat')?.value||T.category;
    timerRestored=false;if(T.running){T.acc=elapsed();T.running=false;clearInterval(T.int)}else{T.running=true;T.started=Date.now();clearInterval(T.int);T.int=setInterval(timerTick,250)}persistTimer();render()});
  on('#tQ','click',e=>{T.questions++;persistTimer();drawTimer();flyArc(e.currentTarget,$('#qCount'),'+1')});
@@ -7054,9 +7213,12 @@ function bind(){
  $$('[data-delexam]').forEach(b=>b.onclick=()=>{S.exams=S.exams.filter(x=>x.id!==b.dataset.delexam);save();render()});
  on('#goalForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.goals.push({id:uid(),title:f.get('title'),subjectId:f.get('subjectId'),done:false});save();render()});
  $$('[data-goal]').forEach(c=>c.addEventListener('change',()=>{const g=S.goals.find(x=>x.id===c.dataset.goal);g.done=c.checked;save();if(c.checked)celebrate('Meta batida!',g.title)}));
- $$('[data-delgoal]').forEach(b=>b.onclick=()=>{S.goals=S.goals.filter(x=>x.id!==b.dataset.delgoal);save();render()});
+ $$('[data-delgoal]').forEach(b=>b.onclick=()=>{const g=S.goals.find(x=>x.id===b.dataset.delgoal);if(!g)return;
+  if(!confirm('Excluir a meta "'+g.title+'"?'))return;
+  S.goals=S.goals.filter(x=>x.id!==b.dataset.delgoal);save();
+  b.closest('p')?.remove();toast('Meta excluída ✓')});
  on('#fActivity','change',e=>{FT.activityId=e.target.value;persistFocus()});
- on('#ftStart','click',e=>{if(!FT.running&&FT.acc===0)clipReveal(e.currentTarget);FT.activityId=$('#fActivity')?.value||FT.activityId;focusRestored=false;if(FT.running){FT.acc=focusElapsed();FT.running=false;clearInterval(FT.int)}else{FT.running=true;FT.started=Date.now();clearInterval(FT.int);FT.int=setInterval(focusTick,250)}persistFocus();render()});
+ on('#ftStart','click',e=>{FT.activityId=$('#fActivity')?.value||FT.activityId;focusRestored=false;if(FT.running){FT.acc=focusElapsed();FT.running=false;clearInterval(FT.int)}else{FT.running=true;FT.started=Date.now();clearInterval(FT.int);FT.int=setInterval(focusTick,250)}persistFocus();render()});
  on('#ftReset','click',()=>{clearInterval(FT.int);focusRestored=false;FT={running:false,acc:0,started:0,int:null,activityId:FT.activityId};persistFocus();render()});
  on('#ftFinish','click',()=>{const sec=focusElapsed();if(sec<10){toast('Muito curto para salvar');return}
    S.focusSessions.push({id:uid(),date:today(),activityId:FT.activityId||$('#fActivity')?.value,minutes:Math.round(sec/60*10)/10});save();clearInterval(FT.int);focusRestored=false;FT={running:false,acc:0,started:0,int:null,activityId:FT.activityId};persistFocus();render();flashBtnState($('#ftFinish'),'success','✓ Salvo','Encerrar e salvar');celebrate('Foco concluído!','Sua sessão de foco foi salva.')});
@@ -8427,7 +8589,7 @@ $('#graphZoomOut').onclick=()=>{graphScale=Math.max(8,graphScale/1.5);drawGraph(
   if(!drag)return;
   const r=panel.getBoundingClientRect();
   const left=Math.max(8,Math.min(innerWidth-r.width-8,e.clientX-drag.dx));
-  const top=Math.max(8,Math.min(innerHeight-80,e.clientY-drag.dy));
+  const top=Math.max(8,Math.min(innerHeight-Math.min(r.height,innerHeight-16)-8,e.clientY-drag.dy));
   panel.style.left=left+'px';panel.style.top=top+'px';
  });
  const end=()=>{drag=null;panel.classList.remove('dragging')};
