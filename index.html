@@ -5358,6 +5358,166 @@ body[data-color]:not([data-color=mono]) header{background:transparent!important;
 .mockWrap.landingIn{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;outline:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #deskSide .sideBrand{background:color-mix(in srgb,var(--site-accent) 86%,transparent)!important;color:var(--site-on-accent)!important;border:1px solid rgba(255,255,255,.65)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 22px color-mix(in srgb,var(--site-accent) 36%,transparent)!important}
 .planFluid{opacity:.34!important}
+
+/* ===== minimalista final (25/12): menos ruído, mesma função ===== */
+section.view>.eyebrow{opacity:.5;font-size:.62rem}
+section.view>h2{font-size:clamp(1.7rem,3.4vw,2.4rem)!important;margin:.15rem 0 .35rem!important}
+section.view>.muted{font-size:.92rem;line-height:1.5;max-width:62ch}
+.card,.dashCard{padding:1.05rem 1.15rem!important}
+.dashCard{margin-top:.65rem!important}
+.liquidHero{padding:1.2rem 1.4rem 1.1rem!important;min-height:0!important}
+.liquidTitle{font-size:clamp(2.5rem,6.2vw,4.6rem)!important;line-height:.98!important}
+.liquidTop .ltMeta{display:none}
+.liquidDesc p{max-width:46ch}
+.statCard{padding:.85rem .95rem!important}
+.statNum{font-size:1.55rem!important}
+.statIco{opacity:.55}
+.hojeCard p[style]{font-size:1.2rem!important}
+.retroEntry [style*="1.45rem"]{font-size:1.15rem!important}
+.btnMainPill,.btnBlackPill,.btnPrimary{padding:.62rem 1.05rem!important;font-size:.94rem}
+.pill{padding:.5rem .85rem}
+input,select,textarea{padding:.62rem .8rem!important}
+label{font-size:.72rem;letter-spacing:.06em}
+table th,table td{padding:.55rem .6rem!important}
+.flipBox,.flipDigit{box-shadow:none!important}
+#addBtn{width:40px!important;height:40px!important;font-size:1.15rem!important}
+#calcBtn{width:40px!important;height:40px!important}
+.addHint{display:none}
+#yearGoalForm{display:flex!important;gap:.6rem;align-items:end}#yearGoalForm>div{flex:1}#yearGoalForm .pill{width:auto!important;flex:none;white-space:nowrap}
+footer .wm{opacity:.35}
+footer h2{font-size:1.6rem!important}
+.watermark{display:none!important}
+.syncNotice,.syncBanner{font-size:.88rem}
+.syncBar.show:not(.conflict){max-width:24rem!important;padding:.65rem .85rem!important;font-size:.85rem!important}
+@media(min-width:1024px){
+  header .accountActions .themeToggle{display:none!important}
+  #clock{font-size:.78rem;padding:.45rem .8rem!important}
+  .dashSearch{max-width:26rem}
+  .dashTop{justify-content:flex-start;gap:.8rem}
+  .dashAvatar{margin-left:auto}
+}
+@media(max-width:640px){
+  .liquidTitle{font-size:2.35rem!important}
+  .card,.dashCard{padding:.95rem 1rem!important}
+  section.view>h2{font-size:1.65rem!important}
+}
+
+/* ===== acrílico iPhone em TUDO + fundo fosco colorido (25/12) ===== */
+:root{--glass:rgba(255,255,255,.16);--glass2:rgba(255,255,255,.24);--glass-line:rgba(255,255,255,.55)}
+body.dark{--glass:rgba(255,255,255,.08);--glass2:rgba(255,255,255,.13);--glass-line:rgba(255,255,255,.28)}
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--site-accent) 26%,#fff),color-mix(in srgb,var(--site-accent) 42%,#fff) 55%,color-mix(in srgb,var(--site-accent) 58%,#eef4ee))!important}
+body.dark{background:linear-gradient(180deg,color-mix(in srgb,var(--site-accent) 34%,#050705),color-mix(in srgb,var(--site-accent) 52%,#030503))!important}
+#wallpaper{filter:blur(26px) saturate(1.5)!important;opacity:.75!important}
+#wallpaperVeil{opacity:.22!important}
+.card,.dashCard,.statCard,.subjCard,.cycleCard,.myBlock,.dashHero,.liquidHero,.hojeCard,
+#deskSide,#bottomNav,#calc,#addMenu,#menuOverlay,.legalSheet,.consentBar,.syncBar,.toast,
+.authCard,.entryForm,.landingNav,.landingCard,.colorPreview,.miniFocus,.focusArea,.calDay,
+.day,.subjRow,.reviewRow,.habitRow,.goalRow,.examRow,.deckCard,.flashCard,.timerCard{
+ background-color:var(--glass)!important;background-image:linear-gradient(150deg,rgba(255,255,255,.28),rgba(255,255,255,.05) 55%,rgba(255,255,255,.14))!important;
+ backdrop-filter:blur(20px) saturate(1.6)!important;-webkit-backdrop-filter:blur(20px) saturate(1.6)!important;
+ border:1px solid var(--glass-line)!important;box-shadow:0 14px 36px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.5)!important}
+body.dark .card,body.dark .dashCard,body.dark .statCard,body.dark .subjCard,body.dark .cycleCard,
+body.dark .myBlock,body.dark .dashHero,body.dark .liquidHero,body.dark #deskSide,body.dark #bottomNav,
+body.dark #calc,body.dark #addMenu,body.dark #menuOverlay,body.dark .legalSheet,body.dark .toast,
+body.dark .authCard,body.dark .entryForm,body.dark .landingNav,body.dark .timerCard{
+ background-image:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 55%,rgba(255,255,255,.07))!important;
+ box-shadow:0 14px 36px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.22)!important}
+header,body.dark header{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+#clock,.chip,.btnGhost,.btnCreate,.themeToggle,.dashSearch,.segPill,.segmented,.tabs button,.dayChips button{
+ background-color:var(--glass)!important;background-image:linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.06))!important;
+ backdrop-filter:blur(18px) saturate(1.6)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6)!important;
+ border:1px solid var(--glass-line)!important}
+input,select,textarea{
+ background-color:rgba(255,255,255,.22)!important;background-image:linear-gradient(150deg,rgba(255,255,255,.32),rgba(255,255,255,.08))!important;
+ backdrop-filter:blur(16px) saturate(1.5)!important;-webkit-backdrop-filter:blur(16px) saturate(1.5)!important;
+ border:1px solid var(--glass-line)!important}
+body.dark input,body.dark select,body.dark textarea{background-color:rgba(255,255,255,.09)!important;color:#fff!important}
+table,thead,tbody,tr{background:transparent!important}
+table th,table td{background-color:rgba(255,255,255,.14)!important;backdrop-filter:blur(14px) saturate(1.5)!important;border-color:var(--glass-line)!important}
+body.dark table th,body.dark table td{background-color:rgba(255,255,255,.07)!important;color:#fff!important}
+.btnMainPill,.btnBlackPill,.btnPrimary,.pill.dark,.pill.accent,.pill.black,#tStart,#suggestBtn,
+#syncRetry,.sideAccount,#deskSide .sideAccount,#bottomNav button.on,#deskSide nav button.on,
+.tabs button.on,.dayChips button.on,.segmented button.on,.chip.on,.tag.on,.mfGo,.miniFocus button:first-of-type{
+ background-color:color-mix(in srgb,var(--site-accent) 78%,transparent)!important;
+ background-image:linear-gradient(150deg,rgba(255,255,255,.38),rgba(255,255,255,.05) 55%)!important;
+ backdrop-filter:blur(18px) saturate(1.7)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7)!important;
+ border:1px solid rgba(255,255,255,.6)!important;color:var(--site-on-accent)!important;
+ box-shadow:0 12px 28px color-mix(in srgb,var(--site-accent) 32%,transparent),inset 0 1px 0 rgba(255,255,255,.55)!important}
+.pill.light,.pill.outline,.pill:not(.dark):not(.accent):not(.black),.badgePill,.streakChip,.presetChips button,.habitCount button,.blkTools button{
+ background-color:var(--glass)!important;background-image:linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.06))!important;
+ backdrop-filter:blur(16px) saturate(1.6)!important;-webkit-backdrop-filter:blur(16px) saturate(1.6)!important;
+ border:1px solid var(--glass-line)!important;color:var(--ink)!important}
+body.dark .pill.light,body.dark .pill.outline,body.dark .badgePill{color:#fff!important}
+.arrow{background:rgba(255,255,255,.35)!important;color:inherit!important;backdrop-filter:blur(10px)}
+.digit,.flipDigit,.flipBox{
+ background-color:color-mix(in srgb,var(--site-accent) 62%,transparent)!important;
+ background-image:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,.06) 60%)!important;
+ backdrop-filter:blur(20px) saturate(1.7)!important;-webkit-backdrop-filter:blur(20px) saturate(1.7)!important;
+ border:1px solid rgba(255,255,255,.55)!important;color:#fff!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 34px rgba(0,0,0,.14)!important}
+.focusCenter,.profileAvatar,.dashAvatar,.sideBrand,#addBtn,#calcBtn,.plannerRing{
+ background-color:color-mix(in srgb,var(--site-accent) 72%,transparent)!important;
+ background-image:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 60%)!important;
+ backdrop-filter:blur(18px) saturate(1.7)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7)!important;
+ border:1px solid rgba(255,255,255,.6)!important;color:var(--site-on-accent)!important}
+#deskSide nav button,#bottomNav button{background:transparent!important;border-color:transparent!important;color:var(--ink)!important}
+body.dark #deskSide nav button,body.dark #bottomNav button{color:#fff!important}
+#deskSide nav button:hover{background:rgba(255,255,255,.3)!important}
+.miniBar,.bar,.planBar,.pvBar{background:rgba(255,255,255,.35)!important;backdrop-filter:blur(8px)}
+.miniBar i,.bar i,.planBar i,.pvBar i{background:color-mix(in srgb,var(--site-accent) 82%,transparent)!important}
+.habitWeek i{background:rgba(255,255,255,.3)!important;border:1px solid var(--glass-line)!important}
+.habitWeek i.done{background:color-mix(in srgb,var(--site-accent) 80%,transparent)!important;color:#fff!important}
+.colorSwatch{background:var(--glass)!important;backdrop-filter:blur(14px) saturate(1.5)!important;border:1px solid var(--glass-line)!important}
+.calcKeys button,.calcgrid button{background:var(--glass)!important;background-image:linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.06))!important;backdrop-filter:blur(14px)!important;border:1px solid var(--glass-line)!important;color:var(--ink)!important}
+body.dark .calcgrid button{color:#fff!important}
+footer{background:transparent!important}
+section.view>.eyebrow,.liquidTop{display:none!important}
+section.view>.muted{font-size:.9rem}
+@media(prefers-reduced-transparency:reduce){
+ .card,.dashCard,input,select,textarea,.btnMainPill,.pill.dark{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+
+.dashSearch{border-radius:9999px!important}
+.dashAvatar i{background:color-mix(in srgb,var(--site-accent) 80%,transparent)!important;border:1px solid rgba(255,255,255,.7)!important}
+.plannerRing{background:conic-gradient(color-mix(in srgb,var(--site-accent) 82%,transparent) calc(var(--p)*1%),rgba(255,255,255,.35) 0)!important;backdrop-filter:blur(16px) saturate(1.6)}
+.plannerRing b,.plannerRing::before{background:rgba(255,255,255,.28)!important;backdrop-filter:blur(14px)}
+body.dark .plannerRing b,body.dark .plannerRing::before{background:rgba(255,255,255,.12)!important;color:#fff!important}
+.habitRow,.goalRow,.subjRow,.reviewRow{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+body.dark .sideBrand{background:color-mix(in srgb,var(--site-accent) 72%,transparent)!important;color:#fff!important}
+input[type=checkbox]{accent-color:var(--site-accent)}
+
+body[data-color]:not([data-color=mono]) .btnMainPill,body[data-color]:not([data-color=mono]) .btnBlackPill,body[data-color]:not([data-color=mono]) .btnPrimary,
+body[data-color]:not([data-color=mono]) .pill.dark,body[data-color]:not([data-color=mono]) .pill.accent,body[data-color]:not([data-color=mono]) .pill.black,
+body[data-color]:not([data-color=mono]) #tStart,body[data-color]:not([data-color=mono]) #suggestBtn,body[data-color]:not([data-color=mono]) #syncRetry,
+body[data-color]:not([data-color=mono]) .sideAccount,body[data-color]:not([data-color=mono]) #bottomNav button.on,body[data-color]:not([data-color=mono]) #deskSide nav button.on,
+body[data-color]:not([data-color=mono]) .segmented button.on,body[data-color]:not([data-color=mono]) .chip.on,body[data-color]:not([data-color=mono]) .tag.on,
+body.dark[data-color]:not([data-color=mono]) .btnMainPill,body.dark[data-color]:not([data-color=mono]) .btnBlackPill,body.dark[data-color]:not([data-color=mono]) .pill.dark{
+ background-color:color-mix(in srgb,var(--site-accent) 78%,transparent)!important;
+ background-image:linear-gradient(150deg,rgba(255,255,255,.38),rgba(255,255,255,.05) 55%)!important;
+ backdrop-filter:blur(18px) saturate(1.7)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7)!important;
+ border:1px solid rgba(255,255,255,.6)!important;color:var(--site-on-accent)!important}
+body[data-color]:not([data-color=mono]) header,body.dark[data-color]:not([data-color=mono]) header{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+body[data-color]:not([data-color=mono]) table th,body[data-color]:not([data-color=mono]) table td,body.dark[data-color]:not([data-color=mono]) table th,body.dark[data-color]:not([data-color=mono]) table td{
+ background-color:rgba(255,255,255,.14)!important;background-image:linear-gradient(150deg,rgba(255,255,255,.24),rgba(255,255,255,.04))!important;
+ backdrop-filter:blur(14px) saturate(1.5)!important}
+body.dark[data-color]:not([data-color=mono]) table th,body.dark[data-color]:not([data-color=mono]) table td{background-color:rgba(255,255,255,.07)!important}
+body[data-color]:not([data-color=mono]) .digit,body[data-color]:not([data-color=mono]) .focusCenter,body[data-color]:not([data-color=mono]) .profileAvatar,body[data-color]:not([data-color=mono]) #addBtn,body[data-color]:not([data-color=mono]) #calcBtn{
+ background-color:color-mix(in srgb,var(--site-accent) 68%,transparent)!important;
+ background-image:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 60%)!important;
+ backdrop-filter:blur(18px) saturate(1.7)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7)!important}
+body[data-color]:not([data-color=mono]) .pill.light,body[data-color]:not([data-color=mono]) .pill.outline,body.dark[data-color]:not([data-color=mono]) .pill.light,body.dark[data-color]:not([data-color=mono]) .pill.outline{
+ background-color:var(--glass)!important;background-image:linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.06))!important;
+ backdrop-filter:blur(16px) saturate(1.6)!important}
+body[data-color]:not([data-color=mono]) input,body[data-color]:not([data-color=mono]) select,body[data-color]:not([data-color=mono]) textarea,body.dark[data-color]:not([data-color=mono]) input,body.dark[data-color]:not([data-color=mono]) select,body.dark[data-color]:not([data-color=mono]) textarea{
+ background-color:rgba(255,255,255,.2)!important;background-image:linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.07))!important;
+ backdrop-filter:blur(16px) saturate(1.5)!important}
+body.dark[data-color]:not([data-color=mono]) input,body.dark[data-color]:not([data-color=mono]) select,body.dark[data-color]:not([data-color=mono]) textarea{background-color:rgba(255,255,255,.09)!important}
+body[data-color]:not([data-color=mono]) #deskSide,body[data-color]:not([data-color=mono]) #bottomNav,body[data-color]:not([data-color=mono]) .card,body[data-color]:not([data-color=mono]) .dashCard,body.dark[data-color]:not([data-color=mono]) #deskSide,body.dark[data-color]:not([data-color=mono]) #bottomNav{
+ background-color:var(--glass)!important;background-image:linear-gradient(150deg,rgba(255,255,255,.28),rgba(255,255,255,.05) 55%,rgba(255,255,255,.14))!important;
+ backdrop-filter:blur(20px) saturate(1.6)!important;-webkit-backdrop-filter:blur(20px) saturate(1.6)!important}
+body[data-color]:not([data-color=mono]) .btnPrimary.accent,body.dark[data-color]:not([data-color=mono]) .btnPrimary.accent{background-color:color-mix(in srgb,var(--site-accent) 78%,transparent)!important;background-image:linear-gradient(150deg,rgba(255,255,255,.38),rgba(255,255,255,.05) 55%)!important;backdrop-filter:blur(18px) saturate(1.7)!important}
+.planStage,.planWrap{border-radius:2rem!important;overflow:hidden!important}.planCard{background:var(--glass)!important;backdrop-filter:blur(20px) saturate(1.6)!important;border:1px solid var(--glass-line)!important}
+.landingLead{max-width:38ch}
 </style></head><body data-color="green">
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
@@ -5409,7 +5569,7 @@ setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?2600:5600)
 <p>Nexo Studio Space</p></div></div>
 
 <a href="#app" class="sr-only">Pular para o conteúdo</a><main class="shell"><div class="watermark">NEXO</div><div id="app"></div></main>
-<footer><div class="shell"><p class="eyebrow">nexo — studio space</p><h2 class="mt">estudar hoje.<br>colher amanhã.</h2><p class="mt">Nexo Studio Space — projeto independente de estudos, gratuito e sem vínculo oficial com escola. Dados salvos neste aparelho e, se você entrar, sincronizados na sua conta.</p><nav class="legalLinks" aria-label="Informações legais"><button type="button" data-legal="privacidade">Privacidade e LGPD</button><button type="button" data-legal="termos">Termos de uso</button><button type="button" data-legal="cookies">Cookies e medição</button></nav><div class="wm">NEXO</div></div></footer>
+<footer><div class="shell"><p class="eyebrow">nexo — studio space</p><h2 class="mt">estudar hoje.<br>colher amanhã.</h2><p class="mt">Projeto independente e gratuito. Seus dados, na sua conta.</p><nav class="legalLinks" aria-label="Informações legais"><button type="button" data-legal="privacidade">Privacidade e LGPD</button><button type="button" data-legal="termos">Termos de uso</button><button type="button" data-legal="cookies">Cookies e medição</button></nav><div class="wm">NEXO</div></div></footer>
 
 <div id="nexoSticker" aria-hidden="true">n.</div>
 <nav id="bottomNav" aria-label="Navegação principal"></nav>
@@ -5423,12 +5583,12 @@ setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?2600:5600)
 <button type="button" data-add-block="link">→&nbsp; Atalho pra outra parte</button>
 <button type="button" data-add-page="1">＋&nbsp; Nova aba minha</button>
 <button type="button" data-toggle-shape="1">▢&nbsp; Forma: redondo/quadrado</button>
-<p class="addHint">Entra nesta tela, do seu jeito. Dá pra editar, subir, descer, ocultar, mudar a forma e excluir depois.</p></div>
+<p class="addHint"></p></div>
 <button id="calcBtn" aria-label="Abrir calculadora" aria-expanded="false" aria-controls="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></button>
 <div id="calc" class="card" role="dialog" aria-label="Calculadora" aria-hidden="true"><div class="row between calcHead" id="calcHead"><h3>Calculadora</h3><button id="calcClose" aria-label="Fechar calculadora">✕</button></div>
-<input id="calcExpr" class="mt" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Ex.: 2+3*4, sin(30) em graus, sqrt(144), 50%" aria-label="Expressão">
+<input id="calcExpr" class="mt" maxlength="200" autocomplete="off" spellcheck="false" placeholder="2+3*4 · sin(30) · sqrt(144)" aria-label="Expressão">
 <div class="big" id="calcOut" style="font-size:2rem;min-height:2.6rem" role="status" aria-live="polite">0</div><div class="calcgrid" id="calcKeys"></div>
-<p class="muted calcHints"><kbd>Enter</kbd> calcular · <kbd>Esc</kbd> fechar · arraste pelo título no computador</p>
+<p class="muted calcHints"><kbd>Enter</kbd> calcular · <kbd>Esc</kbd> fechar</p>
 <div class="mt"><label for="eqType">Equação</label><select id="eqType"><option value="linear">Linear ax+b=c</option><option value="quad">Quadrática ax²+bx+c=0</option></select><div class="cols mt"><input id="eqA" type="text" inputmode="decimal" placeholder="a" aria-label="Coeficiente a"><input id="eqB" type="text" inputmode="decimal" placeholder="b" aria-label="Coeficiente b"><input id="eqC" type="text" inputmode="decimal" placeholder="c" aria-label="Coeficiente c"></div><button class="pill light mt" id="eqBtn">Resolver</button> <span id="eqOut" role="status" aria-live="polite"></span></div>
 <div class="mt"><label for="graphExpr">Gráfico f(x) — trigonometria em radianos</label><input id="graphExpr" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Ex.: x^2-2*x"><div class="row mt"><button class="pill light" id="graphBtn">Desenhar</button><button class="pill light" id="graphZoomOut" aria-label="Diminuir zoom do gráfico">− zoom</button><button class="pill light" id="graphZoomIn" aria-label="Aumentar zoom do gráfico">+ zoom</button></div><p class="muted" id="graphOut" role="status" aria-live="polite"></p><canvas id="graph" class="graphCanvas" width="640" height="360" style="width:100%;margin-top:.6rem" role="img" aria-label="Gráfico da função"></canvas></div>
 <div class="row between mt"><h3>Histórico</h3><button class="pill light" id="calcHistClear">Limpar</button></div><div id="calcHist" class="muted"></div></div>
@@ -6126,10 +6286,10 @@ function hojeCard(mins,dailyGoal){
  const rt=reviewsToday(5),nb=nextCycleBlock(),todayIdx=(new Date().getDay()+6)%7,isStudyDay=(S.cycle.days||[]).includes(todayIdx);
  const closed=(S.dayCloses||[]).find(x=>x.date===today());
  const tomorrowRev=pendingReviews().filter(r=>r.due===addDays(today(),1)).length;
- const nextAction=!S.subjects.length?{label:'Criar minhas matérias',go:'materias',why:'Primeiro passo: cadastrar as matérias. O ciclo nasce daí.'}
-  :rt.total?{label:'Continuar · revisar '+rt.list.length+' de '+rt.total,go:'ciclo',why:'Revisão primeiro: tentar lembrar é o que fixa. Só estas '+rt.list.length+' hoje'+(rt.rest?', o resto espera sem virar dívida.':'.')}
+ const nextAction=!S.subjects.length?{label:'Criar minhas matérias',go:'materias',why:'Cadastre as matérias pra começar.'}
+  :rt.total?{label:'Continuar · revisar '+rt.list.length+' de '+rt.total,go:'ciclo',why:'Revisão primeiro. Só estas '+rt.list.length+' hoje'+(rt.rest?', o resto espera.':'.')}
   :nb&&isStudyDay?{label:'Continuar · '+subjName(nb.block.subjectId),go:'estudo',subj:nb.block.subjectId,why:'Próximo bloco do ciclo: '+fmtMin(nb.minutes)+' a partir das '+nb.start+'.'}
-  :!isStudyDay?{label:'Hoje é descanso',go:'ciclo',why:'Dia fora do ciclo não quebra sua sequência. Se quiser, um bloco leve.'}
+  :!isStudyDay?{label:'Hoje é descanso',go:'ciclo',why:'Descanso não quebra a sequência.'}
   :{label:'Continuar · estudar',go:'estudo',why:'Um bloco de cada vez, sem pressa.'};
  return `<div class="dashCard hojeCard" data-widget="hoje" style="margin-top:.9rem" aria-label="Hoje">
   <span class="eyebrow">hoje · o que eu faço agora?</span>
@@ -6209,7 +6369,7 @@ function vPainel(){
     <h1 class="liquidTitle"><span class="lw1">estudar.</span><span class="lw2">focar.</span><span class="lw3">revisar.</span></h1>
     <div class="liquidFoot">
      <div class="liquidDesc"><b>${greeting().toLowerCase()}${logged?', '+name:''}.</b>
-      <p>${dateStr.charAt(0).toUpperCase()+dateStr.slice(1)} · ${t.length?fmtMin(mins)+' estudados hoje':'nenhuma sessão hoje ainda'}. Um bloco de cada vez, sem pressa e sem perder o fio.</p>
+      <p>${dateStr.charAt(0).toUpperCase()+dateStr.slice(1)} · ${t.length?fmtMin(mins)+' estudados hoje':'nenhuma sessão hoje ainda'}. Um bloco de cada vez.</p>
       <span class="streakChip"><span class="swissNum">${String(st).padStart(2,'0')}</span> ${st===1?'dia':'dias'} de sequência</span></div>
      <div class="liquidCta"><span class="lcMeta">semana ${weekPct}% · ${fmtMin(weekMins)}</span>
       <button class="btnMainPill" data-go="estudo" data-reveal>＋ Estudar agora</button></div>
@@ -6217,8 +6377,8 @@ function vPainel(){
    </section>
    ${hojeCard(mins,dailyGoal)}
    <button type="button" class="dashCard" data-widget="planner" data-go="planner" style="margin-top:.9rem;width:100%;text-align:left;display:flex;justify-content:space-between;gap:1rem;align-items:center">
-    <span><span class="eyebrow">planner</span><span style="display:block;font-weight:800;font-size:1.15rem;margin-top:.3rem">${esc(S.planner?.yearGoal||'Organizar o dia, a semana e o ano')}</span>
-    <span class="muted">${(S.planner?.habits||[]).length?((S.planner.habits.filter(h=>(h.checks?.[today()]||0)>=h.target).length)+'/'+S.planner.habits.length+' hábitos de hoje'):'hábitos, mapa de foco e calendário num lugar só'}</span></span>
+    <span><span class="eyebrow">planner</span><span style="display:block;font-weight:800;font-size:1.15rem;margin-top:.3rem">${esc(S.planner?.yearGoal||'Organizar o dia e a semana')}</span>
+    <span class="muted">${(S.planner?.habits||[]).length?((S.planner.habits.filter(h=>(h.checks?.[today()]||0)>=h.target).length)+'/'+S.planner.habits.length+' hábitos de hoje'):'hábitos, foco e calendário'}</span></span>
     <span class="badgePill gray">Abrir planner →</span></button>
    <div class="dashCard dashHero" data-widget="prova" style="margin-top:1rem">
     <div><span class="eyebrow">Próxima prova</span>
@@ -6227,7 +6387,7 @@ function vPainel(){
     <p class="muted">${new Date(next.date+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p>`
     :`<div class="countBig" style="margin-top:.4rem">—</div>
     <p style="font-weight:700;margin-top:.35rem">Nenhuma prova cadastrada</p>
-    <p class="muted">Cadastre a próxima prova e o contador aparece aqui.</p>`}
+    <p class="muted">Cadastre e o contador aparece.</p>`}
     </div>
     <div class="dashCtas"><button class="btnMainPill" data-go="estudo" data-reveal>＋ Estudar agora</button>
     <button class="btnBlackPill" data-go="provas" data-reveal>${next?'Ver provas e metas':'Cadastrar prova'}</button></div>
@@ -6238,11 +6398,11 @@ function vPainel(){
     ${stat(icoFlame,st,'int','Dias de sequência','painel')}
     ${stat(icoTarget,weekPct,'pct','Meta da semana','provas')}
    </div>
-   ${cloudSession&&S.profile?.onboardingStatus!=='completed'?`<div class="dashCard profileInvite" style="margin-top:.9rem"><div><b>Complete seu perfil</b><p class="muted">Escolaridade, objetivo e matérias difíceis ajudam o Nexo a ficar mais seu. Leva menos de um minuto e continua privado.</p></div><button type="button" class="btnBlackPill" data-profile-start>Responder perguntas →</button></div>`:''}
+   ${cloudSession&&S.profile?.onboardingStatus!=='completed'?`<div class="dashCard profileInvite" style="margin-top:.9rem"><div><b>Complete seu perfil</b><p class="muted">Menos de um minuto, privado.</p></div><button type="button" class="btnBlackPill" data-profile-start>Responder perguntas →</button></div>`:''}
    <button type="button" class="dashCard retroEntry" data-widget="retro" data-go="retrospectiva" data-reveal style="margin-top:.9rem">
     <span><span class="eyebrow">Retrospectiva</span>
-    <span style="display:block;font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin-top:.35rem">Seu mês, semestre e ano em telas.</span>
-    <span class="muted">Horas, questões, matéria campeã e ritmo — período atual como prévia parcial.</span></span>
+    <span style="display:block;font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin-top:.35rem">Mês, semestre e ano.</span>
+    <span class="muted">Horas, questões e ritmo.</span></span>
     <span class="btnMainPill" aria-hidden="true">Ver retrospectiva →</span>
    </button>
    ${(()=>{const nb=nextCycleBlock(),pr=pendingReviews().filter(r=>r.due<=today());return `<button type="button" class="dashCard retroEntry" data-widget="ciclo" data-go="ciclo" data-reveal style="margin-top:.9rem">
@@ -6404,7 +6564,7 @@ function vMaterias(){
 function gradeAvg(g){if(!g)return null;let b=g.bimestral;if(g.recuperacao!=null&&g.recuperacao!==''&&b!=null&&b!==''&&+g.recuperacao>+b)b=+g.recuperacao;
  const vals=[g.mensal,b,g.qualitativa].filter(v=>v!==null&&v!==undefined&&v!=='').map(Number).filter(Number.isFinite).map(v=>Math.min(10,Math.max(0,v)));return vals.length?vals.reduce((a,v)=>a+v,0)/vals.length:null}
 function vNotas(){
- return `<span class="eyebrow">03 — notas</span><h2 class="mt">notas.</h2><p class="muted mt">Média parcial usa só os tipos preenchidos. Vazio não conta como zero. Recuperação só substitui a bimestral se for maior. Aprovação: ${S.settings.approval}.</p>
+ return `<span class="eyebrow">03 — notas</span><h2 class="mt">notas.</h2><p class="muted mt">Vazio não conta como zero. Aprovação: ${S.settings.approval}.</p>
  <div class="card mt tableWrap fadeX" aria-label="Tabela de notas, deslize para o lado para ver todas as colunas"><table><tr><th>Matéria</th><th>Mensal</th><th>Bimestral</th><th>Qualitativa</th><th>Recuperação</th><th>Média</th><th>Situação</th><th>Precisa tirar</th></tr>
  ${S.subjects.map(s=>{const g=S.grades[s.id]||{},a=gradeAvg(g);return `<tr><td><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> <b>${esc(s.name)}</b></td>${['mensal','bimestral','qualitativa','recuperacao'].map(k=>`<td><input type="number" min="0" max="10" step="0.1" data-grade="${s.id}:${k}" value="${g[k]??''}" aria-label="Nota ${k} de ${esc(s.name)}"></td>`).join('')}<td><b>${a==null?'—':a.toFixed(2)}</b></td><td>${a==null?'—':a>=S.settings.approval?'✓ Aprovado':'Abaixo de '+S.settings.approval}</td><td>${(()=>{const nd=gradeNeeded(g);return !nd?'—':nd.done?'já fechou ✓':nd.impossible?'nem 10 fecha':'<b>'+nd.need.toFixed(1).replace('.',',')+'</b> no que falta'})()}</td></tr>`}).join('')||'<tr><td colspan="8" class="muted">Cadastre uma matéria primeiro. <button type="button" class="pill dark" data-go="materias">Cadastrar matéria →</button></td></tr>'}</table></div>
  <div class="card mt"><h3>Calculadora de média ponderada</h3><form class="inline mt" id="wForm"><div class="cols"><div><label>Notas (separadas por vírgula)</label><input name="notes" placeholder="7, 8, 9"></div><div><label>Pesos</label><input name="weights" placeholder="1, 2, 3"></div></div><button class="pill dark">Calcular <span class="arrow">→</span></button><p id="wOut"></p></form></div>`;
@@ -6432,7 +6592,7 @@ function vFlash(){
  const confBtn=(v,label)=>`<button type="button" class="pill light ${flash.confidence===v?'confOn':''}" data-flash-conf="${v}" aria-pressed="${flash.confidence===v}">${label}</button>`;
  const gradeBtn=(v,label)=>`<button type="button" class="pill ${v==='good'?'dark':'light'}" data-flash-grade="${v}">${label}</button>`;
  return `<span class="eyebrow">04 — flashcards</span><h2 class="mt">revisar.</h2>
- <p class="muted mt">Tente lembrar antes de virar. A confiança e o resultado ajustam quando cada card volta — sem dívida e sem nota.</p>
+ <p class="muted mt">Tente lembrar antes de virar.</p>
  <div class="card mt"><form class="row" id="deckForm"><input name="name" placeholder="Novo deck, ex.: Inglês — verbos" required style="flex:1"><button class="pill dark">Criar deck <span class="arrow">→</span></button></form>
  <div class="chipRow fadeX cylinderRow mt" aria-label="Baralhos, deslize para o lado">${S.decks.map((x,xi)=>`<button class="pill deckPill ${d&&x.id===d.id?'dark':'light'}" data-momentum data-deck="${x.id}"><span class="swissNum">${String(xi+1).padStart(2,'0')}</span> ${esc(x.name)} (${x.cards.length} · ${dueCards(x).length} hoje)</button>`).join('')||'<span class="muted">Nenhum deck ainda.</span>'}</div></div>
  ${d?`<div class="card mt srsBar" aria-label="Resumo do deck"><span class="srsStat">${due.length} para hoje<small>${d.cards.length} card(s) no deck</small></span>
@@ -6455,7 +6615,7 @@ function vFlash(){
 }
 const DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 function vCron(){
- return `<span class="eyebrow">05 — cronograma</span><h2 class="mt">semana.</h2><p class="muted mt">Arraste um bloco para outro dia. O cronograma inteligente (por regras) usa prioridade, notas, provas próximas, meta semanal e pausas. Blocos gerados são substituídos a cada geração; os manuais ficam.</p>
+ return `<span class="eyebrow">05 — cronograma</span><h2 class="mt">semana.</h2><p class="muted mt">Arraste blocos entre dias. Gerar usa prioridade, notas e provas; blocos manuais ficam.</p>
  <div class="card soft mt"><h3>Preferências do cronograma</h3><form class="inline mt" id="schedPrefs"><div class="cols">
  <div><label>Meta diária (min)</label><input name="dailyGoalMin" type="number" min="10" value="${S.settings.dailyGoalMin||120}"></div>
  <div><label>Meta semanal (min)</label><input name="weeklyGoalMin" type="number" min="30" value="${S.settings.weeklyGoalMin||600}"></div>
@@ -6464,7 +6624,7 @@ function vCron(){
  <div><label>Fim</label><input name="studyEnd" type="time" value="${S.settings.studyEnd||'18:30'}"></div>
  <div><label>Incluir sábado</label><select name="includeSaturday"><option value="">Não</option><option value="1" ${S.settings.includeSaturday?'selected':''}>Sim</option></select></div></div>
  <button class="pill dark" id="schedPrefsSave">Salvar preferências <span class="arrow">→</span></button>
- <p class="muted mt">Modelo editável de rotina de estudos (estudo à tarde); ajuste aos seus horários.</p></form>
+ <p class="muted mt"></p></form>
  <div id="schedReport"></div></div>
  ${S.subjects.length?'':'<div class="card mt"><h3>Primeiro cadastre uma matéria</h3><p class="muted mt">O cronograma precisa de pelo menos uma matéria para montar os blocos.</p><button type="button" class="pill dark mt" data-go="materias">Cadastrar matéria →</button></div>'}
  <div class="card mt"><form class="inline" id="schedForm"><div class="cols">
@@ -6554,7 +6714,7 @@ function vCiclo(){
  const todayIdx=(new Date().getDay()+6)%7,isStudyDay=c.days.includes(todayIdx);
  const dayNames=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
  return `<span class="eyebrow">ciclo de estudos</span><h2 class="mt">ciclo.</h2>
- <p class="muted mt">Monte a ordem das matérias com as horas de cada bloco. O Nexo mostra o próximo bloco de hoje, a hora de começar e agenda as revisões do que você já estudou.</p>
+ <p class="muted mt">A ordem das matérias, o próximo bloco e as revisões.</p>
  <div class="cycleGrid mt">
   <section class="cycleCard" style="--i:0" aria-label="Próximo bloco do ciclo">
    <span class="eyebrow">próximo bloco ${isStudyDay?'de hoje':'· hoje é dia de descanso no seu ciclo'}</span>
@@ -6954,11 +7114,11 @@ function vPlanner(){
  const dayInfo=ds=>({study:S.sessions.some(x=>x.date===ds),exam:S.exams.some(x=>x.date===ds),review:S.reviews.some(x=>!x.done&&x.due===ds),habit:habits.some(h=>(h.checks?.[ds]||0)>=h.target)});
  const sel=plannerDate||td,selExams=S.exams.filter(e=>e.date===sel),selReviews=S.reviews.filter(r=>!r.done&&r.due===sel),selMins=dashMinsOn(sel);
  const nextExam=[...S.exams].filter(e=>daysUntil(e.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0];
- return `<span class="eyebrow">planner · organizar sem culpa</span><h2 class="mt">planner ${year}.</h2>
- <p class="muted" style="max-width:44rem;margin-top:.5rem">O dia, a semana e o ano no mesmo lugar: hábitos de hoje, mapa de foco, calendário e metas. Faltou um dia? Sem problema — é só continuar.</p>
+ return `<span class="eyebrow">planner</span><h2 class="mt">planner ${year}.</h2>
+ <p class="muted" style="max-width:44rem;margin-top:.5rem">Hábitos, foco, calendário e metas. Faltou um dia? Só continuar.</p>
  <div class="plannerGrid">
   <div class="dashCard plannerWide" data-widget="phoje"><div class="plannerHero"><div><h3>Hoje</h3><p class="muted" style="margin-top:.35rem">${new Date(td+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})} · ${fmtMin(dashMinsOn(td))} de estudo${nextExam?' · próxima prova: '+esc(nextExam.title)+' em '+daysUntil(nextExam.date)+' dia(s)':''}</p>
-  <form id="yearGoalForm" class="inline mt"><div><label for="yearGoal">Foco do ano</label><input id="yearGoal" maxlength="240" value="${esc(S.planner?.yearGoal||'')}" placeholder="Ex.: passar de ano estudando todo dia um pouco"></div><button class="pill dark">Salvar foco</button></form>
+  <form id="yearGoalForm" class="inline mt"><div><label for="yearGoal">Foco do ano</label><input id="yearGoal" maxlength="240" value="${esc(S.planner?.yearGoal||'')}" placeholder="Passar de ano tranquilo"></div><button class="pill dark">Salvar foco</button></form>
   <div class="miniFocus dashCard" aria-label="Relógio de foco rápido">
    <span class="mfLabel">foco</span><span class="mfTime" id="miniFocusTime">${miniFocusText()}</span>
    <span class="muted" style="font-size:.85rem">${fmtMin(dashMinsOn(td))} hoje${T.subjectId?' · '+esc(subjName(T.subjectId)):''}</span>
@@ -7175,10 +7335,10 @@ function applyCustom(){
 function colorSettingsHtml(){
  const cur=S.settings.color||'green',custom=S.settings.customColor||'#22c55e';
  const opts=[['mono','Preto e branco','linear-gradient(135deg,#0a0a0a 50%,#ffffff 50%)'],['green','Verde planner','#15803d'],['blue','Azul','#2563eb'],['purple','Roxo','#7c3aed'],['pink','Rosa','#db2777'],['orange','Laranja','#c2410c']];
- return `<div class="card mt" id="colorCard"><h3>Cores do site</h3><p class="muted mt">Escolhe a cor do Nexo inteiro — botões, Planner, fluido e cards, no estilo do planner. Fica salvo na tua conta e sincroniza. O padrão é o fundo verde planner com tudo em acrílico transparente por cima; dá pra trocar a cor do fundo aqui quando quiser.</p>
+ return `<div class="card mt" id="colorCard"><h3>Cores do site</h3><p class="muted mt">A cor do fundo, com o acrílico por cima. Salva na tua conta.</p>
  <div class="colorSwatches" role="group" aria-label="Cor do site">${opts.map(([k,n,c])=>`<button type="button" class="colorSwatch" data-color-preset="${k}" aria-pressed="${cur===k}"><i style="background:${c}"></i>${n}${cur===k?' ✓':''}</button>`).join('')}</div>
  <div class="colorCustomRow"><label for="customColorInput" style="margin:0">Outra cor qualquer</label><input id="customColorInput" type="color" value="${esc(custom)}" aria-label="Escolher cor personalizada"><button type="button" class="pill dark" data-color-custom="1">Usar esta cor</button>${cur!=='mono'?'<button type="button" class="pill outline" data-color-preset="mono">Voltar ao preto e branco</button>':''}</div>
- <div class="colorPreview" aria-hidden="true"><b>Prévia planner</b><span class="muted"> · hábitos, metas e foco nesta cor</span><div class="pvBar"><i></i></div></div></div>`;
+ <div class="colorPreview" aria-hidden="true"><b>Prévia</b><span class="muted"> nesta cor</span><div class="pvBar"><i></i></div></div></div>`;
 }
 function vConfig(){
  return `<span class="eyebrow">08 — configurações</span><h2 class="mt">ajustes.</h2>${colorSettingsHtml()}<div class="card mt"><h3>Do seu jeito, com o +</h3><p class="muted mt">Toca no botão <b>+</b> no canto de qualquer tela pra adicionar texto, fórmula, mini foco, hábito, meta, atalho ou uma aba nova sua. Cada bloco dá pra editar, mover, ocultar, excluir e mudar a forma (redondo ou quadrado). O foco grande saiu: agora ele é só o reloginho pequeno dentro do Planner.</p><div class="row mt"><button type="button" class="pill dark" data-toggle-shape="1">Forma: redondo/quadrado</button><button type="button" class="pill outline" data-go="planner">Abrir Planner →</button></div></div><div class="card mt"><form class="inline" id="cfgForm"><div class="cols">
@@ -7248,7 +7408,7 @@ function vEntrada(){
    <div class="landingIn" style="--i:0">
     <span class="eyebrow">✦ nexo studio space · grátis</span>
     <h1>o que estudar hoje? <em>o nexo decide.</em></h1>
-    <p class="landingLead">Ciclo de estudos, revisão automática, cronômetro, notas e flashcards num lugar só. Você cria a conta grátis, monta suas matérias e o Nexo organiza o resto.</p>
+    <p class="landingLead">Ciclo, revisões, cronômetro, notas e flashcards. Grátis.</p>
     <div class="landingCtas">
      <button type="button" class="btnPrimary accent" data-landing-auth="signup">Criar conta grátis →</button>
      <button type="button" class="pill outline" data-landing-auth="login">Já tenho conta</button>
@@ -8136,7 +8296,7 @@ function vMfaChallenge(){
   <section class="entryBrand" aria-label="Nexo Studio Space">
    <span class="eyebrow">✦ nexo studio space</span>
    <h1><span>quase</span><span>lá.</span></h1>
-   <p class="lead">Sua senha foi aceita. Como você ativou a verificação em duas etapas, falta o código do aplicativo autenticador.</p>
+   <p class="lead">Falta o código do autenticador.</p>
   </section>
   <section class="entryForm" aria-labelledby="mfaTitle">
    <span class="eyebrow">verificação em duas etapas</span>
@@ -8330,7 +8490,7 @@ function syncStatusText(){
  if(syncConflict)return 'Conflito de sincronização: este aparelho e a nuvem mudaram ao mesmo tempo. Escolha qual versão manter — nada foi apagado.';
  if(!cloudSession)return syncMeta.pending?'Há alterações salvas neste aparelho ainda não enviadas. Entre na sua conta para sincronizar.':'Entre na sua conta para sincronizar automaticamente.';
  if(syncUi.status==='syncing')return 'Sincronizando com a nuvem…';
- if(syncUi.status==='offline')return 'Sem internet — salvo neste aparelho. Envia sozinho quando a internet voltar.';
+ if(syncUi.status==='offline')return 'Sem internet — salvo aqui. Envia sozinho depois.';
  if(syncUi.status==='error')return syncUi.message||'Erro ao sincronizar. Seus dados continuam salvos neste aparelho.';
  if(syncMeta.pending)return 'Salvo neste aparelho · sincronizando em instantes…';
  if(syncMeta.lastSyncAt)return 'Salvo na nuvem ✓ '+fmtSyncTime(syncMeta.lastSyncAt)+'. Alterações novas salvam sozinhas.';
