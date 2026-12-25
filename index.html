@@ -4386,6 +4386,41 @@ body.dark #deskSide .sideAccount .sideInitials{background:#fff;color:#0a0a0a}
    Sem isto, .card.black (branco no claro / preto no escuro, da época
    do bloco sólido) vence .flash na especificidade e o texto some
    sobre o vidro transparente. Só a cor muda; o vidro fica igual. */
+
+/* ===== Fase 2 da pesquisa (25/12/2026): memória =====
+   Tentativa antes da resposta, confiança, SRS por card, revisão
+   adaptativa e mapa do ano. Preto/branco, vidro acrílico, sem
+   ranking/moeda/culpa. */
+.srsBar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.srsStat{font-weight:850}.srsStat small{display:block;font-weight:650;opacity:.72}
+.flashAttempt{width:100%;min-height:3.4rem;resize:vertical;font:inherit}
+.confRow,.gradeRow{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.8rem}
+.confRow .pill,.gradeRow .pill{min-height:2.9rem;flex:1 1 8rem}
+.pill.confOn{background:#0a0a0a!important;color:#fff!important;border-color:#0a0a0a!important}
+body.dark .pill.confOn{background:#fff!important;color:#0a0a0a!important;border-color:#fff!important}
+.flashMeta{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.7rem}
+.flashMeta span{border:1px solid var(--line-strong);border-radius:999px;padding:.28rem .7rem;font-size:.84rem;font-weight:750}
+.attemptBox{border-left:3px solid currentColor;padding:.2rem 0 .2rem 1rem;margin-top:1rem;text-align:left}
+.reviewGrades{display:flex;gap:.5rem;flex-wrap:wrap}
+.reviewGrades .pill{min-height:2.75rem}
+.reviewAdapt{font-size:.9rem;opacity:.78;font-weight:650}
+.yearMap{margin-top:1.2rem}
+.yearMapHead{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
+.yearGridWrap{overflow-x:auto;padding:.4rem .1rem .8rem;-webkit-overflow-scrolling:touch}
+.yearMonths{display:grid;grid-template-columns:repeat(53,minmax(0,1fr));gap:3px;min-width:44rem;margin:.7rem 0 .35rem;font-size:.68rem;font-weight:800;opacity:.72}
+.yearGrid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;min-width:44rem}
+.yearCell{aspect-ratio:1;border-radius:22%;background:rgba(128,128,128,.16);border:1px solid rgba(128,128,128,.22)}
+.yearCell.l1{background:rgba(90,90,90,.38)} .yearCell.l2{background:rgba(60,60,60,.62)}
+.yearCell.l3{background:rgba(28,28,28,.86)} .yearCell.l4{background:#0a0a0a}
+body.dark .yearCell{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.16)}
+body.dark .yearCell.l1{background:rgba(255,255,255,.32)} body.dark .yearCell.l2{background:rgba(255,255,255,.55)}
+body.dark .yearCell.l3{background:rgba(255,255,255,.82)} body.dark .yearCell.l4{background:#fff}
+.yearCell.future{opacity:.28}.yearCell.today{outline:2px solid currentColor;outline-offset:1px}
+.yearLegend{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;font-size:.84rem;font-weight:700;opacity:.85}
+.yearLegend i{width:.85rem;height:.85rem;border-radius:22%;display:inline-block}
+@media(max-width:640px){.confRow .pill,.gradeRow .pill{flex-basis:calc(50% - .55rem)}.reviewGrades .pill{flex:1 1 calc(50% - .5rem)}}
+@media(forced-colors:active){.yearCell{border:1px solid CanvasText}.yearCell.l3,.yearCell.l4{background:CanvasText}}
+
 .card.black.flash{color:var(--fg)}
 body.dark .card.black.flash{color:var(--fg)}
 
@@ -4828,7 +4863,11 @@ function normalizeState(x){
     o.grades[id][k]=g[k]===null||g[k]===undefined||g[k]===''?null:num(g[k],null,0,10);
   }}
  o.decks=arr(x.decks,300).filter(a=>a&&typeof a==='object'&&str(a.name,160).trim()).map(a=>({id:safeId(a.id),name:str(a.name,160),
-  cards:arr(a.cards,2000).filter(c=>c&&typeof c==='object').map(c=>({id:safeId(c.id),front:str(c.front,2000),back:str(c.back,2000)}))}));
+  cards:arr(a.cards,2000).filter(c=>c&&typeof c==='object').map(c=>{const sr=c.srs&&typeof c.srs==='object'?c.srs:{};return {id:safeId(c.id),front:str(c.front,2000),back:str(c.back,2000),
+  srs:{due:sr.due?dateOk(sr.due):today(),interval:Math.round(num(sr.interval,0,0,365)),ease:num(sr.ease,2.5,1.3,3),
+  reps:Math.round(num(sr.reps,0,0,10000)),lapses:Math.round(num(sr.lapses,0,0,10000)),
+  last:sr.last?dateOk(sr.last):'',lastGrade:['again','hard','good','easy'].includes(sr.lastGrade)?sr.lastGrade:'',
+  confidence:['chute','meio','sei'].includes(sr.confidence)?sr.confidence:''}}})}));
  o.schedule=arr(x.schedule,2000).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(a.id),day:Math.round(num(a.day,0,0,6)),
   start:timeOk(a.start,'15:00'),dur:num(a.dur,50,1,1440),subjectId:mapSubj(a.subjectId),
   type:a.type==='break'?'break':'study',generated:!!a.generated,source:a.source==='cycle'?'cycle':''}));
@@ -4840,7 +4879,8 @@ function normalizeState(x){
  o.focusSessions=arr(x.focusSessions,10000).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(a.id),date:dateOk(a.date),
   activityId:actIds.has(a.activityId)?a.activityId:(o.focusActivities[0]?.id||''),minutes:num(a.minutes,0,0,100000)})).filter(a=>a.minutes>0);
  o.flashReviews=arr(x.flashReviews,10000).filter(a=>a&&typeof a==='object').map(a=>({date:dateOk(a.date),
-  deckId:typeof a.deckId==='string'?a.deckId.slice(0,64):'',count:Math.round(num(a.count,0,0,100000))})).filter(a=>a.count>0);
+  deckId:typeof a.deckId==='string'?a.deckId.slice(0,64):'',count:Math.round(num(a.count,0,0,100000)),
+  correct:Math.round(num(a.correct,0,0,100000)),wrong:Math.round(num(a.wrong,0,0,100000))})).filter(a=>a.count>0);
  o.calcHistory=arr(x.calcHistory,100).filter(a=>a&&typeof a==='object').map(a=>({expr:str(a.expr,200),result:str(a.result,80)}));
  o.assistantLog=arr(x.assistantLog,100).filter(a=>a&&typeof a==='object').map(a=>({from:a.from==='user'?'user':'nss',text:str(a.text,4000)}));
 
@@ -4854,7 +4894,11 @@ function normalizeState(x){
  o.cycle.cursor=o.cycle.blocks.length?Math.round(num(cy.cursor,0,0,o.cycle.blocks.length-1)):0;
  o.reviews=arr(x.reviews,2000).filter(a=>a&&typeof a==='object'&&str(a.title,300).trim()).map(a=>({id:safeId(a.id),
   subjectId:mapSubj(a.subjectId),title:str(a.title,300),stage:Math.round(num(a.stage,0,0,20)),
-  due:dateOk(a.due),done:!!a.done,created:dateOk(a.created),lastDone:a.lastDone?dateOk(a.lastDone):''}));
+  due:dateOk(a.due),done:!!a.done,created:dateOk(a.created),lastDone:a.lastDone?dateOk(a.lastDone):'',
+  ease:num(a.ease,2.5,1.3,3),intervalDays:Math.round(num(a.intervalDays,0,0,365)),
+  attempts:Math.round(num(a.attempts,0,0,10000)),successes:Math.round(num(a.successes,0,0,10000)),
+  lastResult:['again','hard','good','easy'].includes(a.lastResult)?a.lastResult:'',
+  lastStudied:a.lastStudied?dateOk(a.lastStudied):''}));
  const cm=x.community&&typeof x.community==='object'&&!Array.isArray(x.community)?x.community:{};
  o.community={rulesAccepted:!!cm.rulesAccepted,presenceOptIn:!!cm.presenceOptIn,
   rankingOptIn:!!cm.rankingOptIn,duoOptIn:!!cm.duoOptIn,
@@ -5671,14 +5715,47 @@ function vNotas(){
  ${S.subjects.map(s=>{const g=S.grades[s.id]||{},a=gradeAvg(g);return `<tr><td><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> <b>${esc(s.name)}</b></td>${['mensal','bimestral','qualitativa','recuperacao'].map(k=>`<td><input type="number" min="0" max="10" step="0.1" data-grade="${s.id}:${k}" value="${g[k]??''}" aria-label="Nota ${k} de ${esc(s.name)}"></td>`).join('')}<td><b>${a==null?'—':a.toFixed(2)}</b></td><td>${a==null?'—':a>=S.settings.approval?'✓ Aprovado':'Abaixo de '+S.settings.approval}</td><td>${(()=>{const nd=gradeNeeded(g);return !nd?'—':nd.done?'já fechou ✓':nd.impossible?'nem 10 fecha':'<b>'+nd.need.toFixed(1).replace('.',',')+'</b> no que falta'})()}</td></tr>`}).join('')||'<tr><td colspan="8" class="muted">Cadastre uma matéria primeiro. <button type="button" class="pill dark" data-go="materias">Cadastrar matéria →</button></td></tr>'}</table></div>
  <div class="card mt"><h3>Calculadora de média ponderada</h3><form class="inline mt" id="wForm"><div class="cols"><div><label>Notas (separadas por vírgula)</label><input name="notes" placeholder="7, 8, 9"></div><div><label>Pesos</label><input name="weights" placeholder="1, 2, 3"></div></div><button class="pill dark">Calcular <span class="arrow">→</span></button><p id="wOut"></p></form></div>`;
 }
-let flash={deck:null,idx:0,show:false};
+let flash={deck:null,idx:0,show:false,confidence:'',attempt:''};
+const cardSrs=c=>{if(!c.srs||typeof c.srs!=='object')c.srs={due:today(),interval:0,ease:2.5,reps:0,lapses:0,last:'',lastGrade:'',confidence:''};return c.srs};
+const dueCards=d=>d?d.cards.filter(c=>cardSrs(c).due<=today()):[];
+function flashQueue(d){return d?d.cards.map((c,i)=>({c,i})).sort((a,b)=>cardSrs(a.c).due.localeCompare(cardSrs(b.c).due)||cardSrs(b.c).lapses-cardSrs(a.c).lapses):[]}
+function gradeFlashCard(card,grade,confidence){
+ const sr=cardSrs(card),prev=Math.max(0,sr.interval||0);
+ sr.confidence=confidence||sr.confidence||'';sr.last=today();sr.lastGrade=grade;
+ if(grade==='again'){sr.lapses++;sr.reps=0;sr.ease=Math.max(1.3,(sr.ease||2.5)-.2);sr.interval=1}
+ else if(grade==='hard'){sr.reps++;sr.ease=Math.max(1.3,(sr.ease||2.5)-.15);sr.interval=Math.max(1,Math.round((prev||1)*1.2))}
+ else if(grade==='easy'){sr.reps++;sr.ease=Math.min(3,(sr.ease||2.5)+.15);sr.interval=prev?Math.round(prev*sr.ease*1.3):4}
+ else{sr.reps++;sr.interval=prev===0?1:prev<3?3:Math.round(prev*(sr.ease||2.5))}
+ if(grade!=='again'&&confidence==='chute')sr.interval=Math.max(1,Math.round(sr.interval*.7));
+ if(grade!=='again'&&confidence==='sei'&&grade==='good')sr.interval=Math.max(sr.interval,Math.round(sr.interval*1.15));
+ sr.interval=Math.min(365,Math.max(1,sr.interval));sr.due=addDays(today(),sr.interval);return sr;
+}
 function vFlash(){
- const d=S.decks.find(x=>x.id===flash.deck)||S.decks[0]; if(d)flash.deck=d.id; if(d&&flash.idx>=d.cards.length)flash.idx=0; const card=d?.cards[flash.idx];
+ const d=S.decks.find(x=>x.id===flash.deck)||S.decks[0]; if(d)flash.deck=d.id;
+ if(d&&flash.idx>=d.cards.length)flash.idx=0;
+ const card=d?.cards[flash.idx],due=d?dueCards(d):[];
+ const sr=card?cardSrs(card):null;
+ const confBtn=(v,label)=>`<button type="button" class="pill light ${flash.confidence===v?'confOn':''}" data-flash-conf="${v}" aria-pressed="${flash.confidence===v}">${label}</button>`;
+ const gradeBtn=(v,label)=>`<button type="button" class="pill ${v==='good'?'dark':'light'}" data-flash-grade="${v}">${label}</button>`;
  return `<span class="eyebrow">04 — flashcards</span><h2 class="mt">revisar.</h2>
+ <p class="muted mt">Tente lembrar antes de virar. A confiança e o resultado ajustam quando cada card volta — sem dívida e sem nota.</p>
  <div class="card mt"><form class="row" id="deckForm"><input name="name" placeholder="Novo deck, ex.: Inglês — verbos" required style="flex:1"><button class="pill dark">Criar deck <span class="arrow">→</span></button></form>
- <div class="chipRow fadeX cylinderRow mt" aria-label="Baralhos, deslize para o lado">${S.decks.map((x,xi)=>`<button class="pill deckPill ${d&&x.id===d.id?'dark':'light'}" data-momentum data-deck="${x.id}"><span class="swissNum">${String(xi+1).padStart(2,'0')}</span> ${esc(x.name)} (${x.cards.length})</button>`).join('')||'<span class="muted">Nenhum deck ainda.</span>'}</div></div>
- ${d?`<div class="card black mt flash ${flash.bounce?'flashBounce':''}" id="flashCard" role="button" tabindex="0" aria-label="Virar flashcard">${card?esc(flash.show?card.back:card.front):'Adicione um card abaixo.'}</div>
- <div class="row mt" style="justify-content:center"><button class="pill light" id="fPrev">← Anterior</button><button class="pill dark" id="fFlip">Virar <span class="arrow">→</span></button><button class="pill light" id="fNext">Próximo →</button><button class="pill outline" id="fShuffle">Embaralhar</button></div>
+ <div class="chipRow fadeX cylinderRow mt" aria-label="Baralhos, deslize para o lado">${S.decks.map((x,xi)=>`<button class="pill deckPill ${d&&x.id===d.id?'dark':'light'}" data-momentum data-deck="${x.id}"><span class="swissNum">${String(xi+1).padStart(2,'0')}</span> ${esc(x.name)} (${x.cards.length} · ${dueCards(x).length} hoje)</button>`).join('')||'<span class="muted">Nenhum deck ainda.</span>'}</div></div>
+ ${d?`<div class="card mt srsBar" aria-label="Resumo do deck"><span class="srsStat">${due.length} para hoje<small>${d.cards.length} card(s) no deck</small></span>
+ <span class="srsStat">${card?('card '+(flash.idx+1)+' de '+d.cards.length):'sem card'}<small>${sr?(sr.due<=today()?'vencendo hoje':'volta '+dateBR(sr.due)):'crie o primeiro abaixo'}</small></span>
+ ${due.length?'<button type="button" class="pill dark" id="fDue">Revisar os de hoje →</button>':'<span class="muted"><b>Deck em dia ✓</b> Volte quando vencer.</span>'}</div>
+ <div class="card black mt flash ${flash.bounce?'flashBounce':''}" id="flashCard" role="button" tabindex="0" aria-label="${flash.show?'Verso do flashcard':'Frente do flashcard. Tente responder e escolha sua confiança antes de virar'}">${card?esc(flash.show?card.back:card.front):'Adicione um card abaixo.'}</div>
+ ${card&&!flash.show?`<div class="card mt"><h3>Tente responder primeiro</h3>
+  <label class="mt" for="flashAttempt">Sua tentativa (opcional, pode ser só mental)</label>
+  <textarea class="flashAttempt" id="flashAttempt" maxlength="600" placeholder="Escreva o que você lembra antes de ver o verso…">${esc(flash.attempt||'')}</textarea>
+  <p class="muted mt"><b>Quanta confiança?</b> Isso calibra o próximo prazo.</p>
+  <div class="confRow" role="group" aria-label="Confiança antes de virar">${confBtn('chute','Chutei')}${confBtn('meio','Meio sei')}${confBtn('sei','Sei')}</div></div>`:''}
+ ${card&&flash.show?`<div class="card mt"><h3>Como foi lembrar?</h3>
+  ${flash.attempt?`<div class="attemptBox"><span class="muted">Sua tentativa</span><br><b>${esc(flash.attempt)}</b></div>`:''}
+  <p class="muted mt">Confiança marcada: <b>${{chute:'chutei',meio:'meio sei',sei:'sei'}[flash.confidence]||'—'}</b>. Escolha honesto: o Nexo agenda o retorno.</p>
+  <div class="gradeRow" role="group" aria-label="Resultado do card">${gradeBtn('again','Errei · amanhã')}${gradeBtn('hard','Difícil')}${gradeBtn('good','Acertei')}${gradeBtn('easy','Fácil')}</div>
+  <div class="flashMeta"><span>${sr.reps} acerto(s) seguidos</span><span>${sr.lapses} lapso(s)</span><span>intervalo atual ${sr.interval||0} dia(s)</span></div></div>`:''}
+ <div class="row mt" style="justify-content:center"><button class="pill light" id="fPrev">← Anterior</button><button class="pill dark" id="fFlip">${flash.show?'Ver frente':'Virar depois de tentar'} <span class="arrow">→</span></button><button class="pill light" id="fNext">Próximo →</button><button class="pill outline" id="fShuffle">Embaralhar</button>${card?'<button class="pill outline" id="fDelCard">Excluir card</button>':''}</div>
  <div class="card mt"><form class="inline" id="cardForm"><div class="cols"><div><label>Frente</label><input name="front" required></div><div><label>Verso</label><input name="back" required></div></div><button class="pill dark">Adicionar card <span class="arrow">→</span></button></form>
  <button class="pill outline mt" data-deldeck="${d.id}">Excluir deck</button></div>`:''}`;
 }
@@ -5738,9 +5815,27 @@ function pendingReviews(){return S.reviews.filter(r=>!r.done).sort((a,b)=>a.due.
 function scheduleReview(subjectId,title){
  const clean=String(title||'').trim().slice(0,300);if(!clean)return null;
  const days=S.cycle.reviewDays.length?S.cycle.reviewDays:[1,3,7,15,30];
- if(S.reviews.some(r=>!r.done&&r.subjectId===subjectId&&r.title.toLowerCase()===clean.toLowerCase()))return null;
- const r={id:uid(),subjectId:subjectId||'',title:clean,stage:0,due:addDays(today(),days[0]),done:false,created:today(),lastDone:''};
+ const existing=S.reviews.find(r=>!r.done&&r.subjectId===subjectId&&r.title.toLowerCase()===clean.toLowerCase());
+ if(existing){existing.lastStudied=today();const soon=addDays(today(),days[0]);if(existing.due>soon)existing.due=soon;return existing}
+ const r={id:uid(),subjectId:subjectId||'',title:clean,stage:0,due:addDays(today(),days[0]),done:false,created:today(),lastDone:'',ease:2.5,intervalDays:days[0],attempts:0,successes:0,lastResult:'',lastStudied:today()};
  S.reviews.push(r);return r;
+}
+function subjectAccuracy(subjectId){
+ let c=0,w=0;S.sessions.filter(x=>x.subjectId===subjectId).forEach(x=>{c+=+x.correct||0;w+=+x.wrong||0});
+ return c+w>=5?{rate:c/(c+w),total:c+w}:null;
+}
+function adaptiveReviewInterval(r,grade){
+ const days=S.cycle.reviewDays.length?S.cycle.reviewDays:[1,3,7,15,30];
+ const base=days[Math.min(r.stage,days.length-1)]||1;
+ const acc=subjectAccuracy(r.subjectId);
+ let factor=1;if(acc){if(acc.rate<.5)factor=.8;else if(acc.rate>=.85)factor=1.15}
+ if(grade==='again')return {interval:1,nextStage:Math.max(0,r.stage-1),done:false,factor};
+ if(grade==='hard')return {interval:Math.max(1,Math.round(Math.max(1,base*.6)*factor)),nextStage:r.stage,done:false,factor};
+ const nextStage=r.stage+1;
+ if(nextStage>=days.length&&grade==='good')return {interval:0,nextStage,done:true,factor};
+ const target=days[Math.min(nextStage,days.length-1)]||base;
+ const mult=grade==='easy'?1.4:1;
+ return {interval:Math.min(365,Math.max(1,Math.round(target*mult*factor))),nextStage:Math.min(nextStage,days.length-1),done:false,factor};
 }
 function reviewRow(r){
  const late=r.due<today(),isToday=r.due===today();
@@ -5748,9 +5843,14 @@ function reviewRow(r){
  return `<div class="cycleRow"><span><span class="subjDot" style="${subjStyle(subj(r.subjectId))}" aria-hidden="true"></span>
   <b>${esc(r.title)}</b><br><span class="muted">${esc(subjName(r.subjectId))} · revisão ${r.stage+1} de ${S.cycle.reviewDays.length}</span></span>
   <span class="reviewDue ${late?'reviewLate':''}">${when}</span>
-  <span class="row"><button type="button" class="pill dark" data-review-done="${r.id}">Marcar feita ✓</button>
+  <span><span class="reviewAdapt">Como foi lembrar? O prazo se adapta.${(()=>{const a=subjectAccuracy(r.subjectId);return a?' Matéria com '+Math.round(a.rate*100)+'% de acertos.':''})()}${r.lastResult?' Último: '+({again:'não lembrou',hard:'com esforço',good:'lembrou',easy:'fácil'}[r.lastResult])+'.':''}</span>
+  <span class="reviewGrades mt" role="group" aria-label="Resultado da revisão ${esc(r.title)}">
+  <button type="button" class="pill light" data-review-grade="${r.id}:again">Não lembrei</button>
+  <button type="button" class="pill light" data-review-grade="${r.id}:hard">Com esforço</button>
+  <button type="button" class="pill dark" data-review-grade="${r.id}:good">Lembrei ✓</button>
+  <button type="button" class="pill light" data-review-grade="${r.id}:easy">Fácil</button>
   <button type="button" class="pill light" data-review-snooze="${r.id}">Adiar 1 dia</button>
-  <button type="button" class="pill outline" data-review-del="${r.id}" aria-label="Excluir revisão">✕</button></span></div>`;
+  <button type="button" class="pill outline" data-review-del="${r.id}" aria-label="Excluir revisão">✕</button></span></span></div>`;
 }
 function vCiclo(){
  const c=S.cycle,plan=cyclePlan(),next=plan[0];
@@ -5814,7 +5914,7 @@ function vCiclo(){
  </div>
  <section class="reviewCard mt" style="--i:5" aria-label="Revisões espaçadas">
   <h3>Revisões do que já foi estudado</h3>
-  <p class="muted mt">Ao concluir um tópico, um bloco do ciclo ou uma sessão de estudo, a revisão entra sozinha aqui. Marcar feita agenda a próxima.</p>
+  <p class="muted mt">Ao concluir um tópico, um bloco do ciclo ou uma sessão de estudo, a revisão entra sozinha aqui. Diga como foi lembrar: não lembrou volta amanhã, fácil espaça mais. Sem culpa pelo atraso.</p>
   <form class="inline mt" id="reviewForm"><div class="cols">
    <div><label>O que revisar</label><input name="title" required placeholder="Ex.: Funções do 2º grau"></div>
    <div><label>Matéria</label><select name="subjectId"><option value="">—</option>${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
@@ -6679,6 +6779,14 @@ function bind(){
   catch(err){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
    try{document.execCommand('copy');toast('Resumo copiado ✓')}catch(e2){toast('Não foi possível copiar neste navegador')}
    ta.remove()}});
+ on('#yearMapDownload','click',()=>{const a=document.createElement('a');a.download='nexo-mapa-do-ano-'+new Date().getFullYear()+'.png';a.href=yearMapCanvas().toDataURL('image/png');a.click();toast('Mapa do ano baixado ✓')});
+ on('#yearMapShare','click',async()=>{const canvas=yearMapCanvas();
+  try{const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
+   const file=new File([blob],'nexo-mapa-do-ano-'+new Date().getFullYear()+'.png',{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Meu mapa do ano no Nexo',text:'Meu ano de estudo no Nexo'});return}
+   throw new Error('share-indisponivel')}catch(e){if(e&&e.name==='AbortError')return;
+   const a=document.createElement('a');a.download='nexo-mapa-do-ano-'+new Date().getFullYear()+'.png';a.href=canvas.toDataURL('image/png');a.click();
+   toast('Compartilhar direto não abriu aqui; baixei o PNG para você enviar.')}});
  on('#retroDownload','click',e=>{try{retroDownloadImage();flashBtnState(e.currentTarget,'success','✓ Baixando','Baixar imagem')}
   catch(err){toast('Não foi possível gerar a imagem neste navegador')}});
  on('#modePom','click',()=>{T.mode='pomodoro';persistTimer();render()});on('#modeFlow','click',()=>{T.mode='flow';T.bonus=false;persistTimer();render()});
@@ -6707,21 +6815,37 @@ function bind(){
  $$('[data-grade]').forEach(inp=>inp.addEventListener('change',()=>{const [sid,k]=inp.dataset.grade.split(':');S.grades[sid]=S.grades[sid]||{};S.grades[sid][k]=inp.value===''?null:Math.min(10,Math.max(0,+inp.value||0));save();render()}));
  on('#wForm','submit',e=>{e.preventDefault();const f=new FormData(e.target),ns=f.get('notes').split(',').map(x=>Number(x.trim().replace(',','.'))).filter(Number.isFinite),ws=f.get('weights').split(',').map(x=>Number(x.trim())).filter(Number.isFinite);
    const den=ws.reduce((a,b)=>a+b,0);$('#wOut').textContent=den?'Média ponderada: '+(ns.reduce((a,n,i)=>a+n*(ws[i]||0),0)/den).toFixed(2):'Confira notas e pesos.'});
- on('#deckForm','submit',e=>{e.preventDefault();const d={id:uid(),name:new FormData(e.target).get('name'),cards:[]};S.decks.push(d);flash={deck:d.id,idx:0,show:false};save();render()});
+ on('#deckForm','submit',e=>{e.preventDefault();const d={id:uid(),name:new FormData(e.target).get('name'),cards:[]};S.decks.push(d);flash={deck:d.id,idx:0,show:false,confidence:'',attempt:''};save();render()});
  $$('[data-study-subj]').forEach(b=>b.onclick=()=>{T.subjectId=b.dataset.studySubj;clipReveal(b.closest('.subjCard')||b);view='estudo';render();window.scrollTo({top:0,behavior:'instant'})});
- $$('[data-deck]').forEach(b=>b.onclick=()=>{flash={deck:b.dataset.deck,idx:0,show:false};render()});
- on('#cardForm','submit',e=>{e.preventDefault();const f=new FormData(e.target),d=S.decks.find(x=>x.id===flash.deck);d.cards.push({id:uid(),front:f.get('front'),back:f.get('back')});save();render()});
+ $$('[data-deck]').forEach(b=>b.onclick=()=>{flash={deck:b.dataset.deck,idx:0,show:false,confidence:'',attempt:''};render()});
+ on('#cardForm','submit',e=>{e.preventDefault();const f=new FormData(e.target),d=S.decks.find(x=>x.id===flash.deck);if(!d)return;d.cards.push({id:uid(),front:f.get('front'),back:f.get('back'),srs:{due:today(),interval:0,ease:2.5,reps:0,lapses:0,last:'',lastGrade:'',confidence:''}});flash.idx=d.cards.length-1;flash.show=false;flash.confidence='';flash.attempt='';save();render();toast('Card criado ✓ Ele já entra na fila de hoje.')});
+ on('#flashAttempt','input',e=>{flash.attempt=e.target.value});
+ $$('[data-flash-conf]').forEach(b=>b.onclick=()=>{flash.confidence=b.dataset.flashConf;flash.attempt=$('#flashAttempt')?.value||flash.attempt||'';
+  $$('[data-flash-conf]').forEach(x=>{const on2=x===b;x.classList.toggle('confOn',on2);x.setAttribute('aria-pressed',String(on2))})});
+ on('#fDue','click',()=>{const d=S.decks.find(x=>x.id===flash.deck),q=flashQueue(d).find(x=>cardSrs(x.c).due<=today());
+  if(q){flash.idx=q.i;flash.show=false;flash.confidence='';flash.attempt='';render()}});
+ $$('[data-flash-grade]').forEach(b=>b.onclick=()=>{const d=S.decks.find(x=>x.id===flash.deck),card=d?.cards[flash.idx];if(!d||!card)return;
+  const grade=b.dataset.flashGrade,sr=gradeFlashCard(card,grade,flash.confidence);
+  const todayKey=today();let rec=S.flashReviews.find(r=>r.date===todayKey&&r.deckId===d.id);
+  if(!rec){rec={date:todayKey,deckId:d.id,count:0,correct:0,wrong:0};S.flashReviews.push(rec)}
+  rec.count++;if(grade==='again')rec.wrong=(rec.wrong||0)+1;else rec.correct=(rec.correct||0)+1;
+  const next=flashQueue(d).find(x=>cardSrs(x.c).due<=today());
+  flash.show=false;flash.confidence='';flash.attempt='';if(next)flash.idx=next.i;
+  save();render();toast(grade==='again'?'Sem culpa: ele volta amanhã.':'Card agendado ✓ Volta em '+sr.interval+' dia(s), '+dateBR(sr.due)+'.')});
+ on('#fDelCard','click',()=>{const d=S.decks.find(x=>x.id===flash.deck);if(!d||!d.cards[flash.idx])return;
+  if(!confirm('Excluir este card?'))return;d.cards.splice(flash.idx,1);flash.idx=0;flash.show=false;flash.confidence='';flash.attempt='';save();render()});
  const flipCard=()=>{const el=$('#flashCard'),d=S.decks.find(x=>x.id===flash.deck),card=d?.cards[flash.idx];if(!el||!card)return;
-   if(!flash.show){const todayKey=today();let rec=S.flashReviews.find(r=>r.date===todayKey&&r.deckId===d.id);
-    if(!rec){rec={date:todayKey,deckId:d.id,count:0};S.flashReviews.push(rec)}rec.count++;save()}
+   if(!flash.show){flash.attempt=$('#flashAttempt')?.value||flash.attempt||'';
+    if(!flash.confidence){toast('Tente lembrar e escolha sua confiança antes de virar.');$$('[data-flash-conf]')[1]?.focus();return}
+    flash.show=true;flash.bounce=!REDUCED;render();return}
    if(REDUCED){flash.show=!flash.show;el.textContent=flash.show?card.back:card.front;return}
    el.classList.add('flipping');
    setTimeout(()=>{flash.show=!flash.show;el.textContent=flash.show?card.back:card.front;el.classList.remove('flipping');
     el.classList.remove('flashBounce');void el.offsetWidth;el.classList.add('flashBounce')},130)};
  on('#flashCard','click',flipCard);on('#flashCard','keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flipCard()}});on('#fFlip','click',flipCard);
- const step=d=>{const deck=S.decks.find(x=>x.id===flash.deck);if(!deck||!deck.cards.length)return;flash.idx=(flash.idx+d+deck.cards.length)%deck.cards.length;flash.show=false;flash.bounce=!REDUCED;render()};
+ const step=d=>{const deck=S.decks.find(x=>x.id===flash.deck);if(!deck||!deck.cards.length)return;flash.idx=(flash.idx+d+deck.cards.length)%deck.cards.length;flash.show=false;flash.confidence='';flash.attempt='';flash.bounce=!REDUCED;render()};
  on('#fNext','click',()=>step(1));on('#fPrev','click',()=>step(-1));
- on('#fShuffle','click',()=>{const d=S.decks.find(x=>x.id===flash.deck);d.cards.sort(()=>Math.random()-.5);flash.idx=0;save();render()});
+ on('#fShuffle','click',()=>{const d=S.decks.find(x=>x.id===flash.deck);if(!d)return;d.cards.sort(()=>Math.random()-.5);flash.idx=0;flash.show=false;flash.confidence='';flash.attempt='';save();render()});
  $$('[data-deldeck]').forEach(b=>b.onclick=()=>{S.decks=S.decks.filter(x=>x.id!==b.dataset.deldeck);flash.deck=null;save();render()});
  on('#schedForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);if(!f.get('subjectId')){toast('Cadastre uma matéria primeiro');return}
    S.schedule.push({id:uid(),day:+f.get('day'),start:f.get('start'),dur:+f.get('dur'),subjectId:f.get('subjectId')});save();render()});
@@ -6793,14 +6917,17 @@ function bind(){
    toast('Ciclo colocado no cronograma da semana ✓')});
  on('#reviewForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);
    S.reviews.push({id:uid(),subjectId:f.get('subjectId')||'',title:String(f.get('title')||'').trim().slice(0,300),
-    stage:0,due:f.get('due')||addDays(today(),S.cycle.reviewDays[0]||1),done:false,created:today(),lastDone:''});
+    stage:0,due:f.get('due')||addDays(today(),S.cycle.reviewDays[0]||1),done:false,created:today(),lastDone:'',ease:2.5,intervalDays:S.cycle.reviewDays[0]||1,attempts:0,successes:0,lastResult:'',lastStudied:today()});
    save();render();toast('Revisão agendada ✓')});
- $$('[data-review-done]').forEach(b=>b.onclick=()=>{const r=S.reviews.find(x=>x.id===b.dataset.reviewDone);if(!r)return;
-   const days=S.cycle.reviewDays.length?S.cycle.reviewDays:[1,3,7,15,30];
-   r.lastDone=today();
-   if(r.stage+1>=days.length){r.done=true;save();render();celebrate('Revisão completa!',r.title+' passou por todas as revisões.')}
-   else{r.stage++;r.due=addDays(today(),days[r.stage]);save();render();
-    toast('Revisão feita ✓ Próxima em '+days[r.stage]+' dia(s), '+dateBR(r.due))}});
+ $$('[data-review-grade]').forEach(b=>b.onclick=()=>{const [id,grade]=b.dataset.reviewGrade.split(':');
+   const r=S.reviews.find(x=>x.id===id);if(!r)return;
+   const plan=adaptiveReviewInterval(r,grade);
+   r.attempts=(r.attempts||0)+1;if(grade!=='again')r.successes=(r.successes||0)+1;
+   r.lastResult=grade;r.lastDone=today();
+   r.ease=grade==='again'?Math.max(1.3,(r.ease||2.5)-.2):grade==='hard'?Math.max(1.3,(r.ease||2.5)-.1):grade==='easy'?Math.min(3,(r.ease||2.5)+.1):(r.ease||2.5);
+   if(plan.done){r.done=true;r.intervalDays=0;save();render();celebrate('Revisão completa!',r.title+' passou por todas as revisões.')}
+   else{r.stage=plan.nextStage;r.intervalDays=plan.interval;r.due=addDays(today(),plan.interval);save();render();
+    toast(grade==='again'?'Sem culpa: volta amanhã, mais leve.':'Revisão registrada ✓ Volta em '+plan.interval+' dia(s), '+dateBR(r.due)+'.')}});
  $$('[data-review-snooze]').forEach(b=>b.onclick=()=>{const r=S.reviews.find(x=>x.id===b.dataset.reviewSnooze);
    if(r){r.due=addDays(r.due<today()?today():r.due,1);save();render();toast('Revisão adiada para '+dateBR(r.due))}});
  $$('[data-review-del]').forEach(b=>b.onclick=()=>{S.reviews=S.reviews.filter(x=>x.id!==b.dataset.reviewDel);save();render()});
@@ -7765,7 +7892,56 @@ function vRetro(){
    ${slides.map((_,i)=>`<button type="button" data-retro-dot="${i}" class="${i===retro.slide?'on':''}" aria-label="Tela ${i+1} de ${slides.length}" aria-current="${i===retro.slide?'true':'false'}"></button>`).join('')}
   </span>
   <button class="btnMainPill" data-retro-slide="1" ${retro.slide>=slides.length-1?'disabled':''}>Próxima →</button>
- </div>`;
+ </div>${yearMapHtml()}`;
+}
+function yearMapData(year){
+ const byDay={};let total=0,active=0;
+ S.sessions.forEach(x=>{if(String(x.date).startsWith(year+'-'))byDay[x.date]=(byDay[x.date]||0)+(+x.minutes||0)});
+ Object.values(byDay).forEach(m=>{total+=m;if(m>0)active++});
+ const jan1=new Date(year,0,1),start=new Date(year,0,1-((jan1.getDay()+6)%7));
+ const cells=[];for(let i=0;i<371;i++){const d=new Date(start);d.setDate(start.getDate()+i);const ds=fmtDate(d);
+  const mins=byDay[ds]||0;const level=mins<=0?0:mins<20?1:mins<45?2:mins<90?3:4;
+  cells.push({ds,mins,level,inYear:d.getFullYear()===year,future:ds>today()})}
+ return {year,byDay,total,active,cells};
+}
+function yearMapHtml(){
+ const year=new Date().getFullYear(),m=yearMapData(year);
+ const months=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+ const monthCells=Array.from({length:53},(_,w)=>{const c=m.cells[w*7];if(!c)return '<span></span>';
+  const d=new Date(c.ds+'T12:00:00');const prev=w?new Date(m.cells[(w-1)*7].ds+'T12:00:00'):null;
+  return '<span>'+(d.getFullYear()===year&&(!prev||prev.getMonth()!==d.getMonth())?months[d.getMonth()]:'')+'</span>'}).join('');
+ return `<section class="card yearMap" aria-label="Mapa do ano ${year}">
+  <div class="yearMapHead"><div><span class="eyebrow">mapa do ano</span><h3>${year} em preto e branco</h3>
+  <p class="muted mt">${m.active?fmtMin(m.total)+' em '+m.active+' dia(s) ativo(s). Cada quadrado é um dia; mais escuro, mais estudo.':'Nenhum dia aceso ainda em '+year+'. A primeira sessão acende o mapa.'}</p></div>
+  <div class="row"><button type="button" class="pill dark" id="yearMapShare">Compartilhar mapa</button>
+  <button type="button" class="pill light" id="yearMapDownload">Baixar PNG</button></div></div>
+  <div class="yearGridWrap"><div class="yearMonths" aria-hidden="true">${monthCells}</div>
+  <div class="yearGrid" role="img" aria-label="Mapa de ${year}: ${m.active} dias ativos, ${fmtMin(m.total)} de estudo">
+  ${m.cells.map(c=>'<span class="yearCell l'+c.level+(c.inYear?'':' future')+(c.future?' future':'')+(c.ds===today()?' today':'')+'" title="'+c.ds+': '+fmtMin(c.mins)+'"></span>').join('')}
+  </div></div>
+  <div class="yearLegend"><span>menos</span><i class="yearCell"></i><i class="yearCell l1"></i><i class="yearCell l2"></i><i class="yearCell l3"></i><i class="yearCell l4"></i><span>mais</span><span>· contorno = hoje</span></div>
+ </section>`;
+}
+function yearMapCanvas(){
+ const year=new Date().getFullYear(),m=yearMapData(year);
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#ffffff');g.addColorStop(.58,'#a8a8a8');g.addColorStop(1,'#0a0a0a');
+ x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ x.fillStyle='rgba(255,255,255,.38)';x.beginPath();x.roundRect(60,90,960,1170,56);x.fill();
+ x.strokeStyle='rgba(255,255,255,.92)';x.lineWidth=3;x.stroke();
+ x.fillStyle='#0a0a0a';x.textBaseline='top';
+ x.font='800 34px system-ui,sans-serif';x.fillText('NEXO · MAPA DO ANO',110,145);
+ x.font='900 120px system-ui,sans-serif';x.fillText(String(year),110,195);
+ x.font='700 42px system-ui,sans-serif';x.fillText(fmtMin(m.total)+' · '+m.active+' dia(s) ativo(s)',110,345);
+ const shades=['rgba(128,128,128,.20)','rgba(90,90,90,.42)','rgba(60,60,60,.66)','rgba(28,28,28,.88)','#0a0a0a'];
+ const gx=110,gy=470,cell=15,gap=3;
+ m.cells.forEach((cell,i)=>{const col=Math.floor(i/7),row=i%7;
+  x.globalAlpha=cell.inYear?1:.25;x.fillStyle=shades[cell.level];
+  x.beginPath();x.roundRect(gx+col*(cell+gap),gy+row*(cell+gap),cell,cell,4);x.fill()});
+ x.globalAlpha=1;x.fillStyle='#0a0a0a';
+ x.font='800 36px system-ui,sans-serif';x.fillText('estudar. focar. revisar.',110,1120);
+ x.font='650 32px system-ui,sans-serif';x.fillText('nexospace.vercel.app',110,1175);
+ return c;
 }
 function retroDownloadImage(){
  const range=retroRange(retro.kind,retro.offset);
