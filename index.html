@@ -5549,6 +5549,14 @@ body[data-color]:not([data-color=mono]) .btnPrimary.accent,body.dark[data-color]
  #deskSide .sideAccount{width:var(--side-slot)!important;height:var(--side-slot)!important;
   min-height:var(--side-slot)!important;margin:0!important}
 }
+
+/* Alternador sem preto sólido (25/12): botão sol/lua em acrílico na cor do fundo */
+.themeToggle .ttKnob,body.dark .themeToggle .ttKnob{
+ background-color:color-mix(in srgb,var(--site-accent) 72%,transparent)!important;
+ background-image:linear-gradient(150deg,rgba(255,255,255,.45),rgba(255,255,255,.08) 58%)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(1.7)!important;backdrop-filter:blur(14px) saturate(1.7)!important;
+ border:1px solid rgba(255,255,255,.68)!important;color:var(--site-on-accent)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 20px color-mix(in srgb,var(--site-accent) 38%,transparent)!important}
 </style></head><body data-color="green">
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
