@@ -5564,6 +5564,31 @@ body[data-color]:not([data-color=mono]) .btnPrimary.accent,body.dark[data-color]
  border:1px solid rgba(255,255,255,.68)!important;color:var(--site-on-accent)!important;
  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 20px color-mix(in srgb,var(--site-accent) 38%,transparent)!important}
 
+
+/* 26/12 foto André: NENHUM sólido preto/branco — logo e restos em acrílico */
+#deskSide .sideBrand,body.dark #deskSide .sideBrand,#nexoSticker,body.dark #nexoSticker,
+#deskSide .sideAccount .sideInitials,body.dark #deskSide .sideAccount .sideInitials,
+.dashAvatar,body.dark .dashAvatar,.landingStep .num,.mockChips span,.adminHero{
+ background-color:rgba(255,255,255,.16)!important;background-image:var(--lg-bg)!important;
+ border:1px solid var(--lg-border)!important;color:var(--ink)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 26px rgba(0,0,0,.16)!important}
+body.dark #deskSide .sideBrand,body.dark #nexoSticker,body.dark .dashAvatar,body.dark .adminHero{
+ background-color:rgba(255,255,255,.10)!important;color:var(--fg)!important}
+.retroSeg button.on,body.dark .retroSeg button.on,.subjectChoice input:checked+span,
+body.dark .subjectChoice input:checked+span,.pill.confOn,body.dark .pill.confOn,
+.customRow button[aria-pressed=true],body.dark .customRow button[aria-pressed=true],
+.consentAccept,body.dark .consentAccept,.syncBar button,body.dark .syncBar button,
+.profileForm input[type=file]::file-selector-button,body.dark .profileForm input[type=file]::file-selector-button,
+.chatMsg.mine,body.dark .chatMsg.mine,.landingFree .btnPrimary{
+ background:color-mix(in srgb,var(--site-accent) 78%,transparent)!important;
+ background-image:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 58%)!important;
+ color:var(--site-on-accent)!important;border:1px solid rgba(255,255,255,.6)!important;
+ -webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%)}
+.retroBar i,.retroTrack i,body.dark .retroBar i,body.dark .retroTrack i{
+ background:color-mix(in srgb,var(--site-accent) 82%,transparent)!important}
+#deskSide .sideBrand,body.dark #deskSide .sideBrand{background-color:rgba(255,255,255,.07)!important;background-image:linear-gradient(150deg,rgba(255,255,255,.30),rgba(255,255,255,.02) 60%)!important}
+
 /* Logo nova (26/12/2026): símbolo infinito/elo + nexo, preto e branco.
    PNG preto transparente; no escuro e nos chips escuros inverte pra branco. */
 .logoLock{display:block;height:1.35rem;width:auto}
@@ -5571,10 +5596,10 @@ body[data-color]:not([data-color=mono]) .btnPrimary.accent,body.dark[data-color]
 .logo .logoLock{height:1.5rem}
 .landingLogo .logoLock{height:1.6rem}
 .dashLogo .logoLock{height:1.3rem}
-#deskSide .sideBrand .logoSym{filter:invert(1)}
-body.dark #deskSide .sideBrand .logoSym{filter:none}
-#nexoSticker .logoSym{filter:invert(1);width:72%}
-body.dark #nexoSticker .logoSym{filter:none}
+#deskSide .sideBrand .logoSym{filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 1px 8px rgba(255,255,255,.55));opacity:.92}
+body.dark #deskSide .sideBrand .logoSym{filter:invert(1) drop-shadow(0 1px 6px rgba(0,0,0,.4))}
+#nexoSticker .logoSym{filter:drop-shadow(0 0 3px rgba(255,255,255,.9));opacity:.92;width:72%}
+body.dark #nexoSticker .logoSym{filter:invert(1)}
 .loaderMark .logoSym{width:min(11rem,42vw);filter:invert(1)}
 .adminMark .logoSym{width:min(13rem,40vw);margin:0}
 .eyebrowLogo{display:inline-flex;align-items:center;gap:.55rem}
