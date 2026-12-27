@@ -5855,6 +5855,60 @@ body.dark .loaderMark .logoSym{filter:invert(1)}
  #loader{transition:opacity .18s linear,visibility 0s linear .18s;animation-delay:.35s}
  .loaderMark{display:none}.loaderSkip{display:none}
  .loaderInner,.loaderName,.loaderName span{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+
+/* ===== Animação inicial restaurada (26/12 noite): a primeira, só mais lenta =====
+   André: a primeira estava melhor. Coreografia exata da v101 (commit 9645624):
+   símbolo infinito entra girando/desdobrando, abre esticando e some; letras
+   n-e-x-o nascem do desdobramento. Só o tempo mudou: ~1,9x mais lenta e suave.
+   Clique/tecla pula, trava de segurança, movimento reduzido intactos. */
+#loader{background:linear-gradient(160deg,color-mix(in srgb,var(--bg-accent) 30%,rgba(255,255,255,.55)),color-mix(in srgb,var(--bg-accent) 52%,rgba(255,255,255,.28)))!important;
+ color:#0a0a0a;cursor:pointer;border-radius:0;
+ -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+ transition:opacity .6s cubic-bezier(.22,1,.36,1),visibility 0s linear .6s;
+ animation:loaderFailsafe .6s ease 4.4s forwards}
+#loader.loader-short{animation-delay:2.7s}
+body.dark #loader{background:linear-gradient(160deg,color-mix(in srgb,var(--bg-accent) 42%,rgba(0,0,0,.45)),color-mix(in srgb,var(--bg-accent) 30%,rgba(0,0,0,.62)))!important;color:#fff}
+#loader .loaderVeil{background:radial-gradient(70% 55% at 50% 42%,rgba(255,255,255,.38),rgba(255,255,255,0) 62%)}
+body.dark #loader .loaderVeil{background:radial-gradient(70% 55% at 50% 42%,rgba(255,255,255,.14),rgba(255,255,255,0) 62%)}
+#loader .loaderFluid{opacity:.55;filter:blur(70px) saturate(1.5)}
+.loaderMark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ animation:loaderSymSlow 3.1s cubic-bezier(.22,1,.36,1) both;perspective:700px;pointer-events:none}
+.loaderMark .logoSym{width:min(10.5rem,46vw);opacity:.94;clip-path:none;
+ -webkit-mask-image:none;mask-image:none;animation:none;
+ filter:drop-shadow(0 2px 14px rgba(255,255,255,.65))}
+body.dark .loaderMark .logoSym{filter:invert(1) drop-shadow(0 2px 14px rgba(0,0,0,.45))}
+@keyframes loaderSymSlow{
+ 0%{opacity:0;transform:rotate(-38deg) scale(.55) rotateY(72deg);filter:blur(10px)}
+ 26%{opacity:1;transform:rotate(4deg) scale(1.04) rotateY(0deg);filter:blur(0)}
+ 44%{opacity:1;transform:rotate(0deg) scale(1) rotateY(0deg)}
+ 62%{opacity:1;transform:rotate(0deg) scaleX(1.55) scaleY(.72) rotateY(24deg);filter:blur(1px)}
+ 82%,100%{opacity:0;transform:translateY(-26px) scaleX(2.3) scaleY(.45) rotateY(58deg);filter:blur(9px)}}
+.loaderInner{position:absolute;inset:0;display:grid;place-items:center;color:#0a0a0a;
+ animation:loaderNameInSlow 3.1s cubic-bezier(.22,1,.36,1) both;pointer-events:none}
+body.dark .loaderInner{color:#fff}
+@keyframes loaderNameInSlow{0%,46%{opacity:0;transform:translateY(30px) scale(.94)}72%{opacity:1}100%{opacity:1;transform:none}}
+.loaderName{color:inherit;font-family:inherit;font-weight:800;letter-spacing:.06em;margin-right:-.06em;
+ font-size:clamp(3.4rem,13vw,7.5rem);animation:none}
+.loaderName span{display:inline-block;animation:loaderLetterInSlow 1.15s cubic-bezier(.22,1,.36,1) both}
+.loaderName span:nth-child(1){animation-delay:1.48s}.loaderName span:nth-child(2){animation-delay:1.66s}
+.loaderName span:nth-child(3){animation-delay:1.84s}.loaderName span:nth-child(4){animation-delay:2.02s}
+@keyframes loaderLetterInSlow{0%{opacity:0;transform:translateY(26px) rotate(-7deg) scale(.8);filter:blur(8px)}
+ 100%{opacity:1;transform:none;filter:blur(0)}}
+#loader.done .loaderMark{opacity:0}
+#loader.done .loaderInner{opacity:0;transform:translateY(-34px) scale(1.03);filter:blur(8px)}
+#loader.done .loaderName{letter-spacing:.3em;margin-right:-.3em}
+.loaderSkip{color:inherit;opacity:.5;animation:none}
+#loader.loader-short .loaderMark,#loader.loader-short .loaderInner{animation-duration:1.8s}
+#loader.loader-short .loaderName span{animation-duration:.72s}
+#loader.loader-short .loaderName span:nth-child(1){animation-delay:.80s}
+#loader.loader-short .loaderName span:nth-child(2){animation-delay:.93s}
+#loader.loader-short .loaderName span:nth-child(3){animation-delay:1.06s}
+#loader.loader-short .loaderName span:nth-child(4){animation-delay:1.19s}
+@media(max-width:700px){.loaderMark .logoSym{width:min(8.5rem,52vw)}.loaderName{font-size:clamp(3rem,16vw,5rem)}}
+@media(prefers-reduced-motion:reduce){
+ #loader{transition:opacity .18s linear,visibility 0s linear .18s;cursor:default;animation-delay:.35s}
+ .loaderMark{display:none}.loaderSkip{display:none}
+ .loaderInner,.loaderName,.loaderName span{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 </style></head><body data-color="green">
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
@@ -5875,8 +5929,8 @@ setTimeout(function(){if(el.parentNode)el.remove()},reduced?240:480)}
 window.__nexoLoaderFinish=finish;
 el.addEventListener('click',finish);
 addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape')finish()});
-setTimeout(finish,reduced?260:(seen?1750:2900));
-setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?2600:3800));})();</script>
+setTimeout(finish,reduced?260:(seen?1900:3250));
+setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?2800:4300));})();</script>
 
 <div id="wallpaper" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="wallpaperWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="210"/></filter></defs><g filter="url(#wallpaperWarp)"><path class="wpC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="wpB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="wpA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="wpD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="wpB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="wpC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div><div id="wallpaperVeil" aria-hidden="true"></div><div id="descentShade" aria-hidden="true"></div><div id="readingVeil" aria-hidden="true"></div>
 <aside id="deskSide" aria-label="Navegação principal do Nexo">
