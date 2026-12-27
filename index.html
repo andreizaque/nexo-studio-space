@@ -5415,7 +5415,7 @@ body{background:linear-gradient(180deg,color-mix(in srgb,var(--site-accent) 26%,
 body.dark{background:linear-gradient(180deg,color-mix(in srgb,var(--site-accent) 34%,#050705),color-mix(in srgb,var(--site-accent) 52%,#030503))!important}
 #wallpaper{filter:blur(26px) saturate(1.5)!important;opacity:.75!important}
 #wallpaperVeil{opacity:.22!important}
-.card,.dashCard,.statCard,.subjCard,.cycleCard,.myBlock,.dashHero,.liquidHero,.hojeCard,
+.card,.dashCard,.statCard,.subjCard,.cycleCard,.myBlock,.dashHero,.liquidHero,.hojeCard,.dashShortcut,
 #deskSide,#bottomNav,#calc,#addMenu,#menuOverlay,.legalSheet,.consentBar,.syncBar,.toast,
 .authCard,.entryForm,.landingNav,.landingCard,.colorPreview,.miniFocus,.focusArea,.calDay,
 .day,.subjRow,.reviewRow,.habitRow,.goalRow,.examRow,.deckCard,.flashCard,.timerCard{
@@ -5714,29 +5714,67 @@ body.dark .loaderMark .logoSym{filter:invert(1)}
 @media(prefers-reduced-motion:reduce){
  .loaderMark .logoSym{clip-path:none;animation:none!important}}
 
-/* início: hoje simples, sem dashboard */
-.hojeSimples{max-width:44rem;margin:clamp(1.2rem,6vh,4rem) auto 0;padding:0 .4rem}
-.hojeSimples .hsDate{font-size:.82rem;font-weight:700;letter-spacing:.14em;
- text-transform:uppercase;opacity:.62}
-.hojeSimples h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.04;
- letter-spacing:-.03em;font-weight:750;margin-top:.7rem}
-.hojeSimples .hsWhy{font-size:1.06rem;line-height:1.55;opacity:.78;
- margin-top:.9rem;max-width:34rem}
-.hojeSimples .hsBtn{margin-top:1.6rem}
-.hojeSimples .hsBtn .btnMainPill{font-size:1.02rem;padding:.95rem 1.7rem;min-height:3.3rem}
-.hojeSimples .hsLine{display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;margin-top:2.2rem;
- padding-top:1.1rem;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);
- font-size:.92rem;font-weight:650;opacity:.82}
-.hojeSimples .hsLine b{font-weight:800}
-.hojeSimples .hsLinks{display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;margin-top:1.5rem}
-.hojeSimples .hsLinks button{background:none;border:0;padding:.45rem 0;cursor:pointer;
- font:inherit;font-weight:700;font-size:.95rem;color:inherit;opacity:.72;min-height:2.75rem}
-.hojeSimples .hsLinks button:hover{opacity:1;text-decoration:underline;text-underline-offset:.3em}
-.hojeSimples .hsClose{margin-top:1.8rem}
-.hojeSimples .hsClose form{display:flex;flex-wrap:wrap;gap:.6rem}
-.hojeSimples .hsClose input{flex:1;min-width:13rem}
-@media(max-width:700px){.hojeSimples{margin-top:1rem}
- .hojeSimples .hsBtn .btnMainPill{width:100%;justify-content:center}}
+/* ===== dashboard do início (26/12 noite): painel de carro, bonito =====
+   números, gráfico da semana, meta, próxima prova e atalhos.
+   Tudo acrílico (dashCard já entra no vidro global), fundo colorido
+   atravessa, texto preto/branco. */
+.dashWrap{max-width:72rem;margin:0 auto;padding:0 .2rem}
+.dashHead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1rem 2rem;margin:.4rem 0 1.1rem}
+.dashHead .dhTxt{flex:1;min-width:min(20rem,100%)}
+.dashHead .dhDate{font-size:.78rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;opacity:.62}
+.dashHead h1{font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1.05;letter-spacing:-.03em;font-weight:760;margin-top:.45rem}
+.dashHead .dhWhy{font-size:1rem;line-height:1.5;opacity:.78;margin-top:.5rem;max-width:36rem}
+.dashHead .btnMainPill{font-size:1rem;padding:.9rem 1.6rem;min-height:3.2rem;flex:none}
+.dashStats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.dashStat{margin-top:0!important;border-radius:1.4rem}
+.dashStat .dsLbl{font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;opacity:.62}
+.dashStat .dsNum{font-size:2.05rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:.35rem;font-variant-numeric:tabular-nums}
+.dashStat .dsSub{font-size:.86rem;opacity:.72;margin-top:.25rem}
+.dashStat .dsBar{height:.42rem;border-radius:99px;background:rgba(255,255,255,.35);margin-top:.7rem;overflow:hidden}
+.dashStat .dsBar i{display:block;height:100%;border-radius:99px;background:color-mix(in srgb,var(--site-accent) 82%,transparent);transition:width .8s var(--ease-out)}
+.dashMain{display:grid;grid-template-columns:1.9fr 1fr;gap:.8rem;margin-top:.8rem;align-items:start}
+.dashCol{display:grid;gap:.8rem}
+.dashMain .dashCard,.dashCol .dashCard{margin-top:0!important;border-radius:1.4rem}
+.dashCard h3.dcTitle{font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;opacity:.62;margin:0}
+.dcHead{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.dcHead .dcTotal{font-size:.9rem;font-weight:750;opacity:.8;font-variant-numeric:tabular-nums}
+.weekChart{display:grid;grid-template-columns:repeat(7,1fr);gap:.55rem;align-items:end;height:9.5rem;margin-top:1.1rem}
+.wcCol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:.45rem;min-width:0}
+.wcVal{font-size:.72rem;font-weight:750;opacity:.66;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wcBar{width:min(2.4rem,100%);border-radius:.65rem .65rem .3rem .3rem;min-height:.45rem;
+ background:color-mix(in srgb,var(--site-accent) 38%,transparent);
+ border:1px solid var(--glass-line);
+ backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5);
+ transition:height .8s var(--ease-out)}
+.wcCol.today .wcBar{background:color-mix(in srgb,var(--site-accent) 85%,transparent)}
+.wcCol.today .wcDay{opacity:1;font-weight:850}
+.wcDay{font-size:.76rem;font-weight:700;opacity:.6;text-transform:uppercase;letter-spacing:.06em}
+.dcEmpty{font-size:.92rem;opacity:.72;margin-top:.8rem;line-height:1.5}
+.metaPct{font-size:2.05rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:.35rem;font-variant-numeric:tabular-nums}
+.goalMini{display:flex;align-items:center;gap:.6rem;padding:.5rem 0;text-transform:none;letter-spacing:0;font-weight:600;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent);font-size:.95rem}
+.goalMini:first-of-type{margin-top:.7rem}
+.goalMini input{width:1.15rem;height:1.15rem;min-height:0;flex:none;margin:0;padding:0;backdrop-filter:none}
+.goalMini span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.examDays{font-size:2.05rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:.35rem;font-variant-numeric:tabular-nums}
+.examDays small{font-size:.95rem;font-weight:700;opacity:.66;letter-spacing:0}
+.dashShortcuts{display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem;margin-top:.8rem}
+.dashShortcut{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1rem .4rem .85rem;
+ border-radius:1.4rem;cursor:pointer;font:inherit;font-weight:700;font-size:.88rem;color:inherit;min-height:2.75rem}
+.dashShortcut .ic svg{width:1.55rem;height:1.55rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dashShortcut:hover{transform:translateY(-2px)}
+.dashShortcut{transition:transform .25s var(--ease-out)}
+.dashClose{margin-top:.8rem!important;border-radius:1.4rem}
+.dashClose form{display:flex;flex-wrap:wrap;gap:.6rem}
+.dashClose input{flex:1;min-width:13rem}
+@media(max-width:900px){.dashMain{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .dashStats{grid-template-columns:repeat(2,1fr)}
+ .dashShortcuts{grid-template-columns:repeat(3,1fr)}
+ .dashHead .btnMainPill{width:100%;justify-content:center}
+ .weekChart{height:8rem;gap:.35rem}
+ .dashStat .dsNum,.metaPct,.examDays{font-size:1.7rem}
+ .wcVal{display:none}.wcCol.today .wcVal{display:block}}
+@media(prefers-reduced-motion:reduce){.wcBar,.dashStat .dsBar i,.dashShortcut{transition:none}}
 
 </style></head><body data-color="green">
 <div id="loader" role="status" aria-label="Carregando o Nexo">
@@ -6535,44 +6573,94 @@ function hojeCard(mins,dailyGoal){
    :mins>0?`<form id="dayCloseForm" class="row mt" style="flex-wrap:wrap"><input name="note" maxlength="300" placeholder="Onde você parou? (ex.: função do 2º grau, pág. 42)" aria-label="Onde você parou" style="flex:1;min-width:14rem"><button type="submit" class="pill dark">Fechar o dia ✓</button></form>`:''}
  </div>`}
 function vPainel(){
- /* Início minimalista (26/12 noite): dashboard cheio saiu daqui.
-    Só hoje, um botão Continuar e uma linha quieta. Gráficos, metas,
-    provas e retrospectiva continuam nas telas deles. */
+ /* Dashboard do início (26/12 noite, pedido do André): painel de carro —
+    números de hoje, gráfico da semana, meta, próxima prova e atalhos.
+    Bonito e minimalista: tudo acrílico, fundo colorido atravessa. */
  const t=S.sessions.filter(x=>x.date===today()), mins=t.reduce((a,x)=>a+(+x.minutes||0),0);
+ const questions=t.reduce((a,x)=>a+(+x.questions||0),0);
+ const correct=t.reduce((a,x)=>a+(+x.correct||0),0), wrong=t.reduce((a,x)=>a+(+x.wrong||0),0);
  const st=streak();
  const exams=[...S.exams].filter(e=>e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date));
  const next=exams[0];
- const dailyGoal=+S.settings.dailyGoalMin||120;
+ const dailyGoal=+S.settings.dailyGoalMin||120, weeklyGoal=+S.settings.weeklyGoalMin||600;
+ const dayPct=dailyGoal>0?Math.min(100,Math.round(mins/dailyGoal*100)):0;
+ const week=dashDays(7), weekMins=week.map(dashMinsOn), weekTotal=weekMins.reduce((a,b)=>a+b,0);
+ const weekMax=Math.max(...weekMins,1);
+ const weekPct=weeklyGoal>0?Math.min(100,Math.round(weekTotal/weeklyGoal*100)):0;
+ const openGoals=S.goals.filter(g=>!g.done), doneGoals=S.goals.length-openGoals.length;
  const logged=!!cloudSession;
  const name=logged?esc(displayName()):'';
  const dateStr=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  const rt=reviewsToday(5),nb=nextCycleBlock(),todayIdx=(new Date().getDay()+6)%7,isStudyDay=(S.cycle.days||[]).includes(todayIdx);
  const closed=(S.dayCloses||[]).find(x=>x.date===today());
- const act=!S.subjects.length?{label:'Criar minhas matérias',go:'materias',title:'Comece pelas matérias.',why:'Cadastre o que você estuda e o Nexo monta o resto.'}
+ const act=!S.subjects.length?{label:'Criar minhas matérias',go:'materias',title:'Comece pelas matérias.',why:'Cadastre o que você estuda e o painel passa a mostrar seu ritmo.'}
   :rt.total?{label:'Continuar · revisar '+rt.list.length+' de '+rt.total,go:'planejamento',section:'ciclo',title:'Revisão primeiro.',why:'Só estas '+rt.list.length+' hoje'+(rt.rest?', o resto espera.':'.')}
   :nb&&isStudyDay?{label:'Continuar · '+subjName(nb.block.subjectId),go:'estudo',subj:nb.block.subjectId,title:subjName(nb.block.subjectId)+'.',why:'Próximo bloco do ciclo: '+fmtMin(nb.minutes)+' a partir das '+nb.start+'.'}
   :!isStudyDay?{label:'Ver a semana',go:'planejamento',section:'semana',title:'Hoje é descanso.',why:'Descanso não quebra a sequência.'}
   :{label:'Continuar · estudar',go:'estudo',title:'Um bloco de cada vez.',why:'Sem pressa. O cronômetro cuida do tempo.'};
- return `<div class="hojeSimples">
-  <p class="hsDate">${esc(dateStr)}</p>
-  <h1>${greeting().toLowerCase()}${name?', '+name:''}.<br>${esc(act.title)}</h1>
-  <p class="hsWhy">${esc(act.why)}</p>
-  <div class="hsBtn"><button type="button" class="btnMainPill" data-continue data-go="${act.go}" ${act.section?`data-section="${act.section}"`:''} ${act.subj?`data-continue-subj="${act.subj}"`:''}>${esc(act.label)} →</button></div>
-  <div class="hsLine" aria-label="Resumo de hoje">
-   <span><b>${fmtMin(mins)}</b> de ${fmtMin(dailyGoal)} hoje</span>
-   <span><b>${rt.total}</b> ${rt.total===1?'revisão':'revisões'} na fila</span>
-   <span><b>${st}</b> ${st===1?'dia':'dias'} de sequência</span>
-   ${next?`<span>prova: <b>${esc(next.title)}</b> em ${daysUntil(next.date)} ${daysUntil(next.date)===1?'dia':'dias'}</span>`:''}
+ const dayLetters=['seg','ter','qua','qui','sex','sáb','dom'];
+ const chart=week.map((d,i)=>{
+  const m=weekMins[i],h=Math.max(4,Math.round(m/weekMax*100));
+  const lbl=dayLetters[(new Date(d+'T12:00:00').getDay()+6)%7];
+  return `<div class="wcCol${d===today()?' today':''}" title="${lbl}: ${fmtMin(m)}">
+   <span class="wcVal">${m?fmtMin(m):''}</span>
+   <div class="wcBar" style="height:${h}%"></div>
+   <span class="wcDay">${d===today()?'hoje':lbl}</span></div>`}).join('');
+ const shortcuts=[['estudo','Estudo'],['planejamento','Plano'],['flashcards','Flashcards'],['notas','Notas'],['provas','Provas'],['retrospectiva','Retrospectiva']]
+  .map(([v,l])=>`<button type="button" class="dashShortcut" data-go="${v}"><span class="ic" aria-hidden="true">${ICONS[v]||''}</span>${l}</button>`).join('');
+ return `<div class="dashWrap">
+  <div class="dashHead">
+   <div class="dhTxt">
+    <p class="dhDate">${esc(dateStr)}</p>
+    <h1>${greeting().toLowerCase()}${name?', '+name:''}. ${esc(act.title)}</h1>
+    <p class="dhWhy">${esc(act.why)}</p>
+   </div>
+   <button type="button" class="btnMainPill" data-continue data-go="${act.go}" ${act.section?`data-section="${act.section}"`:''} ${act.subj?`data-continue-subj="${act.subj}"`:''}>${esc(act.label)} →</button>
   </div>
-  ${closed?`<p class="muted hsClose">Dia fechado ✓ ${closed.note?'Onde você parou: <b>'+esc(closed.note)+'</b>':''} Amanhã você continua daqui.</p>`
-   :mins>0?`<div class="hsClose"><form id="dayCloseForm"><input name="note" maxlength="300" placeholder="Onde você parou? (ex.: função do 2º grau, pág. 42)" aria-label="Onde você parou"><button type="submit" class="pill dark">Fechar o dia ✓</button></form></div>`:''}
-  <nav class="hsLinks" aria-label="Atalhos do início">
-   <button type="button" data-go="planejamento" data-section="semana">Semana</button>
-   <button type="button" data-go="planejamento" data-section="habitos">Hábitos</button>
-   <button type="button" data-go="provas">Provas e metas</button>
-   <button type="button" data-go="retrospectiva">Retrospectiva</button>
-   ${cloudSession&&S.profile?.onboardingStatus!=='completed'?'<button type="button" data-profile-start>Completar perfil</button>':''}
-  </nav>
+  <div class="dashStats" aria-label="Números de hoje">
+   <div class="dashCard dashStat"><p class="dsLbl">estudo hoje</p>
+    <p class="dsNum" data-count="${Math.round(mins)}" data-fmt="min">${fmtMin(mins)}</p>
+    <p class="dsSub">de ${fmtMin(dailyGoal)} · ${dayPct}% da meta do dia</p>
+    <div class="dsBar" role="progressbar" aria-valuenow="${dayPct}" aria-valuemin="0" aria-valuemax="100" aria-label="Meta do dia"><i style="width:${dayPct}%"></i></div></div>
+   <div class="dashCard dashStat"><p class="dsLbl">questões hoje</p>
+    <p class="dsNum" data-count="${questions}">${questions}</p>
+    <p class="dsSub">${correct+wrong?correct+' acertos · '+wrong+' erros':'acertei/errei no cronômetro'}</p></div>
+   <div class="dashCard dashStat"><p class="dsLbl">revisões</p>
+    <p class="dsNum" data-count="${rt.total}">${rt.total}</p>
+    <p class="dsSub">${rt.total?'na fila pra hoje'+(rt.rest?' · teto de 5 por dia':''):'nada vencendo hoje ✓'}</p></div>
+   <div class="dashCard dashStat"><p class="dsLbl">sequência</p>
+    <p class="dsNum" data-count="${st}">${st}</p>
+    <p class="dsSub">${st===1?'dia estudando':'dias estudando'}${st?' · continua assim':' · hoje pode ser o dia 1'}</p></div>
+  </div>
+  <div class="dashMain">
+   <div class="dashCard" aria-label="Gráfico da semana">
+    <div class="dcHead"><h3 class="dcTitle">sua semana</h3><span class="dcTotal">${fmtMin(weekTotal)} nos últimos 7 dias</span></div>
+    <div class="weekChart">${chart}</div>
+    ${weekTotal?'':'<p class="dcEmpty">Sua semana aparece aqui assim que você estudar o primeiro bloco.</p>'}
+   </div>
+   <div class="dashCol">
+    <div class="dashCard" aria-label="Meta da semana">
+     <div class="dcHead"><h3 class="dcTitle">meta da semana</h3><span class="dcTotal">${fmtMin(weekTotal)} de ${fmtMin(weeklyGoal)}</span></div>
+     <p class="metaPct" data-count="${weekPct}" data-fmt="pct">${weekPct}%</p>
+     <div class="dsBar" role="progressbar" aria-valuenow="${weekPct}" aria-valuemin="0" aria-valuemax="100" aria-label="Meta da semana" style="height:.42rem;border-radius:99px;background:rgba(255,255,255,.35);margin-top:.7rem;overflow:hidden"><i style="display:block;height:100%;border-radius:99px;background:color-mix(in srgb,var(--site-accent) 82%,transparent);width:${weekPct}%"></i></div>
+     ${openGoals.slice(0,3).map(g=>`<label class="goalMini"><input type="checkbox" data-goal="${g.id}"><span>${esc(g.title)}</span></label>`).join('')
+       ||`<p class="dcEmpty">${S.goals.length?'Todas as metas batidas ✓':'Nenhuma meta ainda.'} <button type="button" class="pill light" data-go="provas" style="min-height:2.75rem">Criar meta</button></p>`}
+     ${S.goals.length?`<p class="dsSub" style="margin-top:.6rem">${doneGoals} de ${S.goals.length} ${S.goals.length===1?'meta batida':'metas batidas'}</p>`:''}
+    </div>
+    <div class="dashCard" aria-label="Próxima prova">
+     <h3 class="dcTitle">próxima prova</h3>
+     ${next?`<p class="examDays">${daysUntil(next.date)} <small>${daysUntil(next.date)===1?'dia':'dias'}</small></p>
+      <p class="dsSub" style="font-size:.98rem;opacity:.85"><b>${esc(next.title)}</b> · ${new Date(next.date+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</p>
+      ${exams[1]?`<p class="dsSub">depois: ${esc(exams[1].title)} em ${daysUntil(exams[1].date)} dias</p>`:''}`
+      :`<p class="dcEmpty">Nenhuma prova marcada. Quando marcar, a contagem aparece aqui.</p>
+        <div class="row mt"><button type="button" class="pill light" data-go="provas" style="min-height:2.75rem">Marcar prova</button></div>`}
+    </div>
+   </div>
+  </div>
+  ${closed?`<div class="dashCard dashClose"><p>Dia fechado ✓ ${closed.note?'Onde você parou: <b>'+esc(closed.note)+'</b>':''} Amanhã você continua daqui.</p></div>`
+   :mins>0?`<div class="dashCard dashClose"><form id="dayCloseForm"><input name="note" maxlength="300" placeholder="Onde você parou? (ex.: função do 2º grau, pág. 42)" aria-label="Onde você parou"><button type="submit" class="pill dark">Fechar o dia ✓</button></form></div>`:''}
+  <nav class="dashShortcuts" aria-label="Atalhos">${shortcuts}</nav>
+  ${cloudSession&&S.profile?.onboardingStatus!=='completed'?'<p class="mt" style="text-align:center"><button type="button" class="pill light" data-profile-start style="min-height:2.75rem">Completar perfil</button></p>':''}
  </div>`;
 }
 /* Cronômetro */
