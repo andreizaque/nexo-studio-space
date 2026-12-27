@@ -5677,6 +5677,67 @@ body.dark .loaderInner{color:#f5f5f5}
  #loader{transition:opacity .18s linear,visibility 0s linear .18s;cursor:default;animation-delay:.35s}
  .loaderMark{display:none}.loaderSkip{display:none}
  .loaderInner,.loaderName,.loaderName span{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+
+/* ===== Início minimalista + animação nova (26/12 noite, André) =====
+   Dashboard cheio saiu do início: só hoje, um botão Continuar, linha quieta.
+   Animação: símbolo se desenha (clip), linha fina, nome em fade — sem blur
+   dissolvendo, sem esticar, sem pulo. Clique pula. */
+#loader .loaderFluid{opacity:.22}
+.loaderMark{animation:loaderDraw 2.5s cubic-bezier(.4,0,.2,1) both}
+.loaderMark .logoSym{width:min(8.5rem,40vw);opacity:1;filter:none;
+ clip-path:inset(-10% 100% -10% -10%)}
+body.dark .loaderMark .logoSym{filter:invert(1)}
+@keyframes loaderDraw{
+ 0%{opacity:0;transform:translateY(6px)}
+ 12%{opacity:1;transform:none}
+ 62%{opacity:1;transform:none}
+ 78%,100%{opacity:0;transform:translateY(-8px)}}
+.loaderMark .logoSym{animation:loaderClip 2.5s cubic-bezier(.65,0,.25,1) both}
+@keyframes loaderClip{
+ 0%{clip-path:inset(-10% 102% -10% -10%)}
+ 46%,62%{clip-path:inset(-10% -10% -10% -10%)}
+ 78%,100%{clip-path:inset(-10% -10% -10% -10%)}}
+.loaderInner{animation:loaderNameFade 2.5s cubic-bezier(.4,0,.2,1) both}
+@keyframes loaderNameFade{
+ 0%,66%{opacity:0;transform:translateY(8px)}
+ 88%,100%{opacity:1;transform:none}}
+.loaderName{font-weight:600;letter-spacing:.34em;margin-right:-.34em;
+ font-size:clamp(2.4rem,8vw,4.4rem);animation:none}
+.loaderName span{animation:none;opacity:1;transform:none;filter:none}
+#loader{animation-delay:3.4s}
+#loader.loader-short{animation-delay:2.2s}
+#loader.loader-short .loaderMark,#loader.loader-short .loaderMark .logoSym,
+#loader.loader-short .loaderInner{animation-duration:1.5s}
+.loaderSkip{opacity:.32}
+@media(max-width:700px){.loaderMark .logoSym{width:min(7rem,44vw)}
+ .loaderName{font-size:clamp(2.2rem,12vw,3.2rem)}}
+@media(prefers-reduced-motion:reduce){
+ .loaderMark .logoSym{clip-path:none;animation:none!important}}
+
+/* início: hoje simples, sem dashboard */
+.hojeSimples{max-width:44rem;margin:clamp(1.2rem,6vh,4rem) auto 0;padding:0 .4rem}
+.hojeSimples .hsDate{font-size:.82rem;font-weight:700;letter-spacing:.14em;
+ text-transform:uppercase;opacity:.62}
+.hojeSimples h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.04;
+ letter-spacing:-.03em;font-weight:750;margin-top:.7rem}
+.hojeSimples .hsWhy{font-size:1.06rem;line-height:1.55;opacity:.78;
+ margin-top:.9rem;max-width:34rem}
+.hojeSimples .hsBtn{margin-top:1.6rem}
+.hojeSimples .hsBtn .btnMainPill{font-size:1.02rem;padding:.95rem 1.7rem;min-height:3.3rem}
+.hojeSimples .hsLine{display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;margin-top:2.2rem;
+ padding-top:1.1rem;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);
+ font-size:.92rem;font-weight:650;opacity:.82}
+.hojeSimples .hsLine b{font-weight:800}
+.hojeSimples .hsLinks{display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;margin-top:1.5rem}
+.hojeSimples .hsLinks button{background:none;border:0;padding:.45rem 0;cursor:pointer;
+ font:inherit;font-weight:700;font-size:.95rem;color:inherit;opacity:.72;min-height:2.75rem}
+.hojeSimples .hsLinks button:hover{opacity:1;text-decoration:underline;text-underline-offset:.3em}
+.hojeSimples .hsClose{margin-top:1.8rem}
+.hojeSimples .hsClose form{display:flex;flex-wrap:wrap;gap:.6rem}
+.hojeSimples .hsClose input{flex:1;min-width:13rem}
+@media(max-width:700px){.hojeSimples{margin-top:1rem}
+ .hojeSimples .hsBtn .btnMainPill{width:100%;justify-content:center}}
+
 </style></head><body data-color="green">
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
@@ -5697,8 +5758,8 @@ setTimeout(function(){if(el.parentNode)el.remove()},reduced?240:520)}
 window.__nexoLoaderFinish=finish;
 el.addEventListener('click',finish);
 addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape')finish()});
-setTimeout(finish,reduced?260:(seen?1950:3500));
-setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?2900:4700));})();</script>
+setTimeout(finish,reduced?260:(seen?1550:2550));
+setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?2300:3400));})();</script>
 
 <div id="wallpaper" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="wallpaperWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="210"/></filter></defs><g filter="url(#wallpaperWarp)"><path class="wpC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="wpB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="wpA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="wpD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="wpB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="wpC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div><div id="wallpaperVeil" aria-hidden="true"></div><div id="descentShade" aria-hidden="true"></div><div id="readingVeil" aria-hidden="true"></div>
 <aside id="deskSide" aria-label="Navegação principal do Nexo">
@@ -6474,168 +6535,45 @@ function hojeCard(mins,dailyGoal){
    :mins>0?`<form id="dayCloseForm" class="row mt" style="flex-wrap:wrap"><input name="note" maxlength="300" placeholder="Onde você parou? (ex.: função do 2º grau, pág. 42)" aria-label="Onde você parou" style="flex:1;min-width:14rem"><button type="submit" class="pill dark">Fechar o dia ✓</button></form>`:''}
  </div>`}
 function vPainel(){
- const t=S.sessions.filter(x=>x.date===today()), mins=t.reduce((a,x)=>a+(+x.minutes||0),0), qs=t.reduce((a,x)=>a+(x.questions||0),0);
+ /* Início minimalista (26/12 noite): dashboard cheio saiu daqui.
+    Só hoje, um botão Continuar e uma linha quieta. Gráficos, metas,
+    provas e retrospectiva continuam nas telas deles. */
+ const t=S.sessions.filter(x=>x.date===today()), mins=t.reduce((a,x)=>a+(+x.minutes||0),0);
  const st=streak();
  const exams=[...S.exams].filter(e=>e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date));
  const next=exams[0];
- const week=dashDays(7), weekMins=week.reduce((a,d)=>a+dashMinsOn(d),0);
- const weeklyGoal=+S.settings.weeklyGoalMin||600, dailyGoal=+S.settings.dailyGoalMin||120;
- const weekPct=weeklyGoal>0?Math.min(100,Math.round(weekMins/weeklyGoal*100)):0;
+ const dailyGoal=+S.settings.dailyGoalMin||120;
  const logged=!!cloudSession;
- const name=logged?esc(displayName()):'visitante';
+ const name=logged?esc(displayName()):'';
  const dateStr=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
- /* gráfico de barras: semana = 7 dias; mês = 4 semanas de 7 dias */
- let bars=[],goalVal=dailyGoal;
- if(dashRange==='mes'){
-  const days=dashDays(28);goalVal=weeklyGoal;
-  for(let w=0;w<4;w++){const slice=days.slice(w*7,w*7+7);bars.push({label:w===3?'esta sem.':'há '+(3-w)+' sem.',mins:slice.reduce((a,d)=>a+dashMinsOn(d),0),today:w===3})}
- }else{
-  bars=week.map(d=>({label:new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''),mins:dashMinsOn(d),today:d===today()}));
- }
- const barMax=Math.max(1,...bars.map(b=>b.mins),goalVal);
- const goalPct=goalVal>0?Math.min(100,goalVal/barMax*100):0;
- /* donut: horas por matéria nos últimos 7 dias */
- const bySub={};S.sessions.filter(x=>week.includes(x.date)).forEach(x=>bySub[x.subjectId]=(bySub[x.subjectId]||0)+(+x.minutes||0));
- const donutRows=S.subjects.map(su=>({su,mins:bySub[su.id]||0})).filter(r=>r.mins>0).sort((a,b)=>b.mins-a.mins);
- const donutTotal=donutRows.reduce((a,r)=>a+r.mins,0);
- const R=64,C=2*Math.PI*R;let acc=0;
- const DONUT_SHADES=['#0a0a0a','#3d3d3d','#666666','#8f8f8f','#b5b5b5','#d4d4d4','#e8e8e8'];
- const donutSegs=donutTotal>0?donutRows.map((r,di)=>{const frac=r.mins/donutTotal,seg=`<circle cx="80" cy="80" r="${R}" fill="none" stroke="${DONUT_SHADES[di%DONUT_SHADES.length]}" stroke-width="22" stroke-dasharray="${Math.max(0,frac*C-3)} ${C}" stroke-dashoffset="${-acc*C}"><title>${esc(r.su.name)}: ${fmtMin(r.mins)}</title></circle>`;acc+=frac;return seg}).join('')
-  :`<circle cx="80" cy="80" r="${R}" fill="none" stroke="rgba(160,160,160,.35)" stroke-width="22"/>`;
- const stat=(ico,num,fmt,lbl,go)=>`<button type="button" class="statCard" data-go="${go}" aria-label="${lbl}: abrir"><span class="statIco" aria-hidden="true">${ico}</span><div class="statNum" data-count="${num}" data-fmt="${fmt}">${fmt==='min'?fmtMin(num):fmt==='pct'?num+'%':num}</div><div class="statLbl">${lbl}</div></button>`;
- const icoClock='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
- const icoQ='<svg viewBox="0 0 24 24"><path d="M5 4.5h14v11H9l-4 4z"/><path d="M9 9h6M9 12.5h4"/></svg>';
- const icoFlame='<svg viewBox="0 0 24 24"><path d="M12 3c1 3.5-3.5 5-3.5 8.5a3.5 3.5 0 0 0 7 0c0-1.5-.8-2.6-1.6-3.8 2.3 1.2 4.1 3.6 4.1 6.3a6 6 0 0 1-12 0C6 8.5 10.5 6.5 12 3z"/></svg>';
- const icoTarget='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>';
- const urgency=d=>{const n=daysUntil(d);return n===0?['Hoje','urg0']:n===1?['Amanhã','urg1']:n<=7?['em '+n+' dias','urg2']:['em '+n+' dias','urg3']};
- return `<div class="dash"><div class="dashGrid">
- <aside class="dashSide" aria-label="Seções do Nexo">
-  <div class="sideLogo"><span class="spark" style="color:#0a0a0a">✦</span> Nexo</div>
-  ${NAV.map(([k,n])=>`<button data-go="${k}" class="${k==='painel'?'on':''}" ${k==='painel'?'aria-current="page"':''}>${n}</button>`).join('')}
-  <div class="sideFoot"><b>${logged?name:'visitante'}</b><div style="opacity:.8">Meta da semana: ${weekPct}%</div>
-  <div class="miniBar" role="progressbar" aria-valuenow="${weekPct}" aria-valuemin="0" aria-valuemax="100" aria-label="Meta da semana"><i style="width:${weekPct}%"></i></div>
-  <div style="opacity:.8;margin-top:.4rem">${fmtMin(weekMins)} de ${fmtMin(weeklyGoal)}</div></div>
- </aside>
- <div class="dashMain">
-  <div class="dashTop">
-   <span class="dashLogo"><img class="logoLock" src="logo-nexo.svg" alt="nexo"></span>
-   <div class="dashSearch"><span class="mag" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
-   <input id="dashSearch" type="search" placeholder="Buscar matéria…" aria-label="Buscar matéria para estudar" autocomplete="off"></div>
-   <button type="button" class="dashAvatar" data-go="conta" aria-label="${logged?'Abrir minha conta':'Sem conta, abrir conta'}">${logged?(S.profile?.avatarData?`<img src="${S.profile.avatarData}" alt="Foto do seu perfil" width="96" height="96" loading="lazy" decoding="async">`:esc(profileInitials(name))):'✦'}<i class="${logged?'on':''}" aria-hidden="true"></i></button>
+ const rt=reviewsToday(5),nb=nextCycleBlock(),todayIdx=(new Date().getDay()+6)%7,isStudyDay=(S.cycle.days||[]).includes(todayIdx);
+ const closed=(S.dayCloses||[]).find(x=>x.date===today());
+ const act=!S.subjects.length?{label:'Criar minhas matérias',go:'materias',title:'Comece pelas matérias.',why:'Cadastre o que você estuda e o Nexo monta o resto.'}
+  :rt.total?{label:'Continuar · revisar '+rt.list.length+' de '+rt.total,go:'planejamento',section:'ciclo',title:'Revisão primeiro.',why:'Só estas '+rt.list.length+' hoje'+(rt.rest?', o resto espera.':'.')}
+  :nb&&isStudyDay?{label:'Continuar · '+subjName(nb.block.subjectId),go:'estudo',subj:nb.block.subjectId,title:subjName(nb.block.subjectId)+'.',why:'Próximo bloco do ciclo: '+fmtMin(nb.minutes)+' a partir das '+nb.start+'.'}
+  :!isStudyDay?{label:'Ver a semana',go:'planejamento',section:'semana',title:'Hoje é descanso.',why:'Descanso não quebra a sequência.'}
+  :{label:'Continuar · estudar',go:'estudo',title:'Um bloco de cada vez.',why:'Sem pressa. O cronômetro cuida do tempo.'};
+ return `<div class="hojeSimples">
+  <p class="hsDate">${esc(dateStr)}</p>
+  <h1>${greeting().toLowerCase()}${name?', '+name:''}.<br>${esc(act.title)}</h1>
+  <p class="hsWhy">${esc(act.why)}</p>
+  <div class="hsBtn"><button type="button" class="btnMainPill" data-continue data-go="${act.go}" ${act.section?`data-section="${act.section}"`:''} ${act.subj?`data-continue-subj="${act.subj}"`:''}>${esc(act.label)} →</button></div>
+  <div class="hsLine" aria-label="Resumo de hoje">
+   <span><b>${fmtMin(mins)}</b> de ${fmtMin(dailyGoal)} hoje</span>
+   <span><b>${rt.total}</b> ${rt.total===1?'revisão':'revisões'} na fila</span>
+   <span><b>${st}</b> ${st===1?'dia':'dias'} de sequência</span>
+   ${next?`<span>prova: <b>${esc(next.title)}</b> em ${daysUntil(next.date)} ${daysUntil(next.date)===1?'dia':'dias'}</span>`:''}
   </div>
-  <div class="dashResults" id="dashResults" aria-live="polite"></div>
-  <div class="dashPanel">
-   <section class="liquidHero" style="order:-2" aria-label="Abertura do Nexo: estudar, focar, revisar">
-    <div class="liquidBg" aria-hidden="true"><svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" focusable="false">
-     <defs><filter id="liquidWarp" x="-20%" y="-20%" width="140%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="190"/></filter></defs>
-     <g filter="url(#liquidWarp)">
-      <path class="flC" d="M-80,470 C220,300 380,560 660,430 C900,320 1040,470 1300,360 L1300,720 L-80,720 Z"/>
-      <path class="flB" d="M420,-80 C620,120 520,300 760,420 C980,530 1120,420 1300,520 L1300,720 L300,720 C420,520 300,180 420,-80 Z"/>
-      <path class="flA" d="M760,-90 C900,90 820,240 1020,330 C1160,395 1240,330 1310,380 L1310,720 L760,720 C860,500 660,180 760,-90 Z"/>
-      <path class="flD" d="M-90,120 C180,40 320,180 560,120 C760,70 900,170 1120,90 L1310,40 L1310,-90 L-90,-90 Z"/>
-      <ellipse class="flB" cx="980" cy="150" rx="260" ry="90"/>
-      <ellipse class="flC" cx="240" cy="560" rx="340" ry="110"/>
-     </g></svg></div>
-    <div class="liquidVeil" aria-hidden="true"></div>
-    <div class="liquidTop"><span>01 — painel</span><span class="ltMeta">nexo studio space</span></div>
-    <h1 class="liquidTitle"><span class="lw1">estudar.</span><span class="lw2">focar.</span><span class="lw3">revisar.</span></h1>
-    <div class="liquidFoot">
-     <div class="liquidDesc"><b>${greeting().toLowerCase()}${logged?', '+name:''}.</b>
-      <p>${dateStr.charAt(0).toUpperCase()+dateStr.slice(1)} · ${t.length?fmtMin(mins)+' estudados hoje':'nenhuma sessão hoje ainda'}. Um bloco de cada vez.</p>
-      <span class="streakChip"><span class="swissNum">${String(st).padStart(2,'0')}</span> ${st===1?'dia':'dias'} de sequência</span></div>
-     <div class="liquidCta"><span class="lcMeta">semana ${weekPct}% · ${fmtMin(weekMins)}</span>
-      <button class="btnMainPill" data-go="estudo" data-reveal>＋ Estudar agora</button></div>
-    </div>
-   </section>
-   ${hojeCard(mins,dailyGoal)}
-   <button type="button" class="dashCard" data-widget="planner" data-go="planejamento" data-section="habitos" style="margin-top:.9rem;width:100%;text-align:left;display:flex;justify-content:space-between;gap:1rem;align-items:center">
-    <span><span class="eyebrow">planner</span><span style="display:block;font-weight:800;font-size:1.15rem;margin-top:.3rem">${esc(S.planner?.yearGoal||'Organizar o dia e a semana')}</span>
-    <span class="muted">${(S.planner?.habits||[]).length?((S.planner.habits.filter(h=>(h.checks?.[today()]||0)>=h.target).length)+'/'+S.planner.habits.length+' hábitos de hoje'):'hábitos, foco e calendário'}</span></span>
-    <span class="badgePill gray">Abrir hábitos →</span></button>
-   <div class="dashCard dashHero" data-widget="prova" style="margin-top:1rem">
-    <div><span class="eyebrow">Próxima prova</span>
-    ${next?`<div class="countBig" style="margin-top:.4rem"><span data-count="${daysUntil(next.date)}" data-fmt="days">${daysUntil(next.date)}</span> <small>${daysUntil(next.date)===1?'dia':'dias'}</small></div>
-    <p style="font-weight:700;margin-top:.35rem">${esc(next.title)}${next.subjectId&&subj(next.subjectId)?' · '+esc(subjName(next.subjectId)):''}</p>
-    <p class="muted">${new Date(next.date+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p>`
-    :`<div class="countBig" style="margin-top:.4rem">—</div>
-    <p style="font-weight:700;margin-top:.35rem">Nenhuma prova cadastrada</p>
-    <p class="muted">Cadastre e o contador aparece.</p>`}
-    </div>
-    <div class="dashCtas"><button class="btnMainPill" data-go="estudo" data-reveal>＋ Estudar agora</button>
-    <button class="btnBlackPill" data-go="provas" data-reveal>${next?'Ver provas e metas':'Cadastrar prova'}</button></div>
-   </div>
-   <div class="statGrid" data-widget="stats" style="margin-top:.9rem">
-    ${stat(icoClock,Math.round(mins),'min','Horas de hoje','estudo')}
-    ${stat(icoQ,qs,'int','Questões de hoje','estudo')}
-    ${stat(icoFlame,st,'int','Dias de sequência','painel')}
-    ${stat(icoTarget,weekPct,'pct','Meta da semana','provas')}
-   </div>
-   ${cloudSession&&S.profile?.onboardingStatus!=='completed'?`<div class="dashCard profileInvite" style="margin-top:.9rem"><div><b>Complete seu perfil</b><p class="muted">Menos de um minuto, privado.</p></div><button type="button" class="btnBlackPill" data-profile-start>Responder perguntas →</button></div>`:''}
-   <button type="button" class="dashCard retroEntry" data-widget="retro" data-go="retrospectiva" data-reveal style="margin-top:.9rem">
-    <span><span class="eyebrow">Retrospectiva</span>
-    <span style="display:block;font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin-top:.35rem">Mês, semestre e ano.</span>
-    <span class="muted">Horas, questões e ritmo.</span></span>
-    <span class="btnMainPill" aria-hidden="true">Ver retrospectiva →</span>
-   </button>
-   ${(()=>{const nb=nextCycleBlock(),pr=pendingReviews().filter(r=>r.due<=today());return `<button type="button" class="dashCard retroEntry" data-widget="ciclo" data-go="planejamento" data-section="ciclo" data-reveal style="margin-top:.9rem">
-    <span><span class="eyebrow">Ciclo e revisões</span>
-    <span style="display:block;font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin-top:.35rem">${nb?esc(subjName(nb.block.subjectId))+' às '+nb.start:'Monte seu ciclo de estudos.'}</span>
-    <span class="muted">${nb?fmtMin(nb.minutes)+' no próximo bloco · ':''}${pr.length} revisão(ões) para hoje</span></span>
-    <span class="btnMainPill" aria-hidden="true">Abrir planejamento →</span>
-   </button>`})()}
-   <div class="dashCols" data-widget="graficos" style="margin-top:.9rem">
-    <div class="dashCard"><div class="row between" style="gap:.6rem;flex-wrap:wrap"><h3>Horas estudadas</h3>
-     <span class="segPill" role="group" aria-label="Período do gráfico">
-      <button type="button" data-dash-range="semana" class="${dashRange==='semana'?'on':''}" aria-pressed="${dashRange==='semana'}">Semana</button>
-      <button type="button" data-dash-range="mes" class="${dashRange==='mes'?'on':''}" aria-pressed="${dashRange==='mes'}">Mês</button></span></div>
-      <div class="bars" role="img" aria-label="Gráfico de barras: ${bars.map(b=>esc(b.label)+' '+fmtMin(b.mins)).join(', ')}">
-      ${goalVal>0?`<div class="goalLine" style="bottom:calc(1.6rem + (100% - 3.4rem)*${goalPct/100})"><span>meta ${fmtMin(goalVal)}</span></div>`:''}
-      ${bars.map((b,bi)=>`<div class="barCol ${b.today?'today':''}" title="${esc(b.label)}: ${fmtMin(b.mins)}"><span class="bv">${b.mins?fmtMin(b.mins):''}</span><span class="bb" style="height:${Math.max(3,b.mins/barMax*100)}%;--i:${bi}"></span><span class="bl">${esc(b.label)}</span></div>`).join('')}
-      </div>
-     </div>
-     ${bars.every(b=>!b.mins)?'<p class="muted" style="margin-top:.6rem">Nenhum estudo registrado neste período. Sua primeira sessão acende a barra de hoje.</p>':''}
-    </div>
-    <div class="dashCard"><h3>Horas por matéria</h3><p class="muted">Últimos 7 dias</p>
-     <div class="donutWrap"><div class="donutBox">
-      <svg width="152" height="152" viewBox="0 0 160 160" role="img" aria-label="Rosca de horas por matéria, total ${fmtMin(donutTotal)}">${donutSegs}</svg>
-      <div class="donutCenter"><b>${fmtMin(donutTotal)}</b><span>na semana</span></div></div>
-      <div class="legend">${donutRows.length?donutRows.map((r,di)=>`<div class="legendRow"><span class="subjDot" style="--tone:${DONUT_SHADES[di%DONUT_SHADES.length]}" aria-hidden="true"></span>${esc(r.su.name)}<b>${fmtMin(r.mins)}</b></div>`).join('')
-       :'<p class="muted">Sem estudo nesta semana ainda.</p>'}
-       ${S.subjects.length?`<div class="chipRow fadeX cylinderRow" aria-label="Matérias, deslize e toque para estudar">${S.subjects.map(su=>`<button type="button" class="pill light subjChip" data-momentum data-study-subj="${su.id}"><span class="subjDot" style="${subjStyle(su)}" aria-hidden="true"></span> ${esc(su.name)}</button>`).join('')}</div>`
-       :'<button class="btnBlackPill" data-go="materias">Cadastrar matéria</button>'}
-      </div></div>
-    </div>
-   </div>
-   <div class="dashCols eq" style="margin-top:.9rem">
-    <div class="dashCard" data-widget="metas"><h3>Metas</h3>
-     ${S.goals.length?`<div style="display:grid;gap:.6rem;margin-top:.8rem">${S.goals.slice(0,5).map((g,gi)=>`<button type="button" class="dashRow" data-go="provas" data-reveal>
-       <span class="ric" aria-hidden="true">${g.done?'✓':String(gi+1).padStart(2,'0')}</span>
-       <span class="grow"><span class="rt">${esc(g.title)}</span><br><span class="rs">${esc(subjName(g.subjectId))}</span>
-       <span class="miniBar" style="display:block"><i style="width:${g.done?100:0}%"></i></span></span>
-       <span class="badgePill ${g.done?'urg3':'gray'}">${g.done?'Concluída':'Em andamento'}</span></button>`).join('')}</div>`
-     :'<p class="muted" style="margin-top:.6rem">Nenhuma meta ainda.</p><button class="btnBlackPill" style="margin-top:.8rem" data-go="provas" data-reveal>Criar meta</button>'}
-    </div>
-    <div class="dashCard"><h3>Próximas provas</h3>
-     ${exams.length?`<div style="display:grid;gap:.6rem;margin-top:.8rem">${exams.slice(0,4).map((e,ei)=>{const[u,cls]=urgency(e.date);const su=subj(e.subjectId);return `<button type="button" class="dashRow" data-go="provas" data-reveal>
-       <span class="ric" aria-hidden="true">${String(ei+1).padStart(2,'0')}</span>
-       <span class="grow"><span class="rt">${esc(e.title)}</span><br><span class="rs">${su?esc(su.name)+' · ':''}${new Date(e.date+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short'})}</span></span>
-       <span class="badgePill ${cls}">${u}</span></button>`}).join('')}</div>`
-     :'<p class="muted" style="margin-top:.6rem">Nenhuma prova futura cadastrada.</p><button class="btnBlackPill" style="margin-top:.8rem" data-go="provas" data-reveal>Cadastrar prova</button>'}
-    </div>
-   </div>
-   ${logged?`<div class="dashAccount" style="margin-top:.9rem"><span class="badgePill urg3">Conta conectada</span>
-    <h3 style="margin-top:.6rem">${esc(cloudSession.email||S.cloud.email||'Sua conta')}</h3>
-    <p class="muted" data-sync-status>${esc(syncStatusText())}</p>
-    <div class="accountCtas"><button class="btnMainPill" id="painelPushBtn">Sincronizar agora →</button><button class="btnBlackPill" data-go="conta">Minha conta</button></div></div>`
-   :`<div class="dashAccount signup" style="margin-top:.9rem"><span class="eyebrow light">Conta gratuita</span>
-    <h3 style="margin-top:.5rem;font-size:1.4rem">Salve seus estudos na nuvem</h3>
-    <p>Sem conta, seus dados ficam só neste aparelho. Crie a conta em menos de um minuto e acesse de qualquer aparelho, sem perder nada.</p>
-    <div class="accountCtas"><button class="btnWhite" data-go="conta" data-auth="signup">Criar conta grátis →</button><button class="btnOutlineWhite" data-go="conta" data-auth="login">Entrar</button></div></div>`}
-  </div>
- </div>
- </div></div>`;
+  ${closed?`<p class="muted hsClose">Dia fechado ✓ ${closed.note?'Onde você parou: <b>'+esc(closed.note)+'</b>':''} Amanhã você continua daqui.</p>`
+   :mins>0?`<div class="hsClose"><form id="dayCloseForm"><input name="note" maxlength="300" placeholder="Onde você parou? (ex.: função do 2º grau, pág. 42)" aria-label="Onde você parou"><button type="submit" class="pill dark">Fechar o dia ✓</button></form></div>`:''}
+  <nav class="hsLinks" aria-label="Atalhos do início">
+   <button type="button" data-go="planejamento" data-section="semana">Semana</button>
+   <button type="button" data-go="planejamento" data-section="habitos">Hábitos</button>
+   <button type="button" data-go="provas">Provas e metas</button>
+   <button type="button" data-go="retrospectiva">Retrospectiva</button>
+   ${cloudSession&&S.profile?.onboardingStatus!=='completed'?'<button type="button" data-profile-start>Completar perfil</button>':''}
+  </nav>
+ </div>`;
 }
 /* Cronômetro */
 let T={mode:'pomodoro',running:false,acc:0,started:0,questions:0,correct:0,wrong:0,bonus:false,int:null,subjectId:'',category:'Teoria'};
