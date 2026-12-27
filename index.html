@@ -5632,50 +5632,53 @@ body.dark .cfgIndex button{color:var(--fg)!important}
 
 /* ===== Animação inicial 26/12: logo infinito desdobra e vira nexo =====
    Sem som. Preto/branco sobre o fundo colorido fosco, tudo acrílico.
-   Rápida: ~1,6s na primeira visita, ~0,95s nas seguintes. Clique pula. */
+   Exagerada e demorada: ~3,5s na primeira visita, ~1,9s nas seguintes. Clique pula. */
 #loader{background:linear-gradient(160deg,color-mix(in srgb,var(--bg-accent) 30%,rgba(255,255,255,.55)),color-mix(in srgb,var(--bg-accent) 52%,rgba(255,255,255,.28)))!important;
  color:#0a0a0a;cursor:pointer;border-radius:0;
  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
  transition:opacity .45s cubic-bezier(.22,1,.36,1),visibility 0s linear .45s;
- animation:loaderFailsafe .5s ease 2.6s forwards}
-#loader.loader-short{animation-delay:1.7s}
+ animation:loaderFailsafe .5s ease 4.6s forwards}
+#loader.loader-short{animation-delay:2.8s}
 body.dark #loader{background:linear-gradient(160deg,color-mix(in srgb,var(--bg-accent) 42%,rgba(0,0,0,.45)),color-mix(in srgb,var(--bg-accent) 30%,rgba(0,0,0,.62)))!important;color:#fff}
 #loader .loaderVeil{background:radial-gradient(70% 55% at 50% 42%,rgba(255,255,255,.38),rgba(255,255,255,0) 62%)}
 body.dark #loader .loaderVeil{background:radial-gradient(70% 55% at 50% 42%,rgba(255,255,255,.14),rgba(255,255,255,0) 62%)}
 #loader .loaderFluid{opacity:.55;filter:blur(70px) saturate(1.5)}
 /* símbolo: entra girando/desdobrando, depois abre e some virando o nome */
-.loaderMark{animation:loaderSym 1.65s cubic-bezier(.22,1,.36,1) both;perspective:700px}
-.loaderMark .logoSym{width:min(10.5rem,46vw);filter:none;opacity:.94;
+.loaderMark{animation:loaderSym 3.35s cubic-bezier(.16,1,.3,1) both;perspective:900px}
+.loaderMark .logoSym{width:min(14rem,58vw);filter:none;opacity:.94;
  filter:drop-shadow(0 2px 14px rgba(255,255,255,.65))}
 body.dark .loaderMark .logoSym{filter:invert(1) drop-shadow(0 2px 14px rgba(0,0,0,.45))}
 @keyframes loaderSym{
- 0%{opacity:0;transform:rotate(-38deg) scale(.55) rotateY(72deg);filter:blur(10px)}
- 26%{opacity:1;transform:rotate(4deg) scale(1.04) rotateY(0deg);filter:blur(0)}
- 44%{opacity:1;transform:rotate(0deg) scale(1) rotateY(0deg)}
- 62%{opacity:1;transform:rotate(0deg) scaleX(1.55) scaleY(.72) rotateY(24deg);filter:blur(1px)}
- 82%,100%{opacity:0;transform:translateY(-26px) scaleX(2.3) scaleY(.45) rotateY(58deg);filter:blur(9px)}}
+ 0%{opacity:0;transform:translateY(90px) rotate(-145deg) scale(.32) rotateY(115deg) rotateX(28deg);filter:blur(18px)}
+ 18%{opacity:1;transform:translateY(-18px) rotate(18deg) scale(1.28) rotateY(-18deg);filter:blur(0)}
+ 34%{opacity:1;transform:translateY(8px) rotate(-7deg) scale(.96) rotateY(10deg)}
+ 48%{opacity:1;transform:rotate(0deg) scale(1.12) rotateY(0deg)}
+ 63%{opacity:1;transform:rotate(-4deg) scaleX(1.85) scaleY(.58) rotateY(38deg);filter:blur(1px)}
+ 78%{opacity:.72;transform:translateY(-20px) rotate(3deg) scaleX(2.75) scaleY(.34) rotateY(72deg);filter:blur(7px)}
+ 90%,100%{opacity:0;transform:translateY(-54px) scaleX(3.6) scaleY(.18) rotateY(96deg);filter:blur(16px)}}
 /* nome: as letras nascem do desdobramento do símbolo */
-.loaderInner{color:#0a0a0a;animation:loaderNameIn 1.65s cubic-bezier(.22,1,.36,1) both}
+.loaderInner{color:#0a0a0a;animation:loaderNameIn 3.35s cubic-bezier(.16,1,.3,1) both}
 body.dark .loaderInner{color:#fff}
-@keyframes loaderNameIn{0%,46%{opacity:0;transform:translateY(30px) scale(.94)}72%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes loaderNameIn{0%,52%{opacity:0;transform:translateY(64px) scale(.82)}76%{opacity:1;transform:translateY(-8px) scale(1.06)}100%{opacity:1;transform:none}}
 .loaderName{color:inherit;font-family:inherit;font-weight:800;letter-spacing:.06em;margin-right:-.06em;
- font-size:clamp(3.4rem,13vw,7.5rem);animation:none}
-.loaderName span{animation:loaderLetterIn .62s cubic-bezier(.22,1,.36,1) both}
-.loaderName span:nth-child(1){animation-delay:.78s}.loaderName span:nth-child(2){animation-delay:.88s}
-.loaderName span:nth-child(3){animation-delay:.98s}.loaderName span:nth-child(4){animation-delay:1.08s}
-@keyframes loaderLetterIn{0%{opacity:0;transform:translateY(26px) rotate(-7deg) scale(.8);filter:blur(8px)}
+ font-size:clamp(4rem,15vw,9rem);animation:none}
+.loaderName span{animation:loaderLetterIn 1.1s cubic-bezier(.16,1,.3,1) both}
+.loaderName span:nth-child(1){animation-delay:1.72s}.loaderName span:nth-child(2){animation-delay:1.9s}
+.loaderName span:nth-child(3){animation-delay:2.08s}.loaderName span:nth-child(4){animation-delay:2.26s}
+@keyframes loaderLetterIn{0%{opacity:0;transform:translateY(72px) rotate(-18deg) scale(.55);filter:blur(16px)}
+ 58%{opacity:1;transform:translateY(-14px) rotate(5deg) scale(1.14);filter:blur(0)}
  100%{opacity:1;transform:none;filter:blur(0)}}
 #loader.done .loaderInner{opacity:0;transform:translateY(-34px) scale(1.03);filter:blur(8px)}
 #loader.done .loaderName{letter-spacing:.3em;margin-right:-.3em}
 .loaderSkip{color:inherit;opacity:.5}
 /* visita repetida na mesma sessão: mesma história, mais curta */
-#loader.loader-short .loaderMark,#loader.loader-short .loaderInner{animation-duration:.95s}
-#loader.loader-short .loaderName span{animation-duration:.42s}
-#loader.loader-short .loaderName span:nth-child(1){animation-delay:.42s}
-#loader.loader-short .loaderName span:nth-child(2){animation-delay:.49s}
-#loader.loader-short .loaderName span:nth-child(3){animation-delay:.56s}
-#loader.loader-short .loaderName span:nth-child(4){animation-delay:.63s}
-@media(max-width:700px){.loaderMark .logoSym{width:min(8.5rem,52vw)}.loaderName{font-size:clamp(3rem,16vw,5rem)}}
+#loader.loader-short .loaderMark,#loader.loader-short .loaderInner{animation-duration:1.9s}
+#loader.loader-short .loaderName span{animation-duration:.72s}
+#loader.loader-short .loaderName span:nth-child(1){animation-delay:.98s}
+#loader.loader-short .loaderName span:nth-child(2){animation-delay:1.09s}
+#loader.loader-short .loaderName span:nth-child(3){animation-delay:1.2s}
+#loader.loader-short .loaderName span:nth-child(4){animation-delay:1.31s}
+@media(max-width:700px){.loaderMark .logoSym{width:min(11rem,64vw)}.loaderName{font-size:clamp(3.6rem,18vw,5.8rem)}}
 @media(prefers-reduced-motion:reduce){
  #loader{transition:opacity .18s linear,visibility 0s linear .18s;cursor:default;animation-delay:.35s}
  .loaderMark{display:none}.loaderSkip{display:none}
@@ -5700,8 +5703,8 @@ setTimeout(function(){if(el.parentNode)el.remove()},reduced?240:520)}
 window.__nexoLoaderFinish=finish;
 el.addEventListener('click',finish);
 addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape')finish()});
-setTimeout(finish,reduced?260:(seen?1000:1750));
-setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?1900:2900));})();</script>
+setTimeout(finish,reduced?260:(seen?1950:3500));
+setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?2900:4700));})();</script>
 
 <div id="wallpaper" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="wallpaperWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="210"/></filter></defs><g filter="url(#wallpaperWarp)"><path class="wpC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="wpB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="wpA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="wpD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="wpB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="wpC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div><div id="wallpaperVeil" aria-hidden="true"></div><div id="descentShade" aria-hidden="true"></div><div id="readingVeil" aria-hidden="true"></div>
 <aside id="deskSide" aria-label="Navegação principal do Nexo">
