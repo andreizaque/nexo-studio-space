@@ -6139,7 +6139,7 @@ function normalizeState(x){
    target:typeof a.target==='string'&&/^[a-z]+$/.test(a.target)?a.target:'painel',
    refId:typeof a.refId==='string'?a.refId.slice(0,64):''}});
  const st=x.settings&&typeof x.settings==='object'?x.settings:{};
- o.settings={approval:num(st.approval,6,0,10),theme:st.theme==='dark'?'dark':'light',color:(['mono','green','blue','purple','pink','orange','custom'].includes(st.color)?st.color:'green')==='mono'&&!st.colorChosen?'green':(['mono','green','blue','purple','pink','orange','custom'].includes(st.color)?st.color:'green'),colorChosen:st.colorChosen?1:0,customColor:/^#[0-9a-f]{6}$/i.test(st.customColor||'')?st.customColor.toLowerCase():'#22c55e',pomodoro:num(st.pomodoro,25,5,120),
+ o.settings={approval:num(st.approval,6,0,10),theme:st.theme==='dark'?'dark':'light',color:st.colorChosen&&['mono','green','blue','purple','pink','orange','custom'].includes(st.color)?st.color:'green',colorChosen:st.colorChosen?1:0,customColor:/^#[0-9a-f]{6}$/i.test(st.customColor||'')?st.customColor.toLowerCase():'#22c55e',pomodoro:num(st.pomodoro,25,5,120),
   dailyGoalMin:num(st.dailyGoalMin,120,10,1440),weeklyGoalMin:num(st.weeklyGoalMin,600,30,10080),
   breakMin:[5,10,15].includes(+st.breakMin)?+st.breakMin:10,studyStart:timeOk(st.studyStart,'15:00'),
   studyEnd:timeOk(st.studyEnd,'18:30'),includeSaturday:!!st.includeSaturday};
@@ -6195,7 +6195,7 @@ function syncIsEmpty(state){
  if(!state)return true;
  const arr=k=>Array.isArray(state[k])?state[k].length:0;
  const grades=state.grades&&typeof state.grades==='object'?Object.values(state.grades).some(g=>g&&Object.values(g).some(v=>v!==null&&v!==undefined&&v!=='')):false;
- const profile=state.profile&&['displayName','educationLevel','gradeYear','goal','studyGoal','schoolType','city','state','avatarData'].some(k=>String(state.profile[k]||'').trim())||state.profile?.hardSubjects?.length||state.profile?.onboardingStatus==='completed';
+ const profile=state.profile&&['educationLevel','gradeYear','goal','studyGoal','schoolType','city','state','avatarData'].some(k=>String(state.profile[k]||'').trim())||state.profile?.hardSubjects?.length||state.profile?.onboardingStatus==='completed';
  return !(arr('blocks')||arr('pages')||arr('subjects')||arr('sessions')||S_planner_nonempty(state)||arr('decks')||arr('schedule')||arr('exams')||arr('goals')||arr('focusSessions')||arr('flashReviews')||arr('calcHistory')||arr('assistantLog')||grades||profile);
 }
 function decideSyncAction(x){
@@ -6679,6 +6679,7 @@ function render(){
  const hs=$('#headerSignup'),hl=$('#headerLogin');
  if(hs&&hl){if(cloudSession){hs.textContent='Conta ✓';hl.style.display='none'}else{hs.textContent='Criar conta';hl.style.display=''}}
  const app=$('#app'); view=normalizeView(view); if(view==='admin'&&!isAdmin())view='painel'; if(view!=='admin'&&!allViews().some(([k])=>k===view))view='painel';
+ applyCustom(); /* cor (base verde ou escolha explícita) vale também na landing/login */
  if(mfaGate){app.innerHTML=`<section class="view on">${vMfaChallenge()}</section>`;bind();updateSyncUi();enhanceButtons();lastRenderedView=view;return}
  if(authGate){app.innerHTML=`<section class="view on">${vEntrada()}</section>`;bind();updateSyncUi();enhanceButtons();lastRenderedView=view;return}
  const fn=view.startsWith('pagina:')?()=>vPagina(view.slice(7)):{painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,planejamento:vPlanejamento,provas:vProvas,retrospectiva:vRetro,perfil:vPerfil,conta:vConta,config:vConfig,admin:vAdmin}[view];
@@ -6821,7 +6822,7 @@ function vPainel(){
   ${closed?`<div class="dashCard dashClose"><p>Dia fechado ✓ ${closed.note?'Onde você parou: <b>'+esc(closed.note)+'</b>':''} Amanhã você continua daqui.</p></div>`
    :mins>0?`<div class="dashCard dashClose"><form id="dayCloseForm"><input name="note" maxlength="300" placeholder="Onde você parou? (ex.: função do 2º grau, pág. 42)" aria-label="Onde você parou"><button type="submit" class="pill dark">Fechar o dia ✓</button></form></div>`:''}
   <nav class="dashShortcuts" aria-label="Atalhos">${shortcuts}</nav>
-  ${cloudSession&&S.profile?.onboardingStatus!=='completed'?'<p class="mt" style="text-align:center"><button type="button" class="pill light" data-profile-start style="min-height:2.75rem">Completar perfil</button></p>':''}
+  ${cloudSession&&S.profile?.onboardingStatus!=='completed'?'<p class="mt" style="text-align:center"><button type="button" class="pill light" data-profile-start style="min-height:2.75rem" '+(initialCloudCheck==='checking'?'disabled aria-busy="true"':'')+'>'+(initialCloudCheck==='checking'?'Baixando seu perfil da nuvem…':initialCloudCheck==='blocked'?'Conferir meu perfil na nuvem':'Completar perfil')+'</button></p>':''}
  </div>`;
 }
 /* Cronômetro */
@@ -7643,6 +7644,11 @@ function vPerfil(){
   <div class="profileActions mt"><button class="btnPrimary accent" data-go="conta" data-auth="signup">Criar conta grátis →</button><button class="pill outline" data-go="conta" data-auth="login">Já tenho conta</button></div></div></div>`;
  }
  const p=S.profile||{},name=displayName();
+ if(profileOnboarding&&initialCloudCheck!=='done'){
+  return `<div class="profileWrap"><span class="eyebrow">sua conta</span><h2 class="mt">baixando seu<br>perfil da nuvem…</h2>
+  <div class="profileGlass mt" role="status" aria-live="polite"><h3>${initialCloudCheck==='blocked'?'Ainda não deu para conferir a nuvem':'Um instante…'}</h3><p class="profileNote mt">${initialCloudCheck==='blocked'?'Para não pedir seu perfil de novo sem necessidade, o Nexo só mostra as perguntas depois de conferir a nuvem. Nada foi apagado. Confira a conexão ou escolha qual versão manter, se aparecer o aviso de sincronização.':'Estamos conferindo se seu perfil já existe na sua conta. Se já existir, você não precisa responder de novo.'}</p>
+  <div class="profileActions mt"><button type="button" class="btnPrimary accent" data-profile-start>Conferir de novo</button><button type="button" class="pill outline" data-go="painel">Ir para o início</button></div></div></div>`;
+ }
  if(profileOnboarding||profileEditing){
   return `<div class="profileWrap"><span class="eyebrow">${profileOnboarding?'bem-vindo ao nexo':'editar perfil'}</span>
   <h2 class="mt">${profileOnboarding?'vamos montar<br>seu perfil.':'seu perfil,<br>do seu jeito.'}</h2>
@@ -7670,7 +7676,7 @@ function vPerfil(){
     <div class="profileStat"><b>${S.sessions.length}</b><span>sessões</span></div>
    </div>
   </section>
-  ${p.onboardingStatus!=='completed'?`<div class="profileGlass profileInvite mt"><div><h3>Complete seu perfil</h3><p class="profileNote">Faltam as perguntas de escolaridade, objetivo e matérias difíceis. É rápido, pulável e privado por padrão.</p></div><button type="button" class="btnBlackPill" data-profile-start>Responder agora →</button></div>`:''}
+  ${p.onboardingStatus!=='completed'?`<div class="profileGlass profileInvite mt"><div><h3>${initialCloudCheck==='checking'?'Baixando seu perfil da nuvem…':initialCloudCheck==='blocked'?'Conferir meu perfil na nuvem':'Complete seu perfil'}</h3><p class="profileNote">${initialCloudCheck==='done'?'Faltam as perguntas de escolaridade, objetivo e matérias difíceis. É rápido, pulável e privado por padrão.':'Antes de pedir qualquer resposta, o Nexo confere se seu perfil já está salvo na sua conta. Nada foi apagado.'}</p></div><button type="button" class="btnBlackPill" data-profile-start ${initialCloudCheck==='checking'?'disabled aria-busy="true"':''}>${initialCloudCheck==='checking'?'Baixando…':initialCloudCheck==='blocked'?'Conferir agora':'Responder agora →'}</button></div>`:''}
   <div class="profileGrid">
    <section class="profileGlass"><span class="eyebrow">sobre você</span><dl class="profileFacts">${facts.map(([k,v])=>`<div class="profileFact"><dt>${esc(k)}</dt><dd>${esc(v||'Não respondido')}</dd></div>`).join('')}</dl></section>
    <section class="profileGlass"><span class="eyebrow">conta e futuro</span>
@@ -7707,8 +7713,8 @@ function applyCustom(){
 
 function colorSettingsHtml(){
  const cur=S.settings.color||'green',custom=S.settings.customColor||'#22c55e';
- const opts=[['mono','Preto e branco','linear-gradient(135deg,#0a0a0a 50%,#ffffff 50%)'],['green','Verde planner','#15803d'],['blue','Azul','#2563eb'],['purple','Roxo','#7c3aed'],['pink','Rosa','#db2777'],['orange','Laranja','#c2410c']];
- return `<div class="card mt" id="colorCard"><h3>Cores do site</h3><p class="muted mt">A cor do fundo, com o acrílico por cima. Salva na tua conta.</p>
+ const opts=[['green','Verde planner (padrão)','#15803d'],['mono','Preto e branco','linear-gradient(135deg,#0a0a0a 50%,#ffffff 50%)'],['blue','Azul','#2563eb'],['purple','Roxo','#7c3aed'],['pink','Rosa','#db2777'],['orange','Laranja','#c2410c']];
+ return `<div class="card mt" id="colorCard"><h3>Cores do site</h3><p class="muted mt">A cor do fundo, com o acrílico por cima. O padrão é o verde planner; a logo continua preto e branco. Salva na tua conta.</p>
  <div class="colorSwatches" role="group" aria-label="Cor do site">${opts.map(([k,n,c])=>`<button type="button" class="colorSwatch" data-color-preset="${k}" aria-pressed="${cur===k}"><i style="background:${c}"></i>${n}${cur===k?' ✓':''}</button>`).join('')}</div>
  <div class="colorCustomRow"><label for="customColorInput" style="margin:0">Outra cor qualquer</label><input id="customColorInput" type="color" value="${esc(custom)}" aria-label="Escolher cor personalizada"><button type="button" class="pill dark" data-color-custom="1">Usar esta cor</button>${cur!=='mono'?'<button type="button" class="pill outline" data-color-preset="mono">Voltar ao preto e branco</button>':''}</div>
  <div class="colorPreview" aria-hidden="true"><b>Prévia</b><span class="muted"> nesta cor</span><div class="pvBar"><i></i></div></div></div>`;
@@ -8176,7 +8182,14 @@ function bind(){
    schoolType:String(f.get('schoolType')||''),goal:String(f.get('goal')||''),studyGoal:String(f.get('studyGoal')||''),
    hardSubjects:f.getAll('hardSubjects').map(String),city:String(f.get('city')||''),state:String(f.get('state')||''),
    visibility:f.get('visibility')?(f.get('visibility')==='community'?'community':'private'):(S.profile.visibility||'private'),shareStats:f.has('shareStats')?!!f.get('shareStats'):!!S.profile.shareStats}};
- $$('[data-profile-start]').forEach(b=>b.onclick=()=>{profileOnboarding=true;profileEditing=false;profileStep=0;profileAvatarDraft=null;profileDraft=null;view='perfil';render();window.scrollTo({top:0,behavior:'instant'})});
+ $$('[data-profile-start]').forEach(b=>b.onclick=async()=>{
+  if(cloudSession&&initialCloudCheck!=='done'){
+   profileOnboarding=true;profileEditing=false;view='perfil';render();window.scrollTo({top:0,behavior:'instant'});
+   const r=await reconcileSync('retry');
+   if(initialCloudCheck!=='done'){render();toast(r==='conflict'?'Escolha qual versão manter no aviso abaixo. Nada foi apagado e seu perfil não será pedido de novo antes disso.':'Ainda não deu para conferir a nuvem. Nada foi apagado; tente de novo com internet.');return}
+   if(S.profile?.onboardingStatus!=='pending'){profileOnboarding=false;view='perfil';render();toast('Seu perfil já estava salvo na nuvem ✓');return}
+  }
+  profileOnboarding=true;profileEditing=false;profileStep=0;profileAvatarDraft=null;profileDraft=null;view='perfil';render();window.scrollTo({top:0,behavior:'instant'})});
  on('#profileEdit','click',()=>{profileEditing=true;profileOnboarding=false;profileStep=0;profileAvatarDraft=null;profileDraft=null;render();window.scrollTo({top:0,behavior:'instant'})});
  on('#profileCancel','click',()=>{profileEditing=false;profileAvatarDraft=null;profileDraft=null;render()});
  on('#profileBack','click',()=>{captureProfileDraft();profileStep=Math.max(0,profileStep-1);render()});
@@ -8470,10 +8483,12 @@ function bind(){
     if(r==='login'||r==='signup-login'){const needsMfa=mode==='signup'?false:await mfaCheckAfterLogin();
      if(needsMfa){guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}render();
       toast('Falta o código do aplicativo autenticador para entrar.');return}
-     guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}trackAnalytics(mode==='signup'?'signup':'login');const syncResult=await reconcileSync('login');
-     const needsProfile=S.profile?.onboardingStatus==='pending';
+     guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(e){}trackAnalytics(mode==='signup'?'signup':'login');
+     showAuthMsg('Você entrou ✓ Baixando seus dados e seu perfil da nuvem…','info');
+     const syncResult=await reconcileSync('login');
+     const needsProfile=S.profile?.onboardingStatus==='pending'&&initialCloudCheck==='done';
      profileOnboarding=needsProfile;profileEditing=false;profileStep=0;profileAvatarDraft=null;view=needsProfile?'perfil':'painel';render();flashBtnState($('#sideAccount'),'success','✓');
-     showAuthMsg(syncResult==='conflict'?'Você entrou, mas este aparelho e a nuvem mudaram ao mesmo tempo. Escolha abaixo qual versão manter — nada foi apagado.':'Pronto, você entrou ✓ A sincronização automática está ligada: seus dados já foram comparados com a nuvem e as próximas alterações salvam sozinhas.',syncResult==='conflict'?'info':'success');
+     showAuthMsg(syncResult==='conflict'?'Você entrou, mas este aparelho e a nuvem mudaram ao mesmo tempo. Escolha abaixo qual versão manter — nada foi apagado e seu perfil não será pedido de novo antes dessa escolha.':initialCloudCheck!=='done'?'Você entrou ✓ Ainda não deu para baixar seus dados da nuvem, então o Nexo não vai pedir seu perfil de novo agora. Nada foi apagado; ele confere de novo quando a conexão voltar.':'Pronto, você entrou ✓ A sincronização automática está ligada: seus dados já foram comparados com a nuvem e as próximas alterações salvam sozinhas.',syncResult==='conflict'||initialCloudCheck!=='done'?'info':'success');
      toast(needsProfile?'Conta pronta. Vamos montar seu perfil.':'Você entrou ✓')}
     else{setAuthMode('login');const pass=$('#authPassword');if(pass)pass.value='';
      showAuthMsg('Conta criada ✓ Falta confirmar o e-mail: abra seu e-mail (olhe também o spam), toque no link de confirmação, volte aqui e toque em Entrar com o mesmo e-mail e senha. Se o e-mail não chegar em alguns minutos, toque em Reenviar confirmação.','success');
@@ -8566,10 +8581,13 @@ const metaName=String(data.user?.user_metadata?.name||data.user?.user_metadata?.
  try{localStorage.setItem('nss_cloud_session',JSON.stringify(cloudSession))}catch(e){}
  sessionStorage.removeItem('nss_cloud_session');
  if(cloudSession.email){S.cloud.email=cloudSession.email;
-  const prefix=cloudSession.email.split('@')[0].replace(/[._-]+/g,' ').trim();
-  if(metaName)S.profile={...S.profile,name:metaName,displayName:S.profile?.displayName||metaName,email:cloudSession.email};
-  else if(S.profile?.email&&S.profile.email!==cloudSession.email)S.profile={...defaultState().profile,name:prefix,displayName:prefix,email:cloudSession.email,onboardingStatus:'legacy'};
-  else S.profile={...S.profile,name:S.profile?.name||prefix,displayName:S.profile?.displayName||S.profile?.name||prefix,email:cloudSession.email};}
+  /* Não inventar nome a partir do e-mail: num aparelho novo isso fazia o
+     estado local parecer "com dados", gerava conflito e a nuvem (com o
+     perfil já pronto) nunca descia — o Nexo pedia o perfil de novo.
+     displayName() já usa o prefixo do e-mail só como exibição. */
+  if(metaName&&S.profile?.onboardingStatus!=='pending')S.profile={...S.profile,name:S.profile?.name||metaName,displayName:S.profile?.displayName||metaName,email:cloudSession.email};
+  else if(S.profile?.email&&S.profile.email!==cloudSession.email)S.profile={...defaultState().profile,email:cloudSession.email,onboardingStatus:'legacy'};
+  else S.profile={...S.profile,email:cloudSession.email};}
 }
 async function cloudEnsureSession(){
  if(!cloudSession?.access_token)throw new Error('Entre na sua conta primeiro, aqui em Configurações.');
@@ -8605,6 +8623,7 @@ async function cloudLogout(){
  clearTimeout(syncTimer);syncConflict=null;
  try{if(cloudSession?.access_token)await cloudFetch('/auth/v1/logout',{method:'POST'})}catch(e){/* sair localmente mesmo sem rede */}
  cloudSession=null;guestMode=false;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nexo_guest');
+ initialCloudCheck='idle';syncConflict=null;
  setSyncUi('idle','');
 }
 /* ===== MFA opcional (TOTP) via Supabase Auth REST =====
@@ -8762,10 +8781,10 @@ document.addEventListener('submit',async e=>{
    guestMode=false;try{sessionStorage.removeItem('nexo_guest')}catch(err){}
    trackAnalytics('login');
    const syncResult=await reconcileSync('login');
-   const needsProfile=S.profile?.onboardingStatus==='pending';
+   const needsProfile=S.profile?.onboardingStatus==='pending'&&initialCloudCheck==='done';
    profileOnboarding=needsProfile;profileEditing=false;profileStep=0;profileAvatarDraft=null;
    view=needsProfile?'perfil':'painel';render();
-   toast(syncResult==='conflict'?'Você entrou ✓ Escolha qual versão dos dados manter.':'Você entrou ✓');
+   toast(syncResult==='conflict'?'Você entrou ✓ Escolha qual versão dos dados manter. Nada foi apagado.':initialCloudCheck!=='done'?'Você entrou ✓ Ainda conferindo a nuvem; seu perfil não será pedido de novo agora.':'Você entrou ✓');
   }catch(err){
    gate.fails=(gate.fails||0)+1;if(gate.fails>=5){gate.until=Date.now()+60000;gate.fails=0}
    try{sessionStorage.setItem('nexo_mfa_gate',JSON.stringify(gate))}catch(e2){}
@@ -8852,8 +8871,31 @@ document.addEventListener('click',async e=>{
    Ao alterar logado: salva local na hora e envia com debounce, com
    escrita condicional (só grava se a nuvem não mudou desde a leitura).
    Offline/sessão vencida: pendência persiste e nada local é apagado. */
-let syncTimer=null,syncInFlight=false,syncQueued=false,syncConflict=null;
+let syncTimer=null,syncInFlight=false,syncQueued=false,syncConflict=null,syncPromise=null;
 let syncUi={status:'idle',message:''};
+/* Conferência inicial da nuvem: o onboarding de perfil só pode aparecer
+   depois que ela termina ('done'). 'checking' = baixando/conferindo;
+   'blocked' = conflito, offline ou erro — nesses casos nada é pedido
+   de novo e nada é apagado. */
+let initialCloudCheck='idle';
+const PROFILE_FILLED_KEYS=['educationLevel','gradeYear','goal','studyGoal','schoolType','city','state','avatarData'];
+function profileHasAnswers(pr){return !!pr&&(PROFILE_FILLED_KEYS.some(k=>String(pr[k]||'').trim())||pr.hardSubjects?.length>0)}
+function adoptCloudProfileIfLocalBlank(cloudState){
+ const local=S.profile||{},cloud=cloudState?.profile;
+ if(!cloud)return false;
+ const cloudReady=cloud.onboardingStatus==='completed'||cloud.onboardingStatus==='skipped'||profileHasAnswers(cloud);
+ const localBlank=local.onboardingStatus==='pending'&&!profileHasAnswers(local);
+ if(!cloudReady||!localBlank)return false;
+ /* Perfil já existe na nuvem e aqui está em branco: adota o da nuvem
+    sem tocar no resto dos dados locais (conflito de outras coisas
+    continua sendo escolha da pessoa, sem apagar nada). */
+ S.profile={...cloud,
+  name:cloud.name||local.name||'',displayName:cloud.displayName||local.displayName||'',
+  email:cloud.email||local.email||S.cloud.email||'',
+  ageBand:cloud.ageBand||local.ageBand||'',guardianConfirmedAt:cloud.guardianConfirmedAt||local.guardianConfirmedAt||''};
+ try{localStorage.setItem('nss_v1',JSON.stringify(S))}catch(e){}
+ return true;
+}
 function fmtSyncTime(iso){
  if(!iso)return '';
  const d=new Date(iso);if(isNaN(d))return String(iso);
@@ -8971,11 +9013,20 @@ async function pushCloudRow(row,{force=false}={}){
  markSynced(pushedHash,savedAt);
  return 'pushed';
 }
-async function reconcileSync(reason='auto'){
+function reconcileSync(reason='auto'){
+ if(syncPromise){syncQueued=true;return syncPromise.then(()=>reconcileSync(reason))}
+ if(cloudSession&&initialCloudCheck!=='done')initialCloudCheck='checking';
+ syncPromise=reconcileSyncInner(reason).then(r=>{
+  if(['synced','pulled','pushed'].includes(r))initialCloudCheck='done';
+  else if(cloudSession&&initialCloudCheck!=='done')initialCloudCheck='blocked';
+  return r;
+ }).finally(()=>{syncPromise=null});
+ return syncPromise;
+}
+async function reconcileSyncInner(reason='auto'){
  if(mfaGateActive())return 'mfa-required';
  if(!cloudSession){setSyncUi('idle','');return 'logged-out'}
  if(syncConflict){updateSyncUi();return 'conflict'}
- if(syncInFlight){syncQueued=true;return 'queued'}
  if(typeof navigator!=='undefined'&&navigator.onLine===false){
   if(syncMeta.pending||syncHash(S)!==syncMeta.baseHash){syncMeta.pending=true;saveSyncMeta()}
   setSyncUi('offline');return 'offline';
@@ -8985,12 +9036,14 @@ async function reconcileSync(reason='auto'){
   const row=await fetchCloudRow();
   const cloudState=row?normalizeState(row.data):null;
   if(row&&!cloudState)throw new Error('Dados da nuvem inválidos; nada foi alterado.');
+  const localEmptyBefore=syncIsEmpty(S);
+  if(cloudState)adoptCloudProfileIfLocalBlank(cloudState);
   const localHash=syncHash(S),cloudHash=cloudState?syncHash(cloudState):'';
   const accountMatches=!!syncMeta.userId&&syncMeta.userId===cloudSession.user_id;
   const localChangedOffline=syncMeta.pending&&localHash!==syncMeta.baseHash;
   const action=decideSyncAction({
    localHash,cloudHash,baseHash:accountMatches?syncMeta.baseHash:'',
-   localEmpty:syncIsEmpty(S),cloudExists:!!row,cloudEmpty:cloudState?syncIsEmpty(cloudState):true,
+   localEmpty:localEmptyBefore,cloudExists:!!row,cloudEmpty:cloudState?syncIsEmpty(cloudState):true,
    accountMatches,localChangedOffline});
   if(action==='synced'){
    if(row)markSynced(localHash,row.updated_at);
@@ -9018,15 +9071,17 @@ async function reconcileSync(reason='auto'){
   setSyncUi('error','Erro ao sincronizar: '+err.message+' Seus dados continuam salvos neste aparelho.');
   return 'error';
  }finally{
-  syncInFlight=false;
-  if(syncQueued){syncQueued=false;scheduleAutoSync(300)}
+  syncInFlight=false;syncQueued=false;
  }
 }
 async function resolveSyncConflict(choice){
  if(!syncConflict)throw new Error('Não há conflito para resolver.');
  if(choice==='local'&&syncConflict.cloudData){
   const cloudState=normalizeState(syncConflict.cloudData);
-  if(cloudState)createBackup('antes-de-conflito',cloudState)}
+  if(cloudState){createBackup('antes-de-conflito',cloudState);
+   /* Manter este aparelho não apaga o perfil que já existe na nuvem:
+      se aqui ele está em branco, o da nuvem entra junto no envio. */
+   adoptCloudProfileIfLocalBlank(cloudState)}}
  if(choice==='cloud'){
   if(!syncConflict.cloudData){
    /* nuvem vazia e ele escolheu a nuvem: mantém o local, só adota a
@@ -9035,9 +9090,12 @@ async function resolveSyncConflict(choice){
    syncConflict=null;setSyncUi('pending');scheduleAutoSync(300);return 'kept-local-pending';
   }
   applyCloudRow({data:syncConflict.cloudData,updated_at:syncConflict.cloudUpdatedAt});
+  initialCloudCheck='done';
+  if(S.profile?.onboardingStatus!=='pending')profileOnboarding=false;
   return 'pulled';
  }
  const r=await pushCloudRow(null,{force:true});
+ if(r!=='conflict'){initialCloudCheck='done';if(S.profile?.onboardingStatus!=='pending')profileOnboarding=false}
  return r;
 }
 async function cloudPush(opts={}){
@@ -9893,7 +9951,14 @@ function showRecoveryPasswordForm(){
   saveCloudSession({access_token:at,refresh_token:rt||'',expires_in:Number(h.get('expires_in'))||3600,user},user.email||'');
   save({sync:false});
   if(type==='recovery'){toast('Link de recuperação confirmado. Defina sua nova senha.');showRecoveryPasswordForm()}else toast('Conta confirmada ✓ Sincronizando seus dados…');
-  const needsMfa=await mfaCheckAfterLogin();render();if(!needsMfa)reconcileSync('auth-link');
+  const needsMfa=await mfaCheckAfterLogin();
+  if(needsMfa){render();return}
+  initialCloudCheck='checking';render();
+  await reconcileSync('auth-link');
+  if(type!=='recovery'&&S.profile?.onboardingStatus==='pending'&&initialCloudCheck==='done'){
+   profileOnboarding=true;profileEditing=false;profileStep=0;profileAvatarDraft=null;profileDraft=null;view='perfil';
+  }
+  render();
  }catch(e){/* link inválido: segue deslogado, dados locais intactos */}
 })();
 addEventListener('online',()=>{if(cloudSession)reconcileSync('online')});
@@ -10128,9 +10193,11 @@ syncThemeToggles();requestAnimationFrame(moveSidePill);
 const _renderSidePill=render;
 render=function(){descentMax=null;syncAdminNav();_renderSidePill();syncAdminNav();syncThemeToggles();requestAnimationFrame(moveSidePill)};
 
+if(cloudSession)initialCloudCheck='checking';
 render();trackAnalytics('visit');
-if(cloudSession)mfaCheckAfterLogin().then(needsMfa=>{
- if(needsMfa)render();else reconcileSync('open')});
+if(cloudSession)mfaCheckAfterLogin().then(async needsMfa=>{
+ if(needsMfa){initialCloudCheck='blocked';render();return}
+ await reconcileSync('open');render()});
 
 
 /* reel ícones: feedback imediato em concluir/copiar/excluir/mostrar senha */
