@@ -5937,6 +5937,47 @@ body.dark .loaderInner{color:#fff}
  .confRow .pill{flex:1 1 0}
  .gradeRow .pill{flex:1 1 calc(50% - .4rem)}
 }
+
+/* ===== Ajudante A+C (28/12/2026): próximo passo + semana =====
+   Uma missão por vez no Painel e organizador semanal no mesmo
+   acrílico verde; sem nova tela, sem chat, sem superfície sólida. */
+.helperCard,.helperWeek{margin-top:.8rem!important;border-radius:1.4rem}
+.helperTop{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.helperMode{font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+ padding:.38rem .7rem;border-radius:999px;border:1px solid var(--glass-line);
+ background:color-mix(in srgb,var(--site-accent) 18%,transparent);
+ backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4)}
+.helperMission{font-size:clamp(1.45rem,3.4vw,2.15rem);line-height:1.12;letter-spacing:-.025em;
+ font-weight:820;margin-top:.65rem;max-width:46rem}
+.helperDetail{font-size:1rem;line-height:1.5;opacity:.8;margin-top:.45rem;max-width:46rem}
+.helperWhy{margin-top:.8rem;padding:.75rem .9rem;border-radius:1rem;line-height:1.5;
+ border:1px solid var(--glass-line);
+ background:color-mix(in srgb,var(--site-accent) 12%,transparent);
+ backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.helperActions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1rem}
+.helperActions .btnMainPill,.helperActions .pill{min-height:2.9rem}
+.helperActions .pill{padding-inline:1.15rem}
+.helperHint{font-size:.88rem;opacity:.68;margin-top:.75rem;line-height:1.45}
+.helperWeek h3{font-size:clamp(1.25rem,2.6vw,1.65rem);letter-spacing:-.02em;margin-top:.55rem}
+.helperPriorities{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-top:.9rem}
+.helperPriority{padding:.85rem;border-radius:1.05rem;border:1px solid var(--glass-line);
+ background:color-mix(in srgb,var(--site-accent) 10%,transparent);
+ backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);min-width:0}
+.helperPriority b{display:block;line-height:1.3;overflow-wrap:anywhere}
+.helperPriority span{display:block;font-size:.86rem;line-height:1.4;opacity:.72;margin-top:.3rem}
+.helperWeekMeta{display:flex;gap:.5rem 1.2rem;flex-wrap:wrap;margin-top:.9rem;line-height:1.5}
+.helperRest{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-top:.85rem}
+.helperRest span{font-weight:750;margin-right:.15rem}
+.helperRest button{min-width:2.75rem;min-height:2.75rem;padding:.45rem .65rem;border-radius:999px;
+ border:1px solid var(--glass-line);color:inherit;font:inherit;font-weight:750;cursor:pointer;
+ background:color-mix(in srgb,var(--site-accent) 8%,transparent);
+ backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35)}
+.helperRest button[aria-pressed="true"]{background:color-mix(in srgb,var(--site-accent) 34%,transparent)}
+@media(max-width:760px){
+ .helperPriorities{grid-template-columns:1fr}
+ .helperActions .btnMainPill{flex:1 1 100%;justify-content:center}
+ .helperActions .pill{flex:1 1 8rem}
+}
 </style></head><body data-color="green">
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div class="loaderFluid" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="loaderWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="220"/></filter></defs><g filter="url(#loaderWarp)"><path class="lfC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="lfB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="lfA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="lfD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="lfB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="lfC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div>
@@ -6039,7 +6080,7 @@ function validPublicKey(v){const k=String(v||'');if(!k||k.length>500||/service_r
  try{const p=JSON.parse(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/')));return p.role==='anon'}catch(e){return false}}
 function defaultState(){return {v:2,subjects:[],sessions:[],grades:{},decks:[],schedule:[],exams:[],goals:[],
 focusActivities:['Leitura','Exercício físico','Música','Desenho','Programação','Idiomas','Descanso ativo'].map(n=>({id:uid(),name:n,goalMin:0})),
-focusSessions:[],flashReviews:[],calcHistory:[],assistantLog:[],errorLog:[],dayCloses:[],planner:{habits:[],focusAreas:[],yearGoal:''},blocks:[],pages:[],
+focusSessions:[],flashReviews:[],calcHistory:[],assistantLog:[],errorLog:[],dayCloses:[],assistantPlan:{date:'',mode:'normal',dismissed:[],weekKey:'',weekClosedAt:'',restDay:null},planner:{habits:[],focusAreas:[],yearGoal:''},blocks:[],pages:[],
 cycle:{startTime:'15:00',breakMin:10,dailyMin:180,days:[0,1,2,3,4],blocks:[],cursor:0,reviewDays:[1,3,7,15,30]},reviews:[],community:{rulesAccepted:false,presenceOptIn:false,rankingOptIn:false,duoOptIn:false,joinedRooms:[],blocked:[],localPosts:[],localAnswers:[]},
 settings:{approval:6,theme:'light',color:'green',colorChosen:0,customColor:'#22c55e',pomodoro:25,dailyGoalMin:120,weeklyGoalMin:600,breakMin:10,studyStart:'15:00',studyEnd:'18:30'},
 custom:{density:'normal',radius:'round',font:'normal',clock:'normal',mini:'normal',sticker:'off',stickerShape:'round',painelOrder:[],plannerOrder:[],hidden:{}},
@@ -6123,6 +6164,13 @@ function normalizeState(x){
   localAnswers:arr(cm.localAnswers,300).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(a.id),post_id:str(a.post_id,80),body:str(a.body,1000),created_at:str(a.created_at,40)}))};
  o.errorLog=arr(x.errorLog,2000).filter(a=>a&&typeof a==='object'&&str(a.note,300).trim()).map(a=>({id:safeId(a.id),date:dateOk(a.date),subjectId:mapSubj(a.subjectId),note:str(a.note,300),done:!!a.done}));
  o.dayCloses=arr(x.dayCloses,1000).filter(a=>a&&typeof a==='object').map(a=>({date:dateOk(a.date),note:str(a.note||'',300)}));
+ const ap=x.assistantPlan&&typeof x.assistantPlan==='object'&&!Array.isArray(x.assistantPlan)?x.assistantPlan:{};
+ o.assistantPlan={date:typeof ap.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(ap.date)?ap.date:'',
+  mode:ap.mode==='leve'?'leve':'normal',
+  dismissed:arr(ap.dismissed,40).map(v=>str(v,120)).filter(Boolean),
+  weekKey:typeof ap.weekKey==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(ap.weekKey)?ap.weekKey:'',
+  weekClosedAt:str(ap.weekClosedAt||'',40),
+  restDay:Number.isInteger(ap.restDay)&&ap.restDay>=0&&ap.restDay<=6?ap.restDay:null};
  const pl=x.planner&&typeof x.planner==='object'&&!Array.isArray(x.planner)?x.planner:{};
  o.planner={yearGoal:str(pl.yearGoal||'',240),
   habits:arr(pl.habits,60).filter(a=>a&&typeof a==='object'&&str(a.name,100).trim()).map(a=>{const checks={};
@@ -6196,7 +6244,7 @@ function syncIsEmpty(state){
  const arr=k=>Array.isArray(state[k])?state[k].length:0;
  const grades=state.grades&&typeof state.grades==='object'?Object.values(state.grades).some(g=>g&&Object.values(g).some(v=>v!==null&&v!==undefined&&v!=='')):false;
  const profile=state.profile&&['educationLevel','gradeYear','goal','studyGoal','schoolType','city','state','avatarData'].some(k=>String(state.profile[k]||'').trim())||state.profile?.hardSubjects?.length||state.profile?.onboardingStatus==='completed';
- return !(arr('blocks')||arr('pages')||arr('subjects')||arr('sessions')||S_planner_nonempty(state)||arr('decks')||arr('schedule')||arr('exams')||arr('goals')||arr('focusSessions')||arr('flashReviews')||arr('calcHistory')||arr('assistantLog')||grades||profile);
+ return !(arr('blocks')||arr('pages')||arr('subjects')||arr('sessions')||S_planner_nonempty(state)||arr('decks')||arr('schedule')||arr('exams')||arr('goals')||arr('focusSessions')||arr('flashReviews')||arr('calcHistory')||arr('assistantLog')||state.assistantPlan?.date||state.assistantPlan?.weekClosedAt||grades||profile);
 }
 function decideSyncAction(x){
  const {localHash,cloudHash,baseHash,localEmpty,cloudExists,cloudEmpty,accountMatches,localChangedOffline}=x;
@@ -6717,6 +6765,214 @@ function countUpAll(){
 function reviewsToday(cap=5){const due=pendingReviews().filter(r=>r.due<=today());return{list:due.slice(0,cap),total:due.length,rest:Math.max(0,due.length-cap)}}
 function gradeNeeded(g){const ap=+S.settings.approval||6;let b=g?.bimestral;if(g?.recuperacao!=null&&g.recuperacao!==''&&b!=null&&b!==''&&+g.recuperacao>+b)b=+g.recuperacao;const vals=[g?.mensal,b,g?.qualitativa].map(v=>v===null||v===undefined||v===''?null:Math.min(10,Math.max(0,+v))).filter(v=>v!==null&&Number.isFinite(v));if(!vals.length)return null;const sum=vals.reduce((a,v)=>a+v,0),left=3-vals.length;if(!left)return sum/3>=ap?{done:true}:{impossible:true,need:ap};const need=(ap*3-sum)/left;return need<=0?{done:true}:need>10?{impossible:true,need}:{need}}
 function subjectAccuracy(){return S.subjects.map(su=>{const ss=S.sessions.filter(x=>x.subjectId===su.id);const c=ss.reduce((a,x)=>a+(x.correct||0),0),w=ss.reduce((a,x)=>a+(x.wrong||0),0);return{su,c,w,rate:c+w?Math.round(c/(c+w)*100):null}}).filter(r=>r.c+r.w>0)}
+
+/* ===== Ajudante A+C: próximo passo + organizador semanal =====
+   Regras locais com os dados do próprio Nexo. Sem chat, sem IA
+   externa, sem ranking/culpa: uma missão, o porquê, começar,
+   versão leve e trocar. A semana mostra 3 prioridades e folga. */
+function helperPlanState(){
+ const p=S.assistantPlan&&typeof S.assistantPlan==='object'?S.assistantPlan:{};
+ const fresh=p.date===today();
+ return {date:today(),mode:fresh&&p.mode==='leve'?'leve':'normal',
+  dismissed:fresh&&Array.isArray(p.dismissed)?p.dismissed:[],
+  weekKey:p.weekKey||'',weekClosedAt:p.weekClosedAt||'',
+  restDay:Number.isInteger(p.restDay)&&p.restDay>=0&&p.restDay<=6?p.restDay:null};
+}
+function saveHelperPlan(patch){
+ S.assistantPlan={...helperPlanState(),...patch,date:today()};
+ save();render();
+}
+function helperWeekKey(ds=today()){
+ const d=new Date(ds+'T12:00:00');
+ d.setDate(d.getDate()-((d.getDay()+6)%7));
+ return fmtDate(d);
+}
+function helperDaysSince(ds){
+ if(!ds)return 999;
+ return Math.max(0,Math.round((new Date(today()+'T12:00:00')-new Date(ds+'T12:00:00'))/864e5));
+}
+function helperSubjectStats(su){
+ const sessions=S.sessions.filter(x=>x.subjectId===su.id);
+ const last=sessions.map(x=>x.date).sort().pop()||'';
+ const correct=sessions.reduce((a,x)=>a+(+x.correct||0),0);
+ const wrong=sessions.reduce((a,x)=>a+(+x.wrong||0),0);
+ return {last,days:helperDaysSince(last),correct,wrong,
+  rate:correct+wrong>=5?correct/(correct+wrong):null,
+  avg:typeof gradeAvg==='function'?gradeAvg(S.grades[su.id]):null,
+  pending:(su.topics||[]).filter(t=>!t.done),
+  score:typeof subjectScore==='function'?subjectScore(su).score:1};
+}
+function helperMissions(){
+ if(!S.subjects.length)return [
+  {key:'criar-materias',kind:'setup',title:'Criar minhas matérias',detail:'Comece com as matérias que você estuda de verdade.',
+   why:'Sem matéria, o Nexo ainda não sabe o que priorizar para você.',minutes:5,lightMinutes:2,go:'materias',startLabel:'Criar matérias'},
+  {key:'organizar-semana',kind:'week',title:'Organizar a semana',detail:'Veja prioridades, blocos e folga num lugar só.',
+   why:'A semana fica leve quando a folga já nasce no plano.',minutes:5,lightMinutes:2,go:'planejamento',section:'semana',startLabel:'Ver a semana'}];
+ const out=[],todayIdx=(new Date().getDay()+6)%7;
+ const plan=helperPlanState();
+ const isRest=plan.restDay===todayIdx||!(S.cycle.days||[]).includes(todayIdx);
+ const rt=reviewsToday(5);
+ const exams=[...S.exams].filter(e=>e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date));
+ const nextExam=exams[0],examDays=nextExam?daysUntil(nextExam.date):999;
+ if(isRest&&!rt.total&&examDays>2)out.push({key:'descanso-'+today(),kind:'rest',title:'Hoje é descanso',
+  detail:'Nenhuma missão obrigatória hoje.',why:'Folga também faz parte do plano e não quebra sua sequência.',
+  minutes:0,lightMinutes:5,go:'planejamento',section:'semana',startLabel:'Ver a semana'});
+ if(rt.total){
+  const first=rt.list[0],late=pendingReviews().filter(r=>r.due<today()).length;
+  out.push({key:'revisao-'+first.id,kind:'review',title:'Revisar '+first.title,
+   detail:'Faça até '+rt.list.length+' revisão(ões) agora'+(rt.rest?' — o resto espera, sem dívida.':'.'),
+   why:(late?late+' revisão(ões) já venceram. ':'Revisão vencendo hoje. ')+'Revisar na hora certa fixa mais que reler tudo.',
+   minutes:15,lightMinutes:5,go:'planejamento',section:'ciclo',subjectId:first.subjectId,startLabel:'Começar revisão'});
+ }
+ if(nextExam&&examDays<=21){
+  const su=subj(nextExam.subjectId),stats=su?helperSubjectStats(su):null;
+  const openErrors=(S.errorLog||[]).filter(e=>!e.done&&e.subjectId===nextExam.subjectId).length;
+  out.push({key:'prova-'+nextExam.id,kind:'exam',
+   title:su?'Questões de '+su.name:'Organizar '+nextExam.title,
+   detail:stats?.pending[0]?'Comece por '+stats.pending[0].title+'.':'Questões curtas, conferindo cada erro.',
+   why:'Prova em '+examDays+' dia(s)'+(stats?.pending.length?' e '+stats.pending.length+' tópico(s) pendente(s)':'')+(openErrors?' · '+openErrors+' erro(s) aberto(s)':'')+'.',
+   minutes:25,lightMinutes:10,go:su?'estudo':'planejamento',section:su?'':'ciclo',
+   subjectId:nextExam.subjectId,category:'Questões',startLabel:'Começar'});
+ }
+ const openErrors=(S.errorLog||[]).filter(e=>!e.done&&subj(e.subjectId));
+ if(openErrors.length){
+  const bySubject=new Map();
+  openErrors.forEach(e=>{const a=bySubject.get(e.subjectId)||[];a.push(e);bySubject.set(e.subjectId,a)});
+  const [subjectId,errors]=[...bySubject.entries()].sort((a,b)=>b[1].length-a[1].length||a[1][0].date.localeCompare(b[1][0].date))[0];
+  const oldest=[...errors].sort((a,b)=>a.date.localeCompare(b.date))[0];
+  out.push({key:'erros-'+subjectId,kind:'error',title:'Refazer erros de '+subjName(subjectId),
+   detail:'Comece por: '+oldest.note,why:errors.length+' erro(s) aberto(s) nessa matéria. Corrigir o erro ensina mais que repetir o acerto.',
+   minutes:20,lightMinutes:10,go:'estudo',subjectId,category:'Questões',startLabel:'Começar'});
+ }
+ const dueDecks=S.decks.map(d=>({d,count:(d.cards||[]).filter(c=>(c.srs?.due||today())<=today()).length}))
+  .filter(x=>x.count).sort((a,b)=>b.count-a.count);
+ if(dueDecks.length){
+  const total=dueDecks.reduce((a,x)=>a+x.count,0);
+  out.push({key:'flashcards-'+dueDecks[0].d.id,kind:'flash',title:'Revisar flashcards',
+   detail:'Deck '+dueDecks[0].d.name+' primeiro.',why:total+' card(s) vencendo hoje. Tente lembrar antes de virar.',
+   minutes:15,lightMinutes:5,go:'flashcards',startLabel:'Começar'});
+ }
+ const ranked=S.subjects.map(su=>{const st=helperSubjectStats(su);
+  return {su,st,rank:st.score+Math.min(st.days,14)*.15+(st.rate!==null&&st.rate<.6?1:0)}})
+  .sort((a,b)=>b.rank-a.rank);
+ if(ranked.length){
+  const {su,st}=ranked[0],reasons=[];
+  if(st.avg!==null&&st.avg<(+S.settings.approval||6))reasons.push('média '+st.avg.toFixed(1).replace('.',','));
+  if(st.rate!==null&&st.rate<.7)reasons.push(Math.round(st.rate*100)+'% de acertos');
+  if(st.days>=3&&st.days<999)reasons.push('sem estudar há '+st.days+' dia(s)');
+  if(!st.last)reasons.push('ainda sem sessão registrada');
+  if(!reasons.length)reasons.push('é a que mais pede atenção agora');
+  out.push({key:'materia-'+su.id,kind:'weak',title:'Estudar '+su.name,
+   detail:st.pending[0]?'Comece por '+st.pending[0].title+'.':'Teoria curta e questões no fim.',
+   why:'Porque '+reasons.slice(0,2).join(' e ')+'.',
+   minutes:25,lightMinutes:10,go:'estudo',subjectId:su.id,
+   category:st.rate!==null&&st.rate<.7?'Questões':'Teoria',startLabel:'Começar'});
+ }
+ const nb=nextCycleBlock();
+ if(nb&&(S.cycle.days||[]).includes(todayIdx))out.push({key:'ciclo-'+nb.block.id,kind:'cycle',
+  title:'Estudar '+subjName(nb.block.subjectId),detail:'Bloco do ciclo das '+nb.start+'.',
+  why:'É o próximo bloco da ordem que você montou.',minutes:nb.minutes,
+  lightMinutes:Math.min(10,nb.minutes),go:'estudo',subjectId:nb.block.subjectId,category:'Teoria',startLabel:'Começar'});
+ const scheduleToday=S.schedule.filter(b=>b.day===todayIdx&&b.type!=='break'&&subj(b.subjectId))
+  .sort((a,b)=>a.start.localeCompare(b.start));
+ const nowMin=new Date().getHours()*60+new Date().getMinutes();
+ const sched=scheduleToday.find(b=>timeToMin(b.start)+b.dur>=nowMin)||scheduleToday[0];
+ if(sched)out.push({key:'semana-'+sched.id,kind:'schedule',title:'Estudar '+subjName(sched.subjectId),
+  detail:'Bloco da semana das '+sched.start+'.',why:'Está no cronograma de hoje.',
+  minutes:sched.dur,lightMinutes:Math.min(10,sched.dur),go:'estudo',subjectId:sched.subjectId,category:'Teoria',startLabel:'Começar'});
+ const seen=new Set();
+ return out.filter(m=>!seen.has(m.key)&&seen.add(m.key));
+}
+function helperMissionCard(){
+ const plan=helperPlanState(),missions=helperMissions();
+ const mission=missions.find(m=>!plan.dismissed.includes(m.key));
+ if(!mission)return `<section class="dashCard helperCard" aria-label="Ajudante: próximo passo">
+  <div class="helperTop"><span class="eyebrow">ajudante · próximo passo</span><span class="helperMode">você escolhe</span></div>
+  <h2 class="helperMission">Você escolhe agora.</h2>
+  <p class="helperDetail">Você trocou as sugestões de hoje. Sem culpa: escolha um caminho ou descanse.</p>
+  <p class="helperWhy"><b>Por quê?</b> O ajudante sugere, mas quem manda no dia é você.</p>
+  <div class="helperActions">
+   <button type="button" class="btnMainPill" data-helper-start data-go="planejamento" data-section="semana">Eu escolho →</button>
+   <button type="button" class="pill light" data-helper-reset>Voltar à primeira</button>
+  </div></section>`;
+ const light=plan.mode==='leve';
+ const minutes=light?mission.lightMinutes:mission.minutes;
+ const title=mission.kind==='rest'&&light?'Descanso, com 5min leves se quiser':mission.title;
+ return `<section class="dashCard helperCard" aria-label="Ajudante: próximo passo">
+  <div class="helperTop"><span class="eyebrow">ajudante · próximo passo</span>
+   <span class="helperMode">${light?'versão leve':'uma missão por vez'}</span></div>
+  <h2 class="helperMission">Agora: ${esc(title)}${minutes?' · '+fmtMin(minutes):''}</h2>
+  <p class="helperDetail">${esc(mission.detail)}</p>
+  <p class="helperWhy"><b>Por quê?</b> ${esc(mission.why)}</p>
+  <div class="helperActions">
+   <button type="button" class="btnMainPill" data-helper-start data-go="${mission.go}" ${mission.section?`data-section="${mission.section}"`:''} ${mission.subjectId?`data-subject="${mission.subjectId}"`:''} ${mission.category?`data-category="${mission.category}"`:''}>${esc(mission.startLabel||'Começar')} →</button>
+   <button type="button" class="pill light" data-helper-light data-kind="${mission.kind}" data-key="${esc(mission.key)}" aria-pressed="${light}">${mission.kind==='rest'&&!light?'Quero 5min leves':light?'Voltar ao normal':'Mais leve · '+fmtMin(mission.lightMinutes)}</button>
+   <button type="button" class="pill outline" data-helper-swap data-key="${esc(mission.key)}">Trocar</button>
+  </div>
+  <p class="helperHint">Faltou um dia? A missão se reorganiza. Nada vira dívida.</p>
+ </section>`;
+}
+function helperWeekData(){
+ const plan=helperPlanState(),weekKey=helperWeekKey(),until=addDays(today(),7);
+ const priorities=[],add=(title,why)=>{if(title&&!priorities.some(p=>p.title===title))priorities.push({title,why})};
+ [...S.exams].filter(e=>e.date>=today()&&e.date<=until).sort((a,b)=>a.date.localeCompare(b.date))
+  .forEach(e=>add(e.title,'prova em '+daysUntil(e.date)+' dia(s)'));
+ const reviews=pendingReviews().filter(r=>r.due<=until).length;
+ if(reviews)add('Revisões da semana',reviews+' vencendo até '+dateBR(until));
+ const errors=(S.errorLog||[]).filter(e=>!e.done).length;
+ if(errors)add('Erros abertos',errors+' para refazer sem pressa');
+ if(S.subjects.length){
+  const ranked=S.subjects.map(su=>({su,st:helperSubjectStats(su)}))
+   .sort((a,b)=>(b.st.score+Math.min(b.st.days,14)*.15)-(a.st.score+Math.min(a.st.days,14)*.15));
+  const top=ranked[0];
+  add(top.su.name,top.st.avg!==null&&top.st.avg<(+S.settings.approval||6)?'média '+top.st.avg.toFixed(1).replace('.',','):top.st.days>=3&&top.st.days<999?'sem estudar há '+top.st.days+' dia(s)':'prioridade da semana');
+ }
+ S.goals.filter(g=>!g.done).forEach(g=>add(g.title,'meta aberta'));
+ if(!priorities.length)add(S.subjects.length?'Manter o ciclo':'Criar matérias',
+  S.subjects.length?'sem urgência nesta semana':'para o ajudante priorizar de verdade');
+ const restDays=plan.restDay!==null?[plan.restDay]:[0,1,2,3,4,5,6].filter(i=>!(S.cycle.days||[]).includes(i));
+ const studyBlocks=S.schedule.filter(b=>b.type!=='break');
+ const manualBlocks=studyBlocks.filter(b=>!b.generated);
+ const plannedMin=studyBlocks.length?studyBlocks.reduce((a,b)=>a+(+b.dur||0),0)
+  :(S.cycle.blocks.length?(+S.cycle.dailyMin||0)*(S.cycle.days||[]).length:0);
+ return {plan,weekKey,priorities:priorities.slice(0,3),restDays,
+  blocks:studyBlocks.length,manualBlocks:manualBlocks.length,plannedMin,
+  closed:plan.weekKey===weekKey&&!!plan.weekClosedAt};
+}
+function helperWeekCard(context='painel'){
+ const w=helperWeekData(),dayNames=['seg','ter','qua','qui','sex','sáb','dom'];
+ const folga=w.restDays.length?w.restDays.map(i=>dayNames[i]).join(' e '):'escolha um dia abaixo';
+ const weeklyGoal=+S.settings.weeklyGoalMin||600;
+ const adjust=context==='planejamento'
+  ?'<button type="button" class="pill light" data-plan-sec="semana">Ajustar semana</button>'
+  :'<button type="button" class="pill light" data-go="planejamento" data-section="semana">Ajustar semana</button>';
+ const generate=!S.subjects.length
+  ?'<button type="button" class="pill dark" data-go="materias">Criar matérias</button>'
+  :w.manualBlocks?adjust
+  :`<button type="button" class="pill dark" data-helper-week-generate>${w.blocks?'Remontar blocos':'Montar semana'}</button>`;
+ return `<section class="dashCard helperWeek" aria-label="Ajudante: organizador da semana">
+  <div class="helperTop"><span class="eyebrow">ajudante · organizador da semana</span>
+   <span class="helperMode">${w.closed?'semana fechada ✓':'semana aberta'}</span></div>
+  <h3>${w.priorities.length} prioridade${w.priorities.length===1?'':'s'}, 1 folga.</h3>
+  <div class="helperPriorities">${w.priorities.map((p,i)=>`<div class="helperPriority">
+   <b>${i+1}. ${esc(p.title)}</b><span>${esc(p.why)}</span></div>`).join('')}</div>
+  <div class="helperWeekMeta">
+   <span><b>Folga:</b> ${esc(folga)}</span>
+   <span><b>Blocos:</b> ${w.blocks?w.blocks+' · '+fmtMin(w.plannedMin)+' planejadas':'nenhum ainda'+(w.plannedMin?' · ciclo prevê '+fmtMin(w.plannedMin):'')}</span>
+   <span><b>Meta:</b> ${fmtMin(weeklyGoal)} na semana</span>
+  </div>
+  <div class="helperRest" role="group" aria-label="Escolher dia de folga do ajudante">
+   <span>Folga:</span>${dayNames.map((d,i)=>`<button type="button" data-helper-rest="${i}" aria-pressed="${w.restDays.includes(i)}" aria-label="Folga na ${d}">${d}</button>`).join('')}
+  </div>
+  <div class="helperActions">
+   ${generate}
+   ${w.manualBlocks?'':adjust}
+   <button type="button" class="pill outline" ${w.closed?'data-helper-week-reopen':'data-helper-week-close'}>${w.closed?'Reabrir semana':'Fechar semana ✓'}</button>
+  </div>
+  <p class="helperHint">${w.closed?'Semana fechada. O que ficou entra na próxima, sem dívida.':'Fechar a semana leva 2 minutos: prioridades, folga e blocos realistas. O que não couber entra na próxima, sem culpa.'}</p>
+ </section>`;
+}
+
 function hojeCard(mins,dailyGoal){
  const rt=reviewsToday(5),nb=nextCycleBlock(),todayIdx=(new Date().getDay()+6)%7,isStudyDay=(S.cycle.days||[]).includes(todayIdx);
  const closed=(S.dayCloses||[]).find(x=>x.date===today());
@@ -6774,11 +7030,11 @@ function vPainel(){
   <div class="dashHead">
    <div class="dhTxt">
     <p class="dhDate">${esc(dateStr)}</p>
-    <h1>${greeting().toLowerCase()}${name?', '+name:''}. ${esc(act.title)}</h1>
-    <p class="dhWhy">${esc(act.why)}</p>
+    <h1>${greeting().toLowerCase()}${name?', '+name:''}.</h1>
+    <p class="dhWhy">Uma missão por vez, com o porquê. Sem dívida se o dia mudar.</p>
    </div>
-   <button type="button" class="btnMainPill" data-continue data-go="${act.go}" ${act.section?`data-section="${act.section}"`:''} ${act.subj?`data-continue-subj="${act.subj}"`:''}>${esc(act.label)} →</button>
   </div>
+  ${helperMissionCard()}
   <div class="dashStats" aria-label="Números de hoje">
    <div class="dashCard dashStat"><p class="dsLbl">estudo hoje</p>
     <p class="dsNum" data-count="${Math.round(mins)}" data-fmt="min">${fmtMin(mins)}</p>
@@ -6819,6 +7075,7 @@ function vPainel(){
     </div>
    </div>
   </div>
+  ${helperWeekCard('painel')}
   ${closed?`<div class="dashCard dashClose"><p>Dia fechado ✓ ${closed.note?'Onde você parou: <b>'+esc(closed.note)+'</b>':''} Amanhã você continua daqui.</p></div>`
    :mins>0?`<div class="dashCard dashClose"><form id="dayCloseForm"><input name="note" maxlength="300" placeholder="Onde você parou? (ex.: função do 2º grau, pág. 42)" aria-label="Onde você parou"><button type="submit" class="pill dark">Fechar o dia ✓</button></form></div>`:''}
   <nav class="dashShortcuts" aria-label="Atalhos">${shortcuts}</nav>
@@ -7475,6 +7732,7 @@ function vPlanejamento(){
  return `<span class="eyebrow">planejamento</span><h2 class="mt">planejar.</h2>
  <p class="muted mt">Um lugar só: o ciclo decide o quê, a semana mostra quando, hábitos seguram o dia.</p>
  <div class="planSeg mt" role="group" aria-label="Parte do planejamento">${secs.map(([k,n])=>`<button type="button" data-plan-sec="${k}" class="${planSection===k?'on':''}" aria-pressed="${planSection===k}">${n}</button>`).join('')}</div>
+ ${helperWeekCard('planejamento')}
  ${panel('ciclo',ciclo)}${panel('semana',semana)}${panel('habitos',habitos)}`;
 }
 let plannerDate=today();
@@ -8282,6 +8540,47 @@ function bind(){
  $$('[data-error-del]').forEach(b=>b.onclick=()=>{S.errorLog=(S.errorLog||[]).filter(x=>x.id!==b.dataset.errorDel);save();render()});
  on('#dayCloseForm','submit',e=>{e.preventDefault();const note=String(new FormData(e.target).get('note')||'').trim().slice(0,300);S.dayCloses=(S.dayCloses||[]).filter(x=>x.date!==today());S.dayCloses.push({date:today(),note});save();render();celebrate('Dia fechado!','Amanhã você continua de onde parou.')});
  $$('[data-continue-subj]').forEach(b=>b.addEventListener('click',()=>{T.subjectId=b.dataset.continueSubj;T.category='Teoria'}));
+ $$('[data-helper-start]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.subject)T.subjectId=b.dataset.subject;
+  if(b.dataset.category)T.category=b.dataset.category;
+  if(b.dataset.section)planSection=b.dataset.section;
+  view=b.dataset.go||'painel';render();window.scrollTo({top:0,behavior:'instant'});
+ });
+ $$('[data-helper-light]').forEach(b=>b.onclick=()=>{
+  const plan=helperPlanState();
+  if(b.dataset.kind==='rest'&&plan.mode!=='leve'){
+   saveHelperPlan({mode:'leve',dismissed:[...new Set([...plan.dismissed,b.dataset.key])]});
+   toast('Versão leve: só 5 minutos, sem obrigação.');
+   return;
+  }
+  saveHelperPlan({mode:plan.mode==='leve'?'normal':'leve'});
+ });
+ $$('[data-helper-swap]').forEach(b=>b.onclick=()=>{
+  const plan=helperPlanState();
+  saveHelperPlan({dismissed:[...new Set([...plan.dismissed,b.dataset.key])]});
+ });
+ $$('[data-helper-reset]').forEach(b=>b.onclick=()=>saveHelperPlan({dismissed:[],mode:'normal'}));
+ $$('[data-helper-rest]').forEach(b=>b.onclick=()=>{
+  const day=+b.dataset.helperRest,plan=helperPlanState();
+  saveHelperPlan({restDay:plan.restDay===day?null:day});
+  toast(plan.restDay===day?'Folga do ajudante removida.':'Folga marcada. Descanso também é plano.');
+ });
+ $$('[data-helper-week-close]').forEach(b=>b.onclick=()=>{
+  saveHelperPlan({weekKey:helperWeekKey(),weekClosedAt:new Date().toISOString()});
+  toast('Semana fechada ✓ O que ficou entra na próxima, sem dívida.');
+ });
+ $$('[data-helper-week-reopen]').forEach(b=>b.onclick=()=>{
+  saveHelperPlan({weekKey:helperWeekKey(),weekClosedAt:''});
+ });
+ $$('[data-helper-week-generate]').forEach(b=>b.onclick=()=>{
+  if(!S.subjects.length){view='materias';render();return}
+  const {blocks,totalMin}=buildSmartSchedule();
+  S.schedule=[...S.schedule.filter(x=>!x.generated),...blocks];
+  planSection='semana';view='planejamento';save();render();
+  window.scrollTo({top:0,behavior:'instant'});
+  toast('Semana montada ✓ '+fmtMin(totalMin)+' em blocos realistas, com folga no plano.');
+ });
+
  on('#tReset','click',()=>{clearInterval(T.int);timerRestored=false;T={mode:T.mode,running:false,acc:0,started:0,questions:0,correct:0,wrong:0,bonus:false,int:null,subjectId:T.subjectId,category:T.category};persistTimer();render()});
  on('#tFinish','click',()=>{const sec=elapsed();if(sec<10){toast('Sessão muito curta para salvar');return}
    trackAnalytics('study_session',Math.round(sec/60*10)/10);S.sessions.push({id:uid(),date:today(),subjectId:T.subjectId||$('#tSubject')?.value,category:T.category||$('#tCat')?.value,minutes:Math.round(sec/60*10)/10,questions:T.questions,correct:T.correct||0,wrong:T.wrong||0,mode:T.mode,bonus:T.bonus});if((T.category||$('#tCat')?.value)!=='Revisão')scheduleReview(T.subjectId||$('#tSubject')?.value,subjName(T.subjectId||$('#tSubject')?.value));save();
