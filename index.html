@@ -5963,14 +5963,35 @@ body.dark .loaderInner{color:#fff}
 .helperActions .btnMainPill,.helperActions .pill{min-height:2.9rem}
 .helperActions .pill{padding-inline:1.15rem}
 .helperHint{font-size:.88rem;opacity:.68;margin-top:.75rem;line-height:1.45}
-.helperEnergy{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-top:.9rem}
-.helperEnergy>span{font-weight:750;margin-right:.1rem}
-.helperEnergy button{min-height:2.75rem;padding:.5rem 1rem;border-radius:999px;
- border:1px solid var(--glass-line);color:inherit;font:inherit;font-weight:750;cursor:pointer;
- background:color-mix(in srgb,var(--site-accent) 8%,transparent);
- backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35)}
-.helperEnergy button[aria-pressed="true"]{background:color-mix(in srgb,var(--site-accent) 38%,transparent);
- border-color:color-mix(in srgb,var(--site-accent) 65%,transparent);font-weight:850}
+/* barra de energia estilo bateria (referência do André, 29/12/2026) */
+.helperEnergy{margin-top:.95rem;max-width:30rem}
+.helperEnergyHead{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.helperEnergyHead>span{font-weight:750}
+.helperEnergyVal{font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
+.helperEnergyVal small{font-weight:650;opacity:.62}
+.energyBar{position:relative;height:2.9rem;margin-top:.3rem;cursor:pointer;touch-action:none;
+ -webkit-tap-highlight-color:transparent;border-radius:999px;outline:none}
+.energyBar:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--site-accent) 55%,transparent)}
+.energyTrack{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:1.7rem;
+ border-radius:999px;border:1px solid var(--glass-line);overflow:hidden;
+ background:color-mix(in srgb,var(--site-accent) 9%,transparent);
+ backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(0,0,0,.08)}
+.energyFill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--site-accent) 62%,#fff),var(--site-accent));
+ transition:width .45s cubic-bezier(.22,.9,.3,1),background .3s ease,opacity .3s ease}
+.energyBar[data-level="pouca"] .energyFill{background:linear-gradient(180deg,#e8c37a,#d9a441)}
+.energyBar[data-level="muita"] .energyFill{box-shadow:0 0 16px color-mix(in srgb,var(--site-accent) 65%,transparent)}
+.energyBar[data-marked="false"] .energyFill{opacity:.42}
+.energyTick{position:absolute;top:50%;transform:translate(-50%,-50%);width:2px;height:.85rem;
+ border-radius:2px;background:color-mix(in srgb,currentColor 26%,transparent);pointer-events:none}
+.energyBolt{position:absolute;top:50%;transform:translateY(-50%);width:1rem;height:1rem;
+ color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));pointer-events:none;transition:left .45s cubic-bezier(.22,.9,.3,1)}
+.energyLabels{display:flex;justify-content:space-between;margin-top:.1rem;font-size:.82rem;font-weight:650;opacity:.68}
+.energyLabels span{flex:1;text-align:center}
+.energyLabels span:first-child{text-align:left}
+.energyLabels span:last-child{text-align:right}
+.energyLabels span.on{opacity:1;font-weight:850}
 .helperWeek h3{font-size:clamp(1.25rem,2.6vw,1.65rem);letter-spacing:-.02em;margin-top:.55rem}
 .helperPriorities{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-top:.9rem}
 .helperPriority{padding:.85rem;border-radius:1.05rem;border:1px solid var(--glass-line);
@@ -6181,6 +6202,15 @@ body.dark .saveSeal{background:linear-gradient(150deg,color-mix(in srgb,var(--si
 @media(max-width:560px){
  body:has(#saveSeal:not([hidden])) .hbar .logo{flex:none;width:2.55rem;overflow:hidden}
  body:has(#saveSeal:not([hidden])) .hbar .logo .logoLock{height:.95rem;width:auto;max-width:none}
+}
+/* 320px com selo: topo inteiro cabe, nada cortado */
+@media(max-width:360px){
+ body>header .shell{padding-inline:.5rem!important}
+ .hbar{gap:.28rem}
+ .saveSeal{padding:.28rem .45rem;font-size:.68rem;gap:.3rem}
+ .hbar .accountActions{gap:.28rem}
+ #headerSignup,#headerLogin{padding-inline:.55rem!important}
+ body:has(#saveSeal:not([hidden])) .hbar .logo{display:none}
 }
 </style></head><body data-color="green">
 <div id="loader" role="status" aria-label="Carregando o Nexo">
@@ -7312,10 +7342,24 @@ function helperPlanState(){
   energy:energyFresh?p.energy:'',energyDate:energyFresh?today():'',
   restTodayDate:p.restTodayDate===today()?today():''};
 }
+const ENERGY_LEVELS=[['pouca','pouca',20],['media','média',55],['muita','muita',100]];
 function helperEnergyControl(plan){
- const opts=[['pouca','pouca'],['media','média'],['muita','muita']];
- return `<div class="helperEnergy" role="group" aria-label="Energia de hoje">
-  <span>energia de hoje:</span>${opts.map(([v,label])=>`<button type="button" data-helper-energy="${v}" aria-pressed="${plan.energy===v}">${label}</button>`).join('')}
+ /* sem marcação no dia, a barra mostra a média como padrão visual,
+    esmaecida e rotulada, sem fingir que ele marcou */
+ const marked=['pouca','media','muita'].includes(plan.energy);
+ const level=marked?plan.energy:'media';
+ const [,label,pct]=ENERGY_LEVELS.find(([v])=>v===level);
+ return `<div class="helperEnergy">
+  <div class="helperEnergyHead"><span>energia de hoje</span>
+   <span class="helperEnergyVal" data-energy-val>${pct}% · ${label}${marked?'':' <small>padrão</small>'}</span></div>
+  <div class="energyBar" data-energy-bar data-level="${level}" data-marked="${marked}" tabindex="0" role="slider"
+   aria-label="Energia de hoje" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"
+   aria-valuetext="${label}, ${pct}%${marked?'':' (padrão, toque para marcar)'}">
+   <span class="energyTrack"><span class="energyFill" data-energy-fill style="width:${pct}%"></span>
+   <span class="energyTick" style="left:33.33%"></span><span class="energyTick" style="left:66.66%"></span>
+   <svg class="energyBolt" data-energy-bolt style="left:calc(${pct}% - 1.35rem)" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+  </div>
+  <div class="energyLabels" aria-hidden="true">${ENERGY_LEVELS.map(([v,l])=>`<span data-energy-label="${v}"${v===level?' class="on"':''}>${l}</span>`).join('')}</div>
  </div>`;
 }
 function saveHelperPlan(patch){
@@ -9155,14 +9199,62 @@ function bind(){
   }
   saveHelperPlan({mode:plan.mode==='leve'?'normal':'leve'});
  });
- $$('[data-helper-energy]').forEach(b=>b.onclick=()=>{
-  const energy=b.dataset.helperEnergy,plan=helperPlanState();
-  saveHelperPlan({energy,energyDate:today(),
-   mode:energy==='pouca'?plan.mode:'normal',
-   restTodayDate:energy==='pouca'?plan.restTodayDate:''});
-  toast(energy==='pouca'?'Pouca energia: lista leve hoje, sem dívida.'
-   :energy==='muita'?'Muita energia: o ajudante puxa o pesado.'
-   :'Energia média: missão normal de hoje.');
+ /* barra de energia: toque/arrasto escolhe a zona, setas mudam o nível */
+ $$('[data-energy-bar]').forEach(bar=>{
+  const setEnergy=energy=>{
+   const plan=helperPlanState();
+   if(plan.energy===energy)return;
+   saveHelperPlan({energy,energyDate:today(),
+    mode:energy==='pouca'?plan.mode:'normal',
+    restTodayDate:energy==='pouca'?plan.restTodayDate:''});
+   toast(energy==='pouca'?'Pouca energia: lista leve hoje, sem dívida.'
+    :energy==='muita'?'Muita energia: o ajudante puxa o pesado.'
+    :'Energia média: missão normal de hoje.');
+  };
+  const zoneAt=x=>{const r=bar.getBoundingClientRect();
+   const ratio=Math.min(1,Math.max(0,(x-r.left)/r.width));
+   return ratio<1/3?'pouca':ratio<2/3?'media':'muita';};
+  const preview=level=>{
+   const [,label,pct]=ENERGY_LEVELS.find(([v])=>v===level);
+   bar.dataset.level=level;bar.dataset.marked='true';
+   bar.setAttribute('aria-valuenow',pct);
+   bar.setAttribute('aria-valuetext',`${label}, ${pct}%`);
+   const fill=bar.querySelector('[data-energy-fill]');if(fill)fill.style.width=pct+'%';
+   const bolt=bar.querySelector('[data-energy-bolt]');if(bolt)bolt.style.left=`calc(${pct}% - 1.35rem)`;
+   const wrap=bar.closest('.helperEnergy');
+   const val=wrap&&wrap.querySelector('[data-energy-val]');
+   if(val)val.textContent=`${pct}% · ${label}`;
+   if(wrap)wrap.querySelectorAll('[data-energy-label]').forEach(el=>
+    el.classList.toggle('on',el.dataset.energyLabel===level));
+  };
+  let dragging=false,pending='';
+  bar.addEventListener('pointerdown',e=>{
+   dragging=true;pending=zoneAt(e.clientX);preview(pending);
+   try{bar.setPointerCapture(e.pointerId)}catch(err){}
+   e.preventDefault();
+  });
+  bar.addEventListener('pointermove',e=>{
+   if(!dragging)return;pending=zoneAt(e.clientX);preview(pending);
+  });
+  const finish=()=>{if(!dragging)return;dragging=false;
+   if(pending)setEnergy(pending);pending='';};
+  bar.addEventListener('pointerup',finish);
+  bar.addEventListener('pointercancel',finish);
+  bar.addEventListener('keydown',e=>{
+   const order=['pouca','media','muita'];
+   const cur=order.indexOf(bar.dataset.level);
+   let next=null;
+   if(e.key==='ArrowRight'||e.key==='ArrowUp')next=order[Math.min(2,cur+1)];
+   else if(e.key==='ArrowLeft'||e.key==='ArrowDown')next=order[Math.max(0,cur-1)];
+   else if(e.key==='Home')next='pouca';
+   else if(e.key==='End')next='muita';
+   if(!next)return;
+   e.preventDefault();
+   if(next===helperPlanState().energy)return;
+   setEnergy(next);
+   const fresh=document.querySelector('[data-energy-bar]');
+   if(fresh)fresh.focus();
+  });
  });
  $$('[data-helper-rest-today]').forEach(b=>b.onclick=()=>{
   saveHelperPlan({restTodayDate:today()});
