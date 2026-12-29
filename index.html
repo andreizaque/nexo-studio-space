@@ -6162,6 +6162,26 @@ body.dark .guideCard{background:linear-gradient(150deg,color-mix(in srgb,var(--s
  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 @media(max-width:420px){.guideCard{padding:1.3rem 1.1rem 1.15rem}.guideNext{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.guideCard,.guideStepAnim{animation:none}}
+/* ===== Selo honesto de salvamento (29/12/2026): salvo / salvando /
+   neste aparelho, acrílico verde discreto no topo ===== */
+.saveSeal{flex:none;display:inline-flex;align-items:center;gap:.4rem;
+ min-height:2.2rem;padding:.35rem .75rem;border-radius:999px;
+ font-size:.78rem;font-weight:800;letter-spacing:.01em;color:var(--fg);
+ border:1px solid var(--glass-line);
+ background:linear-gradient(150deg,color-mix(in srgb,var(--site-accent) 26%,rgba(255,255,255,.5)),color-mix(in srgb,var(--site-accent) 12%,rgba(255,255,255,.28)));
+ -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+body.dark .saveSeal{background:linear-gradient(150deg,color-mix(in srgb,var(--site-accent) 30%,rgba(8,30,16,.66)),color-mix(in srgb,var(--site-accent) 16%,rgba(8,30,16,.5)))}
+.saveSeal[hidden]{display:none!important}
+.saveSeal .sealDot{width:.5rem;height:.5rem;border-radius:99px;background:var(--site-accent);flex:none}
+.saveSeal.pending .sealDot{background:transparent;border:2px solid var(--site-accent);box-sizing:border-box}
+.saveSeal.busy .sealDot{animation:pulse 1s infinite alternate}
+@media(max-width:420px){.saveSeal{padding:.3rem .55rem;font-size:.72rem;min-height:2rem}}
+/* topo estreito com selo: logo vira só o símbolo, nada fica cortado */
+@media(max-width:560px){
+ body:has(#saveSeal:not([hidden])) .hbar .logo{flex:none;width:2.55rem;overflow:hidden}
+ body:has(#saveSeal:not([hidden])) .hbar .logo .logoLock{height:.95rem;width:auto;max-width:none}
+}
 </style></head><body data-color="green">
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div id="ldStage">
@@ -6195,7 +6215,7 @@ setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?1400:1900)
 <header><div class="shell"><div class="hbar">
 <button class="chip" id="menuBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menuOverlay" aria-label="Abrir menu"><span class="icMorph" aria-hidden="true"><i></i><i></i><i></i></span><span class="menuWord"> Menu</span></button>
 <button class="logo" data-go="painel" aria-label="Nexo, ir para o início"><img class="logoLock" src="logo-nexo.svg" alt="nexo"></button>
-<div class="chip" id="clock">—</div>
+<div class="chip" id="clock">—</div><span id="saveSeal" class="saveSeal" role="status" aria-live="polite" hidden></span>
 <div class="accountActions"><button type="button" class="chip gearBtn" data-go="config" aria-label="Abrir configurações" title="Configurações"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="gearWord">Ajustes</span></button><button type="button" class="themeToggle" data-theme-toggle role="switch" aria-checked="false" aria-label="Alternar tema claro e escuro" title="Claro / escuro"><span class="ttKnob" aria-hidden="true"><span class="ttSun"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="ttMoon"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></span></span></button>
 <button class="btnGhost" data-go="conta" data-auth="login" id="headerLogin">Entrar</button>
 <button class="btnCreate" data-go="conta" data-auth="signup" id="headerSignup">Criar conta</button>
@@ -6245,6 +6265,7 @@ setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?1400:1900)
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const uid=()=>Math.random().toString(36).slice(2,10);
+const hashStr=v=>{let h=0x811c9dc5;const t=String(v);for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),0x01000193);return (h>>>0).toString(36)};
 const fmtDate=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>fmtDate(new Date());
 const daysUntil=ds=>Math.round((new Date(ds+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5);
@@ -6289,7 +6310,7 @@ function normalizeState(x){
    colorTone:/^#[0-9a-f]{6}$/i.test(a.colorTone||'')?a.colorTone:undefined,
    colorHue:Number.isFinite(Number(a.colorHue))?Number(a.colorHue):undefined,topics}});
  const mapSubj=id=>subjMap.get(id)||(o.subjects.some(a=>a.id===id)?id:'');
- o.sessions=arr(x.sessions,10000).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(a.id),date:dateOk(a.date),subjectId:mapSubj(a.subjectId),
+ o.sessions=arr(x.sessions,10000).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(typeof a.id==='string'&&a.id?a.id:'lg'+hashStr([a.date,a.subjectId,a.category,a.minutes,a.questions,a.mode,a.correct,a.wrong].join('|'))),date:dateOk(a.date),subjectId:mapSubj(a.subjectId),
   category:str(a.category||'Teoria',60),minutes:num(a.minutes,0,0,100000),questions:Math.round(num(a.questions,0,0,1000000)),
   mode:str(a.mode||'manual',30),bonus:!!a.bonus,correct:Math.round(num(a.correct,0,0,1000000)),wrong:Math.round(num(a.wrong,0,0,1000000)),note:str(a.note||'',300)})).filter(a=>a.minutes>0);
  o.grades={};
@@ -6314,7 +6335,7 @@ function normalizeState(x){
  const acts=arr(x.focusActivities,200).filter(a=>a&&typeof a==='object'&&str(a.name,120).trim());
  o.focusActivities=acts.length?acts.map(a=>({id:safeId(a.id),name:str(a.name,120),goalMin:num(a.goalMin,0,0,100000)})):d.focusActivities;
  const actIds=new Set(o.focusActivities.map(a=>a.id));
- o.focusSessions=arr(x.focusSessions,10000).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(a.id),date:dateOk(a.date),
+ o.focusSessions=arr(x.focusSessions,10000).filter(a=>a&&typeof a==='object').map(a=>({id:safeId(typeof a.id==='string'&&a.id?a.id:'lgf'+hashStr([a.date,a.activityId,a.minutes].join('|'))),date:dateOk(a.date),
   activityId:actIds.has(a.activityId)?a.activityId:(o.focusActivities[0]?.id||''),minutes:num(a.minutes,0,0,100000)})).filter(a=>a.minutes>0);
  o.flashReviews=arr(x.flashReviews,10000).filter(a=>a&&typeof a==='object').map(a=>({date:dateOk(a.date),
   deckId:typeof a.deckId==='string'?a.deckId.slice(0,64):'',count:Math.round(num(a.count,0,0,100000)),
@@ -6412,9 +6433,10 @@ let S; try{S=normalizeState(JSON.parse(localStorage.getItem('nss_v1')))}catch(e)
 if(!S){S=defaultState()}
 /* SYNC_PURE_START — decisão de sincronização (testável sem DOM/rede).
    Compara o conteúdo local e o da nuvem com a última base conhecida
-   (hash do último estado reconciliado nesta conta). Relógio sozinho não
-   decide: se os dois lados mudaram desde a base, é conflito e quem
-   escolhe é o André. Nada é sobrescrito em silêncio. */
+   (hash do último estado reconciliado nesta conta). Se os dois lados
+   mudaram desde a base, a fusão é AUTOMÁTICA (mergeStates abaixo):
+   estudo feito nunca fica preso esperando escolha manual. Escolha
+   manual só resta para dado pendente de outra conta. */
 function syncCanonical(v){
  if(Array.isArray(v))return '['+v.map(syncCanonical).join(',')+']';
  if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+syncCanonical(v[k])).join(',')+'}';
@@ -6435,25 +6457,237 @@ function syncIsEmpty(state){
  return !(arr('blocks')||arr('pages')||arr('subjects')||arr('sessions')||S_planner_nonempty(state)||arr('decks')||arr('schedule')||arr('exams')||arr('goals')||arr('focusSessions')||arr('flashReviews')||arr('calcHistory')||arr('assistantLog')||state.assistantPlan?.date||state.assistantPlan?.weekClosedAt||grades||profile);
 }
 function decideSyncAction(x){
- const {localHash,cloudHash,baseHash,localEmpty,cloudExists,cloudEmpty,accountMatches,localChangedOffline}=x;
+ const {localHash,cloudHash,baseHash,localEmpty,cloudExists,cloudEmpty,accountMatches,accountMismatch,localChangedOffline}=x;
  if(cloudExists&&localHash===cloudHash)return 'synced';
- if(!cloudExists){
-  if(localChangedOffline&&!accountMatches)return 'conflict';
-  return localEmpty?'synced':'push';
- }
+ /* Dado pendente de OUTRA conta nunca entra sozinho nesta conta:
+    é o único caso que continua pedindo escolha manual. */
+ if(localChangedOffline&&accountMismatch)return 'conflict';
+ if(!cloudExists)return localEmpty?'synced':'push';
  if(baseHash&&accountMatches){
   const localChanged=localHash!==baseHash,cloudChanged=cloudHash!==baseHash;
-  if(localChanged&&cloudChanged)return 'conflict';
+  if(localChanged&&cloudChanged)return 'merge';
   if(cloudChanged)return 'pull';
   if(localChanged)return 'push';
   return 'synced';
  }
  if(localEmpty)return 'pull';
- if(cloudEmpty){
-  if(localChangedOffline&&!accountMatches)return 'conflict';
-  return 'push';
+ if(cloudEmpty)return 'push';
+ return 'merge';
+}
+/* Fusão automática dos dois lados (29/12/2026). Regras:
+   - registros com id unem por id, sem duplicar e sem apagar;
+   - com base conhecida (último estado reconciliado), vale três vias:
+     quem não mudou desde a base cede para quem mudou, e exclusão de
+     um lado só apaga se o outro lado não tiver editado o item;
+   - sem base (aparelho antigo), união com desempates seguros: feito
+     vence não feito, contadores pegam o maior, texto dos dois lados
+     é preservado junto, campo vazio cede para campo preenchido. */
+function syncClone(v){return v==null?v:JSON.parse(JSON.stringify(v))}
+function syncEq(a,b){return syncCanonical(a)===syncCanonical(b)}
+function syncIsBlank(v){return v===null||v===undefined||v===''||(Array.isArray(v)&&!v.length)}
+function mergeScalar(l,c,b,prefer){
+ if(syncEq(l,c))return syncClone(l);
+ if(b!==undefined){if(syncEq(l,b))return syncClone(c);if(syncEq(c,b))return syncClone(l)}
+ if(syncIsBlank(l)&&!syncIsBlank(c))return syncClone(c);
+ if(syncIsBlank(c)&&!syncIsBlank(l))return syncClone(l);
+ return syncClone(prefer==='cloud'?c:l);
+}
+function mergeTextKeepBoth(l,c,b){
+ const lt=String(l||''),ct=String(c||'');
+ if(lt===ct)return lt;
+ if(b!==undefined){if(lt===String(b||''))return ct;if(ct===String(b||''))return lt}
+ if(!lt)return ct;if(!ct)return lt;
+ if(lt.includes(ct))return lt;if(ct.includes(lt))return ct;
+ return lt+'\n\n— outra versão:\n'+ct;
+}
+function mergePlainObject(l,c,b,prefer){
+ const out={},keys=new Set([...Object.keys(l||{}),...Object.keys(c||{})]);
+ for(const k of keys){
+  const lv=l?l[k]:undefined,cv=c?c[k]:undefined,bv=b?b[k]:undefined;
+  if(lv&&cv&&typeof lv==='object'&&typeof cv==='object'&&!Array.isArray(lv)&&!Array.isArray(cv))
+   out[k]=mergePlainObject(lv,cv,bv&&typeof bv==='object'?bv:undefined,prefer);
+  else if(Array.isArray(lv)&&Array.isArray(cv)){
+   if(bv!==undefined&&syncEq(lv,bv))out[k]=syncClone(cv);
+   else if(bv!==undefined&&syncEq(cv,bv))out[k]=syncClone(lv);
+   else out[k]=[...new Set([...lv,...cv].map(v=>v&&typeof v==='object'?JSON.stringify(v):v))]
+     .map(v=>{if(typeof v==='string'&&(v.startsWith('{')||v.startsWith('['))){try{return JSON.parse(v)}catch(e){return v}}return v});
+  }
+  else out[k]=mergeScalar(lv,cv,bv,prefer);
  }
- return 'conflict';
+ return out;
+}
+function mergeById(local,cloud,base,mergeItem,opts={}){
+ const L=Array.isArray(local)?local:[],C=Array.isArray(cloud)?cloud:[],B=Array.isArray(base)?base:null;
+ const cMap=new Map(C.filter(x=>x&&x.id).map(x=>[x.id,x]));
+ const bMap=B?new Map(B.filter(x=>x&&x.id).map(x=>[x.id,x])):null;
+ const seen=new Set(),out=[];
+ for(const item of L){
+  if(!item||!item.id){out.push(syncClone(item));continue}
+  seen.add(item.id);
+  const other=cMap.get(item.id),baseItem=bMap?bMap.get(item.id):undefined;
+  if(!other){
+   /* sumiu da nuvem: se estava na base e aqui não mudou, foi exclusão
+      do outro aparelho; se mudou aqui, fica (nada se perde). */
+   if(baseItem&&syncEq(item,baseItem)&&!opts.appendOnly)continue;
+   out.push(syncClone(item));continue;
+  }
+  out.push(mergeItem?mergeItem(item,other,baseItem):mergePlainObject(item,other,baseItem));
+ }
+ for(const item of C){
+  if(!item||!item.id){out.push(syncClone(item));continue}
+  if(seen.has(item.id))continue;
+  const baseItem=bMap?bMap.get(item.id):undefined;
+  if(baseItem&&syncEq(item,baseItem)&&!opts.appendOnly)continue; /* excluído aqui, igual na nuvem */
+  out.push(syncClone(item));
+ }
+ return out;
+}
+function mergeDoneItem(l,c,b){
+ const out=mergePlainObject(l,c,b);
+ out.done=!!(l.done||c.done);
+ return out;
+}
+function mergeReviewItem(l,c,b){
+ const out=mergePlainObject(l,c,b);
+ out.done=!!(l.done||c.done);
+ out.stage=Math.max(+l.stage||0,+c.stage||0);
+ out.attempts=Math.max(+l.attempts||0,+c.attempts||0);
+ out.successes=Math.max(+l.successes||0,+c.successes||0);
+ out.intervalDays=Math.max(+l.intervalDays||0,+c.intervalDays||0);
+ const later=String(l.lastDone||'')>=String(c.lastDone||'')?l:c;
+ if(later.lastDone){out.lastDone=later.lastDone;out.due=later.due;out.lastResult=later.lastResult||out.lastResult}
+ return out;
+}
+function mergeCardItem(l,c,b){
+ const out=mergePlainObject(l,c,b);
+ out.front=mergeScalar(l.front,c.front,b?b.front:undefined);
+ out.back=mergeScalar(l.back,c.back,b?b.back:undefined);
+ const ls=l.srs||{},cs=c.srs||{};
+ const pick=String(ls.last||'')!==String(cs.last||'')
+   ?(String(ls.last||'')>String(cs.last||'')?ls:cs)
+   :((+ls.reps||0)>=(+cs.reps||0)?ls:cs);
+ out.srs=syncClone(pick);
+ return out;
+}
+function mergeStates(local,cloud,base){
+ const L=local||{},C=cloud||{},B=base||null;
+ const out=syncClone(C);
+ const byId=(key,fn,opts)=>mergeById(L[key],C[key],B?B[key]:null,fn,opts);
+ out.subjects=byId('subjects',(l,c,b)=>{
+  const o=mergePlainObject(l,c,b);
+  o.topics=mergeById(l.topics,c.topics,b?b.topics:null,mergeDoneItem);
+  return o});
+ out.sessions=byId('sessions',(l,c,b)=>{
+  const o=mergePlainObject(l,c,b);
+  o.minutes=Math.max(+l.minutes||0,+c.minutes||0);
+  for(const k of ['questions','correct','wrong'])
+   if(l[k]!==undefined||c[k]!==undefined)o[k]=Math.max(+l[k]||0,+c[k]||0);
+  return o},{appendOnly:true}).sort((a,b2)=>String(a.date||'').localeCompare(String(b2.date||'')));
+ out.focusActivities=byId('focusActivities');
+ /* atividades padrão nascem com id diferente em cada aparelho:
+    mesmo nome vira uma só e as sessões apontam para ela. */
+ const actByName=new Map(),actRemap=new Map();
+ out.focusActivities=out.focusActivities.filter(a=>{
+  const k=String(a.name||'').trim().toLowerCase();
+  if(actByName.has(k)){actRemap.set(a.id,actByName.get(k));return false}
+  actByName.set(k,a.id);return true});
+ out.focusSessions=byId('focusSessions',(l,c,b)=>{
+  const o=mergePlainObject(l,c,b);
+  o.minutes=Math.max(+l.minutes||0,+c.minutes||0);
+  return o},{appendOnly:true}).sort((a,b2)=>String(a.date||'').localeCompare(String(b2.date||'')));
+ if(actRemap.size)for(const f of out.focusSessions)
+  if(actRemap.has(f.activityId))f.activityId=actRemap.get(f.activityId);
+ out.decks=byId('decks',(l,c,b)=>{
+  const o=mergePlainObject(l,c,b);
+  o.cards=mergeById(l.cards,c.cards,b?b.cards:null,mergeCardItem);
+  return o});
+ out.schedule=byId('schedule');
+ out.exams=byId('exams');
+ out.goals=byId('goals',mergeDoneItem);
+ out.reviews=byId('reviews',mergeReviewItem);
+ out.errorLog=byId('errorLog',mergeDoneItem);
+ out.pages=byId('pages');
+ out.blocks=byId('blocks',(l,c,b)=>{
+  const o=mergePlainObject(l,c,b);
+  o.body=mergeTextKeepBoth(l.body,c.body,b?b.body:undefined);
+  o.title=mergeScalar(l.title,c.title,b?b.title:undefined);
+  return o});
+ /* notas: por matéria e tipo; vazio cede, três vias quando há base */
+ out.grades={};
+ const gradeIds=new Set([...Object.keys(L.grades||{}),...Object.keys(C.grades||{})]);
+ for(const id of gradeIds){
+  out.grades[id]={};
+  for(const k of ['mensal','bimestral','qualitativa','recuperacao'])
+   out.grades[id][k]=mergeScalar(L.grades?.[id]?.[k]??null,C.grades?.[id]?.[k]??null,
+     B?B.grades?.[id]?.[k]??null:undefined);
+ }
+ /* revisões de flashcard não têm id: chave data+baralho, maior contagem */
+ const frMap=new Map();
+ for(const r of [...(C.flashReviews||[]),...(L.flashReviews||[])]){
+  if(!r)continue;const k=String(r.date||'')+'|'+String(r.deckId||'');
+  const prev=frMap.get(k);
+  if(!prev||(+r.count||0)>(+prev.count||0))frMap.set(k,syncClone(r));
+ }
+ out.flashReviews=[...frMap.values()].sort((a,b2)=>String(a.date||'').localeCompare(String(b2.date||'')));
+ const dcMap=new Map();
+ for(const d of [...(C.dayCloses||[]),...(L.dayCloses||[])]){
+  if(!d||!d.date)continue;
+  const prev=dcMap.get(d.date);
+  dcMap.set(d.date,{date:d.date,note:prev?mergeTextKeepBoth(d.note,prev.note):String(d.note||'')});
+ }
+ out.dayCloses=[...dcMap.values()].sort((a,b2)=>String(a.date).localeCompare(String(b2.date)));
+ const calcSeen=new Set();out.calcHistory=[];
+ for(const h of [...(L.calcHistory||[]),...(C.calcHistory||[])]){
+  if(!h)continue;const k=String(h.expr||'')+'='+String(h.result||'');
+  if(calcSeen.has(k))continue;calcSeen.add(k);out.calcHistory.push(syncClone(h));
+ }
+ const logSeen=new Set();out.assistantLog=[];
+ for(const m of [...(C.assistantLog||[]),...(L.assistantLog||[])]){
+  if(!m)continue;const k=String(m.from||'')+'|'+String(m.text||'');
+  if(logSeen.has(k))continue;logSeen.add(k);out.assistantLog.push(syncClone(m));
+ }
+ out.planner={
+  yearGoal:mergeScalar(L.planner?.yearGoal||'',C.planner?.yearGoal||'',B?B.planner?.yearGoal:undefined),
+  habits:mergeById(L.planner?.habits,C.planner?.habits,B?B.planner?.habits:null,(l,c,b)=>{
+   const o=mergePlainObject(l,c,b);o.checks={...(c.checks||{})};
+   for(const [k,v] of Object.entries(l.checks||{}))
+    o.checks[k]=Math.max(+o.checks[k]||0,+v||0);
+   return o}),
+  focusAreas:mergeById(L.planner?.focusAreas,C.planner?.focusAreas,B?B.planner?.focusAreas:null)};
+ out.cycle=mergePlainObject(L.cycle||{},C.cycle||{},B?B.cycle:undefined);
+ out.cycle.blocks=mergeById(L.cycle?.blocks,C.cycle?.blocks,B?B.cycle?.blocks:null);
+ /* energia do dia: vale a marcação mais recente */
+ const lap=L.assistantPlan||{},cap=C.assistantPlan||{};
+ out.assistantPlan=mergePlainObject(lap,cap,B?B.assistantPlan:undefined);
+ const energySide=String(lap.energyDate||'')>=String(cap.energyDate||'')?lap:cap;
+ if(lap.energy!==undefined||cap.energy!==undefined)out.assistantPlan.energy=energySide.energy||'';
+ if(lap.energyDate!==undefined||cap.energyDate!==undefined)out.assistantPlan.energyDate=energySide.energyDate||'';
+ if(lap.restTodayDate!==undefined||cap.restTodayDate!==undefined)
+  out.assistantPlan.restTodayDate=[lap.restTodayDate||'',cap.restTodayDate||''].sort().pop()||'';
+ out.assistantPlan.dismissed=[...new Set([...(lap.dismissed||[]),...(cap.dismissed||[])])];
+ out.settings=mergePlainObject(L.settings||{},C.settings||{},B?B.settings:undefined);
+ if(L.settings?.goalChosen!==undefined||C.settings?.goalChosen!==undefined)
+  out.settings.goalChosen=Math.max(+L.settings?.goalChosen||0,+C.settings?.goalChosen||0);
+ if(L.settings?.colorChosen!==undefined||C.settings?.colorChosen!==undefined)
+  out.settings.colorChosen=Math.max(+L.settings?.colorChosen||0,+C.settings?.colorChosen||0);
+ out.custom=mergePlainObject(L.custom||{},C.custom||{},B?B.custom:undefined);
+ out.profile=mergePlainObject(L.profile||{},C.profile||{},B?B.profile:undefined);
+ const onRank={pending:0,legacy:1,skipped:2,completed:3};
+ if(L.profile?.onboardingStatus!==undefined||C.profile?.onboardingStatus!==undefined)
+  out.profile.onboardingStatus=(onRank[L.profile?.onboardingStatus]||0)>=(onRank[C.profile?.onboardingStatus]||0)
+   ?(L.profile?.onboardingStatus||'legacy'):(C.profile?.onboardingStatus||'legacy');
+ const guideRank={'':0,pending:1,skipped:2,seen:3};
+ if(L.profile?.guideStatus!==undefined||C.profile?.guideStatus!==undefined)
+  out.profile.guideStatus=(guideRank[L.profile?.guideStatus]||0)>=(guideRank[C.profile?.guideStatus]||0)
+   ?(L.profile?.guideStatus||''):(C.profile?.guideStatus||'');
+ out.profile.hardSubjects=[...new Set([...(L.profile?.hardSubjects||[]),...(C.profile?.hardSubjects||[])])];
+ out.community=mergePlainObject(L.community||{},C.community||{},B?B.community:undefined);
+ out.community.localPosts=mergeById(L.community?.localPosts,C.community?.localPosts,B?B.community?.localPosts:null);
+ out.community.localAnswers=mergeById(L.community?.localAnswers,C.community?.localAnswers,B?B.community?.localAnswers:null);
+ out.community.joinedRooms=[...new Set([...(L.community?.joinedRooms||[]),...(C.community?.joinedRooms||[])])];
+ out.community.blocked=[...new Set([...(L.community?.blocked||[]),...(C.community?.blocked||[])])];
+ out.v=Math.max(+L.v||2,+C.v||2);
+ return out;
 }
 /* SYNC_PURE_END */
 /* Metadados de sincronização ficam fora dos dados sincronizados:
@@ -6462,6 +6696,24 @@ function decideSyncAction(x){
 let syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:'',localChangedAt:'',pending:false,lastSyncAt:''};
 try{syncMeta={...syncMeta,...JSON.parse(localStorage.getItem('nss_sync_meta')||'{}')}}catch(e){}
 function saveSyncMeta(){try{localStorage.setItem('nss_sync_meta',JSON.stringify(syncMeta))}catch(e){}}
+/* Último estado reconciliado guardado neste aparelho: é a base da fusão
+   de três vias. Só vale se o hash bater com syncMeta.baseHash. */
+const SYNC_BASE_KEY='nss_sync_base';
+function saveSyncBaseSnapshot(hash){
+ try{
+  if(syncHash(S)!==hash)return;
+  const payload=JSON.stringify(syncContent(S));
+  if(payload.length<900000)localStorage.setItem(SYNC_BASE_KEY,payload);
+  else localStorage.removeItem(SYNC_BASE_KEY);
+ }catch(e){}
+}
+function loadSyncBaseSnapshot(){
+ try{
+  const raw=localStorage.getItem(SYNC_BASE_KEY);if(!raw)return null;
+  const parsed=normalizeState(JSON.parse(raw));
+  return parsed&&syncMeta.baseHash&&syncHash(parsed)===syncMeta.baseHash?parsed:null;
+ }catch(e){return null}
+}
 if(!syncMeta.localHash){syncMeta.localHash=syncHash(S);saveSyncMeta()}
 function save(opts={}){
  try{localStorage.setItem('nss_v1',JSON.stringify(S))}catch(e){toast('Não foi possível salvar neste navegador (armazenamento cheio ou bloqueado). Exporte seus dados.')}
@@ -6471,6 +6723,7 @@ function save(opts={}){
   syncMeta.localHash=h;syncMeta.localChangedAt=new Date().toISOString();syncMeta.pending=true;saveSyncMeta();
   if(typeof cloudSession!=='undefined'&&cloudSession)scheduleAutoSync();
  }else if(syncMeta.pending&&typeof cloudSession!=='undefined'&&cloudSession)scheduleAutoSync();
+ try{updateSyncUi()}catch(e){/* selo ainda inicializando */}
 }
 /* ===== Backup local (rollback) + logs locais =====
    Snapshots só neste aparelho, teto de 5 e ~1,2 MB no total, sem chave
@@ -8789,7 +9042,7 @@ function bind(){
   if(cloudSession&&initialCloudCheck!=='done'){
    profileOnboarding=true;profileEditing=false;view='perfil';render();window.scrollTo({top:0,behavior:'instant'});
    const r=await reconcileSync('retry');
-   if(initialCloudCheck!=='done'){render();toast(r==='conflict'?'Escolha qual versão manter no aviso abaixo. Nada foi apagado e seu perfil não será pedido de novo antes disso.':'Ainda não deu para conferir a nuvem. Nada foi apagado; tente de novo com internet.');return}
+   if(initialCloudCheck!=='done'){render();toast(r==='conflict'?'Há dados de outra conta neste aparelho: escolha no aviso abaixo. Nada foi apagado.':'Ainda não deu para conferir a nuvem. Nada foi apagado; tente de novo com internet.');return}
    if(S.profile?.onboardingStatus!=='pending'){profileOnboarding=false;view='perfil';render();toast('Seu perfil já estava salvo na nuvem ✓');return}
   }
   profileOnboarding=true;profileEditing=false;profileStep=0;profileAvatarDraft=null;profileDraft=null;view='perfil';render();window.scrollTo({top:0,behavior:'instant'})});
@@ -9108,7 +9361,7 @@ function bind(){
    S.cloud.url=url;if(k)S.cloud.anonKey=k;
    save({sync:false});toast(cloudReady()?'Configuração salva. Entre na conta deste projeto para sincronizar.':'Preencha URL e chave pública');render();flashBtnState($('#cloudCfgSaveBtn'),'success','✓ Salvo','Salvar configuração')});
  on('#cloudResetCfgBtn','click',()=>{if(!cloudIsDefault()){cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');syncMeta={userId:'',baseHash:'',baseCloudAt:'',localHash:syncHash(S),localChangedAt:syncMeta.localChangedAt,pending:syncMeta.pending,lastSyncAt:''};saveSyncMeta()}S.cloud={...S.cloud,...DEFAULT_CLOUD};save({sync:false});toast('Projeto padrão do Nexo restaurado');render()});
- on('#painelPushBtn','click',async e=>{const out=await runAsyncButton(e.currentTarget,{busy:'Sincronizando…',success:'✓ Sincronizado',error:'Erro ao sincronizar',refind:'#painelPushBtn'},async()=>{const r=await reconcileSync('manual');toast(r==='conflict'?'Há um conflito para você escolher abaixo.':'Sincronizado ✓');render();return r==='conflict'?'Escolher versão abaixo':null});if(!out.ok&&out.error.message!=='busy')toast(out.error.message)});
+ on('#painelPushBtn','click',async e=>{const out=await runAsyncButton(e.currentTarget,{busy:'Sincronizando…',success:'✓ Sincronizado',error:'Erro ao sincronizar',refind:'#painelPushBtn'},async()=>{const r=await reconcileSync('manual');toast(r==='conflict'?'Há dados de outra conta neste aparelho: escolha abaixo.':'Sincronizado ✓');render();return r==='conflict'?'Escolher versão abaixo':null});if(!out.ok&&out.error.message!=='busy')toast(out.error.message)});
  $$('[data-authmode]').forEach(b=>b.onclick=()=>setAuthMode(b.dataset.authmode));
  const birthYearEl=$('#authBirthYear');
  if(birthYearEl)birthYearEl.addEventListener('input',()=>{
@@ -9154,7 +9407,7 @@ function bind(){
      const syncResult=await reconcileSync('login');
      const needsProfile=S.profile?.onboardingStatus==='pending'&&initialCloudCheck==='done';
      profileOnboarding=needsProfile;profileEditing=false;profileStep=0;profileAvatarDraft=null;view=needsProfile?'perfil':'painel';render();flashBtnState($('#sideAccount'),'success','✓');
-     showAuthMsg(syncResult==='conflict'?'Você entrou, mas este aparelho e a nuvem mudaram ao mesmo tempo. Escolha abaixo qual versão manter — nada foi apagado e seu perfil não será pedido de novo antes dessa escolha.':initialCloudCheck!=='done'?'Você entrou ✓ Ainda não deu para baixar seus dados da nuvem, então o Nexo não vai pedir seu perfil de novo agora. Nada foi apagado; ele confere de novo quando a conexão voltar.':'Pronto, você entrou ✓ A sincronização automática está ligada: seus dados já foram comparados com a nuvem e as próximas alterações salvam sozinhas.',syncResult==='conflict'||initialCloudCheck!=='done'?'info':'success');
+     showAuthMsg(syncResult==='conflict'?'Você entrou. Há dados de outra conta neste aparelho: escolha abaixo qual versão manter — nada foi apagado e nenhum estudo se perde.':initialCloudCheck!=='done'?'Você entrou ✓ Ainda não deu para baixar seus dados da nuvem, então o Nexo não vai pedir seu perfil de novo agora. Nada foi apagado; ele confere de novo quando a conexão voltar.':'Pronto, você entrou ✓ A sincronização automática está ligada: seus dados já foram comparados com a nuvem e as próximas alterações salvam sozinhas.',syncResult==='conflict'||initialCloudCheck!=='done'?'info':'success');
      toast(needsProfile?'Conta pronta. Vamos montar seu perfil.':'Você entrou ✓')}
     else{setAuthMode('login');const pass=$('#authPassword');if(pass)pass.value='';
      showAuthMsg('Conta criada ✓ Falta confirmar o e-mail: abra seu e-mail (olhe também o spam), toque no link de confirmação, volte aqui e toque em Entrar com o mesmo e-mail e senha. Se o e-mail não chegar em alguns minutos, toque em Reenviar confirmação.','success');
@@ -9450,7 +9703,7 @@ document.addEventListener('submit',async e=>{
    const needsProfile=S.profile?.onboardingStatus==='pending'&&initialCloudCheck==='done';
    profileOnboarding=needsProfile;profileEditing=false;profileStep=0;profileAvatarDraft=null;
    view=needsProfile?'perfil':'painel';render();
-   toast(syncResult==='conflict'?'Você entrou ✓ Escolha qual versão dos dados manter. Nada foi apagado.':initialCloudCheck!=='done'?'Você entrou ✓ Ainda conferindo a nuvem; seu perfil não será pedido de novo agora.':'Você entrou ✓');
+   toast(syncResult==='conflict'?'Você entrou ✓ Há dados de outra conta aqui: escolha qual versão manter. Nada foi apagado.':initialCloudCheck!=='done'?'Você entrou ✓ Ainda conferindo a nuvem; seu perfil não será pedido de novo agora.':'Você entrou ✓');
   }catch(err){
    gate.fails=(gate.fails||0)+1;if(gate.fails>=5){gate.until=Date.now()+60000;gate.fails=0}
    try{sessionStorage.setItem('nexo_mfa_gate',JSON.stringify(gate))}catch(e2){}
@@ -9568,7 +9821,7 @@ function fmtSyncTime(iso){
  return d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 }
 function syncStatusText(){
- if(syncConflict)return 'Conflito de sincronização: este aparelho e a nuvem mudaram ao mesmo tempo. Escolha qual versão manter — nada foi apagado.';
+ if(syncConflict)return 'Há dados neste aparelho de outra conta. Escolha qual versão manter — nada foi apagado e nenhum estudo se perde.';
  if(!cloudSession)return syncMeta.pending?'Há alterações salvas neste aparelho ainda não enviadas. Entre na sua conta para sincronizar.':'Entre na sua conta para sincronizar automaticamente.';
  if(syncUi.status==='syncing')return 'Sincronizando com a nuvem…';
  if(syncUi.status==='offline')return 'Sem internet — salvo aqui. Envia sozinho depois.';
@@ -9583,7 +9836,23 @@ function setSyncUi(status,message=''){
  clearTimeout(syncHideTimer);
  if(status==='saved')syncHideTimer=setTimeout(()=>{if(syncUi.status==='saved'){syncUi={status:'idle',message:''};updateSyncUi()}},4500);
 }
+function updateSaveSeal(){
+ const seal=$('#saveSeal');if(!seal)return;
+ let text='',cls='';
+ if(syncConflict){text='neste aparelho';cls='pending'}
+ else if(!cloudSession){if(syncMeta.pending){text='neste aparelho';cls='pending'}}
+ else if(syncUi.status==='syncing'||syncUi.status==='pending'||syncMeta.pending){
+  if(syncUi.status==='offline'||syncUi.status==='error'){text='neste aparelho';cls='pending'}
+  else{text='salvando…';cls='busy'}
+ }
+ else if(syncMeta.lastSyncAt||syncUi.status==='saved'){text='✓ salvo';cls='saved'}
+ seal.hidden=!text;
+ seal.className='saveSeal '+cls;
+ seal.innerHTML=text?'<span class="sealDot" aria-hidden="true"></span>'+esc(text):'';
+ seal.title=text==='✓ salvo'?'Estudo salvo na nuvem':text==='salvando…'?'Salvando na nuvem':'Salvo neste aparelho; sobe sozinho quando der';
+}
 function updateSyncUi(){
+ updateSaveSeal();
  const bar=$('#syncBar');
  /* Faixa no fluxo (29/12): dentro do main, antes do conteúdo, para
     nunca cobrir botão/campo nem roubar toque no celular. */
@@ -9593,9 +9862,10 @@ function updateSyncUi(){
  if(!bar)return;
  if(syncConflict){
   bar.className='syncBar show conflict warn';
-  bar.innerHTML='<div><b>Este aparelho e a nuvem mudaram ao mesmo tempo.</b><br>'+
-   'Nada foi apagado. <b>Manter deste aparelho</b> envia esta versão para a sua conta e substitui a da nuvem. '+
-   '<b>Baixar da nuvem</b> substitui os dados deste aparelho pelos da nuvem.'+
+  bar.innerHTML='<div><b>Dados deste aparelho são de outra conta.</b><br>'+
+   'Nada foi apagado e nenhum estudo se perde: as sessões dos dois lados são unidas em qualquer escolha. '+
+   '<b>Manter deste aparelho</b> envia esta versão para a sua conta. '+
+   '<b>Baixar da nuvem</b> traz os dados da conta atual para este aparelho.'+
    (syncConflict.cloudUpdatedAt?'<br><span style="opacity:.75">Versão da nuvem: '+esc(fmtSyncTime(syncConflict.cloudUpdatedAt))+'.</span>':'')+'</div>'+
    '<div class="syncActions"><button type="button" id="syncKeepLocal">Manter deste aparelho</button>'+
    '<button type="button" class="alt" id="syncTakeCloud">Baixar da nuvem</button></div>';
@@ -9610,6 +9880,15 @@ function updateSyncUi(){
  const retry=(syncUi.status==='error'||syncUi.status==='offline')?'<button type="button" id="syncRetry">Tentar de novo</button>':'';
  bar.innerHTML='<span class="syncDot" aria-hidden="true"></span><span>'+esc(syncStatusText())+'</span>'+retry;
  const r=$('#syncRetry');if(r)r.onclick=async()=>{const out=await runAsyncButton(r,{busy:'Sincronizando…',success:'✓ Sincronizado',error:'Erro ao sincronizar'},async()=>{await reconcileSync('retry')});if(!out.ok&&out.error.message!=='busy')toast(out.error.message)};
+}
+let syncRetryAttempt=0;
+function scheduleSyncRetry(){
+ if(!cloudSession||syncConflict||mfaGateActive())return;
+ const delays=[2000,5000,15000,30000,60000];
+ const delay=delays[Math.min(syncRetryAttempt,delays.length-1)];
+ syncRetryAttempt++;
+ clearTimeout(syncTimer);
+ syncTimer=setTimeout(()=>{reconcileSync('retry')},delay);
 }
 function scheduleAutoSync(delay=1200){
  if(!cloudSession||syncConflict||mfaGateActive())return;
@@ -9628,7 +9907,8 @@ function markSynced(hash,cloudAt){
  syncMeta.localHash=syncHash(S);syncMeta.pending=syncMeta.localHash!==hash;
  syncMeta.lastSyncAt=new Date().toISOString();
  S.cloud.lastSync=fmtSyncTime(syncMeta.lastSyncAt);
- saveSyncMeta();save({sync:false});
+ syncRetryAttempt=0;
+ saveSyncMeta();saveSyncBaseSnapshot(hash);save({sync:false});
  setSyncUi(syncMeta.pending?'pending':'saved');
  if(syncMeta.pending)scheduleAutoSync();
 }
@@ -9641,7 +9921,7 @@ function applyCloudRow(row){
  syncConflict=null;
  markSynced(syncHash(S),row.updated_at);
 }
-async function pushCloudRow(row,{force=false}={}){
+async function pushCloudRow(row,{force=false,autoMerge=false}={}){
  await cloudEnsureSession();
  const pushedHash=syncHash(S),nowIso=new Date().toISOString();
  const payload={user_id:cloudSession.user_id,data:{...S,cloud:{...S.cloud,anonKey:''}},updated_at:nowIso};
@@ -9659,6 +9939,7 @@ async function pushCloudRow(row,{force=false}={}){
   if(!result?.length){
    const fresh=await fetchCloudRow();
    if(fresh&&syncHash(normalizeState(fresh.data)||{})!==pushedHash){
+    if(autoMerge)return 'conflict'; /* quem chamou funde e tenta de novo */
     syncConflict={cloudData:fresh.data,cloudUpdatedAt:fresh.updated_at};
     syncMeta.pending=true;saveSyncMeta();setSyncUi('conflict');
     return 'conflict';
@@ -9674,6 +9955,7 @@ async function pushCloudRow(row,{force=false}={}){
    if(err.status!==409)throw err;
    const fresh=await fetchCloudRow();
    if(fresh&&syncHash(normalizeState(fresh.data)||{})===pushedHash){markSynced(pushedHash,fresh.updated_at);return 'synced'}
+   if(autoMerge)return 'conflict';
    syncConflict={cloudData:fresh?fresh.data:null,cloudUpdatedAt:fresh?fresh.updated_at:''};
    syncMeta.pending=true;saveSyncMeta();setSyncUi('conflict');return 'conflict';
   }
@@ -9687,11 +9969,43 @@ function reconcileSync(reason='auto'){
  if(syncPromise){syncQueued=true;return syncPromise.then(()=>reconcileSync(reason))}
  if(cloudSession&&initialCloudCheck!=='done')initialCloudCheck='checking';
  syncPromise=reconcileSyncInner(reason).then(r=>{
-  if(['synced','pulled','pushed'].includes(r))initialCloudCheck='done';
+  if(['synced','pulled','pushed','merged'].includes(r))initialCloudCheck='done';
   else if(cloudSession&&initialCloudCheck!=='done')initialCloudCheck='blocked';
   return r;
  }).finally(()=>{syncPromise=null});
  return syncPromise;
+}
+/* Funde este aparelho com a nuvem e sobe o resultado sozinho.
+   Se outro aparelho gravar no meio do envio, busca de novo, funde de
+   novo e tenta outra vez — estudo nunca espera escolha manual. */
+async function autoMergeAndPush(row,cloudState){
+ let curRow=row,curCloud=cloudState;
+ createBackup('antes-de-conflito');
+ for(let attempt=0;attempt<3;attempt++){
+  const base=loadSyncBaseSnapshot();
+  const merged=normalizeState(mergeStates(S,curCloud,base));
+  if(!merged)throw new Error('Fusão inválida; nada foi alterado.');
+  const keepCloud=S.cloud;
+  S=merged;S.cloud=keepCloud;
+  document.body.classList.toggle('dark',S.settings?.theme==='dark');
+  if(syncHash(S)===syncHash(curCloud)){
+   /* fusão igual à nuvem: adota sem gravar de novo */
+   syncConflict=null;markSynced(syncHash(S),curRow.updated_at);render();return 'merged';
+  }
+  syncMeta.pending=true;saveSyncMeta();
+  save({sync:false});
+  const r=await pushCloudRow(curRow,{autoMerge:true});
+  if(r!=='conflict'){render();return 'merged'}
+  const fresh=await fetchCloudRow();
+  if(!fresh){const r2=await pushCloudRow(null,{autoMerge:true});render();return r2==='conflict'?'error':'merged'}
+  curRow=fresh;curCloud=normalizeState(fresh.data);
+  if(!curCloud)throw new Error('Dados da nuvem inválidos; nada foi alterado.');
+  if(syncHash(curCloud)===syncHash(S)){markSynced(syncHash(S),fresh.updated_at);render();return 'merged'}
+ }
+ syncMeta.pending=true;saveSyncMeta();
+ setSyncUi('pending');
+ scheduleSyncRetry();
+ return 'pending-retry';
 }
 async function reconcileSyncInner(reason='auto'){
  if(mfaGateActive())return 'mfa-required';
@@ -9699,7 +10013,7 @@ async function reconcileSyncInner(reason='auto'){
  if(syncConflict){updateSyncUi();return 'conflict'}
  if(typeof navigator!=='undefined'&&navigator.onLine===false){
   if(syncMeta.pending||syncHash(S)!==syncMeta.baseHash){syncMeta.pending=true;saveSyncMeta()}
-  setSyncUi('offline');return 'offline';
+  setSyncUi('offline');scheduleSyncRetry();return 'offline';
  }
  syncInFlight=true;setSyncUi('syncing');
  try{
@@ -9710,18 +10024,36 @@ async function reconcileSyncInner(reason='auto'){
   if(cloudState)adoptCloudProfileIfLocalBlank(cloudState);
   const localHash=syncHash(S),cloudHash=cloudState?syncHash(cloudState):'';
   const accountMatches=!!syncMeta.userId&&syncMeta.userId===cloudSession.user_id;
+  const accountMismatch=!!syncMeta.userId&&syncMeta.userId!==cloudSession.user_id;
   const localChangedOffline=syncMeta.pending&&localHash!==syncMeta.baseHash;
   const action=decideSyncAction({
    localHash,cloudHash,baseHash:accountMatches?syncMeta.baseHash:'',
    localEmpty:localEmptyBefore,cloudExists:!!row,cloudEmpty:cloudState?syncIsEmpty(cloudState):true,
-   accountMatches,localChangedOffline});
+   accountMatches,accountMismatch,localChangedOffline});
   if(action==='synced'){
    if(row)markSynced(localHash,row.updated_at);
    else{syncMeta.userId=cloudSession.user_id;syncMeta.pending=false;syncMeta.localHash=localHash;syncMeta.lastSyncAt=new Date().toISOString();saveSyncMeta();setSyncUi('saved')}
    return 'synced';
   }
-  if(action==='pull'){applyCloudRow(row);render();return 'pulled'}
-  if(action==='push'){const r=await pushCloudRow(row);if(r!=='conflict')render();return r}
+  if(action==='pull'){
+   /* baixar nunca apaga estudo que só existe aqui: se este aparelho
+      tem qualquer dado, funde com a nuvem em vez de substituir. */
+   if(!localEmptyBefore)return autoMergeAndPush(row,cloudState);
+   applyCloudRow(row);render();return 'pulled';
+  }
+  if(action==='merge')return autoMergeAndPush(row,cloudState);
+  if(action==='push'){
+   const r=await pushCloudRow(row,{autoMerge:true});
+   if(r==='conflict'){
+    /* outro aparelho gravou no meio: funde e sobe, sem travar */
+    const fresh=await fetchCloudRow();
+    const freshState=fresh?normalizeState(fresh.data):null;
+    if(fresh&&freshState)return autoMergeAndPush(fresh,freshState);
+    scheduleSyncRetry();return 'pending-retry';
+   }
+   render();return r;
+  }
+  /* único resto manual: dado pendente de outra conta neste aparelho */
   syncConflict={cloudData:row?row.data:null,cloudUpdatedAt:row?row.updated_at:''};
   createBackup('antes-de-conflito');
   syncMeta.pending=true;saveSyncMeta();setSyncUi('conflict');render();
@@ -9729,7 +10061,7 @@ async function reconcileSyncInner(reason='auto'){
  }catch(err){
   if(err.offline||(typeof navigator!=='undefined'&&navigator.onLine===false)){
    syncMeta.pending=syncMeta.pending||syncHash(S)!==syncMeta.baseHash;saveSyncMeta();
-   setSyncUi('offline');return 'offline';
+   setSyncUi('offline');scheduleSyncRetry();return 'offline';
   }
   if(err.status===401||err.status===403||/sessão venceu/i.test(err.message)){
    cloudSession=null;localStorage.removeItem('nss_cloud_session');sessionStorage.removeItem('nss_cloud_session');
@@ -9738,7 +10070,8 @@ async function reconcileSyncInner(reason='auto'){
    render();return 'session-expired';
   }
   syncMeta.pending=true;saveSyncMeta();
-  setSyncUi('error','Erro ao sincronizar: '+err.message+' Seus dados continuam salvos neste aparelho.');
+  setSyncUi('error','Erro ao sincronizar: '+err.message+' Seus dados continuam salvos neste aparelho e o Nexo tenta de novo sozinho.');
+  scheduleSyncRetry();
   return 'error';
  }finally{
   syncInFlight=false;syncQueued=false;
@@ -9759,7 +10092,7 @@ function mergeStudySessionsInto(target,source){
  return added;
 }
 function sessionSyncNote(){
- if(syncConflict)return ' Salvo neste aparelho — falta escolher a versão no aviso de sincronização para ir pra nuvem.';
+ if(syncConflict)return ' Salvo neste aparelho — há dados de outra conta aqui; escolha no aviso para subir.';
  if(!cloudSession)return ' Salvo neste aparelho. Entre na conta para sincronizar.';
  if(typeof navigator!=='undefined'&&navigator.onLine===false)return ' Salvo neste aparelho — sem internet, envia sozinho quando voltar.';
  return ' Sincronizando com a nuvem…';
@@ -10654,7 +10987,7 @@ function showRecoveryPasswordForm(){
   render();
  }catch(e){/* link inválido: segue deslogado, dados locais intactos */}
 })();
-addEventListener('online',()=>{if(cloudSession)reconcileSync('online')});
+addEventListener('online',()=>{syncRetryAttempt=0;if(cloudSession)reconcileSync('online')});
 addEventListener('offline',()=>{if(cloudSession&&(syncMeta.pending||syncHash(S)!==syncMeta.baseHash)){syncMeta.pending=true;saveSyncMeta();setSyncUi('offline')}});
 document.addEventListener('visibilitychange',()=>{
  if(document.visibilityState==='visible'&&cloudSession&&(syncMeta.pending||syncUi.status==='error'||syncUi.status==='offline'))reconcileSync('visible');
