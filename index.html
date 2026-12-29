@@ -5938,6 +5938,11 @@ body.dark .loaderInner{color:#fff}
  .gradeRow .pill{flex:1 1 calc(50% - .4rem)}
 }
 
+.scaleRow{display:flex;gap:.4rem;flex-wrap:wrap}.scaleBtn{min-width:44px;min-height:44px;padding:.45rem .7rem;border-radius:14px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);backdrop-filter:blur(14px);color:inherit;font-weight:700;cursor:pointer}
+.scaleBtn[aria-pressed="true"],.scaleBtn:has(input:checked){background:rgba(34,197,94,.38);border-color:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.scaleGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}@media(max-width:900px){.scaleGrid{grid-template-columns:1fr}}.topicScales{margin:.45rem 0 .8rem;padding:.7rem;border:1px solid var(--glass-line);border-radius:1rem;background:color-mix(in srgb,var(--site-accent) 9%,transparent);backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35)}.topicScales summary{cursor:pointer;font-weight:700}.topicForm{align-items:flex-start;flex-wrap:wrap}.topicForm .scaleGrid{flex:1 1 100%}.scaleBtn{min-height:2.75rem;transition:transform .08s ease,background .08s ease,border-color .08s ease}.scaleBtn:active{transform:scale(.94)}.subjCard .scaleGrid{grid-template-columns:1fr}@media(min-width:1500px){.subjCard .scaleGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.scaleLbl{font-size:.82rem;opacity:.75;margin-top:.25rem}
+
 /* ===== Ajudante A+C (28/12/2026): próximo passo + semana =====
    Uma missão por vez no Painel e organizador semanal no mesmo
    acrílico verde; sem nova tela, sem chat, sem superfície sólida. */
@@ -6099,8 +6104,11 @@ function normalizeState(x){
  const subjMap=new Map();
  o.subjects=arr(x.subjects,300).filter(a=>a&&typeof a==='object'&&str(a.name,120).trim()).map(a=>{
   const id=safeId(a.id);if(typeof a.id==='string'&&!subjMap.has(a.id))subjMap.set(a.id,id);
-  const topics=arr(a.topics,500).filter(t=>t&&typeof t==='object'&&str(t.title,300).trim()).map(t=>({id:safeId(t.id),title:str(t.title,300),done:!!t.done}));
-  return {id,name:str(a.name,120),priority:['Fácil','Médio baixo','Médio alto','Difícil'].includes(a.priority)?a.priority:'Médio baixo',
+  const topics=arr(a.topics,500).filter(t=>t&&typeof t==='object'&&str(t.title,300).trim()).map(t=>({id:safeId(t.id),title:str(t.title,300),done:!!t.done,difficulty:(()=>{const n=Math.round(Number(t.difficulty));return n>=1&&n<=5?n:undefined})(),content:(()=>{const n=Math.round(Number(t.content));return n>=1&&n<=5?n:undefined})(),affinity:(()=>{const n=Math.round(Number(t.affinity));return n>=1&&n<=5?n:undefined})()}));
+  const difficulty=(()=>{const n=Math.round(Number(a.difficulty));if(n>=1&&n<=5)return n;return {'Fácil':1,'Médio baixo':2,'Médio alto':4,'Difícil':5}[a.priority]||3})();
+  const content=(()=>{const n=Math.round(Number(a.content));return n>=1&&n<=5?n:3})();
+  const affinity=(()=>{const n=Math.round(Number(a.affinity));return n>=1&&n<=5?n:3})();
+  return {id,name:str(a.name,120),difficulty,content,affinity,priority:['','Fácil','Médio baixo','Médio','Médio alto','Difícil'][difficulty],
    color:/^#[0-9a-f]{6}$/i.test(a.color||'')?a.color:'#0a0a0a',
    colorTone:/^#[0-9a-f]{6}$/i.test(a.colorTone||'')?a.colorTone:undefined,
    colorHue:Number.isFinite(Number(a.colorHue))?Number(a.colorHue):undefined,topics}});
@@ -6852,6 +6860,11 @@ function helperMissions(){
    detail:'Deck '+dueDecks[0].d.name+' primeiro.',why:total+' card(s) vencendo hoje. Tente lembrar antes de virar.',
    minutes:15,lightMinutes:5,go:'flashcards',startLabel:'Começar'});
  }
+ const affinityRanked=S.subjects.map(su=>{const affinity=scaleVal(su.affinity,3);
+  const pending=(su.topics||[]).filter(t=>!t.done).map(t=>({t,affinity:scaleVal(t.affinity,affinity),difficulty:scaleVal(t.difficulty,scaleVal(su.difficulty,3))})).sort((a,b)=>b.affinity-a.affinity||a.difficulty-b.difficulty);
+  return {su,affinity:pending[0]?.affinity||affinity,topic:pending[0]?.t||null}}).filter(x=>x.affinity>=4).sort((a,b)=>b.affinity-a.affinity||scaleVal(a.su.difficulty,3)-scaleVal(b.su.difficulty,3));
+ if(affinityRanked.length){const a=affinityRanked[0];
+  out.push({key:'afinidade-'+a.su.id+(a.topic?'-'+a.topic.id:''),kind:'affinity',title:'Começar por '+a.su.name,detail:a.topic?'Tópico leve pra entrar no ritmo: '+a.topic.title+'.':'Um começo leve pra entrar no ritmo.',why:'Afinidade '+a.affinity+'/5 ajuda a começar em dia cansado. A matéria difícil continua no plano, sem punição.',minutes:15,lightMinutes:10,go:'estudo',subjectId:a.su.id,category:'Teoria',startLabel:'Começar leve'});}
  const ranked=S.subjects.map(su=>{const st=helperSubjectStats(su);
   return {su,st,rank:st.score+Math.min(st.days,14)*.15+(st.rate!==null&&st.rate<.6?1:0)}})
   .sort((a,b)=>b.rank-a.rank);
@@ -6885,7 +6898,11 @@ function helperMissions(){
 }
 function helperMissionCard(){
  const plan=helperPlanState(),missions=helperMissions();
- const mission=missions.find(m=>!plan.dismissed.includes(m.key));
+ let mission=missions.find(m=>!plan.dismissed.includes(m.key));
+ if(plan.mode==='leve'&&mission&&!['setup','rest','review','exam','error','flash'].includes(mission.kind)){
+  const affinityMission=missions.find(m=>m.kind==='affinity'&&!plan.dismissed.includes(m.key));
+  if(affinityMission)mission=affinityMission;
+ }
  if(!mission)return `<section class="dashCard helperCard" aria-label="Ajudante: próximo passo">
   <div class="helperTop"><span class="eyebrow">ajudante · próximo passo</span><span class="helperMode">você escolhe</span></div>
   <h2 class="helperMission">Você escolhe agora.</h2>
@@ -7167,17 +7184,32 @@ function vEstudo(){
  </div>
  <div class="card mt"><h3>Sessões recentes</h3>${[...S.sessions].slice(-8).reverse().map((s,si)=>`<p class="mt"><span class="swissNum">${String(si+1).padStart(2,'0')}</span> &nbsp;${s.date} · <b>${esc(subjName(s.subjectId))}</b> · ${fmtMin(s.minutes)} · ${s.questions||0} questões · ${esc(s.category||'')}</p>`).join('')||'<p class="muted mt">Nenhuma sessão ainda.</p>'}</div>`;
 }
+
+const PRI_LABEL=['','Fácil','Médio baixo','Médio','Médio alto','Difícil'];
+const priToDiff=p=>({'Fácil':1,'Médio baixo':2,'Médio alto':4,'Difícil':5}[p]||3);
+const scaleVal=(v,f)=>{const n=Math.round(Number(v));return n>=1&&n<=5?n:f};
+function scaleHTML(name,val,label,low,high,subjId,topicId,formName){
+  return `<div><label>${label}</label><div class="scaleRow" role="group" aria-label="${label} de 1 a 5">${[1,2,3,4,5].map(n=>topicId?`<button type="button" class="scaleBtn" data-topic-scale="${subjId}:${topicId}:${name}:${n}" aria-pressed="${val===n}" aria-label="${label} ${n} de 5">${n}</button>`:subjId?`<button type="button" class="scaleBtn" data-subj-scale="${subjId}:${name}:${n}" aria-pressed="${val===n}" aria-label="${label} ${n} de 5">${n}</button>`:`<label class="scaleBtn" style="display:inline-flex;align-items:center;justify-content:center"><input type="radio" name="${formName||name}" value="${n}" ${val===n?'checked':''} style="position:absolute;opacity:0" aria-label="${label} ${n} de 5">${n}</label>`).join('')}</div><p class="scaleLbl">1 = ${low} · 5 = ${high}</p></div>`;
+}
+function subjectScalesHTML(s){
+ const d=scaleVal(s.difficulty,priToDiff(s.priority)),c=scaleVal(s.content,3),a=scaleVal(s.affinity,3);
+ return `<div class="scaleGrid mt">${scaleHTML('difficulty',d,'Dificuldade','Fácil','Muito difícil',s.id)}${scaleHTML('content',c,'Quantidade de conteúdo','Pouco conteúdo','Muito conteúdo',s.id)}${scaleHTML('affinity',a,'Afinidade com o conteúdo','Não curto','Curto muito',s.id)}</div>`;
+}
+function topicScalesHTML(s,t){
+ const d=scaleVal(t?.difficulty,scaleVal(s.difficulty,priToDiff(s.priority))),c=scaleVal(t?.content,scaleVal(s.content,3)),a=scaleVal(t?.affinity,scaleVal(s.affinity,3));
+ if(t)return `<div class="scaleGrid mt">${scaleHTML('difficulty',d,'Dificuldade','Fácil','Muito difícil',s.id,t.id)}${scaleHTML('content',c,'Quantidade de conteúdo','Pouco conteúdo','Muito conteúdo',s.id,t.id)}${scaleHTML('affinity',a,'Afinidade com o conteúdo','Não curto','Curto muito',s.id,t.id)}</div>`;
+ return `<div class="scaleGrid mt">${scaleHTML('difficulty',d,'Dificuldade','Fácil','Muito difícil',null,null,'topicDifficulty-'+s.id)}${scaleHTML('content',c,'Quantidade de conteúdo','Pouco conteúdo','Muito conteúdo',null,null,'topicContent-'+s.id)}${scaleHTML('affinity',a,'Afinidade com o conteúdo','Não curto','Curto muito',null,null,'topicAffinity-'+s.id)}</div>`;
+}
 function vMaterias(){
- const pri=['Fácil','Médio baixo','Médio alto','Difícil'];
  return `<span class="eyebrow">02 — matérias</span><h2 class="mt">matérias.</h2>
  <div class="card mt"><form class="inline" id="subjForm"><div class="cols">
- <div><label>Nome</label><input name="name" required placeholder="Ex.: Matemática"></div>
- <div><label>Prioridade</label><select name="priority">${pri.map(p=>`<option>${p}</option>`).join('')}</select></div>
+ <div><label>Nome</label><input id="subjName" name="name" required placeholder="Ex.: Matemática" autocomplete="off"></div>
+ </div><div class="scaleGrid mt">${scaleHTML('difficulty',3,'Dificuldade','Fácil','Muito difícil')}${scaleHTML('content',3,'Quantidade de conteúdo','Pouco conteúdo','Muito conteúdo')}${scaleHTML('affinity',3,'Afinidade com o conteúdo','Não curto','Curto muito')}</div><div class="cols mt">
  <div><label id="subjColorLabel">Tom do marcador</label><div class="swatches" role="radiogroup" aria-labelledby="subjColorLabel">${SUBJECT_TONES.map(([t,n],i)=>`<label class="swatch" style="--tone:${t}"><input type="radio" name="colorTone" value="${t}" ${i===0?'checked':''} aria-label="${n}"><span aria-hidden="true">✓</span></label>`).join('')}</div></div></div>
  <button class="pill dark">Adicionar matéria <span class="arrow">→</span></button></form></div>
- <div class="stackList mt">${S.subjects.map((s,sidx)=>`<div class="card stackCard subjCard" data-momentum><div class="row between"><h3><span class="swissNum">${String(sidx+1).padStart(2,'0')}</span> &nbsp;<span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> ${esc(s.name)}</h3><span class="tag subjTag" style="${subjStyle(s)}">${esc(s.priority)}</span></div>
- <div class="mt">${(s.topics||[]).map(t=>`<p class="row between"><label style="text-transform:none;letter-spacing:0;font-size:1rem;color:inherit"><input type="checkbox" data-topic="${s.id}:${t.id}" ${t.done?'checked':''} style="width:auto"> ${esc(t.title)}</label><button data-deltopic="${s.id}:${t.id}" aria-label="Excluir tópico">✕</button></p>`).join('')||'<p class="muted">Sem tópicos.</p>'}</div>
- <form class="row mt topicForm" data-id="${s.id}"><input name="title" placeholder="Novo tópico" required style="flex:1"><button class="pill light">Adicionar</button></form>
+ <div class="stackList mt">${S.subjects.map((s,sidx)=>`<div class="card stackCard subjCard" data-momentum><div class="row between"><h3><span class="swissNum">${String(sidx+1).padStart(2,'0')}</span> &nbsp;<span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> ${esc(s.name)}</h3><span class="tag subjTag" style="${subjStyle(s)}">Dificuldade ${scaleVal(s.difficulty,priToDiff(s.priority))}/5 · Conteúdo ${scaleVal(s.content,3)}/5 · Afinidade ${scaleVal(s.affinity,3)}/5</span></div>${subjectScalesHTML(s)}
+ <div class="mt">${(s.topics||[]).map(t=>`<div><p class="row between"><label style="text-transform:none;letter-spacing:0;font-size:1rem;color:inherit"><input type="checkbox" data-topic="${s.id}:${t.id}" ${t.done?'checked':''} style="width:auto"> ${esc(t.title)} <span class="muted">· dif. ${scaleVal(t.difficulty,scaleVal(s.difficulty,priToDiff(s.priority)))}/5 · cont. ${scaleVal(t.content,scaleVal(s.content,3))}/5 · afin. ${scaleVal(t.affinity,scaleVal(s.affinity,3))}/5</span></label><button data-deltopic="${s.id}:${t.id}" aria-label="Excluir tópico">✕</button></p><details class="topicScales"><summary>Ajustar dificuldade, conteúdo e afinidade</summary>${topicScalesHTML(s,t)}</details></div>`).join('')||'<p class="muted">Sem tópicos.</p>'}</div>
+ <form class="row mt topicForm" data-id="${s.id}"><input id="topicTitle-${s.id}" name="title" placeholder="Novo tópico" required autocomplete="off" style="flex:1 1 14rem"><button class="pill light">Adicionar tópico</button><details class="topicScales" style="flex:1 1 100%"><summary>Ajustar dificuldade, conteúdo e afinidade <span class="muted">(padrão da matéria já marcado)</span></summary>${topicScalesHTML(s,null)}</details></form>
  <div class="row mt"><button type="button" class="pill accent" data-study-subj="${s.id}">Estudar esta matéria <span class="arrow">→</span></button><button type="button" class="pill light" data-go="notas" data-reveal>Notas</button><button class="pill outline" data-delsubj="${s.id}">Excluir matéria</button></div></div>`).join('')||'<p class="muted">Nenhuma matéria ainda.</p>'}</div>`;
 }
 function gradeAvg(g){if(!g)return null;let b=g.bimestral;if(g.recuperacao!=null&&g.recuperacao!==''&&b!=null&&b!==''&&+g.recuperacao>+b)b=+g.recuperacao;
@@ -7708,7 +7740,7 @@ function communityImportCycle(post){
  const blocks=[];
  for(const b of cy.blocks.slice(0,50)){
   let subject=S.subjects.find(s=>s.name.toLowerCase()===String(b.name||'').trim().toLowerCase());
-  if(!subject&&String(b.name||'').trim()){subject={id:uid(),name:String(b.name).slice(0,120),priority:'Médio baixo',color:'#0a0a0a',topics:[]};S.subjects.push(subject)}
+  if(!subject&&String(b.name||'').trim()){subject={id:uid(),name:String(b.name).slice(0,120),difficulty:3,content:3,affinity:3,priority:'Médio',color:'#0a0a0a',topics:[]};S.subjects.push(subject)}
   if(subject)blocks.push({id:uid(),subjectId:subject.id,minutes:Math.min(1440,Math.max(5,Number(b.minutes)||50))});
  }
  if(!blocks.length){toast('Este ciclo está vazio.');return}
@@ -8493,7 +8525,7 @@ function bind(){
    if(!S.subjects.length){
     const hard=S.profile.hardSubjects||[];
     const names=(hard.length?hard:['Matemática','Português','Ciências']).slice(0,6);
-    S.subjects=names.map(n=>({id:uid(),name:n.replace(' / Biologia',''),priority:hard.includes(n)?'Difícil':'Médio alto',colorTone:'#0a0a0a',color:'#0a0a0a',topics:[]}));
+    S.subjects=names.map(n=>({id:uid(),name:n.replace(' / Biologia',''),difficulty:hard.includes(n)?5:4,content:3,affinity:3,priority:hard.includes(n)?'Difícil':'Médio alto',colorTone:'#0a0a0a',color:'#0a0a0a',topics:[]}));
     if(!S.cycle.blocks.length)S.cycle.blocks=S.subjects.map(su=>({id:uid(),subjectId:su.id,minutes:40}));
     const goalMin={'30 minutos por dia':30,'1 hora por dia':60,'2 horas por dia':120,'3 horas ou mais por dia':180}[S.profile.studyGoal];
     if(goalMin){S.settings.dailyGoalMin=goalMin;S.cycle.dailyMin=Math.max(40,goalMin);S.settings.weeklyGoalMin=goalMin*5}
@@ -8586,8 +8618,9 @@ function bind(){
    trackAnalytics('study_session',Math.round(sec/60*10)/10);S.sessions.push({id:uid(),date:today(),subjectId:T.subjectId||$('#tSubject')?.value,category:T.category||$('#tCat')?.value,minutes:Math.round(sec/60*10)/10,questions:T.questions,correct:T.correct||0,wrong:T.wrong||0,mode:T.mode,bonus:T.bonus});if((T.category||$('#tCat')?.value)!=='Revisão')scheduleReview(T.subjectId||$('#tSubject')?.value,subjName(T.subjectId||$('#tSubject')?.value));save();
    const doneMin=Math.round(sec/60*10)/10,qDone=T.questions;clearInterval(T.int);timerRestored=false;T={mode:T.mode,running:false,acc:0,started:0,questions:0,correct:0,wrong:0,bonus:false,int:null,subjectId:T.subjectId,category:T.category};persistTimer();render();flashBtnState($('#tFinish'),'success','✓ Salvo','Encerrar e salvar');celebrate('Sessão concluída!',fmtMin(doneMin)+' de estudo'+(qDone?' e '+qDone+' questões':'')+' salvos.'+sessionSyncNote());updateSyncUi()});
  on('#manualForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);if(!f.get('subjectId')){toast('Cadastre uma matéria primeiro');return}if(!( +f.get('minutes')>0)){toast('Informe minutos válidos');return}trackAnalytics('study_session',+f.get('minutes')||0);S.sessions.push({id:uid(),date:today(),subjectId:f.get('subjectId'),category:f.get('category'),minutes:+f.get('minutes'),questions:Math.max(+f.get('questions')||0,(+f.get('correct')||0)+(+f.get('wrong')||0)),correct:+f.get('correct')||0,wrong:+f.get('wrong')||0,mode:'manual'});if(f.get('category')!=='Revisão')scheduleReview(f.get('subjectId'),subjName(f.get('subjectId')));save();render();celebrate('Sessão adicionada','Seu estudo foi registrado.'+sessionSyncNote());updateSyncUi()});
- on('#subjForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);S.subjects.push({id:uid(),name:f.get('name'),priority:f.get('priority'),colorTone:f.get('colorTone')||'#0a0a0a',color:f.get('colorTone')||'#0a0a0a',topics:[]});save();render();toast('Matéria criada ✓ Agora adicione os tópicos dela.')});
- $$('.topicForm').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const s=subj(f.dataset.id);s.topics.push({id:uid(),title:new FormData(f).get('title'),done:false});save();render()}));
+ on('#subjForm','submit',e=>{e.preventDefault();const f=new FormData(e.target),name=String(f.get('name')||'').trim().replace(/\s+/g,' ');if(S.subjects.some(x=>x.name.trim().toLowerCase()===name.toLowerCase())){toast('Essa matéria já existe. Ajuste as escalas dela aqui embaixo.');return}S.subjects.push({id:uid(),name,difficulty:scaleVal(f.get('difficulty'),3),content:scaleVal(f.get('content'),3),affinity:scaleVal(f.get('affinity'),3),priority:PRI_LABEL[scaleVal(f.get('difficulty'),3)],colorTone:f.get('colorTone')||'#0a0a0a',color:f.get('colorTone')||'#0a0a0a',topics:[]});const nameInput=e.target.querySelector('[name=name]');if(nameInput)nameInput.value='';save();render();toast('Matéria criada ✓ Agora adicione os tópicos dela.')});
+ on('#subjName','input',e=>{const name=e.target.value.trim().replace(/\s+/g,' ').toLowerCase();e.target.setCustomValidity(name&&S.subjects.some(x=>x.name.trim().toLowerCase()===name)?'Essa matéria já existe.':'')}); $$('[data-subj-scale]').forEach(b=>b.onclick=()=>{const [id,field,val]=b.dataset.subjScale.split(':');const su=S.subjects.find(x=>x.id===id);if(!su)return;su[field]=scaleVal(val,3);if(field==='difficulty')su.priority=PRI_LABEL[su.difficulty];save();render()});
+ $$('[data-topic-scale]').forEach(b=>b.onclick=()=>{const [sid,tid,field,val]=b.dataset.topicScale.split(':');const t=subj(sid)?.topics?.find(x=>x.id===tid);if(!t)return;t[field]=scaleVal(val,3);save();render()}); $$('.topicForm').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const s=subj(f.dataset.id);const fd=new FormData(f),title=String(fd.get('title')||'').trim().replace(/\s+/g,' ');if(s.topics.some(x=>x.title.trim().toLowerCase()===title.toLowerCase())){toast('Esse tópico já existe nessa matéria.');return}s.topics.push({id:uid(),title,done:false,difficulty:scaleVal(fd.get('topicDifficulty-'+s.id),scaleVal(s.difficulty,3)),content:scaleVal(fd.get('topicContent-'+s.id),scaleVal(s.content,3)),affinity:scaleVal(fd.get('topicAffinity-'+s.id),scaleVal(s.affinity,3))});const titleInput=f.querySelector('[name=title]');if(titleInput)titleInput.value='';save();render()}));
  $$('[data-topic]').forEach(c=>c.addEventListener('change',()=>{const [sid,tid]=c.dataset.topic.split(':');const t=subj(sid).topics.find(x=>x.id===tid);t.done=c.checked;if(c.checked)scheduleReview(sid,t.title);save();if(c.checked){popEl(c.closest('p'));toast('Tópico concluído ✓ Revisão agendada para '+dateBR(addDays(today(),S.cycle.reviewDays[0]||1)))}}));
  $$('[data-deltopic]').forEach(b=>b.onclick=()=>{const [sid,tid]=b.dataset.deltopic.split(':');const s=subj(sid);s.topics=s.topics.filter(x=>x.id!==tid);save();render()});
  $$('[data-delsubj]').forEach(b=>b.onclick=()=>{if(confirm('Excluir matéria?')){S.subjects=S.subjects.filter(x=>x.id!==b.dataset.delsubj);S.cycle.blocks=S.cycle.blocks.filter(x=>x.subjectId!==b.dataset.delsubj);S.cycle.cursor=S.cycle.blocks.length?Math.min(S.cycle.cursor,S.cycle.blocks.length-1):0;S.reviews=S.reviews.filter(x=>x.subjectId!==b.dataset.delsubj);save();render()}});
@@ -8653,7 +8686,7 @@ function bind(){
  on('#cycleBlockForm','submit',e=>{e.preventDefault();const f=new FormData(e.target);
    const newName=String(f.get('newSubjectName')||'').trim().slice(0,120);
    let subject=newName?S.subjects.find(s=>s.name.trim().toLowerCase()===newName.toLowerCase()):S.subjects.find(s=>s.id===f.get('subjectId'));
-   if(!subject&&newName){subject={id:uid(),name:newName,priority:'Médio baixo',colorTone:'#0a0a0a',color:'#0a0a0a',topics:[]};S.subjects.push(subject)}
+   if(!subject&&newName){subject={id:uid(),name:newName,difficulty:3,content:3,affinity:3,priority:'Médio',colorTone:'#0a0a0a',color:'#0a0a0a',topics:[]};S.subjects.push(subject)}
    if(!subject){toast('Escolha uma matéria ou escreva o nome de uma nova');($('#cycleNewSubject')||$('#cycleSubjectId'))?.focus();return}
    const hours=Math.min(24,Math.max(.25,Number(String(f.get('hours')||'1').replace(',','.'))||1));
    S.cycle.blocks.push({id:uid(),subjectId:subject.id,minutes:Math.round(hours*60)});
@@ -9206,7 +9239,7 @@ function syncStatusText(){
  if(syncUi.status==='syncing')return 'Sincronizando com a nuvem…';
  if(syncUi.status==='offline')return 'Sem internet — salvo aqui. Envia sozinho depois.';
  if(syncUi.status==='error')return syncUi.message||'Erro ao sincronizar. Seus dados continuam salvos neste aparelho.';
- if(syncMeta.pending)return 'Salvo neste aparelho · sincronizando em instantes…';
+ if(syncMeta.pending)return 'Salvo neste aparelho · enviando para a nuvem…';
  if(syncMeta.lastSyncAt)return 'Salvo na nuvem ✓ '+fmtSyncTime(syncMeta.lastSyncAt)+'. Alterações novas salvam sozinhas.';
  return 'Sincronização automática ligada. A primeira cópia vai para a nuvem sozinha.';
 }
@@ -9449,7 +9482,7 @@ create policy "nss_update_own" on public.nss_data for update using (auth.uid() =
 
 /* ===== Fase C: cronograma inteligente por regras ===== */
 function subjectScore(s){
- const pri={'Fácil':1.5,'Médio baixo':2.5,'Médio alto':4,'Difícil':5}[s.priority]||2.5;
+ const pri=scaleVal(s.difficulty,priToDiff(s.priority))*(0.7+scaleVal(s.content,3)*0.15);
  const avg=gradeAvg(S.grades[s.id]); let grade=1;
  if(avg!=null)grade=avg<S.settings.approval?3:avg<S.settings.approval+1.5?2:0.7;
  let exam=0; S.exams.filter(e=>e.subjectId===s.id).forEach(e=>{const d=daysUntil(e.date);if(d>=0&&d<=7)exam=Math.max(exam,3);else if(d>=0&&d<=14)exam=Math.max(exam,2);else if(d>=0&&d<=30)exam=Math.max(exam,1)});
@@ -9458,19 +9491,19 @@ function subjectScore(s){
  return {score:+(pri*grade*topicFactor+exam).toFixed(2),avg,exam};
 }
 function buildSmartSchedule(){
- const durMap={'Fácil':30,'Médio baixo':30,'Médio alto':60,'Difícil':60};
+ const durFor=s=>scaleVal(s.difficulty,priToDiff(s.priority))>=4||scaleVal(s.content,3)>=4?60:30;
  const days=S.settings.includeSaturday?[0,1,2,3,4,5]:[0,1,2,3,4];
  const [sh,sm]=String(S.settings.studyStart||'15:00').split(':').map(Number);
  const [eh,em]=String(S.settings.studyEnd||'18:30').split(':').map(Number);
  const windowMin=Math.max(30,(eh*60+em)-(sh*60+sm));
  const breakMin=[5,10,15].includes(+S.settings.breakMin)?+S.settings.breakMin:10;
  const weeklyGoal=+S.settings.weeklyGoalMin||600;
- const ranked=S.subjects.map(s=>({s,...subjectScore(s),dur:durMap[s.priority]||50}))
+ const ranked=S.subjects.map(s=>({s,...subjectScore(s),dur:durFor(s)}))
   .sort((a,b)=>b.score-a.score);
  if(!ranked.length)return {blocks:[],report:[]};
  const totalScore=ranked.reduce((a,r)=>a+r.score,0);
  // sessões desejadas proporcionais ao score, respeitando meta semanal
- let plan=ranked.map(r=>({...r,sessions:Math.max(r.s.priority==='Difícil'?Math.min(5,days.length):1,
+ let plan=ranked.map(r=>({...r,sessions:Math.max(scaleVal(r.s.difficulty,priToDiff(r.s.priority))===5?Math.min(5,days.length):1,
    Math.round(weeklyGoal*(r.score/totalScore)/r.dur))}));
  const blocks=[]; const used={}; days.forEach(d=>used[d]=0);
  const fmtT=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
@@ -9517,7 +9550,7 @@ function assistantReply(qRaw){
  }
  if(q.includes('fraca')||q.includes('dificuldade')||q.includes('prioriz')){
   const a=weak.avg==null?'sem nota lançada ainda':'média '+weak.avg.toFixed(2);
-  return `Matéria que mais pede atenção agora: ${weak.s.name} (prioridade ${weak.s.priority}, ${a}, ${fmtMin(weak.mins)} estudados no total). Sugestão: uma sessão de ${weak.s.priority==='Difícil'||weak.s.priority==='Médio alto'?'60':'30'} min hoje, começando pelo tópico pendente mais antigo e fechando com questões.`;
+  return `Matéria que mais pede atenção agora: ${weak.s.name} (prioridade ${weak.s.priority}, ${a}, ${fmtMin(weak.mins)} estudados no total). Afinidade ${scaleVal(weak.s.affinity,3)}/5 não pune nem tira a matéria do plano; ela só ajuda a escolher um começo leve em dia cansado. Sugestão: uma sessão de ${scaleVal(weak.s.difficulty,priToDiff(weak.s.priority))>=4?'60':'30'} min hoje, começando pelo tópico pendente mais antigo e fechando com questões.`;
  }
  if(q.includes('flash')||q.includes('revis')){
   const cards=S.decks.reduce((a,d)=>a+d.cards.length,0);

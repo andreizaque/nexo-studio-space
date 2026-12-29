@@ -1,5 +1,5 @@
 /* Nexo Studio Space — service worker (offline básico) */
-const CACHE = 'nexo-v111';
+const CACHE = 'nexo-v113';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg','./logo-nexo.svg','./logo-symbol.svg'];
 const ASSET_PATHS = new Set(['/', '/index.html', '/manifest.json', '/icon.svg','/logo-nexo.svg','/logo-symbol.svg']);
 
