@@ -5963,6 +5963,14 @@ body.dark .loaderInner{color:#fff}
 .helperActions .btnMainPill,.helperActions .pill{min-height:2.9rem}
 .helperActions .pill{padding-inline:1.15rem}
 .helperHint{font-size:.88rem;opacity:.68;margin-top:.75rem;line-height:1.45}
+.helperEnergy{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-top:.9rem}
+.helperEnergy>span{font-weight:750;margin-right:.1rem}
+.helperEnergy button{min-height:2.75rem;padding:.5rem 1rem;border-radius:999px;
+ border:1px solid var(--glass-line);color:inherit;font:inherit;font-weight:750;cursor:pointer;
+ background:color-mix(in srgb,var(--site-accent) 8%,transparent);
+ backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35)}
+.helperEnergy button[aria-pressed="true"]{background:color-mix(in srgb,var(--site-accent) 38%,transparent);
+ border-color:color-mix(in srgb,var(--site-accent) 65%,transparent);font-weight:850}
 .helperWeek h3{font-size:clamp(1.25rem,2.6vw,1.65rem);letter-spacing:-.02em;margin-top:.55rem}
 .helperPriorities{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-top:.9rem}
 .helperPriority{padding:.85rem;border-radius:1.05rem;border:1px solid var(--glass-line);
@@ -6139,7 +6147,7 @@ function validPublicKey(v){const k=String(v||'');if(!k||k.length>500||/service_r
  try{const p=JSON.parse(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/')));return p.role==='anon'}catch(e){return false}}
 function defaultState(){return {v:2,subjects:[],sessions:[],grades:{},decks:[],schedule:[],exams:[],goals:[],
 focusActivities:['Leitura','Exercício físico','Música','Desenho','Programação','Idiomas','Descanso ativo'].map(n=>({id:uid(),name:n,goalMin:0})),
-focusSessions:[],flashReviews:[],calcHistory:[],assistantLog:[],errorLog:[],dayCloses:[],assistantPlan:{date:'',mode:'normal',dismissed:[],weekKey:'',weekClosedAt:'',restDay:null},planner:{habits:[],focusAreas:[],yearGoal:''},blocks:[],pages:[],
+focusSessions:[],flashReviews:[],calcHistory:[],assistantLog:[],errorLog:[],dayCloses:[],assistantPlan:{date:'',mode:'normal',dismissed:[],weekKey:'',weekClosedAt:'',restDay:null,energy:'',energyDate:'',restTodayDate:''},planner:{habits:[],focusAreas:[],yearGoal:''},blocks:[],pages:[],
 cycle:{startTime:'15:00',breakMin:10,dailyMin:180,days:[0,1,2,3,4],blocks:[],cursor:0,reviewDays:[1,3,7,15,30]},reviews:[],community:{rulesAccepted:false,presenceOptIn:false,rankingOptIn:false,duoOptIn:false,joinedRooms:[],blocked:[],localPosts:[],localAnswers:[]},
 settings:{approval:6,theme:'light',color:'green',colorChosen:0,customColor:'#22c55e',pomodoro:25,dailyGoalMin:120,weeklyGoalMin:600,breakMin:10,studyStart:'15:00',studyEnd:'18:30'},
 custom:{density:'normal',radius:'round',font:'normal',clock:'normal',mini:'normal',sticker:'off',stickerShape:'round',painelOrder:[],plannerOrder:[],hidden:{}},
@@ -6232,7 +6240,10 @@ function normalizeState(x){
   dismissed:arr(ap.dismissed,40).map(v=>str(v,120)).filter(Boolean),
   weekKey:typeof ap.weekKey==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(ap.weekKey)?ap.weekKey:'',
   weekClosedAt:str(ap.weekClosedAt||'',40),
-  restDay:Number.isInteger(ap.restDay)&&ap.restDay>=0&&ap.restDay<=6?ap.restDay:null};
+  restDay:Number.isInteger(ap.restDay)&&ap.restDay>=0&&ap.restDay<=6?ap.restDay:null,
+  energy:['pouca','media','muita'].includes(ap.energy)?ap.energy:'',
+  energyDate:typeof ap.energyDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(ap.energyDate)?ap.energyDate:'',
+  restTodayDate:typeof ap.restTodayDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(ap.restTodayDate)?ap.restTodayDate:''};
  const pl=x.planner&&typeof x.planner==='object'&&!Array.isArray(x.planner)?x.planner:{};
  o.planner={yearGoal:str(pl.yearGoal||'',240),
   habits:arr(pl.habits,60).filter(a=>a&&typeof a==='object'&&str(a.name,100).trim()).map(a=>{const checks={};
@@ -6835,10 +6846,20 @@ function subjectAccuracy(){return S.subjects.map(su=>{const ss=S.sessions.filter
 function helperPlanState(){
  const p=S.assistantPlan&&typeof S.assistantPlan==='object'?S.assistantPlan:{};
  const fresh=p.date===today();
+ const energyFresh=p.energyDate===today()&&['pouca','media','muita'].includes(p.energy);
  return {date:today(),mode:fresh&&p.mode==='leve'?'leve':'normal',
   dismissed:fresh&&Array.isArray(p.dismissed)?p.dismissed:[],
   weekKey:p.weekKey||'',weekClosedAt:p.weekClosedAt||'',
-  restDay:Number.isInteger(p.restDay)&&p.restDay>=0&&p.restDay<=6?p.restDay:null};
+  restDay:Number.isInteger(p.restDay)&&p.restDay>=0&&p.restDay<=6?p.restDay:null,
+  /* energia vale só pro dia: no dia seguinte volta a média, sem cobrar */
+  energy:energyFresh?p.energy:'',energyDate:energyFresh?today():'',
+  restTodayDate:p.restTodayDate===today()?today():''};
+}
+function helperEnergyControl(plan){
+ const opts=[['pouca','pouca'],['media','média'],['muita','muita']];
+ return `<div class="helperEnergy" role="group" aria-label="Energia de hoje">
+  <span>energia de hoje:</span>${opts.map(([v,label])=>`<button type="button" data-helper-energy="${v}" aria-pressed="${plan.energy===v}">${label}</button>`).join('')}
+ </div>`;
 }
 function saveHelperPlan(patch){
  S.assistantPlan={...helperPlanState(),...patch,date:today()};
@@ -6863,6 +6884,13 @@ function helperSubjectStats(su){
   avg:typeof gradeAvg==='function'?gradeAvg(S.grades[su.id]):null,
   pending:(su.topics||[]).filter(t=>!t.done),
   score:typeof subjectScore==='function'?subjectScore(su).score:1};
+}
+function helperSubjectWeight(su){
+ if(!su)return 0;
+ const pending=(su.topics||[]).filter(t=>!t.done);
+ const topic=pending.map(t=>scaleVal(t.difficulty,scaleVal(su.difficulty,3))+scaleVal(t.content,scaleVal(su.content,3)))
+  .sort((a,b)=>b-a)[0];
+ return Math.max(scaleVal(su.difficulty,3)+scaleVal(su.content,3),topic||0);
 }
 function helperMissions(){
  if(!S.subjects.length)return [
@@ -6893,7 +6921,7 @@ function helperMissions(){
    title:su?'Questões de '+su.name:'Organizar '+nextExam.title,
    detail:stats?.pending[0]?'Comece por '+stats.pending[0].title+'.':'Questões curtas, conferindo cada erro.',
    why:'Prova em '+examDays+' dia(s)'+(stats?.pending.length?' e '+stats.pending.length+' tópico(s) pendente(s)':'')+(openErrors?' · '+openErrors+' erro(s) aberto(s)':'')+'.',
-   minutes:25,lightMinutes:10,go:su?'estudo':'planejamento',section:su?'':'ciclo',
+   minutes:25,lightMinutes:10,weight:helperSubjectWeight(su),go:su?'estudo':'planejamento',section:su?'':'ciclo',
    subjectId:nextExam.subjectId,category:'Questões',startLabel:'Começar'});
  }
  const openErrors=(S.errorLog||[]).filter(e=>!e.done&&subj(e.subjectId));
@@ -6904,7 +6932,7 @@ function helperMissions(){
   const oldest=[...errors].sort((a,b)=>a.date.localeCompare(b.date))[0];
   out.push({key:'erros-'+subjectId,kind:'error',title:'Refazer erros de '+subjName(subjectId),
    detail:'Comece por: '+oldest.note,why:errors.length+' erro(s) aberto(s) nessa matéria. Corrigir o erro ensina mais que repetir o acerto.',
-   minutes:20,lightMinutes:10,go:'estudo',subjectId,category:'Questões',startLabel:'Começar'});
+   minutes:20,lightMinutes:10,weight:helperSubjectWeight(subj(subjectId)),go:'estudo',subjectId,category:'Questões',startLabel:'Começar'});
  }
  const dueDecks=S.decks.map(d=>({d,count:(d.cards||[]).filter(c=>(c.srs?.due||today())<=today()).length}))
   .filter(x=>x.count).sort((a,b)=>b.count-a.count);
@@ -6932,33 +6960,53 @@ function helperMissions(){
   out.push({key:'materia-'+su.id,kind:'weak',title:'Estudar '+su.name,
    detail:st.pending[0]?'Comece por '+st.pending[0].title+'.':'Teoria curta e questões no fim.',
    why:'Porque '+reasons.slice(0,2).join(' e ')+'.',
-   minutes:25,lightMinutes:10,go:'estudo',subjectId:su.id,
+   minutes:25,lightMinutes:10,weight:helperSubjectWeight(su),go:'estudo',subjectId:su.id,
    category:st.rate!==null&&st.rate<.7?'Questões':'Teoria',startLabel:'Começar'});
  }
  const nb=nextCycleBlock();
  if(nb&&(S.cycle.days||[]).includes(todayIdx))out.push({key:'ciclo-'+nb.block.id,kind:'cycle',
   title:'Estudar '+subjName(nb.block.subjectId),detail:'Bloco do ciclo das '+nb.start+'.',
   why:'É o próximo bloco da ordem que você montou.',minutes:nb.minutes,
-  lightMinutes:Math.min(10,nb.minutes),go:'estudo',subjectId:nb.block.subjectId,category:'Teoria',startLabel:'Começar'});
+  lightMinutes:Math.min(10,nb.minutes),weight:helperSubjectWeight(subj(nb.block.subjectId)),go:'estudo',subjectId:nb.block.subjectId,category:'Teoria',startLabel:'Começar'});
  const scheduleToday=S.schedule.filter(b=>b.day===todayIdx&&b.type!=='break'&&subj(b.subjectId))
   .sort((a,b)=>a.start.localeCompare(b.start));
  const nowMin=new Date().getHours()*60+new Date().getMinutes();
  const sched=scheduleToday.find(b=>timeToMin(b.start)+b.dur>=nowMin)||scheduleToday[0];
  if(sched)out.push({key:'semana-'+sched.id,kind:'schedule',title:'Estudar '+subjName(sched.subjectId),
   detail:'Bloco da semana das '+sched.start+'.',why:'Está no cronograma de hoje.',
-  minutes:sched.dur,lightMinutes:Math.min(10,sched.dur),go:'estudo',subjectId:sched.subjectId,category:'Teoria',startLabel:'Começar'});
+  minutes:sched.dur,lightMinutes:Math.min(10,sched.dur),weight:helperSubjectWeight(subj(sched.subjectId)),go:'estudo',subjectId:sched.subjectId,category:'Teoria',startLabel:'Começar'});
  const seen=new Set();
  return out.filter(m=>!seen.has(m.key)&&seen.add(m.key));
 }
 function helperMissionCard(){
  const plan=helperPlanState(),missions=helperMissions();
- let mission=missions.find(m=>!plan.dismissed.includes(m.key));
- if(plan.mode==='leve'&&mission&&!['setup','rest','review','exam','error','flash'].includes(mission.kind)){
-  const affinityMission=missions.find(m=>m.kind==='affinity'&&!plan.dismissed.includes(m.key));
-  if(affinityMission)mission=affinityMission;
+ const avail=missions.filter(m=>!plan.dismissed.includes(m.key));
+ let mission=null;
+ if(plan.restTodayDate){
+  mission={key:'descanso-hoje-'+today(),kind:'rest',title:'Hoje é descanso',
+   detail:'Você marcou pouca energia. Descansar também é plano.',
+   why:'Sem dívida e sem quebrar sequência: amanhã o ajudante reorganiza.',
+   minutes:0,lightMinutes:5,go:'planejamento',section:'semana',startLabel:'Ver a semana'};
+ }else if(plan.energy==='pouca'){
+  /* dia fraco: revisão leve, flashcards, afinidade ou descanso primeiro */
+  const order=['review','flash','affinity','rest','setup','week','error','exam','weak','cycle','schedule'];
+  mission=order.map(k=>avail.find(m=>m.kind===k)).find(Boolean)||avail[0];
+ }else if(plan.energy==='muita'&&plan.mode!=='leve'){
+  /* dia forte: matéria difícil e conteúdo pesado primeiro */
+  const heavy=avail.filter(m=>['exam','error','weak','cycle','schedule'].includes(m.kind)&&(m.weight||0)>=7)
+   .sort((a,b)=>(b.weight||0)-(a.weight||0));
+  mission=heavy[0]||avail[0];
+ }else{
+  mission=avail[0];
+  if(plan.mode==='leve'&&mission&&!['setup','rest','review','exam','error','flash'].includes(mission.kind)){
+   const affinityMission=avail.find(m=>m.kind==='affinity');
+   if(affinityMission)mission=affinityMission;
+  }
  }
+ const chip=plan.energy==='pouca'?'pouca energia':plan.energy==='muita'?'muita energia':plan.mode==='leve'?'versão leve':'uma missão por vez';
  if(!mission)return `<section class="dashCard helperCard" aria-label="Ajudante: próximo passo">
-  <div class="helperTop"><span class="eyebrow">ajudante · próximo passo</span><span class="helperMode">você escolhe</span></div>
+  <div class="helperTop"><span class="eyebrow">ajudante · próximo passo</span><span class="helperMode">${chip}</span></div>
+  ${helperEnergyControl(plan)}
   <h2 class="helperMission">Você escolhe agora.</h2>
   <p class="helperDetail">Você trocou as sugestões de hoje. Sem culpa: escolha um caminho ou descanse.</p>
   <p class="helperWhy"><b>Por quê?</b> O ajudante sugere, mas quem manda no dia é você.</p>
@@ -6966,21 +7014,29 @@ function helperMissionCard(){
    <button type="button" class="btnMainPill" data-helper-start data-go="planejamento" data-section="semana">Eu escolho →</button>
    <button type="button" class="pill light" data-helper-reset>Voltar à primeira</button>
   </div></section>`;
- const light=plan.mode==='leve';
- const minutes=light?mission.lightMinutes:mission.minutes;
- const title=mission.kind==='rest'&&light?'Descanso, com 5min leves se quiser':mission.title;
+ const light=plan.mode==='leve'||plan.energy==='pouca';
+ const minutes=plan.restTodayDate?0:light?mission.lightMinutes:mission.minutes;
+ const title=mission.kind==='rest'&&light&&!plan.restTodayDate?'Descanso, com 5min leves se quiser':mission.title;
+ const why=mission.why+(plan.energy==='pouca'&&mission.kind!=='rest'?' Energia pouca hoje: versão curtinha, sem dívida.'
+  :plan.energy==='muita'&&plan.mode!=='leve'&&(mission.weight||0)>=7?' Energia alta hoje: vale atacar o pesado agora.':'');
+ const lightBtn=plan.energy==='pouca'
+  ?(mission.kind==='rest'
+   ?`<button type="button" class="pill light" data-helper-unrest data-key="${esc(mission.key)}">Quero 5min leves</button>`
+   :'<button type="button" class="pill light" data-helper-rest-today>Descansar hoje</button>')
+  :`<button type="button" class="pill light" data-helper-light data-kind="${mission.kind}" data-key="${esc(mission.key)}" aria-pressed="${light}">${mission.kind==='rest'&&!light?'Quero 5min leves':light?'Voltar ao normal':'Mais leve · '+fmtMin(mission.lightMinutes)}</button>`;
  return `<section class="dashCard helperCard" aria-label="Ajudante: próximo passo">
   <div class="helperTop"><span class="eyebrow">ajudante · próximo passo</span>
-   <span class="helperMode">${light?'versão leve':'uma missão por vez'}</span></div>
+   <span class="helperMode">${chip}</span></div>
+  ${helperEnergyControl(plan)}
   <h2 class="helperMission">Agora: ${esc(title)}${minutes?' · '+fmtMin(minutes):''}</h2>
   <p class="helperDetail">${esc(mission.detail)}</p>
-  <p class="helperWhy"><b>Por quê?</b> ${esc(mission.why)}</p>
+  <p class="helperWhy"><b>Por quê?</b> ${esc(why)}</p>
   <div class="helperActions">
    <button type="button" class="btnMainPill" data-helper-start data-go="${mission.go}" ${mission.section?`data-section="${mission.section}"`:''} ${mission.subjectId?`data-subject="${mission.subjectId}"`:''} ${mission.category?`data-category="${mission.category}"`:''}>${esc(mission.startLabel||'Começar')} →</button>
-   <button type="button" class="pill light" data-helper-light data-kind="${mission.kind}" data-key="${esc(mission.key)}" aria-pressed="${light}">${mission.kind==='rest'&&!light?'Quero 5min leves':light?'Voltar ao normal':'Mais leve · '+fmtMin(mission.lightMinutes)}</button>
+   ${lightBtn}
    <button type="button" class="pill outline" data-helper-swap data-key="${esc(mission.key)}">Trocar</button>
   </div>
-  <p class="helperHint">Faltou um dia? A missão se reorganiza. Nada vira dívida.</p>
+  <p class="helperHint">${plan.energy==='pouca'?'Dia fraco pede lista leve. Descanso não vira dívida.':'Faltou um dia? A missão se reorganiza. Nada vira dívida.'}</p>
  </section>`;
 }
 function helperWeekData(){
@@ -8631,6 +8687,25 @@ function bind(){
    return;
   }
   saveHelperPlan({mode:plan.mode==='leve'?'normal':'leve'});
+ });
+ $$('[data-helper-energy]').forEach(b=>b.onclick=()=>{
+  const energy=b.dataset.helperEnergy,plan=helperPlanState();
+  saveHelperPlan({energy,energyDate:today(),
+   mode:energy==='pouca'?plan.mode:'normal',
+   restTodayDate:energy==='pouca'?plan.restTodayDate:''});
+  toast(energy==='pouca'?'Pouca energia: lista leve hoje, sem dívida.'
+   :energy==='muita'?'Muita energia: o ajudante puxa o pesado.'
+   :'Energia média: missão normal de hoje.');
+ });
+ $$('[data-helper-rest-today]').forEach(b=>b.onclick=()=>{
+  saveHelperPlan({restTodayDate:today()});
+  toast('Descanso marcado. Sem dívida, sem culpa.');
+ });
+ $$('[data-helper-unrest]').forEach(b=>b.onclick=()=>{
+  const plan=helperPlanState();
+  saveHelperPlan({restTodayDate:'',mode:'leve',
+   dismissed:[...new Set([...plan.dismissed,b.dataset.key].filter(Boolean))]});
+  toast('Versão leve: só 5 minutos, sem obrigação.');
  });
  $$('[data-helper-swap]').forEach(b=>b.onclick=()=>{
   const plan=helperPlanState();
