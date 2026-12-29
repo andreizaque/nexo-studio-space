@@ -58,8 +58,8 @@ begin
     'active_users_7d', (select count(*) from auth.users where last_sign_in_at >= now() - interval '7 days'),
     'syncing_users', (select count(*) from public.nss_data),
     'synced_recently_7d', (select count(*) from public.nss_data where updated_at >= now() - interval '7 days'),
-    'study_sessions_synced', (select coalesce(sum(case when jsonb_typeof(data->'sessions')='array' then jsonb_array_length(data->'sessions') else 0 end),0) from public.nss_data),
-    'study_minutes_synced', (select coalesce(sum(coalesce((select sum(case when jsonb_typeof(s->'minutes')='number' then (s->>'minutes')::numeric else 0 end) from jsonb_array_elements(case when jsonb_typeof(data->'sessions')='array' then data->'sessions' else '[]'::jsonb end) s),0)),0) from public.nss_data),
+    'study_sessions_synced', (select coalesce(sum((case when jsonb_typeof(data->'sessions')='array' then jsonb_array_length(data->'sessions') else 0 end)+(case when jsonb_typeof(data->'focusSessions')='array' then jsonb_array_length(data->'focusSessions') else 0 end)),0) from public.nss_data),
+    'study_minutes_synced', (select coalesce(sum(coalesce((select sum(case when jsonb_typeof(s->'minutes')='number' then (s->>'minutes')::numeric else 0 end) from jsonb_array_elements(case when jsonb_typeof(data->'sessions')='array' then data->'sessions' else '[]'::jsonb end) s),0)+coalesce((select sum(case when jsonb_typeof(s->'minutes')='number' then (s->>'minutes')::numeric else 0 end) from jsonb_array_elements(case when jsonb_typeof(data->'focusSessions')='array' then data->'focusSessions' else '[]'::jsonb end) s),0)),0) from public.nss_data),
     'study_sessions_events_30d', (select count(*) from public.nexo_analytics_events where event_type='study_session' and created_at >= now() - interval '30 days'),
     'sources', (
       select coalesce(jsonb_agg(jsonb_build_object('source', source, 'visits', visits) order by visits desc), '[]'::jsonb)
