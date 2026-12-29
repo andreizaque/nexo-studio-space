@@ -5969,8 +5969,11 @@ body.dark .loaderInner{color:#fff}
 .helperEnergyHead>span{font-weight:750}
 .helperEnergyVal{font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
 .helperEnergyVal small{font-weight:650;opacity:.62}
-.energyBar{position:relative;height:2.9rem;margin-top:.3rem;cursor:pointer;touch-action:none;
- -webkit-tap-highlight-color:transparent;border-radius:999px;outline:none}
+.energyBar{position:relative;height:2.9rem;margin-top:.3rem;cursor:grab;touch-action:none;
+ -webkit-tap-highlight-color:transparent;border-radius:999px;outline:none;
+ -webkit-user-select:none;user-select:none}
+.energyBar:active{cursor:grabbing}
+.energyBar.previewing .energyFill,.energyBar.previewing .energyBolt{transition:none}
 .energyBar:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--site-accent) 55%,transparent)}
 .energyTrack{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:1.7rem;
  border-radius:999px;border:1px solid var(--glass-line);overflow:hidden;
@@ -6288,7 +6291,7 @@ setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?1400:1900)
 <div class="legalTop"><div><span class="eyebrow">nexo · transparência</span><h2 id="legalTitle">privacidade.</h2></div><button type="button" class="legalClose" id="legalClose" aria-label="Fechar">✕</button></div>
 <div id="legalBody"></div></section></div>
 <div class="consentBar" id="consentBar" role="region" aria-label="Aviso de cookies e medição">
-<p><b>Medição opcional.</b> O Nexo funciona sem aceitar. Se aceitar, contamos visitas e origem do link de forma agregada, sem anúncio e sem vender dados.</p>
+<p><b>Medição opcional.</b> Só totais agregados. Sem anúncio.</p>
 <div class="consentActions"><button type="button" class="consentPrivacy" data-legal="cookies">Detalhes</button><button type="button" class="consentRefuse" id="consentRefuse">Recusar</button><button type="button" class="consentAccept" id="consentAccept">Aceitar medição</button></div></div>
 <div class="syncBar" id="syncBar" role="status" aria-live="polite"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -6936,13 +6939,13 @@ const ICONS={
    sincroniza. Conta antiga (sem guideStatus) nunca vê automático.
    Reabrível em Configurações > Guia. */
 const GUIDE_STEPS=[
- ['painel','Painel','Seu próximo passo do dia. Marque sua energia: pouca, média ou muita.'],
- ['estudo','Estudo','Pomodoro ou Flowtime. Comece, estude e salve a sessão.'],
- ['planejamento','Planejamento','Ciclo e revisões, semana e hábitos, num lugar só.'],
- ['materias','Matérias e Notas','Cadastre matérias e notas. A média sai sozinha.'],
- ['flashcards','Flashcards','Revisão espaçada: o Nexo lembra a hora certa de revisar.'],
- ['provas','Provas e Metas','Veja o que vem aí e acompanhe suas metas.'],
- ['config','Configurações','Cor, tema e conta. Tudo sincroniza sozinho.']];
+ ['painel','Painel','Próximo passo e energia do dia.'],
+ ['estudo','Estudo','Pomodoro ou Flowtime.'],
+ ['planejamento','Planejamento','Ciclo, semana e hábitos.'],
+ ['materias','Matérias e Notas','Média automática.'],
+ ['flashcards','Flashcards','Revisão na hora certa.'],
+ ['provas','Provas e Metas','Provas e metas num lugar.'],
+ ['config','Configurações','Cor, tema e conta.']];
 let guideStep=0,guideReturnEl=null,guideAutoTried=false;
 function guidePending(){return S.profile?.guideStatus==='pending'}
 function openGuide(fromEl){
@@ -6962,7 +6965,7 @@ function renderGuideStep(){
   <div class="guideEyebrow">guia rápido</div>
   <h3 id="guideTitle">${title}</h3><p id="guideText">${text}</p>
   <div class="guideDots" aria-hidden="true">${GUIDE_STEPS.map((_,i)=>`<i class="${i===guideStep?'on':''}"></i>`).join('')}</div>
-  <div class="guideCount">Passo ${guideStep+1} de ${GUIDE_STEPS.length}</div>
+  
   <div class="guideActions">
    <button type="button" class="guideSkip" id="guideSkip">Pular guia</button>
    ${guideStep>0?'<button type="button" class="guideBack" id="guideBack">Voltar</button>':''}
@@ -7395,10 +7398,8 @@ function helperSubjectWeight(su){
 }
 function helperMissions(){
  if(!S.subjects.length)return [
-  {key:'criar-materias',kind:'setup',title:'Criar minhas matérias',detail:'Comece com as matérias que você estuda de verdade.',
-   why:'Sem matéria, o Nexo ainda não sabe o que priorizar para você.',minutes:5,lightMinutes:2,go:'materias',startLabel:'Criar matérias'},
-  {key:'organizar-semana',kind:'week',title:'Organizar a semana',detail:'Veja prioridades, blocos e folga num lugar só.',
-   why:'A semana fica leve quando a folga já nasce no plano.',minutes:5,lightMinutes:2,go:'planejamento',section:'semana',startLabel:'Ver a semana'}];
+  {key:'criar-materias',kind:'setup',title:'Criar minhas matérias',detail:'',why:'Primeiro passo.',minutes:5,lightMinutes:2,go:'materias',startLabel:'Criar matérias'},
+  {key:'organizar-semana',kind:'week',title:'Organizar a semana',detail:'',why:'Prioridades e folga.',minutes:5,lightMinutes:2,go:'planejamento',section:'semana',startLabel:'Ver a semana'}];
  const out=[],todayIdx=(new Date().getDay()+6)%7;
  const plan=helperPlanState();
  const isRest=plan.restDay===todayIdx||!(S.cycle.days||[]).includes(todayIdx);
@@ -7406,13 +7407,13 @@ function helperMissions(){
  const exams=[...S.exams].filter(e=>e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date));
  const nextExam=exams[0],examDays=nextExam?daysUntil(nextExam.date):999;
  if(isRest&&!rt.total&&examDays>2)out.push({key:'descanso-'+today(),kind:'rest',title:'Hoje é descanso',
-  detail:'Nenhuma missão obrigatória hoje.',why:'Folga também faz parte do plano e não quebra sua sequência.',
+  detail:'',why:'Folga no plano.',
   minutes:0,lightMinutes:5,go:'planejamento',section:'semana',startLabel:'Ver a semana'});
  if(rt.total){
   const first=rt.list[0],late=pendingReviews().filter(r=>r.due<today()).length;
   out.push({key:'revisao-'+first.id,kind:'review',title:'Revisar '+first.title,
-   detail:'Faça até '+rt.list.length+' revisão(ões) agora'+(rt.rest?' — o resto espera, sem dívida.':'.'),
-   why:(late?late+' revisão(ões) já venceram. ':'Revisão vencendo hoje. ')+'Revisar na hora certa fixa mais que reler tudo.',
+   detail:'',
+   why:late?late+' vencidas.':'Vencendo hoje.',
    minutes:15,lightMinutes:5,go:'planejamento',section:'ciclo',subjectId:first.subjectId,startLabel:'Começar revisão'});
  }
  if(nextExam&&examDays<=21){
@@ -7420,8 +7421,8 @@ function helperMissions(){
   const openErrors=(S.errorLog||[]).filter(e=>!e.done&&e.subjectId===nextExam.subjectId).length;
   out.push({key:'prova-'+nextExam.id,kind:'exam',
    title:su?'Questões de '+su.name:'Organizar '+nextExam.title,
-   detail:stats?.pending[0]?'Comece por '+stats.pending[0].title+'.':'Questões curtas, conferindo cada erro.',
-   why:'Prova em '+examDays+' dia(s)'+(stats?.pending.length?' e '+stats.pending.length+' tópico(s) pendente(s)':'')+(openErrors?' · '+openErrors+' erro(s) aberto(s)':'')+'.',
+   detail:stats?.pending[0]?stats.pending[0].title+'.':'',
+   why:'Prova em '+examDays+'d.',
    minutes:25,lightMinutes:10,weight:helperSubjectWeight(su),go:su?'estudo':'planejamento',section:su?'':'ciclo',
    subjectId:nextExam.subjectId,category:'Questões',startLabel:'Começar'});
  }
@@ -7432,7 +7433,7 @@ function helperMissions(){
   const [subjectId,errors]=[...bySubject.entries()].sort((a,b)=>b[1].length-a[1].length||a[1][0].date.localeCompare(b[1][0].date))[0];
   const oldest=[...errors].sort((a,b)=>a.date.localeCompare(b.date))[0];
   out.push({key:'erros-'+subjectId,kind:'error',title:'Refazer erros de '+subjName(subjectId),
-   detail:'Comece por: '+oldest.note,why:errors.length+' erro(s) aberto(s) nessa matéria. Corrigir o erro ensina mais que repetir o acerto.',
+   detail:oldest.note,why:errors.length+' erros abertos.',
    minutes:20,lightMinutes:10,weight:helperSubjectWeight(subj(subjectId)),go:'estudo',subjectId,category:'Questões',startLabel:'Começar'});
  }
  const dueDecks=S.decks.map(d=>({d,count:(d.cards||[]).filter(c=>(c.srs?.due||today())<=today()).length}))
@@ -7440,14 +7441,14 @@ function helperMissions(){
  if(dueDecks.length){
   const total=dueDecks.reduce((a,x)=>a+x.count,0);
   out.push({key:'flashcards-'+dueDecks[0].d.id,kind:'flash',title:'Revisar flashcards',
-   detail:'Deck '+dueDecks[0].d.name+' primeiro.',why:total+' card(s) vencendo hoje. Tente lembrar antes de virar.',
+   detail:dueDecks[0].d.name+'.',why:total+' vencendo hoje.',
    minutes:15,lightMinutes:5,go:'flashcards',startLabel:'Começar'});
  }
  const affinityRanked=S.subjects.map(su=>{const affinity=scaleVal(su.affinity,3);
   const pending=(su.topics||[]).filter(t=>!t.done).map(t=>({t,affinity:scaleVal(t.affinity,affinity),difficulty:scaleVal(t.difficulty,scaleVal(su.difficulty,3))})).sort((a,b)=>b.affinity-a.affinity||a.difficulty-b.difficulty);
   return {su,affinity:pending[0]?.affinity||affinity,topic:pending[0]?.t||null}}).filter(x=>x.affinity>=4).sort((a,b)=>b.affinity-a.affinity||scaleVal(a.su.difficulty,3)-scaleVal(b.su.difficulty,3));
  if(affinityRanked.length){const a=affinityRanked[0];
-  out.push({key:'afinidade-'+a.su.id+(a.topic?'-'+a.topic.id:''),kind:'affinity',title:'Começar por '+a.su.name,detail:a.topic?'Tópico leve pra entrar no ritmo: '+a.topic.title+'.':'Um começo leve pra entrar no ritmo.',why:'Afinidade '+a.affinity+'/5 ajuda a começar em dia cansado. A matéria difícil continua no plano, sem punição.',minutes:15,lightMinutes:10,go:'estudo',subjectId:a.su.id,category:'Teoria',startLabel:'Começar leve'});}
+  out.push({key:'afinidade-'+a.su.id+(a.topic?'-'+a.topic.id:''),kind:'affinity',title:'Começar por '+a.su.name,detail:a.topic?a.topic.title+'.':'',why:'Afinidade '+a.affinity+'/5.',minutes:15,lightMinutes:10,go:'estudo',subjectId:a.su.id,category:'Teoria',startLabel:'Começar leve'});}
  const ranked=S.subjects.map(su=>{const st=helperSubjectStats(su);
   return {su,st,rank:st.score+Math.min(st.days,14)*.15+(st.rate!==null&&st.rate<.6?1:0)}})
   .sort((a,b)=>b.rank-a.rank);
@@ -7457,9 +7458,9 @@ function helperMissions(){
   if(st.rate!==null&&st.rate<.7)reasons.push(Math.round(st.rate*100)+'% de acertos');
   if(st.days>=3&&st.days<999)reasons.push('sem estudar há '+st.days+' dia(s)');
   if(!st.last)reasons.push('ainda sem sessão registrada');
-  if(!reasons.length)reasons.push('é a que mais pede atenção agora');
+  if(!reasons.length)reasons.push('pede atenção');
   out.push({key:'materia-'+su.id,kind:'weak',title:'Estudar '+su.name,
-   detail:st.pending[0]?'Comece por '+st.pending[0].title+'.':'Teoria curta e questões no fim.',
+   detail:st.pending[0]?st.pending[0].title+'.':'',
    why:'Porque '+reasons.slice(0,2).join(' e ')+'.',
    minutes:25,lightMinutes:10,weight:helperSubjectWeight(su),go:'estudo',subjectId:su.id,
    category:st.rate!==null&&st.rate<.7?'Questões':'Teoria',startLabel:'Começar'});
@@ -7467,14 +7468,14 @@ function helperMissions(){
  const nb=nextCycleBlock();
  if(nb&&(S.cycle.days||[]).includes(todayIdx))out.push({key:'ciclo-'+nb.block.id,kind:'cycle',
   title:'Estudar '+subjName(nb.block.subjectId),detail:'Bloco do ciclo das '+nb.start+'.',
-  why:'É o próximo bloco da ordem que você montou.',minutes:nb.minutes,
+  why:'Próximo bloco do ciclo.',minutes:nb.minutes,
   lightMinutes:Math.min(10,nb.minutes),weight:helperSubjectWeight(subj(nb.block.subjectId)),go:'estudo',subjectId:nb.block.subjectId,category:'Teoria',startLabel:'Começar'});
  const scheduleToday=S.schedule.filter(b=>b.day===todayIdx&&b.type!=='break'&&subj(b.subjectId))
   .sort((a,b)=>a.start.localeCompare(b.start));
  const nowMin=new Date().getHours()*60+new Date().getMinutes();
  const sched=scheduleToday.find(b=>timeToMin(b.start)+b.dur>=nowMin)||scheduleToday[0];
  if(sched)out.push({key:'semana-'+sched.id,kind:'schedule',title:'Estudar '+subjName(sched.subjectId),
-  detail:'Bloco da semana das '+sched.start+'.',why:'Está no cronograma de hoje.',
+  detail:'Bloco da semana das '+sched.start+'.',why:'No cronograma de hoje.',
   minutes:sched.dur,lightMinutes:Math.min(10,sched.dur),weight:helperSubjectWeight(subj(sched.subjectId)),go:'estudo',subjectId:sched.subjectId,category:'Teoria',startLabel:'Começar'});
  const seen=new Set();
  return out.filter(m=>!seen.has(m.key)&&seen.add(m.key));
@@ -7485,8 +7486,7 @@ function helperMissionCard(){
  let mission=null;
  if(plan.restTodayDate){
   mission={key:'descanso-hoje-'+today(),kind:'rest',title:'Hoje é descanso',
-   detail:'Você marcou pouca energia. Descansar também é plano.',
-   why:'Sem dívida e sem quebrar sequência: amanhã o ajudante reorganiza.',
+   detail:'',why:'Sem dívida.',
    minutes:0,lightMinutes:5,go:'planejamento',section:'semana',startLabel:'Ver a semana'};
  }else if(plan.energy==='pouca'){
   /* dia fraco: revisão leve, flashcards, afinidade ou descanso primeiro */
@@ -7506,11 +7506,11 @@ function helperMissionCard(){
  }
  const chip=plan.energy==='pouca'?'pouca energia':plan.energy==='muita'?'muita energia':plan.mode==='leve'?'versão leve':'uma missão por vez';
  if(!mission)return `<section class="dashCard helperCard" aria-label="Ajudante: próximo passo">
-  <div class="helperTop"><span class="eyebrow">ajudante · próximo passo</span><span class="helperMode">${chip}</span></div>
+  <div class="helperTop"><span class="eyebrow">próximo passo</span></div>
   ${helperEnergyControl(plan)}
   <h2 class="helperMission">Você escolhe agora.</h2>
-  <p class="helperDetail">Você trocou as sugestões de hoje. Sem culpa: escolha um caminho ou descanse.</p>
-  <p class="helperWhy"><b>Por quê?</b> O ajudante sugere, mas quem manda no dia é você.</p>
+  
+  
   <div class="helperActions">
    <button type="button" class="btnMainPill" data-helper-start data-go="planejamento" data-section="semana">Eu escolho →</button>
    <button type="button" class="pill light" data-helper-reset>Voltar à primeira</button>
@@ -7518,46 +7518,43 @@ function helperMissionCard(){
  const light=plan.mode==='leve'||plan.energy==='pouca';
  const minutes=plan.restTodayDate?0:light?mission.lightMinutes:mission.minutes;
  const title=mission.kind==='rest'&&light&&!plan.restTodayDate?'Descanso, com 5min leves se quiser':mission.title;
- const why=mission.why+(plan.energy==='pouca'&&mission.kind!=='rest'?' Energia pouca hoje: versão curtinha, sem dívida.'
-  :plan.energy==='muita'&&plan.mode!=='leve'&&(mission.weight||0)>=7?' Energia alta hoje: vale atacar o pesado agora.':'');
+ const why=mission.why;
  const lightBtn=plan.energy==='pouca'
   ?(mission.kind==='rest'
    ?`<button type="button" class="pill light" data-helper-unrest data-key="${esc(mission.key)}">Quero 5min leves</button>`
    :'<button type="button" class="pill light" data-helper-rest-today>Descansar hoje</button>')
   :`<button type="button" class="pill light" data-helper-light data-kind="${mission.kind}" data-key="${esc(mission.key)}" aria-pressed="${light}">${mission.kind==='rest'&&!light?'Quero 5min leves':light?'Voltar ao normal':'Mais leve · '+fmtMin(mission.lightMinutes)}</button>`;
  return `<section class="dashCard helperCard" aria-label="Ajudante: próximo passo">
-  <div class="helperTop"><span class="eyebrow">ajudante · próximo passo</span>
-   <span class="helperMode">${chip}</span></div>
+  <div class="helperTop"><span class="eyebrow">próximo passo</span></div>
   ${helperEnergyControl(plan)}
   <h2 class="helperMission">Agora: ${esc(title)}${minutes?' · '+fmtMin(minutes):''}</h2>
-  <p class="helperDetail">${esc(mission.detail)}</p>
+  ${mission.detail?`<p class="helperDetail">${esc(mission.detail)}</p>`:''}
   <p class="helperWhy"><b>Por quê?</b> ${esc(why)}</p>
   <div class="helperActions">
    <button type="button" class="btnMainPill" data-helper-start data-go="${mission.go}" ${mission.section?`data-section="${mission.section}"`:''} ${mission.subjectId?`data-subject="${mission.subjectId}"`:''} ${mission.category?`data-category="${mission.category}"`:''}>${esc(mission.startLabel||'Começar')} →</button>
    ${lightBtn}
    <button type="button" class="pill outline" data-helper-swap data-key="${esc(mission.key)}">Trocar</button>
   </div>
-  <p class="helperHint">${plan.energy==='pouca'?'Dia fraco pede lista leve. Descanso não vira dívida.':'Faltou um dia? A missão se reorganiza. Nada vira dívida.'}</p>
  </section>`;
 }
 function helperWeekData(){
  const plan=helperPlanState(),weekKey=helperWeekKey(),until=addDays(today(),7);
  const priorities=[],add=(title,why)=>{if(title&&!priorities.some(p=>p.title===title))priorities.push({title,why})};
  [...S.exams].filter(e=>e.date>=today()&&e.date<=until).sort((a,b)=>a.date.localeCompare(b.date))
-  .forEach(e=>add(e.title,'prova em '+daysUntil(e.date)+' dia(s)'));
+  .forEach(e=>add(e.title,'em '+daysUntil(e.date)+'d'));
  const reviews=pendingReviews().filter(r=>r.due<=until).length;
- if(reviews)add('Revisões da semana',reviews+' vencendo até '+dateBR(until));
+ if(reviews)add('Revisões',reviews+' vencendo');
  const errors=(S.errorLog||[]).filter(e=>!e.done).length;
- if(errors)add('Erros abertos',errors+' para refazer sem pressa');
+ if(errors)add('Erros abertos',String(errors));
  if(S.subjects.length){
   const ranked=S.subjects.map(su=>({su,st:helperSubjectStats(su)}))
    .sort((a,b)=>(b.st.score+Math.min(b.st.days,14)*.15)-(a.st.score+Math.min(a.st.days,14)*.15));
   const top=ranked[0];
-  add(top.su.name,top.st.avg!==null&&top.st.avg<(+S.settings.approval||6)?'média '+top.st.avg.toFixed(1).replace('.',','):top.st.days>=3&&top.st.days<999?'sem estudar há '+top.st.days+' dia(s)':'prioridade da semana');
+  add(top.su.name,top.st.avg!==null&&top.st.avg<(+S.settings.approval||6)?'média '+top.st.avg.toFixed(1).replace('.',','):top.st.days>=3&&top.st.days<999?'sem estudar há '+top.st.days+'d':'');
  }
- S.goals.filter(g=>!g.done).forEach(g=>add(g.title,'meta aberta'));
+ S.goals.filter(g=>!g.done).forEach(g=>add(g.title,''));
  if(!priorities.length)add(S.subjects.length?'Manter o ciclo':'Criar matérias',
-  S.subjects.length?'sem urgência nesta semana':'para o ajudante priorizar de verdade');
+  S.subjects.length?'':'');
  const restDays=plan.restDay!==null?[plan.restDay]:[0,1,2,3,4,5,6].filter(i=>!(S.cycle.days||[]).includes(i));
  const studyBlocks=S.schedule.filter(b=>b.type!=='break');
  const manualBlocks=studyBlocks.filter(b=>!b.generated);
@@ -7579,7 +7576,7 @@ function helperWeekCard(context='painel'){
   :w.manualBlocks?adjust
   :`<button type="button" class="pill dark" data-helper-week-generate>${w.blocks?'Remontar blocos':'Montar semana'}</button>`;
  return `<section class="dashCard helperWeek" aria-label="Ajudante: organizador da semana">
-  <div class="helperTop"><span class="eyebrow">ajudante · organizador da semana</span>
+  <div class="helperTop"><span class="eyebrow">semana</span>
    <span class="helperMode">${w.closed?'semana fechada ✓':'semana aberta'}</span></div>
   <h3>${w.priorities.length} prioridade${w.priorities.length===1?'':'s'}, 1 folga.</h3>
   <div class="helperPriorities">${w.priorities.map((p,i)=>`<div class="helperPriority">
@@ -7597,7 +7594,6 @@ function helperWeekCard(context='painel'){
    ${w.manualBlocks?'':adjust}
    <button type="button" class="pill outline" ${w.closed?'data-helper-week-reopen':'data-helper-week-close'}>${w.closed?'Reabrir semana':'Fechar semana ✓'}</button>
   </div>
-  <p class="helperHint">${w.closed?'Semana fechada. O que ficou entra na próxima, sem dívida.':'Fechar a semana leva 2 minutos: prioridades, folga e blocos realistas. O que não couber entra na próxima, sem culpa.'}</p>
  </section>`;
 }
 
@@ -7605,18 +7601,18 @@ function hojeCard(mins,dailyGoal){
  const rt=reviewsToday(5),nb=nextCycleBlock(),todayIdx=(new Date().getDay()+6)%7,isStudyDay=(S.cycle.days||[]).includes(todayIdx);
  const closed=(S.dayCloses||[]).find(x=>x.date===today());
  const tomorrowRev=pendingReviews().filter(r=>r.due===addDays(today(),1)).length;
- const nextAction=!S.subjects.length?{label:'Criar minhas matérias',go:'materias',why:'Cadastre as matérias pra começar.'}
-  :rt.total?{label:'Continuar · revisar '+rt.list.length+' de '+rt.total,go:'planejamento',why:'Revisão primeiro. Só estas '+rt.list.length+' hoje'+(rt.rest?', o resto espera.':'.')}
-  :nb&&isStudyDay?{label:'Continuar · '+subjName(nb.block.subjectId),go:'estudo',subj:nb.block.subjectId,why:'Próximo bloco do ciclo: '+fmtMin(nb.minutes)+' a partir das '+nb.start+'.'}
-  :!isStudyDay?{label:'Hoje é descanso',go:'planejamento',why:'Descanso não quebra a sequência.'}
-  :{label:'Continuar · estudar',go:'estudo',why:'Um bloco de cada vez, sem pressa.'};
+ const nextAction=!S.subjects.length?{label:'Criar minhas matérias',go:'materias',why:'Cadastre suas matérias.'}
+  :rt.total?{label:'Continuar · revisar '+rt.list.length+' de '+rt.total,go:'planejamento',why:'Revisão primeiro.'}
+  :nb&&isStudyDay?{label:'Continuar · '+subjName(nb.block.subjectId),go:'estudo',subj:nb.block.subjectId,why:fmtMin(nb.minutes)+' · '+nb.start+'.'}
+  :!isStudyDay?{label:'Hoje é descanso',go:'planejamento',why:'Descanso.'}
+  :{label:'Continuar · estudar',go:'estudo',why:'Um bloco de cada vez.'};
  return `<div class="dashCard hojeCard" data-widget="hoje" style="margin-top:.9rem" aria-label="Hoje">
-  <span class="eyebrow">hoje · o que eu faço agora?</span>
+  <span class="eyebrow">hoje</span>
   <p style="font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin-top:.4rem">${esc(nextAction.why)}</p>
   <p class="muted mt">${fmtMin(mins)} de ${fmtMin(dailyGoal)} hoje · ${rt.total} revisão(ões) na fila${rt.rest?' (teto de 5 por dia)':''} · amanhã: ${tomorrowRev} revisão(ões)${nb?', bloco de '+esc(subjName(nb.block.subjectId)):''}</p>
   <div class="row mt"><button type="button" class="btnMainPill" data-continue data-go="${nextAction.go}" ${nextAction.subj?`data-continue-subj="${nextAction.subj}"`:''}>${esc(nextAction.label)} →</button></div>
-  ${closed?`<p class="muted mt">Dia fechado ✓ ${closed.note?'Onde você parou: <b>'+esc(closed.note)+'</b>':''} Amanhã você continua daqui.</p>`
-   :mins>0?`<form id="dayCloseForm" class="row mt" style="flex-wrap:wrap"><input name="note" maxlength="300" placeholder="Onde você parou? (ex.: função do 2º grau, pág. 42)" aria-label="Onde você parou" style="flex:1;min-width:14rem"><button type="submit" class="pill dark">Fechar o dia ✓</button></form>`:''}
+  ${closed?`<p class="muted mt">Dia fechado ✓ ${closed.note?'<b>'+esc(closed.note)+'</b>':''}</p>`
+   :mins>0?`<form id="dayCloseForm" class="row mt" style="flex-wrap:wrap"><input name="note" maxlength="300" placeholder="Onde você parou?" aria-label="Onde você parou" style="flex:1;min-width:14rem"><button type="submit" class="pill dark">Fechar o dia ✓</button></form>`:''}
  </div>`}
 function vPainel(){
  /* Dashboard do início (26/12 noite, pedido do André): painel de carro —
@@ -7639,11 +7635,11 @@ function vPainel(){
  const dateStr=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  const rt=reviewsToday(5),nb=nextCycleBlock(),todayIdx=(new Date().getDay()+6)%7,isStudyDay=(S.cycle.days||[]).includes(todayIdx);
  const closed=(S.dayCloses||[]).find(x=>x.date===today());
- const act=!S.subjects.length?{label:'Criar minhas matérias',go:'materias',title:'Comece pelas matérias.',why:'Cadastre o que você estuda e o painel passa a mostrar seu ritmo.'}
-  :rt.total?{label:'Continuar · revisar '+rt.list.length+' de '+rt.total,go:'planejamento',section:'ciclo',title:'Revisão primeiro.',why:'Só estas '+rt.list.length+' hoje'+(rt.rest?', o resto espera.':'.')}
-  :nb&&isStudyDay?{label:'Continuar · '+subjName(nb.block.subjectId),go:'estudo',subj:nb.block.subjectId,title:subjName(nb.block.subjectId)+'.',why:'Próximo bloco do ciclo: '+fmtMin(nb.minutes)+' a partir das '+nb.start+'.'}
-  :!isStudyDay?{label:'Ver a semana',go:'planejamento',section:'semana',title:'Hoje é descanso.',why:'Descanso não quebra a sequência.'}
-  :{label:'Continuar · estudar',go:'estudo',title:'Um bloco de cada vez.',why:'Sem pressa. O cronômetro cuida do tempo.'};
+ const act=!S.subjects.length?{label:'Criar minhas matérias',go:'materias',title:'Comece pelas matérias.',why:''}
+  :rt.total?{label:'Continuar · revisar '+rt.list.length+' de '+rt.total,go:'planejamento',section:'ciclo',title:'Revisão primeiro.',why:''}
+  :nb&&isStudyDay?{label:'Continuar · '+subjName(nb.block.subjectId),go:'estudo',subj:nb.block.subjectId,title:subjName(nb.block.subjectId)+'.',why:fmtMin(nb.minutes)+' · '+nb.start+'.'}
+  :!isStudyDay?{label:'Ver a semana',go:'planejamento',section:'semana',title:'Hoje é descanso.',why:''}
+  :{label:'Continuar · estudar',go:'estudo',title:'Um bloco de cada vez.',why:''};
  const dayLetters=['seg','ter','qua','qui','sex','sáb','dom'];
  const chart=week.map((d,i)=>{
   const m=weekMins[i],h=Math.max(4,Math.round(m/weekMax*100));
@@ -7661,31 +7657,31 @@ function vPainel(){
  const statsHtml=showNums?`<div class="dashStats" aria-label="Números de hoje">
    <div class="dashCard dashStat"><p class="dsLbl">estudo hoje</p>
     <p class="dsNum" data-count="${Math.round(mins)}" data-fmt="min">${fmtMin(mins)}</p>
-    <p class="dsSub">de ${fmtMin(dailyGoal)} · ${dayPct}% da meta do dia</p>
+    <p class="dsSub">de ${fmtMin(dailyGoal)} · ${dayPct}%</p>
     <div class="dsBar" role="progressbar" aria-valuenow="${dayPct}" aria-valuemin="0" aria-valuemax="100" aria-label="Meta do dia"><i style="width:${dayPct}%"></i></div></div>
    <div class="dashCard dashStat"><p class="dsLbl">questões hoje</p>
     <p class="dsNum" data-count="${questions}">${questions}</p>
-    <p class="dsSub">${correct+wrong?correct+' acertos · '+wrong+' erros':'acertei/errei no cronômetro'}</p></div>
+    ${correct+wrong?'<p class="dsSub">'+correct+' acertos · '+wrong+' erros</p>':''}</div>
    <div class="dashCard dashStat"><p class="dsLbl">revisões</p>
     <p class="dsNum" data-count="${rt.total}">${rt.total}</p>
-    <p class="dsSub">${rt.total?'na fila pra hoje'+(rt.rest?' · teto de 5 por dia':''):'nada vencendo hoje ✓'}</p></div>
+    ${rt.total?'':'<p class="dsSub">em dia ✓</p>'}</div>
    <div class="dashCard dashStat"><p class="dsLbl">sequência</p>
     <p class="dsNum" data-count="${st}">${st}</p>
-    <p class="dsSub">${st===1?'dia estudando':'dias estudando'}${st?' · continua assim':' · hoje pode ser o dia 1'}</p></div>
+    <p class="dsSub">${st===1?'dia':'dias'}</p></div>
   </div>`:'';
  const examCard=`<div class="dashCard" aria-label="Próxima prova">
      <h3 class="dcTitle">próxima prova</h3>
      ${next?`<p class="examDays">${daysUntil(next.date)} <small>${daysUntil(next.date)===1?'dia':'dias'}</small></p>
       <p class="dsSub" style="font-size:.98rem;opacity:.85"><b>${esc(next.title)}</b> · ${new Date(next.date+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</p>
       ${exams[1]?`<p class="dsSub">depois: ${esc(exams[1].title)} em ${daysUntil(exams[1].date)} dias</p>`:''}`
-      :`<p class="dcEmpty">Nenhuma prova marcada. Quando marcar, a contagem aparece aqui.</p>
+      :`<p class="dcEmpty">Nenhuma prova.</p>
         <div class="row mt"><button type="button" class="pill light" data-go="provas" style="min-height:2.75rem">Marcar prova</button></div>`}
     </div>`;
  const weekHtml=showNums?`<div class="dashMain">
    <div class="dashCard" aria-label="Gráfico da semana">
-    <div class="dcHead"><h3 class="dcTitle">sua semana</h3><span class="dcTotal">${fmtMin(weekTotal)} nos últimos 7 dias</span></div>
+    <div class="dcHead"><h3 class="dcTitle">sua semana</h3><span class="dcTotal">${fmtMin(weekTotal)}</span></div>
     <div class="weekChart">${chart}</div>
-    ${weekTotal?'':'<p class="dcEmpty">Sua semana aparece aqui assim que você estudar o primeiro bloco.</p>'}
+    
    </div>
    <div class="dashCol">
     <div class="dashCard" aria-label="Meta da semana">
@@ -7693,8 +7689,7 @@ function vPainel(){
      <p class="metaPct" data-count="${weekPct}" data-fmt="pct">${weekPct}%</p>
      <div class="dsBar" role="progressbar" aria-valuenow="${weekPct}" aria-valuemin="0" aria-valuemax="100" aria-label="Meta da semana" style="height:.42rem;border-radius:99px;background:rgba(255,255,255,.35);margin-top:.7rem;overflow:hidden"><i style="display:block;height:100%;border-radius:99px;background:color-mix(in srgb,var(--site-accent) 82%,transparent);width:${weekPct}%"></i></div>
      ${openGoals.slice(0,3).map(g=>`<label class="goalMini"><input type="checkbox" data-goal="${g.id}"><span>${esc(g.title)}</span></label>`).join('')
-       ||`<p class="dcEmpty">${S.goals.length?'Todas as metas batidas ✓':'Nenhuma meta ainda.'} <button type="button" class="pill light" data-go="provas" style="min-height:2.75rem">Criar meta</button></p>`}
-     ${S.goals.length?`<p class="dsSub" style="margin-top:.6rem">${doneGoals} de ${S.goals.length} ${S.goals.length===1?'meta batida':'metas batidas'}</p>`:''}
+       ||`<p class="dcEmpty">${S.goals.length?'Metas batidas ✓':'Nenhuma meta.'} <button type="button" class="pill light" data-go="provas" style="min-height:2.75rem">Criar meta</button></p>`}
     </div>
     ${examCard}
    </div>
@@ -7704,15 +7699,15 @@ function vPainel(){
    <div class="dhTxt">
     <p class="dhDate">${esc(dateStr)}</p>
     <h1>${greeting().toLowerCase()}${name?', '+name:''}.</h1>
-    <p class="dhWhy">Uma missão por vez, com o porquê. Sem dívida se o dia mudar.</p>
+    
    </div>
   </div>
   ${helperMissionCard()}
   ${statsHtml}
   ${weekHtml}
   ${helperWeekCard('painel')}
-  ${closed?`<div class="dashCard dashClose"><p>Dia fechado ✓ ${closed.note?'Onde você parou: <b>'+esc(closed.note)+'</b>':''} Amanhã você continua daqui.</p></div>`
-   :mins>0?`<div class="dashCard dashClose"><form id="dayCloseForm"><input name="note" maxlength="300" placeholder="Onde você parou? (ex.: função do 2º grau, pág. 42)" aria-label="Onde você parou"><button type="submit" class="pill dark">Fechar o dia ✓</button></form></div>`:''}
+  ${closed?`<div class="dashCard dashClose"><p>Dia fechado ✓ ${closed.note?'<b>'+esc(closed.note)+'</b>':''}</p></div>`
+   :mins>0?`<div class="dashCard dashClose"><form id="dayCloseForm"><input name="note" maxlength="300" placeholder="Onde você parou?" aria-label="Onde você parou"><button type="submit" class="pill dark">Fechar o dia ✓</button></form></div>`:''}
   <nav class="dashShortcuts" aria-label="Atalhos">${shortcuts}</nav>
   ${cloudSession&&S.profile?.onboardingStatus!=='completed'?'<p class="mt" style="text-align:center"><button type="button" class="pill light" data-profile-start style="min-height:2.75rem" '+(initialCloudCheck==='checking'?'disabled aria-busy="true"':'')+'>'+(initialCloudCheck==='checking'?'Baixando seu perfil da nuvem…':initialCloudCheck==='blocked'?'Conferir meu perfil na nuvem':'Completar perfil')+'</button></p>':''}
  </div>`;
@@ -7765,13 +7760,13 @@ function drawTimer(){
  else if(T.mode==='pomodoro'&&T.bonus){sec=Math.max(0,sec-S.settings.pomodoro*60)}
  const h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');
  setDigits(el,h,m,s);
- const st=$('#timerState');if(st)st.textContent=T.bonus?'Modo bônus (+ tempo extra) — continue e encerre para salvar':T.running?'Estudando…':timerRestored?'Sessão restaurada e pausada — retome ou encerre para salvar':'Pausado / pronto';
+ const st=$('#timerState');if(st)st.textContent=T.bonus?'Bônus':T.running?'Estudando…':timerRestored?'Restaurada':'Pronto';
  const q=$('#qCount');if(q)q.textContent=T.questions;const qr=$('#qRight');if(qr)qr.textContent=T.correct||0;const qw=$('#qWrong');if(qw)qw.textContent=T.wrong||0;
 }
 function timerTick(){checkBonus();drawTimer();const mf=$('#miniFocusTime');if(mf)mf.textContent=miniFocusText();$$('[data-mini-time]').forEach(el=>el.textContent=miniFocusText());if(Date.now()-lastTimerPersist>5000)persistTimer()}
 function vEstudo(){
- return `<span class="eyebrow">01 — estudo</span><h2 class="mt">estudar.</h2>
- ${S.subjects.length?'':'<div class="card soft mt"><b>Primeiro cadastre uma matéria.</b><p class="muted">Sem matéria, o cronômetro de Estudo não inicia.</p><button class="pill dark mt" data-go="materias">Cadastrar matéria <span class="arrow">→</span></button></div>'}
+ return `<span class="eyebrow">estudo</span><h2 class="mt">estudar.</h2>
+ ${S.subjects.length?'':'<div class="card soft mt"><b>Cadastre uma matéria.</b><button class="pill dark mt" data-go="materias">Cadastrar matéria <span class="arrow">→</span></button></div>'}
  <div class="card timerCard mt">
   <div class="row" style="justify-content:center"><button class="pill ${T.mode==='pomodoro'?'dark':'light'}" id="modePom" data-momentum>Pomodoro ${S.settings.pomodoro}min</button><button class="pill ${T.mode==='flow'?'dark':'light'}" id="modeFlow" data-momentum>Flowtime</button></div>
   <div class="flip" id="timerDigits"></div><p id="timerState" style="color:rgba(255,255,255,.65);font-weight:600"></p>
@@ -7783,7 +7778,6 @@ function vEstudo(){
    <button class="pill light" id="tWrong" data-momentum>✕ Errei (<span id="qWrong">0</span>)</button>
    <button class="pill light" id="tQ" data-momentum>+ Questão (<span id="qCount">0</span>)</button>
    <button class="pill light" id="tFinish" data-momentum>Encerrar e salvar</button><button class="pill outline" id="tReset" data-momentum>Zerar</button></div>
-  <p class="kbdHints"><span><kbd>Espaço</kbd> iniciar / pausar</span><span><kbd>Q</kbd> ou <kbd>+</kbd> contar questão</span><span><kbd>Esc</kbd> fechar menu e calculadora</span></p>
  </div>
  <div class="card mt"><h3>Sessão manual</h3><form class="inline mt" id="manualForm"><div class="cols">
   <div><label>Matéria</label><select name="subjectId">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
@@ -7794,50 +7788,50 @@ function vEstudo(){
   <div><label>Categoria</label><input name="category" value="Teoria"></div></div>
   <button class="pill dark">Adicionar sessão <span class="arrow">→</span></button></form></div>
  <div class="card mt"><h3>Caderno de erros</h3>
- <p class="muted mt">Errou? Anota o que foi. Revisar o erro é o que transforma questão em aprendizado.${subjectAccuracy().length?' Taxa de acerto: '+subjectAccuracy().map(r=>esc(r.su.name)+' '+r.rate+'% ('+r.c+'/'+(r.c+r.w)+')').join(' · '):''}</p>
+ ${subjectAccuracy().length?'<p class="muted mt">Acertos: '+subjectAccuracy().map(r=>esc(r.su.name)+' '+r.rate+'%').join(' · ')+'</p>':''}
  <form class="inline mt" id="errorForm"><div class="cols">
   <div><label>Matéria</label><select name="subjectId">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
-  <div><label>O que você errou / onde travou</label><input name="note" maxlength="300" required placeholder="Ex.: sinal na fórmula de Bhaskara"></div></div>
+  <div><label>Erro</label><input name="note" maxlength="300" required placeholder="Ex.: sinal na fórmula"></div></div>
   <button class="pill dark">Anotar erro <span class="arrow">→</span></button></form>
- ${(S.errorLog||[]).filter(e=>!e.done).slice(-10).reverse().map(e=>`<div class="cycleRow"><span><b>${esc(e.note)}</b><br><span class="muted">${esc(subjName(e.subjectId))} · ${e.date}</span></span><span class="row"><button type="button" class="pill dark" data-error-done="${e.id}">Já entendi ✓</button><button type="button" class="pill outline" data-error-del="${e.id}" aria-label="Excluir anotação">✕</button></span></div>`).join('')||'<p class="muted mt">Nenhum erro anotado. Quando travar numa questão, anota aqui.</p>'}
+ ${(S.errorLog||[]).filter(e=>!e.done).slice(-10).reverse().map(e=>`<div class="cycleRow"><span><b>${esc(e.note)}</b><br><span class="muted">${esc(subjName(e.subjectId))} · ${e.date}</span></span><span class="row"><button type="button" class="pill dark" data-error-done="${e.id}">Já entendi ✓</button><button type="button" class="pill outline" data-error-del="${e.id}" aria-label="Excluir anotação">✕</button></span></div>`).join('')||'<p class="muted mt">Nenhum erro.</p>'}
  </div>
- <div class="card mt"><h3>Sessões recentes</h3>${[...S.sessions].slice(-8).reverse().map((s,si)=>`<p class="mt"><span class="swissNum">${String(si+1).padStart(2,'0')}</span> &nbsp;${s.date} · <b>${esc(subjName(s.subjectId))}</b> · ${fmtMin(s.minutes)} · ${s.questions||0} questões · ${esc(s.category||'')}</p>`).join('')||'<p class="muted mt">Nenhuma sessão ainda.</p>'}</div>`;
+ <div class="card mt"><h3>Sessões recentes</h3>${[...S.sessions].slice(-8).reverse().map((s,si)=>`<p class="mt"><span class="swissNum">${String(si+1).padStart(2,'0')}</span> &nbsp;${s.date} · <b>${esc(subjName(s.subjectId))}</b> · ${fmtMin(s.minutes)} · ${s.questions||0} questões · ${esc(s.category||'')}</p>`).join('')||'<p class="muted mt">Nenhuma sessão.</p>'}</div>`;
 }
 
 const PRI_LABEL=['','Fácil','Médio baixo','Médio','Médio alto','Difícil'];
 const priToDiff=p=>({'Fácil':1,'Médio baixo':2,'Médio alto':4,'Difícil':5}[p]||3);
 const scaleVal=(v,f)=>{const n=Math.round(Number(v));return n>=1&&n<=5?n:f};
 function scaleHTML(name,val,label,low,high,subjId,topicId,formName){
-  return `<div><label>${label}</label><div class="scaleRow" role="group" aria-label="${label} de 1 a 5">${[1,2,3,4,5].map(n=>topicId?`<button type="button" class="scaleBtn" data-topic-scale="${subjId}:${topicId}:${name}:${n}" aria-pressed="${val===n}" aria-label="${label} ${n} de 5">${n}</button>`:subjId?`<button type="button" class="scaleBtn" data-subj-scale="${subjId}:${name}:${n}" aria-pressed="${val===n}" aria-label="${label} ${n} de 5">${n}</button>`:`<label class="scaleBtn" style="display:inline-flex;align-items:center;justify-content:center"><input type="radio" name="${formName||name}" value="${n}" ${val===n?'checked':''} style="position:absolute;opacity:0" aria-label="${label} ${n} de 5">${n}</label>`).join('')}</div><p class="scaleLbl">1 = ${low} · 5 = ${high}</p></div>`;
+  return `<div><label>${label}</label><div class="scaleRow" role="group" aria-label="${label} de 1 a 5">${[1,2,3,4,5].map(n=>topicId?`<button type="button" class="scaleBtn" data-topic-scale="${subjId}:${topicId}:${name}:${n}" aria-pressed="${val===n}" aria-label="${label} ${n} de 5">${n}</button>`:subjId?`<button type="button" class="scaleBtn" data-subj-scale="${subjId}:${name}:${n}" aria-pressed="${val===n}" aria-label="${label} ${n} de 5">${n}</button>`:`<label class="scaleBtn" style="display:inline-flex;align-items:center;justify-content:center"><input type="radio" name="${formName||name}" value="${n}" ${val===n?'checked':''} style="position:absolute;opacity:0" aria-label="${label} ${n} de 5">${n}</label>`).join('')}</div></div>`;
 }
 function subjectScalesHTML(s){
  const d=scaleVal(s.difficulty,priToDiff(s.priority)),c=scaleVal(s.content,3),a=scaleVal(s.affinity,3);
- return `<div class="scaleGrid mt">${scaleHTML('difficulty',d,'Dificuldade','Fácil','Muito difícil',s.id)}${scaleHTML('content',c,'Quantidade de conteúdo','Pouco conteúdo','Muito conteúdo',s.id)}${scaleHTML('affinity',a,'Afinidade com o conteúdo','Não curto','Curto muito',s.id)}</div>`;
+ return `<div class="scaleGrid mt">${scaleHTML('difficulty',d,'Dificuldade','Fácil','Muito difícil',s.id)}${scaleHTML('content',c,'Conteúdo','Pouco','Muito',s.id)}${scaleHTML('affinity',a,'Afinidade','Não curto','Curto',s.id)}</div>`;
 }
 function topicScalesHTML(s,t){
  const d=scaleVal(t?.difficulty,scaleVal(s.difficulty,priToDiff(s.priority))),c=scaleVal(t?.content,scaleVal(s.content,3)),a=scaleVal(t?.affinity,scaleVal(s.affinity,3));
- if(t)return `<div class="scaleGrid mt">${scaleHTML('difficulty',d,'Dificuldade','Fácil','Muito difícil',s.id,t.id)}${scaleHTML('content',c,'Quantidade de conteúdo','Pouco conteúdo','Muito conteúdo',s.id,t.id)}${scaleHTML('affinity',a,'Afinidade com o conteúdo','Não curto','Curto muito',s.id,t.id)}</div>`;
- return `<div class="scaleGrid mt">${scaleHTML('difficulty',d,'Dificuldade','Fácil','Muito difícil',null,null,'topicDifficulty-'+s.id)}${scaleHTML('content',c,'Quantidade de conteúdo','Pouco conteúdo','Muito conteúdo',null,null,'topicContent-'+s.id)}${scaleHTML('affinity',a,'Afinidade com o conteúdo','Não curto','Curto muito',null,null,'topicAffinity-'+s.id)}</div>`;
+ if(t)return `<div class="scaleGrid mt">${scaleHTML('difficulty',d,'Dificuldade','Fácil','Muito difícil',s.id,t.id)}${scaleHTML('content',c,'Conteúdo','Pouco','Muito',s.id,t.id)}${scaleHTML('affinity',a,'Afinidade','Não curto','Curto',s.id,t.id)}</div>`;
+ return `<div class="scaleGrid mt">${scaleHTML('difficulty',d,'Dificuldade','Fácil','Muito difícil',null,null,'topicDifficulty-'+s.id)}${scaleHTML('content',c,'Conteúdo','Pouco','Muito',null,null,'topicContent-'+s.id)}${scaleHTML('affinity',a,'Afinidade','Não curto','Curto',null,null,'topicAffinity-'+s.id)}</div>`;
 }
 function vMaterias(){
- return `<span class="eyebrow">02 — matérias</span><h2 class="mt">matérias.</h2>
+ return `<span class="eyebrow">matérias</span><h2 class="mt">matérias.</h2>
  <div class="card mt"><form class="inline" id="subjForm"><div class="cols">
  <div><label>Nome</label><input id="subjName" name="name" required placeholder="Ex.: Matemática" autocomplete="off"></div>
- </div><div class="scaleGrid mt">${scaleHTML('difficulty',3,'Dificuldade','Fácil','Muito difícil')}${scaleHTML('content',3,'Quantidade de conteúdo','Pouco conteúdo','Muito conteúdo')}${scaleHTML('affinity',3,'Afinidade com o conteúdo','Não curto','Curto muito')}</div><div class="cols mt">
- <div><label id="subjColorLabel">Tom do marcador</label><div class="swatches" role="radiogroup" aria-labelledby="subjColorLabel">${SUBJECT_TONES.map(([t,n],i)=>`<label class="swatch" style="--tone:${t}"><input type="radio" name="colorTone" value="${t}" ${i===0?'checked':''} aria-label="${n}"><span aria-hidden="true">✓</span></label>`).join('')}</div></div></div>
+ </div><div class="scaleGrid mt">${scaleHTML('difficulty',3,'Dificuldade','Fácil','Muito difícil')}${scaleHTML('content',3,'Conteúdo','Pouco','Muito')}${scaleHTML('affinity',3,'Afinidade','Não curto','Curto')}</div><div class="cols mt">
+ <div><label id="subjColorLabel">Cor</label><div class="swatches" role="radiogroup" aria-labelledby="subjColorLabel">${SUBJECT_TONES.map(([t,n],i)=>`<label class="swatch" style="--tone:${t}"><input type="radio" name="colorTone" value="${t}" ${i===0?'checked':''} aria-label="${n}"><span aria-hidden="true">✓</span></label>`).join('')}</div></div></div>
  <button class="pill dark">Adicionar matéria <span class="arrow">→</span></button></form></div>
- <div class="stackList mt">${S.subjects.map((s,sidx)=>`<div class="card stackCard subjCard" data-momentum><div class="row between"><h3><span class="swissNum">${String(sidx+1).padStart(2,'0')}</span> &nbsp;<span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> ${esc(s.name)}</h3><span class="tag subjTag" style="${subjStyle(s)}">Dificuldade ${scaleVal(s.difficulty,priToDiff(s.priority))}/5 · Conteúdo ${scaleVal(s.content,3)}/5 · Afinidade ${scaleVal(s.affinity,3)}/5</span></div>${subjectScalesHTML(s)}
- <div class="mt">${(s.topics||[]).map(t=>`<div><p class="row between"><label style="text-transform:none;letter-spacing:0;font-size:1rem;color:inherit"><input type="checkbox" data-topic="${s.id}:${t.id}" ${t.done?'checked':''} style="width:auto"> ${esc(t.title)} <span class="muted">· dif. ${scaleVal(t.difficulty,scaleVal(s.difficulty,priToDiff(s.priority)))}/5 · cont. ${scaleVal(t.content,scaleVal(s.content,3))}/5 · afin. ${scaleVal(t.affinity,scaleVal(s.affinity,3))}/5</span></label><button data-deltopic="${s.id}:${t.id}" aria-label="Excluir tópico">✕</button></p><details class="topicScales"><summary>Ajustar dificuldade, conteúdo e afinidade</summary>${topicScalesHTML(s,t)}</details></div>`).join('')||'<p class="muted">Sem tópicos.</p>'}</div>
- <form class="row mt topicForm" data-id="${s.id}"><input id="topicTitle-${s.id}" name="title" placeholder="Novo tópico" required autocomplete="off" style="flex:1 1 14rem"><button class="pill light">Adicionar tópico</button><details class="topicScales" style="flex:1 1 100%"><summary>Ajustar dificuldade, conteúdo e afinidade <span class="muted">(padrão da matéria já marcado)</span></summary>${topicScalesHTML(s,null)}</details></form>
- <div class="row mt"><button type="button" class="pill accent" data-study-subj="${s.id}">Estudar esta matéria <span class="arrow">→</span></button><button type="button" class="pill light" data-go="notas" data-reveal>Notas</button><button class="pill outline" data-delsubj="${s.id}">Excluir matéria</button></div></div>`).join('')||'<p class="muted">Nenhuma matéria ainda.</p>'}</div>`;
+ <div class="stackList mt">${S.subjects.map((s,sidx)=>`<div class="card stackCard subjCard" data-momentum><div class="row between"><h3><span class="swissNum">${String(sidx+1).padStart(2,'0')}</span> &nbsp;<span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> ${esc(s.name)}</h3></div>${subjectScalesHTML(s)}
+ <div class="mt">${(s.topics||[]).map(t=>`<div><p class="row between"><label style="text-transform:none;letter-spacing:0;font-size:1rem;color:inherit"><input type="checkbox" data-topic="${s.id}:${t.id}" ${t.done?'checked':''} style="width:auto"> ${esc(t.title)}</label><button data-deltopic="${s.id}:${t.id}" aria-label="Excluir tópico">✕</button></p><details class="topicScales"><summary>Ajustar</summary>${topicScalesHTML(s,t)}</details></div>`).join('')||'<p class="muted">Sem tópicos.</p>'}</div>
+ <form class="row mt topicForm" data-id="${s.id}"><input id="topicTitle-${s.id}" name="title" placeholder="Novo tópico" required autocomplete="off" style="flex:1 1 14rem"><button class="pill light">Adicionar tópico</button><details class="topicScales" style="flex:1 1 100%"><summary>Ajustar</summary>${topicScalesHTML(s,null)}</details></form>
+ <div class="row mt"><button type="button" class="pill accent" data-study-subj="${s.id}">Estudar esta matéria <span class="arrow">→</span></button><button type="button" class="pill light" data-go="notas" data-reveal>Notas</button><button class="pill outline" data-delsubj="${s.id}">Excluir matéria</button></div></div>`).join('')||'<p class="muted">Nenhuma matéria.</p>'}</div>`;
 }
 function gradeAvg(g){if(!g)return null;let b=g.bimestral;if(g.recuperacao!=null&&g.recuperacao!==''&&b!=null&&b!==''&&+g.recuperacao>+b)b=+g.recuperacao;
  const vals=[g.mensal,b,g.qualitativa].filter(v=>v!==null&&v!==undefined&&v!=='').map(Number).filter(Number.isFinite).map(v=>Math.min(10,Math.max(0,v)));return vals.length?vals.reduce((a,v)=>a+v,0)/vals.length:null}
 function vNotas(){
- return `<span class="eyebrow">03 — notas</span><h2 class="mt">notas.</h2><p class="muted mt">Vazio não conta como zero. Aprovação: ${S.settings.approval}.</p>
+ return `<span class="eyebrow">notas</span><h2 class="mt">notas.</h2><p class="muted mt">Aprovação: ${S.settings.approval}.</p>
  <div class="card mt tableWrap fadeX" aria-label="Tabela de notas, deslize para o lado para ver todas as colunas"><table><tr><th>Matéria</th><th>Mensal</th><th>Bimestral</th><th>Qualitativa</th><th>Recuperação</th><th>Média</th><th>Situação</th><th>Precisa tirar</th></tr>
- ${S.subjects.map(s=>{const g=S.grades[s.id]||{},a=gradeAvg(g);return `<tr><td><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> <b>${esc(s.name)}</b></td>${['mensal','bimestral','qualitativa','recuperacao'].map(k=>`<td><input type="number" min="0" max="10" step="0.1" data-grade="${s.id}:${k}" value="${g[k]??''}" aria-label="Nota ${k} de ${esc(s.name)}"></td>`).join('')}<td><b>${a==null?'—':a.toFixed(2)}</b></td><td>${a==null?'—':a>=S.settings.approval?'✓ Aprovado':'Abaixo de '+S.settings.approval}</td><td>${(()=>{const nd=gradeNeeded(g);return !nd?'—':nd.done?'já fechou ✓':nd.impossible?'nem 10 fecha':'<b>'+nd.need.toFixed(1).replace('.',',')+'</b> no que falta'})()}</td></tr>`}).join('')||'<tr><td colspan="8" class="muted">Cadastre uma matéria primeiro. <button type="button" class="pill dark" data-go="materias">Cadastrar matéria →</button></td></tr>'}</table></div>
- <div class="card mt"><h3>Calculadora de média ponderada</h3><form class="inline mt" id="wForm"><div class="cols"><div><label>Notas (separadas por vírgula)</label><input name="notes" placeholder="7, 8, 9"></div><div><label>Pesos</label><input name="weights" placeholder="1, 2, 3"></div></div><button class="pill dark">Calcular <span class="arrow">→</span></button><p id="wOut"></p></form></div>`;
+ ${S.subjects.map(s=>{const g=S.grades[s.id]||{},a=gradeAvg(g);return `<tr><td><span class="subjDot" style="${subjStyle(s)}" aria-hidden="true"></span> <b>${esc(s.name)}</b></td>${['mensal','bimestral','qualitativa','recuperacao'].map(k=>`<td><input type="number" min="0" max="10" step="0.1" data-grade="${s.id}:${k}" value="${g[k]??''}" aria-label="Nota ${k} de ${esc(s.name)}"></td>`).join('')}<td><b>${a==null?'—':a.toFixed(2)}</b></td><td>${a==null?'—':a>=S.settings.approval?'✓ Aprovado':'Abaixo de '+S.settings.approval}</td><td>${(()=>{const nd=gradeNeeded(g);return !nd?'—':nd.done?'já fechou ✓':nd.impossible?'nem 10 fecha':'<b>'+nd.need.toFixed(1).replace('.',',')+'</b> no que falta'})()}</td></tr>`}).join('')||'<tr><td colspan="8" class="muted">Sem matérias. <button type="button" class="pill dark" data-go="materias">Cadastrar matéria →</button></td></tr>'}</table></div>
+ <div class="card mt"><h3>Média ponderada</h3><form class="inline mt" id="wForm"><div class="cols"><div><label>Notas</label><input name="notes" placeholder="7, 8, 9"></div><div><label>Pesos</label><input name="weights" placeholder="1, 2, 3"></div></div><button class="pill dark">Calcular <span class="arrow">→</span></button><p id="wOut"></p></form></div>`;
 }
 let flash={deck:null,idx:0,show:false,confidence:'',attempt:''};
 const cardSrs=c=>{if(!c.srs||typeof c.srs!=='object')c.srs={due:today(),interval:0,ease:2.5,reps:0,lapses:0,last:'',lastGrade:'',confidence:''};return c.srs};
@@ -7861,16 +7855,15 @@ function vFlash(){
  const sr=card?cardSrs(card):null;
  const confBtn=(v,label)=>`<button type="button" class="pill light ${flash.confidence===v?'confOn':''}" data-flash-conf="${v}" aria-pressed="${flash.confidence===v}">${label}</button>`;
  const gradeBtn=(v,label)=>`<button type="button" class="pill ${v==='good'?'dark':'light'}" data-flash-grade="${v}">${label}</button>`;
- return `<span class="eyebrow">04 — flashcards</span><h2 class="mt">revisar.</h2>
- <p class="muted mt">Tente lembrar antes de virar.</p>
- <div class="card mt"><form class="row" id="deckForm"><input name="name" placeholder="Novo deck, ex.: Inglês — verbos" required style="flex:1"><button class="pill dark">Criar deck <span class="arrow">→</span></button></form>
- <div class="chipRow fadeX cylinderRow mt" aria-label="Baralhos, deslize para o lado">${S.decks.map((x,xi)=>`<button class="pill deckPill ${d&&x.id===d.id?'dark':'light'}" data-momentum data-deck="${x.id}"><span class="swissNum">${String(xi+1).padStart(2,'0')}</span> ${esc(x.name)} (${x.cards.length} · ${dueCards(x).length} hoje)</button>`).join('')||'<span class="muted">Nenhum deck ainda.</span>'}</div></div>
+ return `<span class="eyebrow">flashcards</span><h2 class="mt">revisar.</h2>
+ <div class="card mt"><form class="row" id="deckForm"><input name="name" placeholder="Novo deck" required style="flex:1"><button class="pill dark">Criar deck <span class="arrow">→</span></button></form>
+ <div class="chipRow fadeX cylinderRow mt" aria-label="Baralhos, deslize para o lado">${S.decks.map((x,xi)=>`<button class="pill deckPill ${d&&x.id===d.id?'dark':'light'}" data-momentum data-deck="${x.id}"><span class="swissNum">${String(xi+1).padStart(2,'0')}</span> ${esc(x.name)} (${x.cards.length} · ${dueCards(x).length} hoje)</button>`).join('')||'<span class="muted">Nenhum deck.</span>'}</div></div>
  ${d?`<div class="card mt srsBar" aria-label="Resumo do deck"><span class="srsStat">${due.length} para hoje<small>${d.cards.length} card(s) no deck</small></span>
- <span class="srsStat">${card?('card '+(flash.idx+1)+' de '+d.cards.length):'sem card'}<small>${sr?(sr.due<=today()?'vencendo hoje':'volta '+dateBR(sr.due)):'crie o primeiro abaixo'}</small></span>
- ${due.length?'<button type="button" class="pill dark" id="fDue">Revisar os de hoje →</button>':'<span class="muted"><b>Deck em dia ✓</b> Volte quando vencer.</span>'}</div>
- <div class="card black mt flash ${flash.bounce?'flashBounce':''}" id="flashCard" role="button" tabindex="0" aria-label="${flash.show?'Verso do flashcard':'Frente do flashcard. Tente responder e escolha sua confiança antes de virar'}">${card?esc(flash.show?card.back:card.front):'Adicione um card abaixo.'}</div>
- ${card&&!flash.show?`<div class="card mt quizCard"><h3>Tente responder</h3>
-  <label for="flashAttempt">Sua tentativa (opcional)</label>
+ <span class="srsStat">${card?('card '+(flash.idx+1)+' de '+d.cards.length):'sem card'}<small>${sr?(sr.due<=today()?'vencendo hoje':'volta '+dateBR(sr.due)):''}</small></span>
+ ${due.length?'<button type="button" class="pill dark" id="fDue">Revisar os de hoje →</button>':'<span class="muted"><b>Em dia ✓</b></span>'}</div>
+ <div class="card black mt flash ${flash.bounce?'flashBounce':''}" id="flashCard" role="button" tabindex="0" aria-label="${flash.show?'Verso do flashcard':'Frente do flashcard. Tente responder e escolha sua confiança antes de virar'}">${card?esc(flash.show?card.back:card.front):'Sem cards.'}</div>
+ ${card&&!flash.show?`<div class="card mt quizCard"><h3>Sua resposta</h3>
+  <label for="flashAttempt">Tentativa</label>
   <textarea class="flashAttempt" id="flashAttempt" rows="2" maxlength="600" placeholder="O que você lembra?">${esc(flash.attempt||'')}</textarea>
   <p class="muted quizConf"><b>Confiança?</b></p>
   <div class="confRow" role="group" aria-label="Confiança antes de virar">${confBtn('chute','Chutei')}${confBtn('meio','Meio sei')}${confBtn('sei','Sei')}</div></div>`:''}
@@ -7878,39 +7871,39 @@ function vFlash(){
   ${flash.attempt?`<div class="attemptBox"><span class="muted">Sua tentativa</span><br><b>${esc(flash.attempt)}</b></div>`:''}
   <p class="muted quizConf">Confiança: <b>${{chute:'chutei',meio:'meio sei',sei:'sei'}[flash.confidence]||'—'}</b></p>
   <div class="gradeRow" role="group" aria-label="Resultado do card">${gradeBtn('again','Errei · amanhã')}${gradeBtn('hard','Difícil')}${gradeBtn('good','Acertei')}${gradeBtn('easy','Fácil')}</div>
-  <div class="flashMeta"><span>${sr.reps} acerto(s) seguidos</span><span>${sr.lapses} lapso(s)</span><span>intervalo atual ${sr.interval||0} dia(s)</span></div></div>`:''}
+  <div class="flashMeta"><span>${sr.reps} acertos</span><span>intervalo ${sr.interval||0}d</span></div></div>`:''}
  <div class="row mt" style="justify-content:center"><button class="pill light" id="fPrev">← Anterior</button><button class="pill dark" id="fFlip">${flash.show?'Ver frente':'Virar depois de tentar'} <span class="arrow">→</span></button><button class="pill light" id="fNext">Próximo →</button><button class="pill outline" id="fShuffle">Embaralhar</button>${card?'<button class="pill outline" id="fDelCard">Excluir card</button>':''}</div>
  <div class="card mt"><form class="inline" id="cardForm"><div class="cols"><div><label>Frente</label><input name="front" required></div><div><label>Verso</label><input name="back" required></div></div><button class="pill dark">Adicionar card <span class="arrow">→</span></button></form>
  <button class="pill outline mt" data-deldeck="${d.id}">Excluir deck</button></div>`:''}`;
 }
 const DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 function vCron(){
- return `<span class="eyebrow">05 — cronograma</span><h2 class="mt">semana.</h2><p class="muted mt">Arraste blocos entre dias. Gerar usa prioridade, notas e provas; blocos manuais ficam.</p>
- <div class="card soft mt"><h3>Preferências do cronograma</h3><form class="inline mt" id="schedPrefs"><div class="cols">
+ return `<span class="eyebrow">semana</span><h2 class="mt">semana.</h2>
+ <div class="card soft mt"><h3>Preferências</h3><form class="inline mt" id="schedPrefs"><div class="cols">
  <div><label>Meta diária (min)</label><input name="dailyGoalMin" type="number" min="10" value="${S.settings.dailyGoalMin||120}"></div>
  <div><label>Meta semanal (min)</label><input name="weeklyGoalMin" type="number" min="30" value="${S.settings.weeklyGoalMin||600}"></div>
  <div><label>Pausa entre blocos</label><select name="breakMin">${[5,10,15].map(m=>`<option value="${m}" ${+S.settings.breakMin===m?'selected':''}>${m} min</option>`).join('')}</select></div>
  <div><label>Início</label><input name="studyStart" type="time" value="${S.settings.studyStart||'15:00'}"></div>
  <div><label>Fim</label><input name="studyEnd" type="time" value="${S.settings.studyEnd||'18:30'}"></div>
  <div><label>Incluir sábado</label><select name="includeSaturday"><option value="">Não</option><option value="1" ${S.settings.includeSaturday?'selected':''}>Sim</option></select></div></div>
- <button class="pill dark" id="schedPrefsSave">Salvar preferências <span class="arrow">→</span></button>
+ <button class="pill dark" id="schedPrefsSave">Salvar <span class="arrow">→</span></button>
  <p class="muted mt"></p></form>
  <div id="schedReport"></div></div>
- ${S.subjects.length?'':'<div class="card mt"><h3>Primeiro cadastre uma matéria</h3><p class="muted mt">O cronograma precisa de pelo menos uma matéria para montar os blocos.</p><button type="button" class="pill dark mt" data-go="materias">Cadastrar matéria →</button></div>'}
+ ${S.subjects.length?'':'<div class="card mt"><h3>Cadastre uma matéria</h3><button type="button" class="pill dark mt" data-go="materias">Cadastrar matéria →</button></div>'}
  <div class="card mt"><form class="inline" id="schedForm"><div class="cols">
  <div><label>Dia</label><select name="day">${DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select></div>
  <div><label>Início</label><input name="start" type="time" value="15:00"></div>
  <div><label>Duração (min)</label><input name="dur" type="number" value="50" min="10"></div>
  <div><label>Matéria</label><select name="subjectId">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div></div>
- <div class="row"><button class="pill dark">Adicionar bloco <span class="arrow">→</span></button><button type="button" class="pill light" id="suggestBtn">Gerar cronograma inteligente</button></div></form></div>
+ <div class="row"><button class="pill dark">Adicionar bloco <span class="arrow">→</span></button><button type="button" class="pill light" id="suggestBtn">Gerar semana</button></div></form></div>
  <div class="schedSummary mt">${(()=>{const wk=S.schedule.filter(b=>b.type!=='break').reduce((a,b)=>a+b.dur,0);const td=(new Date().getDay()+6)%7;const todayB=S.schedule.filter(b=>b.day===td&&b.type!=='break').sort((a,b)=>a.start.localeCompare(b.start));const rev=S.reviews.filter(r=>!r.done&&r.due<=today()).length;const ex=S.exams.filter(e=>e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date))[0];return `
- <div class="sumCard card"><div class="sumNum">${fmtMin(wk)}</div><div class="sumLbl">na semana · meta ${fmtMin(S.settings.weeklyGoalMin||600)}</div></div>
+ <div class="sumCard card"><div class="sumNum">${fmtMin(wk)}</div><div class="sumLbl">semana · meta ${fmtMin(S.settings.weeklyGoalMin||600)}</div></div>
  <div class="sumCard card"><div class="sumNum">${todayB.length?todayB[0].start:'—'}</div><div class="sumLbl">hoje · ${todayB.length?esc(subjName(todayB[0].subjectId)):'descanso / livre'}</div></div>
  <div class="sumCard card"><div class="sumNum">${rev}</div><div class="sumLbl">revisões vencendo</div></div>
- <div class="sumCard card"><div class="sumNum">${ex?daysUntil(ex.date)+'d':'—'}</div><div class="sumLbl">${ex?'para '+esc(ex.title):'sem prova marcada'}</div></div>`})()}</div>
+ <div class="sumCard card"><div class="sumNum">${ex?daysUntil(ex.date)+'d':'—'}</div><div class="sumLbl">${ex?esc(ex.title):'sem prova'}</div></div>`})()}</div>
  <div class="dayChips mt" role="tablist" aria-label="Ir para o dia">${DAYS.map((d,i)=>`<button type="button" class="pill ${i===(new Date().getDay()+6)%7?'dark':'light'}" data-scrollday="${i}">${i===(new Date().getDay()+6)%7?'Hoje · ':''}${d}</button>`).join('')}<button type="button" class="pill light" id="schedIcs">Exportar .ics ↓</button></div>
- <p class="scrollHint weekHint">Arraste no computador · no celular use ‹ › para mudar de dia e −/+ para a duração. Dia vazio é descanso de propósito.</p>
- <div class="week fadeX mt" aria-label="Grade semanal, deslize para o lado">${DAYS.map((d,i)=>{const monday=new Date();monday.setDate(monday.getDate()-((monday.getDay()+6)%7)+i);const blocks=S.schedule.filter(b=>b.day===i).sort((a,b)=>a.start.localeCompare(b.start));const tot=blocks.filter(b=>b.type!=='break').reduce((a,b)=>a+b.dur,0);const isToday=i===(new Date().getDay()+6)%7;const nowMin=new Date().getHours()*60+new Date().getMinutes();return `<div class="day ${isToday?'today':''}" data-day="${i}"><div class="dayHead"><span><b>${d}</b> <span class="dayDate">${monday.getDate()}</span>${isToday?' · hoje':''}</span><span class="dayTotal">${tot?fmtMin(tot):'folga'}</span></div>${blocks.length?blocks.map(b=>{const end=minToTime(timeToMin(b.start)+b.dur);const isNow=isToday&&nowMin>=timeToMin(b.start)&&nowMin<timeToMin(b.start)+b.dur;return `${isNow?'<div class="nowLine"><span>AGORA</span></div>':''}<div class="block ${b.type==='break'?'breakBlock':''} ${isNow?'nowBlock':''}" draggable="true" data-block="${b.id}" style="${b.type==='break'?'background:var(--surface2);color:var(--fg)':subjStyle(subj(b.subjectId))}"><b>${b.type==='break'?'Pausa · descanso':esc(subjName(b.subjectId))}</b><br><small class="blockTime">${b.start}–${end} · ${b.dur}min${b.generated?' · gerado':''}${b.source==='cycle'?' · ciclo':''}</small><div class="blockTools"><button type="button" data-moveblock="${b.id}:-1" aria-label="Mover para o dia anterior">‹</button><button type="button" data-moveblock="${b.id}:1" aria-label="Mover para o próximo dia">›</button><button type="button" data-durblock="${b.id}:-10" aria-label="Diminuir 10 minutos">−</button><button type="button" data-durblock="${b.id}:10" aria-label="Aumentar 10 minutos">+</button><button type="button" data-delblock="${b.id}" aria-label="Excluir bloco">✕</button></div></div>`}).join(''):'<p class="rest">Descanso.<br>Sem bloco — e tudo bem.</p>'}</div>`}).join('')}</div>`;
+ 
+ <div class="week fadeX mt" aria-label="Grade semanal, deslize para o lado">${DAYS.map((d,i)=>{const monday=new Date();monday.setDate(monday.getDate()-((monday.getDay()+6)%7)+i);const blocks=S.schedule.filter(b=>b.day===i).sort((a,b)=>a.start.localeCompare(b.start));const tot=blocks.filter(b=>b.type!=='break').reduce((a,b)=>a+b.dur,0);const isToday=i===(new Date().getDay()+6)%7;const nowMin=new Date().getHours()*60+new Date().getMinutes();return `<div class="day ${isToday?'today':''}" data-day="${i}"><div class="dayHead"><span><b>${d}</b> <span class="dayDate">${monday.getDate()}</span>${isToday?' · hoje':''}</span><span class="dayTotal">${tot?fmtMin(tot):'folga'}</span></div>${blocks.length?blocks.map(b=>{const end=minToTime(timeToMin(b.start)+b.dur);const isNow=isToday&&nowMin>=timeToMin(b.start)&&nowMin<timeToMin(b.start)+b.dur;return `${isNow?'<div class="nowLine"><span>AGORA</span></div>':''}<div class="block ${b.type==='break'?'breakBlock':''} ${isNow?'nowBlock':''}" draggable="true" data-block="${b.id}" style="${b.type==='break'?'background:var(--surface2);color:var(--fg)':subjStyle(subj(b.subjectId))}"><b>${b.type==='break'?'Pausa · descanso':esc(subjName(b.subjectId))}</b><br><small class="blockTime">${b.start}–${end} · ${b.dur}min${b.generated?' · gerado':''}${b.source==='cycle'?' · ciclo':''}</small><div class="blockTools"><button type="button" data-moveblock="${b.id}:-1" aria-label="Mover para o dia anterior">‹</button><button type="button" data-moveblock="${b.id}:1" aria-label="Mover para o próximo dia">›</button><button type="button" data-durblock="${b.id}:-10" aria-label="Diminuir 10 minutos">−</button><button type="button" data-durblock="${b.id}:10" aria-label="Aumentar 10 minutos">+</button><button type="button" data-delblock="${b.id}" aria-label="Excluir bloco">✕</button></div></div>`}).join(''):'<p class="rest">Folga</p>'}</div>`}).join('')}</div>`;
 }
 
 /* ===== Ciclo de estudos + revisões espaçadas =====
@@ -7963,11 +7956,11 @@ function adaptiveReviewInterval(r,grade){
 }
 function reviewRow(r){
  const late=r.due<today(),isToday=r.due===today();
- const when=late?'atrasada · era '+dateBR(r.due):isToday?'hoje':'em '+daysUntil(r.due)+' dia(s) · '+dateBR(r.due);
+ const when=late?'atrasada':isToday?'hoje':'em '+daysUntil(r.due)+'d';
  return `<div class="cycleRow"><span><span class="subjDot" style="${subjStyle(subj(r.subjectId))}" aria-hidden="true"></span>
   <b>${esc(r.title)}</b><br><span class="muted">${esc(subjName(r.subjectId))} · revisão ${r.stage+1} de ${S.cycle.reviewDays.length}</span></span>
   <span class="reviewDue ${late?'reviewLate':''}">${when}</span>
-  <span><span class="reviewAdapt">Como foi lembrar? O prazo se adapta.${(()=>{const a=subjectAccuracyRate(r.subjectId);return a?' Matéria com '+Math.round(a.rate*100)+'% de acertos.':''})()}${r.lastResult?' Último: '+({again:'não lembrou',hard:'com esforço',good:'lembrou',easy:'fácil'}[r.lastResult])+'.':''}</span>
+  <span><span class="reviewAdapt">Como foi?</span>
   <span class="reviewGrades mt" role="group" aria-label="Resultado da revisão ${esc(r.title)}">
   <button type="button" class="pill light" data-review-grade="${r.id}:again">Não lembrei</button>
   <button type="button" class="pill light" data-review-grade="${r.id}:hard">Com esforço</button>
@@ -7983,23 +7976,22 @@ function vCiclo(){
  const late=pend.filter(r=>r.due<today()),dueToday=pend.filter(r=>r.due===today()),upcoming=pend.filter(r=>r.due>today());
  const todayIdx=(new Date().getDay()+6)%7,isStudyDay=c.days.includes(todayIdx);
  const dayNames=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
- return `<span class="eyebrow">ciclo de estudos</span><h2 class="mt">ciclo.</h2>
- <p class="muted mt">A ordem das matérias, o próximo bloco e as revisões.</p>
+ return `<span class="eyebrow">ciclo</span><h2 class="mt">ciclo.</h2>
  <div class="cycleGrid mt">
   <section class="cycleCard" style="--i:0" aria-label="Próximo bloco do ciclo">
-   <span class="eyebrow">próximo bloco ${isStudyDay?'de hoje':'· hoje é dia de descanso no seu ciclo'}</span>
+   <span class="eyebrow">próximo bloco${isStudyDay?'':' · descanso hoje'}</span>
    ${next?`<p class="cycleNext mt">${esc(subjName(next.block.subjectId))}</p>
    <p class="mt"><span class="cycleTime">${next.start} – ${next.end}</span> · ${fmtMin(next.minutes)} de estudo</p>
    <div class="row mt"><button type="button" class="pill dark" data-cycle-study="${next.block.id}">Estudar este bloco <span class="arrow">→</span></button>
    <button type="button" class="pill light" data-cycle-done="${next.block.id}">Concluir bloco ✓</button></div>`
-   :`<p class="mt"><b>Seu ciclo ainda está vazio.</b></p><p class="muted">${S.subjects.length?'Escolha uma matéria em “Montar o ciclo”, diga as horas e toque em Adicionar.':'Você ainda não tem matérias cadastradas. Crie a primeira direto em “Montar o ciclo”: escreva o nome, diga as horas e toque no botão.'}</p><div class="row mt"><button type="button" class="pill dark" data-cycle-start>${S.subjects.length?'Adicionar matéria ao ciclo':'Criar matéria e montar o ciclo'} <span class="arrow">↓</span></button></div>`}
-   <p class="muted mt">Ciclo completo: ${fmtMin(totalCycle)} · meta do dia: ${fmtMin(c.dailyMin)} · pausa de ${c.breakMin}min entre blocos</p>
+   :`<p class="mt"><b>Ciclo vazio.</b></p><div class="row mt"><button type="button" class="pill dark" data-cycle-start>${S.subjects.length?'Adicionar matéria ao ciclo':'Criar matéria e montar o ciclo'} <span class="arrow">↓</span></button></div>`}
+   <p class="muted mt">${fmtMin(totalCycle)} · meta ${fmtMin(c.dailyMin)}/dia · pausa ${c.breakMin}min</p>
   </section>
   <section class="reviewCard" style="--i:1" aria-label="Revisões de hoje">
    <span class="eyebrow">revisões</span>
    <p class="cycleNext mt">Faça estas ${Math.min(5,late.length+dueToday.length)} hoje</p>
-   <p class="muted mt">${late.length} atrasada(s) · ${dueToday.length} de hoje · ${upcoming.length} próxima(s)${late.length+dueToday.length>5?' · teto de 5 por dia, o resto espera sem virar dívida':''}</p>
-   <p class="muted">Dias de revisão: ${c.reviewDays.join(', ')} dias depois de estudar.</p>
+   <p class="muted mt">${late.length} atrasadas · ${dueToday.length} hoje · ${upcoming.length} próximas</p>
+   <p class="muted">Revisão: ${c.reviewDays.join(' · ')} dias</p>
   </section>
  </div>
  <section class="cycleCard mt" style="--i:2" aria-label="Plano de hoje">
@@ -8007,15 +7999,14 @@ function vCiclo(){
   ${plan.length?plan.map((p,i)=>`<div class="cycleRow"><span><span class="swissNum">${String(i+1).padStart(2,'0')}</span> &nbsp;<span class="subjDot" style="${subjStyle(subj(p.block.subjectId))}" aria-hidden="true"></span> <b>${esc(subjName(p.block.subjectId))}</b></span>
    <span class="cycleTime">${p.start} – ${p.end}</span><span>${fmtMin(p.minutes)}</span>
    ${i<plan.length-1?`<span class="muted">pausa ${c.breakMin}min</span>`:''}</div>`).join('')
-  :'<p class="muted mt">Nenhum bloco ainda. Assim que você adicionar a primeira matéria, o plano de hoje aparece aqui com os horários.</p>'}
+  :'<p class="muted mt">Sem blocos.</p>'}
  </section>
  <div class="cycleGrid mt">
   <section class="cycleCard" id="montarCiclo" style="--i:3" aria-label="Montar o ciclo">
    <h3>Montar o ciclo</h3>
-   <p class="muted mt cycleStartHint">${S.subjects.length?'Escolha uma matéria já cadastrada ou escreva uma nova. Depois diga as horas do bloco.':'Primeira vez aqui? Escreva o nome da matéria, diga as horas do bloco e toque no botão. Ela é criada e já entra no ciclo.'}</p>
    <form class="inline mt" id="cycleBlockForm"><div class="cols">
-    ${S.subjects.length?`<div><label for="cycleSubjectId">Matéria já cadastrada</label><select id="cycleSubjectId" name="subjectId">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>`:''}
-    <div><label for="cycleNewSubject">${S.subjects.length?'Ou crie uma matéria nova':'Nome da matéria'}</label><input id="cycleNewSubject" name="newSubjectName" ${S.subjects.length?'':'required'} maxlength="120" autocomplete="off" placeholder="Ex.: Matemática"></div>
+    ${S.subjects.length?`<div><label for="cycleSubjectId">Matéria</label><select id="cycleSubjectId" name="subjectId">${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>`:''}
+    <div><label for="cycleNewSubject">${S.subjects.length?'Nova matéria':'Matéria'}</label><input id="cycleNewSubject" name="newSubjectName" ${S.subjects.length?'':'required'} maxlength="120" autocomplete="off" placeholder="Ex.: Matemática"></div>
     <div><label for="cycleHours">Horas no ciclo</label><input id="cycleHours" name="hours" type="number" inputmode="decimal" min="0.25" max="24" step="0.25" value="1" required></div></div>
     <button type="submit" class="pill dark">${S.subjects.length?'Adicionar ao ciclo':'Criar matéria e adicionar ao ciclo'} <span class="arrow">→</span></button></form>
    <div class="mt">${c.blocks.map((b,i)=>`<div class="cycleRow"><span><span class="swissNum">${String(i+1).padStart(2,'0')}</span> &nbsp;<span class="subjDot" style="${subjStyle(subj(b.subjectId))}" aria-hidden="true"></span> <b>${esc(subjName(b.subjectId))}</b> · ${fmtMin(b.minutes)}${i===c.cursor?' · <b>próximo</b>':''}</span>
@@ -8033,20 +8024,19 @@ function vCiclo(){
     <label>Dias de estudo</label><div class="cycleDays">${dayNames.map((d,i)=>`<label><input type="checkbox" name="days" value="${i}" ${c.days.includes(i)?'checked':''}> ${d}</label>`).join('')}</div>
     <button class="pill dark">Salvar horários <span class="arrow">→</span></button></form>
    <div class="row mt"><button type="button" class="pill light" id="cycleToSchedule">Colocar na semana</button>
-   <button type="button" class="pill outline" id="cycleReset">Recomeçar o ciclo do início</button></div>
+   <button type="button" class="pill outline" id="cycleReset">Recomeçar ciclo</button></div>
   </section>
  </div>
  <section class="reviewCard mt" style="--i:5" aria-label="Revisões espaçadas">
-  <h3>Revisões do que já foi estudado</h3>
-  <p class="muted mt">Ao concluir um tópico, um bloco do ciclo ou uma sessão de estudo, a revisão entra sozinha aqui. Diga como foi lembrar: não lembrou volta amanhã, fácil espaça mais. Sem culpa pelo atraso.</p>
+  <h3>Revisões</h3>
   <form class="inline mt" id="reviewForm"><div class="cols">
    <div><label>O que revisar</label><input name="title" required placeholder="Ex.: Funções do 2º grau"></div>
    <div><label>Matéria</label><select name="subjectId"><option value="">—</option>${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
    <div><label>Dia da revisão</label><input name="due" type="date" value="${addDays(today(),c.reviewDays[0]||1)}"></div></div>
    <button class="pill dark">Agendar revisão <span class="arrow">→</span></button></form>
-  ${(()=>{const due=[...late,...dueToday];return due.length?`<h3 class="mt">Faça estas ${Math.min(5,due.length)} hoje</h3>${due.slice(0,5).map(reviewRow).join('')}${due.length>5?'<p class="muted mt">E mais '+(due.length-5)+' esperando — sem culpa, elas entram nos próximos dias.</p>':''}`:''})()}
+  ${(()=>{const due=[...late,...dueToday];return due.length?`<h3 class="mt">Faça estas ${Math.min(5,due.length)} hoje</h3>${due.slice(0,5).map(reviewRow).join('')}${due.length>5?'<p class="muted mt">+'+(due.length-5)+' esperando.</p>':''}`:''})()}
   ${upcoming.length?`<h3 class="mt">Próximas</h3>${upcoming.slice(0,20).map(reviewRow).join('')}`:''}
-  ${pend.length?'':'<p class="muted mt">Nenhuma revisão agendada ainda. Estude um tópico e ela aparece aqui.</p>'}
+  ${pend.length?'':'<p class="muted mt">Nenhuma revisão.</p>'}
  </section>`;
 }
 
@@ -8376,12 +8366,11 @@ function communityImportCycle(post){
 function vPlanejamento(){
  const secs=[['ciclo','Ciclo e revisões'],['semana','Semana'],['habitos','Hábitos']];
  const strip=(html,heads)=>{let h=html;for(const x of heads)h=h.replace(x,'');return h};
- const ciclo=strip(vCiclo(),['<span class="eyebrow">ciclo de estudos</span><h2 class="mt">ciclo.</h2>','<p class="muted mt">A ordem das matérias, o próximo bloco e as revisões.</p>']);
- const semana=strip(vCron(),['<span class="eyebrow">05 — cronograma</span><h2 class="mt">semana.</h2><p class="muted mt">Arraste blocos entre dias. Gerar usa prioridade, notas e provas; blocos manuais ficam.</p>']);
- const habitos=strip(vPlanner(),['<span class="eyebrow">planner</span><h2 class="mt">planner '+new Date().getFullYear()+'.</h2>','<p class="muted" style="max-width:44rem;margin-top:.5rem">Hábitos, foco, calendário e metas. Faltou um dia? Só continuar.</p>']);
+ const ciclo=strip(vCiclo(),['<span class="eyebrow">ciclo</span><h2 class="mt">ciclo.</h2>']);
+ const semana=strip(vCron(),['<span class="eyebrow">semana</span><h2 class="mt">semana.</h2>']);
+ const habitos=strip(vPlanner(),['<span class="eyebrow">hábitos</span><h2 class="mt">hábitos.</h2>']);
  const panel=(k,html)=>`<div data-plan-panel="${k}" ${planSection===k?'':'hidden'}>${html}</div>`;
  return `<span class="eyebrow">planejamento</span><h2 class="mt">planejar.</h2>
- <p class="muted mt">Um lugar só: o ciclo decide o quê, a semana mostra quando, hábitos seguram o dia.</p>
  <div class="planSeg mt" role="group" aria-label="Parte do planejamento">${secs.map(([k,n])=>`<button type="button" data-plan-sec="${k}" class="${planSection===k?'on':''}" aria-pressed="${planSection===k}">${n}</button>`).join('')}</div>
  ${helperWeekCard('planejamento')}
  ${panel('ciclo',ciclo)}${panel('semana',semana)}${panel('habitos',habitos)}`;
@@ -8400,11 +8389,10 @@ function vPlanner(){
  const dayInfo=ds=>({study:S.sessions.some(x=>x.date===ds),exam:S.exams.some(x=>x.date===ds),review:S.reviews.some(x=>!x.done&&x.due===ds),habit:habits.some(h=>(h.checks?.[ds]||0)>=h.target)});
  const sel=plannerDate||td,selExams=S.exams.filter(e=>e.date===sel),selReviews=S.reviews.filter(r=>!r.done&&r.due===sel),selMins=dashMinsOn(sel);
  const nextExam=[...S.exams].filter(e=>daysUntil(e.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0];
- return `<span class="eyebrow">planner</span><h2 class="mt">planner ${year}.</h2>
- <p class="muted" style="max-width:44rem;margin-top:.5rem">Hábitos, foco, calendário e metas. Faltou um dia? Só continuar.</p>
+ return `<span class="eyebrow">hábitos</span><h2 class="mt">hábitos.</h2>
  <div class="plannerGrid">
   <div class="dashCard plannerWide" data-widget="phoje"><div class="plannerHero"><div><h3>Hoje</h3><p class="muted" style="margin-top:.35rem">${new Date(td+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})} · ${fmtMin(dashMinsOn(td))} de estudo${nextExam?' · próxima prova: '+esc(nextExam.title)+' em '+daysUntil(nextExam.date)+' dia(s)':''}</p>
-  <form id="yearGoalForm" class="inline mt"><div><label for="yearGoal">Foco do ano</label><input id="yearGoal" maxlength="240" value="${esc(S.planner?.yearGoal||'')}" placeholder="Passar de ano tranquilo"></div><button class="pill dark">Salvar foco</button></form>
+  <form id="yearGoalForm" class="inline mt"><div><label for="yearGoal">Foco do ano</label><input id="yearGoal" maxlength="240" value="${esc(S.planner?.yearGoal||'')}" placeholder="Ex.: passar de ano"></div><button class="pill dark">Salvar foco</button></form>
   <div class="miniFocus dashCard" aria-label="Relógio de foco rápido">
    <span class="mfLabel">foco</span><span class="mfTime" id="miniFocusTime">${miniFocusText()}</span>
    <span class="muted" style="font-size:.85rem">${fmtMin(dashMinsOn(td))} hoje${T.subjectId?' · '+esc(subjName(T.subjectId)):''}</span>
@@ -8417,37 +8405,37 @@ function vPlanner(){
    <div class="habitWeek" aria-label="Semana de ${esc(h.name)}">${week.map((ds,i)=>`<i class="${(h.checks?.[ds]||0)>=h.target?'done':''}" title="${ds}">${'STQQSSD'[i]}</i>`).join('')}</div></div>
    <div class="habitCount"><button type="button" data-habit-minus="${h.id}" aria-label="Diminuir ${esc(h.name)}">−</button><b>${c}/${h.target}</b><button type="button" data-habit-plus="${h.id}" aria-label="Marcar ${esc(h.name)}">+</button>
    <button type="button" data-habit-del="${h.id}" aria-label="Excluir hábito ${esc(h.name)}">✕</button></div></div>`}).join('')
-  :'<p class="muted" style="margin-top:.6rem">Nenhum hábito ainda. Comece com um só, pequeno de verdade.</p>'}
+  :'<p class="muted" style="margin-top:.6rem">Nenhum hábito.</p>'}
   ${presets.length?`<div class="presetChips">${presets.map(([n,t,u])=>`<button type="button" data-habit-preset="${esc(n)}|${t}|${esc(u)}">+ ${esc(n)}</button>`).join('')}</div>`:''}
   <form id="habitForm" class="inline mt"><div><label>Novo hábito</label><input name="name" required maxlength="100" placeholder="Ex.: Revisar flashcards"></div>
   <div class="cols"><div><label>Meta por dia</label><input name="target" type="number" min="1" max="99" value="1" required></div><div><label>Unidade</label><input name="unit" maxlength="24" placeholder="vez, min, páginas"></div></div>
   <button class="pill dark">Adicionar hábito</button></form></div>
 
-  <div class="dashCard" data-widget="mapa"><h3>Mapa de foco</h3><p class="muted" style="margin-top:.35rem">As áreas que importam neste ano, ligadas ao centro.</p>
+  <div class="dashCard" data-widget="mapa"><h3>Mapa de foco</h3>
    <div class="focusMap"><div class="focusCenter">${esc(S.planner?.yearGoal||'meu ano')}</div>
    ${areas.length?`<div class="focusAreas">${areas.map(a=>`<div class="focusArea"><b>${esc(a.name)}</b>${a.note?`<p class="muted" style="margin-top:.35rem">${esc(a.note)}</p>`:''}<button type="button" data-area-del="${a.id}" aria-label="Excluir área ${esc(a.name)}">✕</button></div>`).join('')}</div>`
-   :'<p class="muted" style="text-align:center">Nenhuma área ainda — ex.: estudos, saúde, família, futuro.</p>'}</div>
+   :'<p class="muted" style="text-align:center">Nenhuma área.</p>'}</div>
    <form id="areaForm" class="inline mt"><div><label>Nova área</label><input name="name" required maxlength="80" placeholder="Ex.: Estudos"></div>
-   <div><label>Como fica boa?</label><input name="note" maxlength="240" placeholder="Ex.: ciclo 5x na semana"></div>
+   <div><label>Nota</label><input name="note" maxlength="240" placeholder="Ex.: ciclo 5x na semana"></div>
    <button class="pill dark">Adicionar área</button></form></div>
 
   <div class="dashCard" data-widget="calendario"><h3>Calendário · ${now.toLocaleDateString('pt-BR',{month:'long'})}</h3>
    <div class="calGrid">${['S','T','Q','Q','S','S','D'].map(d=>`<span class="dow">${d}</span>`).join('')}
    ${calCells.map(ds=>{if(!ds)return '<span class="calDay empty"></span>';const inf=dayInfo(ds);return `<button type="button" class="calDay ${ds===td?'today':''} ${ds===sel?'sel':''}" data-cal-day="${ds}" aria-label="${ds}"><b>${+ds.slice(8)}</b><span class="calDots">${inf.study?'<i></i>':''}${inf.habit?'<i></i>':''}${inf.exam?'<i></i>':''}${inf.review?'<i></i>':''}</span></button>`}).join('')}</div>
-   <p class="muted" style="margin-top:.7rem">Pontos: estudo, hábito, prova ou revisão naquele dia.</p>
+   
    <div class="mt"><b>${new Date(sel+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</b>
-   <p class="muted" style="margin-top:.35rem">${selMins?fmtMin(selMins)+' de estudo. ':'Sem estudo registrado. '}${selExams.length?'Prova: '+selExams.map(e=>esc(e.title)).join(', ')+'. ':''}${selReviews.length?selReviews.length+' revisão(ões) vencendo.':''}</p></div></div>
+   <p class="muted" style="margin-top:.35rem">${selMins?fmtMin(selMins)+' de estudo. ':''}${selExams.length?'Prova: '+selExams.map(e=>esc(e.title)).join(', ')+'. ':''}${selReviews.length?selReviews.length+' revisão(ões) vencendo.':''}</p></div></div>
 
   <div class="dashCard"><h3>Metas</h3>
-   <p class="muted" style="margin-top:.6rem">${S.goals.length?S.goals.filter(g=>!g.done).length+' meta(s) aberta(s) de '+S.goals.length+'.':'Nenhuma meta ainda.'} Meta mora num lugar só, junto das provas.</p>
+   <p class="muted" style="margin-top:.6rem">${S.goals.length?S.goals.filter(g=>!g.done).length+' abertas de '+S.goals.length+'.':'Nenhuma meta.'}</p>
    <div class="row mt" style="gap:.5rem;flex-wrap:wrap"><button type="button" class="pill dark" data-go="provas">Provas e metas →</button><button type="button" class="pill light" data-plan-sec="semana">Ver a semana</button><button type="button" class="pill light" data-plan-sec="ciclo">Ciclo e revisões</button></div></div>
  </div>`;
 }
 
 function vProvas(){
- return `<span class="eyebrow">06 — provas e metas</span><h2 class="mt">provas.</h2>
+ return `<span class="eyebrow">provas e metas</span><h2 class="mt">provas.</h2>
  <div class="grid g2 mt"><div class="card"><h3>Nova prova</h3><form class="inline mt" id="examForm"><div><label>Título</label><input name="title" required></div><div class="cols"><div><label>Data</label><input name="date" type="date" required></div><div><label>Matéria</label><select name="subjectId"><option value="">—</option>${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div></div><button class="pill dark">Adicionar <span class="arrow">→</span></button></form>
- <div class="mt">${[...S.exams].sort((a,b)=>a.date.localeCompare(b.date)).map((e,ei)=>`<p class="row between mt" style="border-bottom:1px solid var(--line);padding-bottom:.7rem"><span><span class="swissNum">${String(ei+1).padStart(2,'0')}</span> &nbsp;<b>${esc(e.title)}</b> · ${e.date} · ${daysUntil(e.date)>=0?'faltam '+daysUntil(e.date)+' dias':'foi há '+Math.abs(daysUntil(e.date))+' dias'}</span><button data-delexam="${e.id}" aria-label="Excluir prova">✕</button></p>`).join('')||'<p class="muted">Nenhuma prova.</p>'}</div></div>
+ <div class="mt">${[...S.exams].sort((a,b)=>a.date.localeCompare(b.date)).map((e,ei)=>`<p class="row between mt" style="border-bottom:1px solid var(--line);padding-bottom:.7rem"><span><span class="swissNum">${String(ei+1).padStart(2,'0')}</span> &nbsp;<b>${esc(e.title)}</b> · ${e.date} · ${daysUntil(e.date)>=0?'em '+daysUntil(e.date)+'d':'há '+Math.abs(daysUntil(e.date))+'d'}</span><button data-delexam="${e.id}" aria-label="Excluir prova">✕</button></p>`).join('')||'<p class="muted">Nenhuma prova.</p>'}</div></div>
  <div class="card"><h3>Nova meta</h3><form class="inline mt" id="goalForm"><div><label>Meta</label><input name="title" required placeholder="Ex.: Fechar funções"></div><div><label>Matéria</label><select name="subjectId"><option value="">—</option>${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div><button class="pill dark">Adicionar <span class="arrow">→</span></button></form>
  <div class="mt">${S.goals.map((g,gi)=>`<p class="row between mt" style="border-bottom:1px solid var(--line);padding-bottom:.7rem"><span class="swissNum">${String(gi+1).padStart(2,'0')}</span><label style="text-transform:none;letter-spacing:0;font-size:1rem;color:inherit"><input type="checkbox" data-goal="${g.id}" ${g.done?'checked':''} style="width:auto"> ${esc(g.title)}</label><button data-delgoal="${g.id}" aria-label="Excluir meta">✕</button></p>`).join('')||'<p class="muted">Nenhuma meta.</p>'}</div></div></div>`;
 }
@@ -8518,7 +8506,7 @@ function profileFormHtml(onboarding=false){
  const head=(n,title,text)=>onboarding?`<div class="profileStepHead"><div><span class="eyebrow">pergunta ${n+1} de 3</span><h3 style="font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.04em;margin-top:.35rem">${title}</h3><p class="profileNote mt">${text}</p></div><div class="profileDots" aria-label="Etapa ${n+1} de 3">${[0,1,2].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div></div>`:`<div><span class="eyebrow">${['quem é você','seu objetivo','rotina e privacidade'][n]}</span><h3 style="font-size:1.65rem;margin-top:.35rem">${title}</h3><p class="profileNote mt">${text}</p></div>`;
  return `<form id="profileForm" class="profileForm" novalidate>
  ${section(0,`${head(0,'Como o Nexo pode te conhecer?','Só o básico para deixar o perfil com a sua cara. Você pode pular e editar depois.')}
-  <div class="profilePhotoRow">${profileAvatarHtml(p.displayName||p.name||displayName())}<div><label for="profilePhoto">Foto do perfil (opcional)</label><input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp" style="max-width:22rem"><p class="profileNote">A foto é reduzida neste aparelho e sincroniza só na sua conta. Sem foto, usamos suas iniciais.</p>${(profileAvatarDraft!==null?profileAvatarDraft:p.avatarData)?'<button type="button" class="pill outline mt" id="profilePhotoRemove">Remover foto</button>':''}</div></div>
+  <div class="profilePhotoRow">${profileAvatarHtml(p.displayName||p.name||displayName())}<div><label for="profilePhoto">Foto do perfil (opcional)</label><input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp" style="max-width:22rem">${(profileAvatarDraft!==null?profileAvatarDraft:p.avatarData)?'<button type="button" class="pill outline mt" id="profilePhotoRemove">Remover foto</button>':''}</div></div>
   <div class="cols">
    <div><label for="profileDisplayName">Nome de exibição</label><input id="profileDisplayName" name="displayName" maxlength="80" autocomplete="name" value="${esc(p.displayName||p.name||'')}" placeholder="Como você quer aparecer"></div>
    <div><label for="profileLevel">Nível de escolaridade</label><select id="profileLevel" name="educationLevel">${profileOptions(PROFILE_LEVELS,p.educationLevel,'Escolha uma opção')}</select></div>
@@ -8530,7 +8518,7 @@ function profileFormHtml(onboarding=false){
    <div><label for="profileGoal">Objetivo principal</label><select id="profileGoal" name="goal">${profileOptions(PROFILE_GOALS,p.goal,'Escolha seu objetivo')}</select></div>
    <div><label for="profileStudyGoal">Meta de estudo</label><select id="profileStudyGoal" name="studyGoal">${profileOptions(PROFILE_STUDY_GOALS,p.studyGoal,'Escolha um ritmo')}</select></div>
   </div>
-  <div><label>Matérias de maior dificuldade</label><div class="subjectChoices">${PROFILE_SUBJECTS.map(v=>`<label class="subjectChoice"><input type="checkbox" name="hardSubjects" value="${esc(v)}" ${p.hardSubjects?.includes(v)?'checked':''}><span>${esc(v)}</span></label>`).join('')}</div><p class="profileNote mt">Pode marcar mais de uma. Isso fica privado por padrão.</p></div>`)}
+  <div><label>Matérias de maior dificuldade</label><div class="subjectChoices">${PROFILE_SUBJECTS.map(v=>`<label class="subjectChoice"><input type="checkbox" name="hardSubjects" value="${esc(v)}" ${p.hardSubjects?.includes(v)?'checked':''}><span>${esc(v)}</span></label>`).join('')}</div></div>`)}
  ${section(2,`${head(2,'Onde você estuda e quem pode ver?','Cidade e estado são opcionais e ficam só no seu perfil privado.')}
   <div class="cols">
    <div><label for="profileCity">Cidade (opcional)</label><input id="profileCity" name="city" maxlength="80" autocomplete="address-level2" value="${esc(p.city||'')}" placeholder="Sua cidade"></div>
@@ -8539,7 +8527,7 @@ function profileFormHtml(onboarding=false){
   <div><label>Visibilidade do perfil</label><div class="choiceGrid">
    <label class="choiceCard"><input type="radio" name="visibility" value="private" ${p.visibility!=='community'?'checked':''}><span><b>Privado — recomendado</b><small>Só você vê seu perfil. Nada aparece para outros alunos.</small></span></label>
   </div></div>
-  <p class="profileNote"><b>Privado sempre:</b> e-mail, senha, notas, sessões detalhadas, cidade/estado e tipo de escola. Você pode mudar tudo depois.</p>`)}
+  <p class="profileNote"><b>Privado sempre.</b></p>`)}
  <div class="profileActions">
   ${onboarding&&step>0?'<button type="button" class="pill outline" id="profileBack">← Voltar</button>':''}
   ${onboarding&&step<2?'<button type="button" class="btnPrimary accent" id="profileNext">Continuar →</button>':`<button type="submit" class="btnPrimary accent" id="profileSave">${onboarding?'Salvar meu perfil →':'Salvar alterações →'}</button>`}
@@ -8549,7 +8537,7 @@ function profileFormHtml(onboarding=false){
 function vPerfil(){
  if(!cloudSession){
   return `<div class="profileWrap"><span class="eyebrow">perfil</span><h2 class="mt">seu perfil<br>começa na conta.</h2>
-  <div class="profileGlass mt"><h3>Crie sua conta para montar seu perfil</h3><p class="profileNote mt">Depois do cadastro, o Nexo faz perguntas rápidas sobre escolaridade, objetivo e matérias difíceis. Tudo privado por padrão e editável depois. Como visitante, nenhum nome pessoal é mostrado.</p>
+  <div class="profileGlass mt"><h3>Crie sua conta</h3>
   <div class="profileActions mt"><button class="btnPrimary accent" data-go="conta" data-auth="signup">Criar conta grátis →</button><button class="pill outline" data-go="conta" data-auth="login">Já tenho conta</button></div></div></div>`;
  }
  const p=S.profile||{},name=displayName();
@@ -8561,7 +8549,7 @@ function vPerfil(){
  if(profileOnboarding||profileEditing){
   return `<div class="profileWrap"><span class="eyebrow">${profileOnboarding?'bem-vindo ao nexo':'editar perfil'}</span>
   <h2 class="mt">${profileOnboarding?'vamos montar<br>seu perfil.':'seu perfil,<br>do seu jeito.'}</h2>
-  <p class="lead mt">${profileOnboarding?'Três perguntas rápidas, sem pressa. Você pode pular e completar depois.':'Altere o que quiser. As mudanças sincronizam com a sua conta.'}</p>
+  
   <div class="profileGlass mt">${profileFormHtml(profileOnboarding)}</div></div>`;
  }
  const totalMin=S.sessions.reduce((a,x)=>a+(+x.minutes||0),0),questions=S.sessions.reduce((a,x)=>a+(+x.questions||0),0);
@@ -8585,12 +8573,12 @@ function vPerfil(){
     <div class="profileStat"><b>${S.sessions.length}</b><span>sessões</span></div>
    </div>
   </section>
-  ${p.onboardingStatus!=='completed'?`<div class="profileGlass profileInvite mt"><div><h3>${initialCloudCheck==='checking'?'Baixando seu perfil da nuvem…':initialCloudCheck==='blocked'?'Conferir meu perfil na nuvem':'Complete seu perfil'}</h3><p class="profileNote">${initialCloudCheck==='done'?'Faltam as perguntas de escolaridade, objetivo e matérias difíceis. É rápido, pulável e privado por padrão.':'Antes de pedir qualquer resposta, o Nexo confere se seu perfil já está salvo na sua conta. Nada foi apagado.'}</p></div><button type="button" class="btnBlackPill" data-profile-start ${initialCloudCheck==='checking'?'disabled aria-busy="true"':''}>${initialCloudCheck==='checking'?'Baixando…':initialCloudCheck==='blocked'?'Conferir agora':'Responder agora →'}</button></div>`:''}
+  ${p.onboardingStatus!=='completed'?`<div class="profileGlass profileInvite mt"><div><h3>${initialCloudCheck==='checking'?'Baixando seu perfil da nuvem…':initialCloudCheck==='blocked'?'Conferir meu perfil na nuvem':'Complete seu perfil'}</h3><p class="profileNote">${initialCloudCheck==='done'?'Rápido e pulável.':'Conferindo sua conta. Nada foi apagado.'}</p></div><button type="button" class="btnBlackPill" data-profile-start ${initialCloudCheck==='checking'?'disabled aria-busy="true"':''}>${initialCloudCheck==='checking'?'Baixando…':initialCloudCheck==='blocked'?'Conferir agora':'Responder agora →'}</button></div>`:''}
   <div class="profileGrid">
    <section class="profileGlass"><span class="eyebrow">sobre você</span><dl class="profileFacts">${facts.map(([k,v])=>`<div class="profileFact"><dt>${esc(k)}</dt><dd>${esc(v||'Não respondido')}</dd></div>`).join('')}</dl></section>
    <section class="profileGlass"><span class="eyebrow">conta e futuro</span>
     <h3 style="font-size:1.7rem;margin-top:.6rem">Conta e sincronização.</h3>
-    <p class="profileNote mt">Seu perfil é <b>privado</b>: só você vê nome, objetivo, matérias difíceis e estatísticas.</p>
+    
     <p class="profileNote mt"><b>Conta:</b> ${esc(cloudSession.email||S.cloud.email||'conectada')}<br><b>Sincronização:</b> <span data-sync-status>${esc(syncStatusText())}</span></p>
     <div class="profileActions mt"><button type="button" class="pill outline" data-go="conta">Conta e sincronização</button><button type="button" class="pill outline" id="profileLogout">Sair da conta</button></div>
    </section>
@@ -8622,14 +8610,14 @@ function applyCustom(){
 
 function colorSettingsHtml(){
  const cur=S.settings.color||'green',custom=S.settings.customColor||'#22c55e';
- const opts=[['green','Verde planner (padrão)','#15803d'],['mono','Preto e branco','linear-gradient(135deg,#0a0a0a 50%,#ffffff 50%)'],['blue','Azul','#2563eb'],['purple','Roxo','#7c3aed'],['pink','Rosa','#db2777'],['orange','Laranja','#c2410c']];
- return `<div class="card mt" id="colorCard"><h3>Cores do site</h3><p class="muted mt">A cor do fundo, com o acrílico por cima. O padrão é o verde planner; a logo continua preto e branco. Salva na tua conta.</p>
+ const opts=[['green','Verde (padrão)','#15803d'],['mono','Preto e branco','linear-gradient(135deg,#0a0a0a 50%,#ffffff 50%)'],['blue','Azul','#2563eb'],['purple','Roxo','#7c3aed'],['pink','Rosa','#db2777'],['orange','Laranja','#c2410c']];
+ return `<div class="card mt" id="colorCard"><h3>Cores</h3>
  <div class="colorSwatches" role="group" aria-label="Cor do site">${opts.map(([k,n,c])=>`<button type="button" class="colorSwatch" data-color-preset="${k}" aria-pressed="${cur===k}"><i style="background:${c}"></i>${n}${cur===k?' ✓':''}</button>`).join('')}</div>
- <div class="colorCustomRow"><label for="customColorInput" style="margin:0">Outra cor qualquer</label><input id="customColorInput" type="color" value="${esc(custom)}" aria-label="Escolher cor personalizada"><button type="button" class="pill dark" data-color-custom="1">Usar esta cor</button>${cur!=='green'?'<button type="button" class="pill outline" data-color-preset="green">Voltar ao verde padrão</button>':''}</div>
- <div class="colorPreview" aria-hidden="true"><b>Prévia</b><span class="muted"> nesta cor</span><div class="pvBar"><i></i></div></div></div>`;
+ <div class="colorCustomRow"><label for="customColorInput" style="margin:0">Outra cor</label><input id="customColorInput" type="color" value="${esc(custom)}" aria-label="Escolher cor personalizada"><button type="button" class="pill dark" data-color-custom="1">Usar esta cor</button>${cur!=='green'?'<button type="button" class="pill outline" data-color-preset="green">Voltar ao verde padrão</button>':''}</div>
+ </div>`;
 }
 function vConfig(){
- return `<span class="eyebrow">⚙ configurações</span><h2 class="mt">configurações.</h2><p class="muted mt">Cor, tema, conta e dados. Tudo aqui, sem caçar.</p><nav class="cfgIndex" aria-label="Ir direto para uma parte das configurações"><button type="button" data-cfg-jump="colorCard">🎨 Cores</button><button type="button" data-cfg-jump="cfgTema">◐ Tema e estudo</button><button type="button" data-cfg-jump="cfgConta">◎ Conta</button><button type="button" data-cfg-jump="cfgDados">▣ Dados</button><button type="button" data-cfg-jump="cfgPriv">🔒 Privacidade</button><button type="button" data-cfg-jump="cfgGuia">◎ Guia</button></nav>${colorSettingsHtml()}<div class="card mt" id="cfgGuia"><h3>Guia rápido</h3><p class="muted mt">Um passo por tela: Painel, Estudo, Planejamento, Matérias, Notas, Flashcards, Provas, Metas e Configurações.</p><div class="row mt"><button type="button" class="pill dark" data-guide-open="1" style="min-height:2.9rem">Ver guia de novo</button></div></div><div class="card mt"><h3>Do seu jeito, com o +</h3><p class="muted mt">Botão <b>+</b> no canto: texto, fórmula, mini foco, hábito, meta, atalho ou aba nova. Editar, mover, ocultar, excluir e mudar a forma.</p><div class="row mt"><button type="button" class="pill dark" data-toggle-shape="1">Forma: redondo/quadrado</button><button type="button" class="pill outline" data-go="planejamento" data-section="habitos">Abrir hábitos →</button></div></div><div class="card mt" id="cfgTema"><h3>Tema e estudo</h3><div class="row mt" role="group" aria-label="Tema"><button type="button" class="pill ${S.settings.theme!=='dark'?'dark':'light'}" data-theme-set="light" aria-pressed="${S.settings.theme!=='dark'}">☀ Claro</button><button type="button" class="pill ${S.settings.theme==='dark'?'dark':'light'}" data-theme-set="dark" aria-pressed="${S.settings.theme==='dark'}">☾ Escuro</button></div><form class="inline mt" id="cfgForm"><div class="cols">
+ return `<span class="eyebrow">configurações</span><h2 class="mt">configurações.</h2><nav class="cfgIndex" aria-label="Ir direto para uma parte das configurações"><button type="button" data-cfg-jump="colorCard">🎨 Cores</button><button type="button" data-cfg-jump="cfgTema">◐ Tema e estudo</button><button type="button" data-cfg-jump="cfgConta">◎ Conta</button><button type="button" data-cfg-jump="cfgDados">▣ Dados</button><button type="button" data-cfg-jump="cfgPriv">🔒 Privacidade</button><button type="button" data-cfg-jump="cfgGuia">◎ Guia</button></nav>${colorSettingsHtml()}<div class="card mt" id="cfgGuia"><h3>Guia rápido</h3><div class="row mt"><button type="button" class="pill dark" data-guide-open="1" style="min-height:2.9rem">Ver guia de novo</button></div></div><div class="card mt"><h3>Botão +</h3><div class="row mt"><button type="button" class="pill dark" data-toggle-shape="1">Forma: redondo/quadrado</button><button type="button" class="pill outline" data-go="planejamento" data-section="habitos">Abrir hábitos →</button></div></div><div class="card mt" id="cfgTema"><h3>Tema e estudo</h3><div class="row mt" role="group" aria-label="Tema"><button type="button" class="pill ${S.settings.theme!=='dark'?'dark':'light'}" data-theme-set="light" aria-pressed="${S.settings.theme!=='dark'}">☀ Claro</button><button type="button" class="pill ${S.settings.theme==='dark'?'dark':'light'}" data-theme-set="dark" aria-pressed="${S.settings.theme==='dark'}">☾ Escuro</button></div><form class="inline mt" id="cfgForm"><div class="cols">
  <div><label>Média de aprovação</label><input name="approval" type="number" step="0.1" min="0" max="10" value="${S.settings.approval}"></div>
  <div><label>Pomodoro (minutos)</label><input name="pomodoro" type="number" min="5" max="120" value="${S.settings.pomodoro}"></div>
  <div><label>Tema</label><select name="theme"><option value="light" ${S.settings.theme==='light'?'selected':''}>Claro</option><option value="dark" ${S.settings.theme==='dark'?'selected':''}>Escuro</option></select></div></div>
@@ -8638,10 +8626,10 @@ function vConfig(){
  <p class="muted mt" id="cloudStatus">${esc(cloudStatus())}</p>
  <div class="accountCtas"><button class="btnPrimary accent" data-go="conta" data-auth="signup">${cloudSession?'Abrir minha conta':'Criar conta grátis'} →</button>
  <button class="pill outline" data-go="conta" data-auth="login">${cloudSession?'Enviar / baixar dados':'Entrar'}</button></div></div>
- <div class="card mt" id="cfgDados"><h3>Dados</h3><p class="muted mt">Os dados ficam salvos neste navegador e, estando na sua conta, sincronizam automaticamente com a nuvem. Exporte um JSON de vez em quando para ter uma cópia sua.</p>
+ <div class="card mt" id="cfgDados"><h3>Dados</h3>
  <div class="row mt"><button class="pill light" id="exportBtn">Exportar JSON</button><label class="pill light" style="text-transform:none;letter-spacing:0">Importar JSON<input id="importFile" type="file" accept="application/json" hidden></label><button class="pill outline" id="resetBtn">Apagar tudo e recomeçar</button></div></div>
  ${securityCardsHtml()}
- <div class="card mt" id="cfgPriv"><h3>Privacidade e seus direitos</h3><p class="muted mt">Você pode exportar seus dados, recusar a medição opcional e apagar os dados deste aparelho. Com conta, também pode pedir a exclusão definitiva da conta e dos dados da nuvem.</p>
+ <div class="card mt" id="cfgPriv"><h3>Privacidade</h3>
  <div class="row mt"><button type="button" class="pill light" data-legal="privacidade">Privacidade e LGPD</button><button type="button" class="pill light" data-legal="termos">Termos de uso</button><button type="button" class="pill light" id="consentResetBtn">Rever medição opcional</button><a class="pill light" href="https://github.com/andreizaque/nexo-studio-space/issues" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Denunciar uso de obra minha</a>${cloudSession?'<button type="button" class="pill outline" id="deleteAccountBtn">Excluir minha conta</button>':''}</div></div>`;
 }
 
@@ -8654,31 +8642,31 @@ function authFormHtml(){
   <input id="authName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Como você quer ser chamado"></div>
   <div class="field" id="authBirthWrap" ${authMode==='signup'?'':'hidden'}><label for="authBirthYear">Ano em que você nasceu</label>
   <input id="authBirthYear" name="birthYear" type="number" inputmode="numeric" autocomplete="bday-year" min="1920" max="2100" placeholder="Ex.: 2012">
-  <p class="muted" style="margin-top:.5rem;font-size:.92rem">É só para saber se você é menor de idade. O ano não fica guardado.</p></div>
+  <p class="muted" style="margin-top:.5rem;font-size:.92rem">Não fica guardado.</p></div>
   <label class="legalCheck" id="authGuardianWrap" hidden><input type="checkbox" id="authGuardianConsent"><span>Sou menor de idade e meu responsável sabe que estou criando esta conta e concorda com o uso do Nexo.</span></label>
   <div class="field"><label for="authEmail">Seu e-mail</label>
   <input id="authEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="" value=""></div>
   <div class="field"><label for="authPassword">Senha do Nexo</label>
   <div class="passWrap"><input id="authPassword" name="password" type="password" autocomplete="${authMode==='signup'?'new-password':'current-password'}" placeholder="">
   <button type="button" class="showPass" id="showPassBtn" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div>
-  <p class="muted" id="authHelp" style="margin-top:.5rem;font-size:.92rem">${authMode==='signup'?'Invente uma senha só para o Nexo. Depois confirme no seu e-mail, se ele pedir.':'Use o mesmo e-mail e a senha que você criou para o Nexo.'}</p></div>
+  <p class="muted" id="authHelp" style="margin-top:.5rem;font-size:.92rem">${authMode==='signup'?'Senha só do Nexo.':'Sua senha do Nexo.'}</p></div>
   <label class="legalCheck" id="authLegalWrap" ${authMode==='signup'?'':'hidden'}><input type="checkbox" id="authLegalConsent"><span>Li e aceito os <button type="button" class="legalInline" data-legal="termos">Termos de uso</button> e a <button type="button" class="legalInline" data-legal="privacidade">Política de privacidade</button>. </span></label>
   <div class="authMsg" id="authMsg" role="alert" aria-live="assertive"></div>
   <button class="btnPrimary accent" id="authSubmit" type="submit">${authMode==='signup'?'Criar conta grátis →':'Entrar →'}</button>
   <div class="authLinks"><button type="button" id="resendBtn">Reenviar confirmação</button>
   <button type="button" id="recoverBtn">Esqueci minha senha</button></div>
-  <p class="muted" style="font-size:.9rem">Nunca mande sua senha no chat. Ela fica só com você.</p>
+  
  </form>`;
 }
 function vEntrada(){
  const expired=syncUi.status==='error'&&syncUi.message;
  const feat=[
-  ['01','Ciclo que decide','Matéria, horas e que hora começar. O Nexo monta o plano de hoje e mostra o próximo bloco sem você pensar.'],
-  ['02','Revisão sozinha','Estudou, revisou. O Nexo agenda 1, 3, 7, 15 e 30 dias e avisa o que vence hoje.'],
-  ['03','Cronômetro de verdade','Pomodoro e Flowtime, pausa que congela, modo bônus e contagem de questões em tempo real.'],
-  ['04','Notas sem conta de cabeça','Mensal, bimestral e qualitativa. A média sai sozinha e vazio nunca conta como zero.'],
-  ['05','Flashcards e cronograma','Decks para revisar rápido e semana montada pela prioridade de cada matéria.'],
-  ['06','Retrospectiva','Seu mês, semestre e ano de estudo em telas bonitas, para ver o quanto você avançou.']
+  ['01','Ciclo que decide','O plano de hoje, pronto.'],
+  ['02','Revisão sozinha','1, 3, 7, 15 e 30 dias.'],
+  ['03','Cronômetro','Pomodoro e Flowtime.'],
+  ['04','Notas','Média automática.'],
+  ['05','Flashcards e semana','Revisar e planejar.'],
+  ['06','Retrospectiva','Seu avanço no ano.']
  ];
  return `<div class="landing">
   <nav class="landingNav" aria-label="Apresentação do Nexo">
@@ -8701,7 +8689,7 @@ function vEntrada(){
      <button type="button" class="btnPrimary accent" data-landing-auth="signup">Criar conta grátis →</button>
      <button type="button" class="pill outline" data-landing-auth="login">Já tenho conta</button>
     </div>
-    <div class="landingProof"><span>Sem cartão</span><span>Sincroniza entre aparelhos</span><span>Perfil privado</span></div>
+    <div class="landingProof"><span>Sem cartão</span><span>Privado</span></div>
    </div>
    <div class="mockWrap planWrap landingIn" style="--i:1" role="img" aria-label="Plano de hoje do Nexo: próximo bloco de Matemática das 15h às 16h30, depois Português e revisão de Ciências">
     <div class="planStage" aria-hidden="true">
@@ -8711,7 +8699,7 @@ function vEntrada(){
       <div class="planNext">
        <small>próximo bloco</small>
        <h3>Matemática</h3>
-       <p>15:00 às 16:30 · 1h30 de estudo, depois pausa.</p>
+       <p>15:00 às 16:30</p>
        <div class="planBar"><i></i></div>
       </div>
       <div class="planRows">
@@ -8736,9 +8724,9 @@ function vEntrada(){
    <span class="eyebrow">como funciona</span>
    <h2>três passos e <em>o dia anda.</em></h2>
    <div class="landingSteps">
-    <article class="landingStep"><span class="num">1</span><h3>Crie sua conta</h3><p>Grátis, em menos de um minuto. Seus estudos sincronizam e ficam privados.</p></article>
-    <article class="landingStep"><span class="num">2</span><h3>Monte seu ciclo</h3><p>Escolha as matérias, as horas de cada bloco e que horas você começa.</p></article>
-    <article class="landingStep"><span class="num">3</span><h3>Estude e revise</h3><p>O Nexo mostra o próximo bloco e agenda as revisões sozinho.</p></article>
+    <article class="landingStep"><span class="num">1</span><h3>Crie sua conta</h3><p>Grátis.</p></article>
+    <article class="landingStep"><span class="num">2</span><h3>Monte seu ciclo</h3><p>Matérias e horas.</p></article>
+    <article class="landingStep"><span class="num">3</span><h3>Estude e revise</h3><p>O Nexo agenda.</p></article>
    </div>
   </section>
 
@@ -8756,7 +8744,7 @@ function vEntrada(){
   <section class="landingFree">
    <span class="eyebrow" style="color:rgba(255,255,255,.65)">grátis de verdade</span>
    <h2>sem cartão. sem pegadinha.</h2>
-   <p>O Nexo é gratuito nesta versão. Nada de assinatura escondida: você cria a conta e usa tudo.</p>
+   
    <div class="landingCtas"><button type="button" class="btnPrimary" data-landing-auth="signup">Começar agora →</button></div>
   </section>
 
@@ -8764,16 +8752,16 @@ function vEntrada(){
    <div>
     <span class="eyebrow">sua conta</span>
     <h2>pronto para <em>começar?</em></h2>
-    <p class="landingLead">Entre ou crie sua conta grátis para abrir o Nexo. Seus dados deste aparelho continuam aqui e são comparados com a nuvem depois do login — nada é apagado.</p>
-    <div class="landingProof"><span>Leva menos de um minuto</span><span>Senha só sua</span></div>
+    <p class="landingLead">Grátis. Nada é apagado.</p>
+    
    </div>
    <section class="entryForm" aria-labelledby="entryTitle">
     <span class="eyebrow">sua conta</span>
     <h2 id="entryTitle">${authMode==='signup'?'criar conta.':'entrar.'}</h2>
-    <p class="lead">${authMode==='signup'?'Leva menos de um minuto.':'Bem-vindo de volta ao Nexo.'}</p>
+    
     ${expired?`<p class="authMsg show error" role="alert">${esc(syncUi.message)}</p>`:''}
     ${authFormHtml()}
-    <p class="entryNote">Para usar o Nexo, entre ou crie sua conta grátis.</p>
+    
     <nav class="legalLinks" aria-label="Informações legais"><button type="button" data-legal="privacidade">Privacidade e LGPD</button><button type="button" data-legal="termos">Termos de uso</button><button type="button" data-legal="cookies">Cookies e medição</button></nav>
    </section>
   </section>
@@ -8787,9 +8775,9 @@ function vEntrada(){
 function vConta(){
  const logged=!!cloudSession;
  return `<div style="max-width:34rem">
- <span class="eyebrow">10 — conta e nuvem</span>
+ <span class="eyebrow">conta</span>
  <h2 class="mt">${logged?'sua conta.':'salvar na nuvem.'}</h2>
- <p class="lead mt">${logged?'Seus dados sincronizam sozinhos. Os botões abaixo são só uma reserva manual.':'Crie a conta grátis com seu e-mail. Leva menos de um minuto e seus dados deste aparelho não são apagados.'}</p></div>
+ ${logged?'':'<p class="lead mt">Grátis. Nada deste aparelho é apagado.</p>'}</div>
  <div class="card authCard mt" style="margin-inline:0">
  <p style="text-align:center"><span class="statusPill">${logged?'Conectado como '+esc(cloudSession.email||S.cloud.email||'sua conta'):'Banco conectado · você ainda não entrou'}</span></p>
  <p class="muted mt" id="cloudStatus" style="text-align:center">${esc(cloudStatus())}</p>
@@ -8799,11 +8787,10 @@ function vConta(){
   <button type="button" class="pill outline" id="cloudPullBtn" style="width:100%">Baixar da nuvem ↓</button>
  </div>
  <p class="muted mt" data-sync-status>${esc(syncStatusText())}</p>
- <p class="muted mt"><b>Sincronização automática ligada:</b> ao entrar e ao abrir o site, o Nexo compara este aparelho com a nuvem; ao alterar algo, envia sozinho. Sem internet, guarda a pendência e envia quando voltar. Se este aparelho e a nuvem mudarem ao mesmo tempo, ele pergunta antes de sobrescrever qualquer lado.</p>
- <p class="muted mt">Reserva manual: <b>Enviar</b> copia os dados deste aparelho para a sua conta. <b>Baixar</b> substitui os dados deste aparelho pelos da nuvem, com confirmação antes.</p>
+ <p class="muted mt">Sincroniza sozinho. Botões são reserva manual.</p>
  ${logged?'<button type="button" class="btnPrimary accent mt" data-go="perfil">Meu perfil →</button><div class="row mt" style="gap:.5rem;flex-wrap:wrap"><button type="button" class="pill light" data-go="config">Configurações</button><button type="button" class="pill light" data-go="retrospectiva">Retrospectiva</button></div><button type="button" class="pill outline mt" id="cloudOutBtn" style="width:100%">Sair da conta</button>':''}
  <details class="mt"><summary style="cursor:pointer;font-weight:700">Avançado: trocar o projeto Supabase</summary>
- <p class="muted mt">O Nexo já vem conectado ao projeto certo. Só mexa aqui se um dia quiser usar outro projeto seu. Nunca cole service_role/secret, só a chave pública anon/publishable.</p>
+ <p class="muted mt">Só a chave pública. Nunca a secreta.</p>
  <form class="inline mt" id="cloudCfgForm"><div class="cols">
  <div><label>URL do projeto Supabase</label><input name="url" placeholder="https://xxxx.supabase.co" value="${esc(S.cloud.url||'')}"></div>
  <div><label>Chave pública (anon/publishable)</label><input name="anonKey" type="password" autocomplete="off" placeholder="${S.cloud.anonKey?'•••••••• (já configurada)':'cole aqui'}"></div></div>
@@ -9211,35 +9198,50 @@ function bind(){
     :energy==='muita'?'Muita energia: o ajudante puxa o pesado.'
     :'Energia média: missão normal de hoje.');
   };
-  const zoneAt=x=>{const r=bar.getBoundingClientRect();
-   const ratio=Math.min(1,Math.max(0,(x-r.left)/r.width));
+  const ratioAt=x=>{const r=bar.getBoundingClientRect();
+   return Math.min(1,Math.max(0,(x-r.left)/r.width))};
+  const zoneAt=x=>{const ratio=ratioAt(x);
    return ratio<1/3?'pouca':ratio<2/3?'media':'muita';};
-  const preview=level=>{
-   const [,label,pct]=ENERGY_LEVELS.find(([v])=>v===level);
-   bar.dataset.level=level;bar.dataset.marked='true';
-   bar.setAttribute('aria-valuenow',pct);
-   bar.setAttribute('aria-valuetext',`${label}, ${pct}%`);
+  /* nível gravado: sair com o mouse sem clicar volta pra ele */
+  const savedLevel=bar.dataset.level,savedMarked=bar.dataset.marked==='true';
+  const paint=(level,pct,marked)=>{
+   const [,label]=ENERGY_LEVELS.find(([v])=>v===level);
+   bar.dataset.level=level;bar.dataset.marked=String(marked);
+   bar.setAttribute('aria-valuenow',ENERGY_LEVELS.find(([v])=>v===level)[2]);
+   bar.setAttribute('aria-valuetext',`${label}, ${ENERGY_LEVELS.find(([v])=>v===level)[2]}%`);
    const fill=bar.querySelector('[data-energy-fill]');if(fill)fill.style.width=pct+'%';
    const bolt=bar.querySelector('[data-energy-bolt]');if(bolt)bolt.style.left=`calc(${pct}% - 1.35rem)`;
    const wrap=bar.closest('.helperEnergy');
    const val=wrap&&wrap.querySelector('[data-energy-val]');
-   if(val)val.textContent=`${pct}% · ${label}`;
+   if(val)val.innerHTML=`${Math.round(pct)}% · ${label}${marked?'':' <small>padrão</small>'}`;
    if(wrap)wrap.querySelectorAll('[data-energy-label]').forEach(el=>
     el.classList.toggle('on',el.dataset.energyLabel===level));
   };
+  /* mouse conduz: preenchimento e % acompanham a posição do cursor */
+  const previewAt=x=>{bar.classList.add('previewing');
+   paint(zoneAt(x),ratioAt(x)*100,true)};
+  const restore=()=>{bar.classList.remove('previewing');
+   paint(savedLevel,ENERGY_LEVELS.find(([v])=>v===savedLevel)[2],savedMarked)};
   let dragging=false,pending='';
   bar.addEventListener('pointerdown',e=>{
-   dragging=true;pending=zoneAt(e.clientX);preview(pending);
+   dragging=true;pending=zoneAt(e.clientX);previewAt(e.clientX);
    try{bar.setPointerCapture(e.pointerId)}catch(err){}
    e.preventDefault();
   });
   bar.addEventListener('pointermove',e=>{
-   if(!dragging)return;pending=zoneAt(e.clientX);preview(pending);
+   if(dragging){pending=zoneAt(e.clientX);previewAt(e.clientX);return}
+   if(e.pointerType==='mouse')previewAt(e.clientX);
+  });
+  bar.addEventListener('pointerleave',e=>{
+   if(!dragging&&e.pointerType==='mouse')restore();
   });
   const finish=()=>{if(!dragging)return;dragging=false;
-   if(pending)setEnergy(pending);pending='';};
+   bar.classList.remove('previewing');
+   if(pending&&pending!==helperPlanState().energy)setEnergy(pending);
+   else if(pending)paint(pending,ENERGY_LEVELS.find(([v])=>v===pending)[2],true);
+   pending='';};
   bar.addEventListener('pointerup',finish);
-  bar.addEventListener('pointercancel',finish);
+  bar.addEventListener('pointercancel',()=>{dragging=false;pending='';restore()});
   bar.addEventListener('keydown',e=>{
    const order=['pouca','media','muita'];
    const cur=order.indexOf(bar.dataset.level);
@@ -9719,16 +9721,16 @@ function securityCardsHtml(){
  const backups=listBackups().slice().reverse(),logs=listErrorLog().slice().reverse();
  let mfaHtml='';
  if(!cloudSession){
-  mfaHtml=`<p class="muted mt">Entre na sua conta para ativar a verificação em duas etapas (código do aplicativo autenticador, além da senha). É opcional: sem ativar, você entra só com a senha, como hoje.</p>
+  mfaHtml=`<p class="muted mt">Verificação em duas etapas: opcional.</p>
   <div class="row mt"><button type="button" class="pill light" data-go="conta" data-auth="login">Entrar para ativar</button></div>`;
  }else if(mfaState.enroll){
   const en=mfaState.enroll,qr=mfaQrSrc(en);
-  mfaHtml=`<p class="muted mt"><b>1.</b> Escaneie o QR com seu aplicativo autenticador (Google Authenticator, Authy, 1Password etc.). <b>2.</b> Digite o código de 6 números para confirmar. Só depois disso a verificação passa a valer.</p>
+  mfaHtml=`<p class="muted mt"><b>1.</b> Escaneie o QR. <b>2.</b> Digite o código.</p>
   <div class="row mt" style="align-items:flex-start;gap:1.2rem">
    ${qr?`<img class="mfaQr" src="${qr}" alt="QR code para ativar a verificação em duas etapas" width="176" height="176">`:''}
    <div style="flex:1;min-width:min(100%,16rem)"><label>Ou digite esta chave no aplicativo</label>
    <p class="mfaSecret">${esc(en.totp?.secret||'')}</p>
-   <p class="muted mt" style="font-size:.92rem">Guarde essa chave num lugar seguro: ela é o caminho de volta se você trocar de celular. Não mande para ninguém.</p></div></div>
+   <p class="muted mt" style="font-size:.92rem">Guarde. Não mande pra ninguém.</p></div></div>
   <form id="mfaEnrollForm" class="mt" novalidate>
    <div class="field"><label for="mfaEnrollCode">Código de 6 números</label>
    <input id="mfaEnrollCode" class="codeInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div>
@@ -9744,10 +9746,10 @@ function securityCardsHtml(){
   if(mfaState.status==='loading')mfaHtml=`<p class="muted mt">Conferindo a segurança da sua conta…</p>`;
   else if(mfaState.status==='error')mfaHtml=`<p class="muted mt">Não foi possível conferir agora (${esc(mfaState.error||'sem conexão')}). Nada mudou na sua conta.</p>
    <div class="row mt"><button type="button" class="pill light" data-mfa-retry>Tentar de novo</button></div>`;
-  else if(verified.length)mfaHtml=`<p class="muted mt"><b>Verificação em duas etapas ativa ✓</b> Ao entrar com a senha, o Nexo pede também o código do aplicativo autenticador. Sessão atual: ${currentAal()==='aal2'?'confirmada com código':'só senha'}.</p>
+  else if(verified.length)mfaHtml=`<p class="muted mt"><b>Duas etapas ativa ✓</b></p>
    ${verified.map(f=>`<div class="secRow"><div><b>${esc(f.friendly_name||'Aplicativo autenticador')}</b><br><span class="muted">Ativado${f.created_at?' em '+esc(fmtSyncTime(f.created_at)):''}</span></div>
    <button type="button" class="pill outline" data-mfa-unenroll="${esc(f.id)}">Remover</button></div>`).join('')}`;
-  else mfaHtml=`<p class="muted mt">Verificação em duas etapas <b>desligada</b>. Ativando, entrar no Nexo pede a senha <b>e</b> um código de 6 números do aplicativo autenticador. É opcional e dá para remover depois aqui mesmo.</p>
+  else mfaHtml=`<p class="muted mt">Duas etapas: <b>desligada</b>.</p>
    ${pending.map(f=>`<div class="secRow"><span class="muted">Ativação não concluída${f.created_at?' ('+esc(fmtSyncTime(f.created_at))+')':''} — ela não protege nem trava sua conta.</span>
    <button type="button" class="pill outline" data-mfa-unenroll="${esc(f.id)}">Descartar</button></div>`).join('')}
    <div class="row mt"><button type="button" class="pill dark" data-mfa-enroll>Ativar verificação em duas etapas</button></div>`;
@@ -9756,17 +9758,15 @@ function securityCardsHtml(){
    <div><b>${esc(backupReasonLabel(b.reason))}</b><br><span class="muted">${esc(fmtSyncTime(b.at))} · ${Math.max(1,Math.round((b.bytes||0)/1024))} KB · só neste aparelho</span></div>
    <div class="row"><button type="button" class="pill light" data-backup-restore="${esc(b.id)}">Restaurar</button>
    <button type="button" class="pill outline" data-backup-delete="${esc(b.id)}">Apagar</button></div></div>`).join('')
-  :`<p class="muted mt">Nenhum backup local ainda. O primeiro nasce sozinho antes de importar, baixar da nuvem, resolver conflito ou apagar — ou crie um agora.</p>`;
+  :`<p class="muted mt">Nenhum backup.</p>`;
  const logRows=logs.length?`<div class="logList mt">${logs.slice(0,8).map(l=>`<div class="logRow">
    <span class="muted">${esc(fmtSyncTime(l.at))} · ${esc(l.type||'erro')}${l.n>1?' · '+l.n+'x':''}</span><br>${esc(l.msg||'')}</div>`).join('')}</div>`
-  :`<p class="muted mt">Nenhum erro registrado neste aparelho.</p>`;
- return `<div class="card mt"><h3>Segurança da conta</h3>${mfaHtml}</div>
- <div class="card mt"><h3>Backup local e restauração</h3>
- <p class="muted mt">Cópias automáticas dos seus dados <b>só neste aparelho</b> (no máximo ${BACKUP_MAX}), criadas antes de importar, baixar da nuvem, resolver conflito e apagar. Sem senha e sem chave. Restaurar substitui os dados atuais deste aparelho — e cria um backup do estado atual antes, para dar para voltar.</p>
+  :`<p class="muted mt">Nenhum erro.</p>`;
+ return `<div class="card mt"><h3>Segurança</h3>${mfaHtml}</div>
+ <div class="card mt"><h3>Backup local</h3>
  ${backupRows}
  <div class="row mt"><button type="button" class="pill light" id="backupCreateBtn">Criar backup agora</button></div></div>
- <div class="card mt"><h3>Erros registrados neste aparelho</h3>
- <p class="muted mt">Registro local de erros do Nexo para diagnosticar problema, com teto de 50 e <b>sem</b> e-mail, senha, token ou código. Fica só neste aparelho; exporte se um dia precisar mostrar para quem cuida do Nexo.</p>
+ <div class="card mt"><h3>Erros neste aparelho</h3>
  ${logRows}
  <div class="row mt"><button type="button" class="pill light" id="logsExportBtn" ${logs.length?'':'disabled'}>Exportar registro</button>
  <button type="button" class="pill outline" id="logsClearBtn" ${logs.length?'':'disabled'}>Limpar registro</button></div></div>`;
@@ -9916,7 +9916,7 @@ function syncStatusText(){
  if(syncConflict)return 'Há dados neste aparelho de outra conta. Escolha qual versão manter — nada foi apagado e nenhum estudo se perde.';
  if(!cloudSession)return syncMeta.pending?'Há alterações salvas neste aparelho ainda não enviadas. Entre na sua conta para sincronizar.':'Entre na sua conta para sincronizar automaticamente.';
  if(syncUi.status==='syncing')return 'Sincronizando com a nuvem…';
- if(syncUi.status==='offline')return 'Sem internet — salvo aqui. Envia sozinho depois.';
+ if(syncUi.status==='offline')return 'Sem internet. Salvo aqui.';
  if(syncUi.status==='error')return syncUi.message||'Erro ao sincronizar. Seus dados continuam salvos neste aparelho.';
  if(syncMeta.pending)return 'Salvo neste aparelho · enviando para a nuvem…';
  if(syncMeta.lastSyncAt)return 'Salvo na nuvem ✓ '+fmtSyncTime(syncMeta.lastSyncAt)+'. Alterações novas salvam sozinhas.';
