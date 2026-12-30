@@ -7597,23 +7597,6 @@ function helperWeekCard(context='painel'){
  </section>`;
 }
 
-function hojeCard(mins,dailyGoal){
- const rt=reviewsToday(5),nb=nextCycleBlock(),todayIdx=(new Date().getDay()+6)%7,isStudyDay=(S.cycle.days||[]).includes(todayIdx);
- const closed=(S.dayCloses||[]).find(x=>x.date===today());
- const tomorrowRev=pendingReviews().filter(r=>r.due===addDays(today(),1)).length;
- const nextAction=!S.subjects.length?{label:'Criar minhas matérias',go:'materias',why:'Cadastre suas matérias.'}
-  :rt.total?{label:'Continuar · revisar '+rt.list.length+' de '+rt.total,go:'planejamento',why:'Revisão primeiro.'}
-  :nb&&isStudyDay?{label:'Continuar · '+subjName(nb.block.subjectId),go:'estudo',subj:nb.block.subjectId,why:fmtMin(nb.minutes)+' · '+nb.start+'.'}
-  :!isStudyDay?{label:'Hoje é descanso',go:'planejamento',why:'Descanso.'}
-  :{label:'Continuar · estudar',go:'estudo',why:'Um bloco de cada vez.'};
- return `<div class="dashCard hojeCard" data-widget="hoje" style="margin-top:.9rem" aria-label="Hoje">
-  <span class="eyebrow">hoje</span>
-  <p style="font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin-top:.4rem">${esc(nextAction.why)}</p>
-  <p class="muted mt">${fmtMin(mins)} de ${fmtMin(dailyGoal)} hoje · ${rt.total} revisão(ões) na fila${rt.rest?' (teto de 5 por dia)':''} · amanhã: ${tomorrowRev} revisão(ões)${nb?', bloco de '+esc(subjName(nb.block.subjectId)):''}</p>
-  <div class="row mt"><button type="button" class="btnMainPill" data-continue data-go="${nextAction.go}" ${nextAction.subj?`data-continue-subj="${nextAction.subj}"`:''}>${esc(nextAction.label)} →</button></div>
-  ${closed?`<p class="muted mt">Dia fechado ✓ ${closed.note?'<b>'+esc(closed.note)+'</b>':''}</p>`
-   :mins>0?`<form id="dayCloseForm" class="row mt" style="flex-wrap:wrap"><input name="note" maxlength="300" placeholder="Onde você parou?" aria-label="Onde você parou" style="flex:1;min-width:14rem"><button type="submit" class="pill dark">Fechar o dia ✓</button></form>`:''}
- </div>`}
 function vPainel(){
  /* Dashboard do início (26/12 noite, pedido do André): painel de carro —
     números de hoje, gráfico da semana, meta, próxima prova e atalhos.
@@ -7635,11 +7618,6 @@ function vPainel(){
  const dateStr=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  const rt=reviewsToday(5),nb=nextCycleBlock(),todayIdx=(new Date().getDay()+6)%7,isStudyDay=(S.cycle.days||[]).includes(todayIdx);
  const closed=(S.dayCloses||[]).find(x=>x.date===today());
- const act=!S.subjects.length?{label:'Criar minhas matérias',go:'materias',title:'Comece pelas matérias.',why:''}
-  :rt.total?{label:'Continuar · revisar '+rt.list.length+' de '+rt.total,go:'planejamento',section:'ciclo',title:'Revisão primeiro.',why:''}
-  :nb&&isStudyDay?{label:'Continuar · '+subjName(nb.block.subjectId),go:'estudo',subj:nb.block.subjectId,title:subjName(nb.block.subjectId)+'.',why:fmtMin(nb.minutes)+' · '+nb.start+'.'}
-  :!isStudyDay?{label:'Ver a semana',go:'planejamento',section:'semana',title:'Hoje é descanso.',why:''}
-  :{label:'Continuar · estudar',go:'estudo',title:'Um bloco de cada vez.',why:''};
  const dayLetters=['seg','ter','qua','qui','sex','sáb','dom'];
  const chart=week.map((d,i)=>{
   const m=weekMins[i],h=Math.max(4,Math.round(m/weekMax*100));
@@ -7662,9 +7640,9 @@ function vPainel(){
    <div class="dashCard dashStat"><p class="dsLbl">questões hoje</p>
     <p class="dsNum" data-count="${questions}">${questions}</p>
     ${correct+wrong?'<p class="dsSub">'+correct+' acertos · '+wrong+' erros</p>':''}</div>
-   <div class="dashCard dashStat"><p class="dsLbl">revisões</p>
-    <p class="dsNum" data-count="${rt.total}">${rt.total}</p>
-    ${rt.total?'':'<p class="dsSub">em dia ✓</p>'}</div>
+   <div class="dashCard dashStat"><p class="dsLbl">revisões hoje</p>
+    <p class="dsNum" data-count="${rt.list.length}">${rt.list.length}</p>
+    ${rt.rest?'<p class="dsSub">o resto espera</p>':rt.total?'':'<p class="dsSub">em dia ✓</p>'}</div>
    <div class="dashCard dashStat"><p class="dsLbl">sequência</p>
     <p class="dsNum" data-count="${st}">${st}</p>
     <p class="dsSub">${st===1?'dia':'dias'}</p></div>
@@ -7835,6 +7813,10 @@ function vNotas(){
 let flash={deck:null,idx:0,show:false,confidence:'',attempt:''};
 const cardSrs=c=>{if(!c.srs||typeof c.srs!=='object')c.srs={due:today(),interval:0,ease:2.5,reps:0,lapses:0,last:'',lastGrade:'',confidence:''};return c.srs};
 const dueCards=d=>d?d.cards.filter(c=>cardSrs(c).due<=today()):[];
+/* retorno sem montanha: sessão de cards tem teto, o total vencido
+   não vira placar de dívida; quem quer continua em 1 toque */
+const FLASH_SESSION=10;
+const flashDoneToday=deckId=>{const r=(S.flashReviews||[]).find(x=>x.date===today()&&x.deckId===deckId);return r?+r.count||0:0};
 function flashQueue(d){return d?d.cards.map((c,i)=>({c,i})).sort((a,b)=>cardSrs(a.c).due.localeCompare(cardSrs(b.c).due)||cardSrs(b.c).lapses-cardSrs(a.c).lapses):[]}
 function gradeFlashCard(card,grade,confidence){
  const sr=cardSrs(card),prev=Math.max(0,sr.interval||0);
@@ -7850,16 +7832,16 @@ function gradeFlashCard(card,grade,confidence){
 function vFlash(){
  const d=S.decks.find(x=>x.id===flash.deck)||S.decks[0]; if(d)flash.deck=d.id;
  if(d&&flash.idx>=d.cards.length)flash.idx=0;
- const card=d?.cards[flash.idx],due=d?dueCards(d):[];
+ const card=d?.cards[flash.idx],due=d?dueCards(d):[],doneToday=d?flashDoneToday(d.id):0,sessionClosed=!!d&&due.length>0&&doneToday>=FLASH_SESSION&&!flash.extra;
  const sr=card?cardSrs(card):null;
  const confBtn=(v,label)=>`<button type="button" class="pill light ${flash.confidence===v?'confOn':''}" data-flash-conf="${v}" aria-pressed="${flash.confidence===v}">${label}</button>`;
  const gradeBtn=(v,label)=>`<button type="button" class="pill ${v==='good'?'dark':'light'}" data-flash-grade="${v}">${label}</button>`;
  return `<span class="eyebrow">flashcards</span><h2 class="mt">revisar.</h2>
  <div class="card mt"><form class="row" id="deckForm"><input name="name" placeholder="Novo deck" required style="flex:1"><button class="pill dark">Criar deck <span class="arrow">→</span></button></form>
- <div class="chipRow fadeX cylinderRow mt" aria-label="Baralhos, deslize para o lado">${S.decks.map((x,xi)=>`<button class="pill deckPill ${d&&x.id===d.id?'dark':'light'}" data-momentum data-deck="${x.id}"><span class="swissNum">${String(xi+1).padStart(2,'0')}</span> ${esc(x.name)} (${x.cards.length} · ${dueCards(x).length} hoje)</button>`).join('')||'<span class="muted">Nenhum deck.</span>'}</div></div>
- ${d?`<div class="card mt srsBar" aria-label="Resumo do deck"><span class="srsStat">${due.length} para hoje<small>${d.cards.length} card(s) no deck</small></span>
+ <div class="chipRow fadeX cylinderRow mt" aria-label="Baralhos, deslize para o lado">${S.decks.map((x,xi)=>`<button class="pill deckPill ${d&&x.id===d.id?'dark':'light'}" data-momentum data-deck="${x.id}"><span class="swissNum">${String(xi+1).padStart(2,'0')}</span> ${esc(x.name)} (${x.cards.length} · ${Math.min(FLASH_SESSION,dueCards(x).length)} hoje)</button>`).join('')||'<span class="muted">Nenhum deck.</span>'}</div></div>
+ ${d?`<div class="card mt srsBar" aria-label="Resumo do deck"><span class="srsStat">${Math.min(FLASH_SESSION,due.length)} para agora<small>${due.length>FLASH_SESSION?'o resto espera, sem dívida':d.cards.length+' card(s) no deck'}</small></span>
  <span class="srsStat">${card?('card '+(flash.idx+1)+' de '+d.cards.length):'sem card'}<small>${sr?(sr.due<=today()?'vencendo hoje':'volta '+dateBR(sr.due)):''}</small></span>
- ${due.length?'<button type="button" class="pill dark" id="fDue">Revisar os de hoje →</button>':'<span class="muted"><b>Em dia ✓</b></span>'}</div>
+ ${sessionClosed?'<span class="muted"><b>Sessão fechada ✓</b></span><button type="button" class="pill light" id="fMore">Mais um pouco →</button>':due.length?'<button type="button" class="pill dark" id="fDue">Revisar os de hoje →</button>':'<span class="muted"><b>Em dia ✓</b></span>'}</div>
  <div class="card black mt flash ${flash.bounce?'flashBounce':''}" id="flashCard" role="button" tabindex="0" aria-label="${flash.show?'Verso do flashcard':'Frente do flashcard. Tente responder e escolha sua confiança antes de virar'}">${card?esc(flash.show?card.back:card.front):'Sem cards.'}</div>
  ${card&&!flash.show?`<div class="card mt quizCard"><h3>Sua resposta</h3>
   <label for="flashAttempt">Tentativa</label>
@@ -7989,7 +7971,7 @@ function vCiclo(){
   <section class="reviewCard" style="--i:1" aria-label="Revisões de hoje">
    <span class="eyebrow">revisões</span>
    <p class="cycleNext mt">Faça estas ${Math.min(5,late.length+dueToday.length)} hoje</p>
-   <p class="muted mt">${late.length} atrasadas · ${dueToday.length} hoje · ${upcoming.length} próximas</p>
+   <p class="muted mt">${upcoming.length} próximas</p>
    <p class="muted">Revisão: ${c.reviewDays.join(' · ')} dias</p>
   </section>
  </div>
@@ -8033,7 +8015,7 @@ function vCiclo(){
    <div><label>Matéria</label><select name="subjectId"><option value="">—</option>${S.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
    <div><label>Dia da revisão</label><input name="due" type="date" value="${addDays(today(),c.reviewDays[0]||1)}"></div></div>
    <button class="pill dark">Agendar revisão <span class="arrow">→</span></button></form>
-  ${(()=>{const due=[...late,...dueToday];return due.length?`<h3 class="mt">Faça estas ${Math.min(5,due.length)} hoje</h3>${due.slice(0,5).map(reviewRow).join('')}${due.length>5?'<p class="muted mt">+'+(due.length-5)+' esperando.</p>':''}`:''})()}
+  ${(()=>{const due=[...late,...dueToday];return due.length?`<h3 class="mt">Faça estas ${Math.min(5,due.length)} hoje</h3>${due.slice(0,5).map(reviewRow).join('')}${due.length>5?'<p class="muted mt">O resto espera, sem dívida.</p>':''}`:''})()}
   ${upcoming.length?`<h3 class="mt">Próximas</h3>${upcoming.slice(0,20).map(reviewRow).join('')}`:''}
   ${pend.length?'':'<p class="muted mt">Nenhuma revisão.</p>'}
  </section>`;
@@ -9325,6 +9307,8 @@ function bind(){
   $$('[data-flash-conf]').forEach(x=>{const on2=x===b;x.classList.toggle('confOn',on2);x.setAttribute('aria-pressed',String(on2))})});
  on('#fDue','click',()=>{const d=S.decks.find(x=>x.id===flash.deck),q=flashQueue(d).find(x=>cardSrs(x.c).due<=today());
   if(q){flash.idx=q.i;flash.show=false;flash.confidence='';flash.attempt='';render()}});
+ on('#fMore','click',()=>{const d=S.decks.find(x=>x.id===flash.deck),q=flashQueue(d).find(x=>cardSrs(x.c).due<=today());
+  flash.extra=true;if(q)flash.idx=q.i;flash.show=false;flash.confidence='';flash.attempt='';render()});
  $$('[data-flash-grade]').forEach(b=>b.onclick=()=>{const d=S.decks.find(x=>x.id===flash.deck),card=d?.cards[flash.idx];if(!d||!card)return;
   const grade=b.dataset.flashGrade,sr=gradeFlashCard(card,grade,flash.confidence);
   const todayKey=today();let rec=S.flashReviews.find(r=>r.date===todayKey&&r.deckId===d.id);
@@ -9332,7 +9316,7 @@ function bind(){
   rec.count++;if(grade==='again')rec.wrong=(rec.wrong||0)+1;else rec.correct=(rec.correct||0)+1;
   const next=flashQueue(d).find(x=>cardSrs(x.c).due<=today());
   flash.show=false;flash.confidence='';flash.attempt='';if(next)flash.idx=next.i;
-  save();render();toast(grade==='again'?'Sem culpa: ele volta amanhã.':'Card agendado ✓ Volta em '+sr.interval+' dia(s), '+dateBR(sr.due)+'.')});
+  save();render();toast(rec.count===FLASH_SESSION&&next&&!flash.extra?'Sessão fechada ✓ O resto espera, sem dívida.':grade==='again'?'Sem culpa: ele volta amanhã.':'Card agendado ✓ Volta em '+sr.interval+' dia(s), '+dateBR(sr.due)+'.')});
  on('#fDelCard','click',()=>{const d=S.decks.find(x=>x.id===flash.deck);if(!d||!d.cards[flash.idx])return;
   if(!confirm('Excluir este card?'))return;d.cards.splice(flash.idx,1);flash.idx=0;flash.show=false;flash.confidence='';flash.attempt='';save();render()});
  const flipCard=()=>{const el=$('#flashCard'),d=S.decks.find(x=>x.id===flash.deck),card=d?.cards[flash.idx];if(!el||!card)return;
