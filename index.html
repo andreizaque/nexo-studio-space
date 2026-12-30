@@ -6229,6 +6229,71 @@ body.dark .saveSeal{background:linear-gradient(150deg,color-mix(in srgb,var(--si
 #addBtn.open .addPlus{transform:rotate(45deg)}
 #addMenu{left:auto;right:auto!important;bottom:auto!important;max-height:calc(100dvh - 7rem)}
 @media(prefers-reduced-motion:reduce){#addBtn,#addBtn .addPlus{transition:none}}
+
+/* ===== Minimalista total (30/12/2026, ordem do André) =====
+   Menos texto, menos caixa, menos enfeite em todas as superfícies.
+   Função nenhuma sai: eyebrow repetia o título, relógio duplicava a
+   data, índice de Configurações duplicava os cards. Cards compactos,
+   sombra quase zero, título menor, respiro menor. Toque ≥44px fica. */
+.eyebrow,.guideEyebrow{display:none!important}
+#clock,.gearWord,.menuWord,.watermark,#nexoSticker{display:none!important}
+main.shell{padding-top:.6rem!important}
+#app h2{font-size:clamp(1.7rem,4vw,2.3rem)!important;line-height:1.08!important;letter-spacing:-.03em;margin:.2rem 0 .7rem!important}
+#app h3{font-size:1.05rem!important;letter-spacing:-.01em}
+.card,.dashCard,.subjCard,.day,.emptyState,.dashAccount,.syncBanner,.accountBanner,.block:not(.breakBlock){
+ padding:1rem 1.05rem!important;border-radius:1.15rem!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45)!important}
+body.dark .card,body.dark .dashCard,body.dark .subjCard,body.dark .day,body.dark .emptyState{
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16)!important}
+.mt{margin-top:.7rem!important}
+.card .card,.dashCard .dashCard{padding:.8rem .9rem!important;box-shadow:none!important}
+.pill{min-height:2.75rem;padding:.5rem 1rem!important}
+.pill.outline,.pill.light{box-shadow:none!important}
+input,select,textarea{min-height:2.75rem}
+label{font-size:.78rem!important;letter-spacing:.04em}
+.muted{font-size:.9rem}
+.dsNum,.sumNum{font-size:1.7rem!important}
+.dsLbl,.sumLbl{font-size:.72rem!important;letter-spacing:.08em}
+footer{padding:1.2rem 0 6.5rem!important}
+footer .wm{display:none!important}
+.legalLinks{display:flex;gap:1rem;flex-wrap:wrap}
+.legalLinks button{background:none;border:0;font:inherit;font-weight:700;cursor:pointer;color:inherit;opacity:.75;min-height:2.75rem;padding:.4rem .2rem}
+.guideIcon{width:3.2rem!important;height:3.2rem!important;border-radius:1rem!important;margin:.2rem auto .7rem!important;box-shadow:none!important}
+.guideIcon svg{width:1.6rem!important;height:1.6rem!important}
+.guideCard{padding:1.4rem 1.3rem 1.2rem!important;border-radius:1.4rem!important;box-shadow:0 18px 44px rgba(0,20,8,.28)!important}
+.retroGiant{font-size:clamp(2.6rem,9vw,4.5rem)!important}
+.retroStage{padding:1.2rem!important;border-radius:1.3rem!important}
+#deskSide{box-shadow:none!important}
+.sideFoot .miniBar{margin:.3rem 0}
+#bottomNav{box-shadow:0 10px 28px rgba(0,0,0,.18)!important}
+.syncBar,.toast{box-shadow:0 10px 28px rgba(0,20,8,.22)!important}
+
+.landingHero h1{font-size:clamp(2.4rem,6vw,4.2rem)!important;line-height:1.02!important}
+.landingLead{font-size:1.05rem!important;margin:.8rem 0 1.1rem!important}
+.landingHero{padding:2.2rem 0 1.6rem!important;gap:1.6rem!important}
+.landing section{padding:1.8rem 0!important}
+.landing h2{font-size:clamp(1.8rem,4vw,2.6rem)!important}
+.planCard{padding:1.4rem!important;border-radius:1.4rem!important}
+.planNext b{font-size:clamp(2rem,5vw,3.2rem)!important}
+.featGrid{gap:.7rem!important}
+.featCard,.landingCard{padding:1rem!important;border-radius:1.1rem!important;box-shadow:none!important}
+.landingNav{padding:.55rem .8rem!important;box-shadow:none!important}
+details{padding:.9rem 1rem!important;border-radius:1rem!important}
+
+.dhDate{display:none!important}
+.dashHead h1{font-size:clamp(1.9rem,4.5vw,2.6rem)!important;margin:.1rem 0 .8rem!important}
+.helperWhy{background:none!important;border:0!important;box-shadow:none!important;padding:.2rem 0!important;margin-top:.5rem!important}
+.dashStat .dsSub{display:none!important}
+.dashStats{gap:.6rem!important}
+.metaPct{font-size:2rem!important}
+.helperWeekMeta span:nth-child(2),.helperWeekMeta span:nth-child(3){display:none!important}
+.helperPriority{box-shadow:none!important;padding:.7rem .85rem!important}
+.syncBanner{padding:.7rem .9rem!important;border-radius:1rem!important}
+@media(max-width:860px){
+ #app h2{font-size:1.75rem!important}
+ .card,.dashCard,.subjCard,.day{padding:.95rem!important;border-radius:1.05rem!important}
+ main.shell{padding-inline:.85rem!important}
+}
 </style></head><body data-color="green">
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div id="ldStage">
@@ -6252,7 +6317,7 @@ setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?1400:1900)
 <div id="wallpaper" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><filter id="wallpaperWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="210"/></filter></defs><g filter="url(#wallpaperWarp)"><path class="wpC" d="M-90,590 C220,390 390,690 670,540 C910,420 1050,590 1310,450 L1310,890 L-90,890 Z"/><path class="wpB" d="M430,-90 C640,150 530,370 770,520 C990,660 1130,520 1310,650 L1310,890 L300,890 C430,650 310,220 430,-90 Z"/><path class="wpA" d="M770,-100 C910,110 830,300 1030,410 C1170,480 1250,410 1320,460 L1320,890 L770,890 C870,620 670,220 770,-100 Z"/><path class="wpD" d="M-100,150 C180,60 330,220 570,150 C770,90 910,210 1130,110 L1320,50 L1320,-100 L-100,-100 Z"/><ellipse class="wpB" cx="990" cy="180" rx="270" ry="100"/><ellipse class="wpC" cx="230" cy="690" rx="350" ry="120"/></g></svg></div><div id="wallpaperVeil" aria-hidden="true"></div><div id="descentShade" aria-hidden="true"></div><div id="readingVeil" aria-hidden="true"></div>
 <aside id="deskSide" aria-label="Navegação principal do Nexo">
 <button class="sideBrand" data-go="painel" aria-label="Nexo, ir para o início" title="Nexo — início"><img class="logoSym" src="logo-symbol.svg" alt="" aria-hidden="true"></button>
-<p class="sideSub">studio space</p>
+
 <nav id="deskNav" aria-label="Seções do Nexo"></nav>
 <div class="sideFoot"><b id="sideWho">Nexo</b><p class="muted" id="sideMeta">Meta da semana</p>
 <div class="miniBar" role="progressbar" aria-label="Meta da semana" aria-valuemin="0" aria-valuemax="100" id="sideMetaBar"><i style="width:0%"></i></div>
@@ -6274,10 +6339,10 @@ setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?1400:1900)
 <div class="menuHead"><div class="logo"><img class="logoLock" src="logo-nexo.svg" alt="nexo"></div><button id="menuClose" aria-label="Fechar menu">✕</button></div>
 <nav class="links" id="menuLinks" aria-label="Seções do Nexo"></nav>
 <div class="menuFoot"><button class="btnPrimary accent" id="menuAccount" data-go="conta" data-auth="signup">Criar conta grátis</button>
-<p>Nexo Studio Space</p></div></div>
+</div></div>
 
 <a href="#app" class="sr-only">Pular para o conteúdo</a><main class="shell"><div class="watermark">NEXO</div><div id="app"></div></main>
-<footer><div class="shell"><p class="eyebrow">nexo — studio space</p><h2 class="mt">estudar hoje.<br>colher amanhã.</h2><p class="mt">Projeto independente e gratuito. Seus dados, na sua conta.</p><nav class="legalLinks" aria-label="Informações legais"><button type="button" data-legal="privacidade">Privacidade e LGPD</button><button type="button" data-legal="termos">Termos de uso</button><button type="button" data-legal="cookies">Cookies e medição</button></nav><div class="wm">NEXO</div></div></footer>
+<footer><div class="shell"><nav class="legalLinks" aria-label="Informações legais"><button type="button" data-legal="privacidade">Privacidade e LGPD</button><button type="button" data-legal="termos">Termos de uso</button><button type="button" data-legal="cookies">Cookies e medição</button></nav><div class="wm">NEXO</div></div></footer>
 
 <div id="nexoSticker" aria-hidden="true"><img class="logoSym" src="logo-symbol.svg" alt="" aria-hidden="true"></div>
 <nav id="bottomNav" aria-label="Navegação principal"></nav>
@@ -6295,7 +6360,7 @@ setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?1400:1900)
 <div id="calc" class="card" role="dialog" aria-label="Calculadora" aria-hidden="true"><div class="row between calcHead" id="calcHead"><h3>Calculadora</h3><button id="calcClose" aria-label="Fechar calculadora">✕</button></div>
 <input id="calcExpr" class="mt" maxlength="200" autocomplete="off" spellcheck="false" placeholder="2+3*4 · sin(30) · sqrt(144)" aria-label="Expressão">
 <div class="big" id="calcOut" style="font-size:2rem;min-height:2.6rem" role="status" aria-live="polite">0</div><div class="calcgrid" id="calcKeys"></div>
-<p class="muted calcHints"><kbd>Enter</kbd> calcular · <kbd>Esc</kbd> fechar</p>
+
 <div class="mt"><label for="eqType">Equação</label><select id="eqType"><option value="linear">Linear ax+b=c</option><option value="quad">Quadrática ax²+bx+c=0</option></select><div class="cols mt"><input id="eqA" type="text" inputmode="decimal" placeholder="a" aria-label="Coeficiente a"><input id="eqB" type="text" inputmode="decimal" placeholder="b" aria-label="Coeficiente b"><input id="eqC" type="text" inputmode="decimal" placeholder="c" aria-label="Coeficiente c"></div><button class="pill light mt" id="eqBtn">Resolver</button> <span id="eqOut" role="status" aria-live="polite"></span></div>
 <div class="mt"><label for="graphExpr">Gráfico f(x) — trigonometria em radianos</label><input id="graphExpr" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Ex.: x^2-2*x"><div class="row mt"><button class="pill light" id="graphBtn">Desenhar</button><button class="pill light" id="graphZoomOut" aria-label="Diminuir zoom do gráfico">− zoom</button><button class="pill light" id="graphZoomIn" aria-label="Aumentar zoom do gráfico">+ zoom</button></div><p class="muted" id="graphOut" role="status" aria-live="polite"></p><canvas id="graph" class="graphCanvas" width="640" height="360" style="width:100%;margin-top:.6rem" role="img" aria-label="Gráfico da função"></canvas></div>
 <div class="row between mt"><h3>Histórico</h3><button class="pill light" id="calcHistClear">Limpar</button></div><div id="calcHist" class="muted"></div></div>
@@ -8423,7 +8488,7 @@ function vPlanner(){
 
   <div class="dashCard"><h3>Metas</h3>
    <p class="muted" style="margin-top:.6rem">${S.goals.length?S.goals.filter(g=>!g.done).length+' abertas de '+S.goals.length+'.':'Nenhuma meta.'}</p>
-   <div class="row mt" style="gap:.5rem;flex-wrap:wrap"><button type="button" class="pill dark" data-go="provas">Provas e metas →</button><button type="button" class="pill light" data-plan-sec="semana">Ver a semana</button><button type="button" class="pill light" data-plan-sec="ciclo">Ciclo e revisões</button></div></div>
+   <div class="row mt" style="gap:.5rem;flex-wrap:wrap"><button type="button" class="pill dark" data-go="provas">Provas e metas →</button><button type="button" class="pill light" data-plan-sec="semana">Ver a semana</button><button type="button" class="pill light" data-plan-sec="ciclo">Ciclo</button></div></div>
  </div>`;
 }
 
@@ -8612,7 +8677,7 @@ function colorSettingsHtml(){
  </div>`;
 }
 function vConfig(){
- return `<span class="eyebrow">configurações</span><h2 class="mt">configurações.</h2><nav class="cfgIndex" aria-label="Ir direto para uma parte das configurações"><button type="button" data-cfg-jump="colorCard">🎨 Cores</button><button type="button" data-cfg-jump="cfgTema">◐ Tema e estudo</button><button type="button" data-cfg-jump="cfgConta">◎ Conta</button><button type="button" data-cfg-jump="cfgDados">▣ Dados</button><button type="button" data-cfg-jump="cfgPriv">🔒 Privacidade</button><button type="button" data-cfg-jump="cfgGuia">◎ Guia</button></nav>${colorSettingsHtml()}<div class="card mt" id="cfgGuia"><h3>Guia rápido</h3><div class="row mt"><button type="button" class="pill dark" data-guide-open="1" style="min-height:2.9rem">Ver guia de novo</button></div></div><div class="card mt"><h3>Botão +</h3><div class="row mt"><button type="button" class="pill dark" data-toggle-shape="1">Forma: redondo/quadrado</button><button type="button" class="pill outline" data-go="planejamento" data-section="habitos">Abrir hábitos →</button></div></div><div class="card mt" id="cfgTema"><h3>Tema e estudo</h3><div class="row mt" role="group" aria-label="Tema"><button type="button" class="pill ${S.settings.theme!=='dark'?'dark':'light'}" data-theme-set="light" aria-pressed="${S.settings.theme!=='dark'}">☀ Claro</button><button type="button" class="pill ${S.settings.theme==='dark'?'dark':'light'}" data-theme-set="dark" aria-pressed="${S.settings.theme==='dark'}">☾ Escuro</button></div><form class="inline mt" id="cfgForm"><div class="cols">
+ return `<span class="eyebrow">configurações</span><h2 class="mt">configurações.</h2>${colorSettingsHtml()}<div class="card mt" id="cfgGuia"><h3>Guia e botão +</h3><div class="row mt"><button type="button" class="pill dark" data-guide-open="1">Ver guia de novo</button><button type="button" class="pill dark" data-toggle-shape="1">Forma: redondo/quadrado</button></div></div><div class="card mt" id="cfgTema"><h3>Tema e estudo</h3><div class="row mt" role="group" aria-label="Tema"><button type="button" class="pill ${S.settings.theme!=='dark'?'dark':'light'}" data-theme-set="light" aria-pressed="${S.settings.theme!=='dark'}">☀ Claro</button><button type="button" class="pill ${S.settings.theme==='dark'?'dark':'light'}" data-theme-set="dark" aria-pressed="${S.settings.theme==='dark'}">☾ Escuro</button></div><form class="inline mt" id="cfgForm"><div class="cols">
  <div><label>Média de aprovação</label><input name="approval" type="number" step="0.1" min="0" max="10" value="${S.settings.approval}"></div>
  <div><label>Pomodoro (minutos)</label><input name="pomodoro" type="number" min="5" max="120" value="${S.settings.pomodoro}"></div>
  <div><label>Tema</label><select name="theme"><option value="light" ${S.settings.theme==='light'?'selected':''}>Claro</option><option value="dark" ${S.settings.theme==='dark'?'selected':''}>Escuro</option></select></div></div>
@@ -8644,7 +8709,7 @@ function authFormHtml(){
   <div class="field"><label for="authPassword">Senha do Nexo</label>
   <div class="passWrap"><input id="authPassword" name="password" type="password" autocomplete="${authMode==='signup'?'new-password':'current-password'}" placeholder="">
   <button type="button" class="showPass" id="showPassBtn" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div>
-  <p class="muted" id="authHelp" style="margin-top:.5rem;font-size:.92rem">${authMode==='signup'?'Senha só do Nexo.':'Sua senha do Nexo.'}</p></div>
+  </div>
   <label class="legalCheck" id="authLegalWrap" ${authMode==='signup'?'':'hidden'}><input type="checkbox" id="authLegalConsent"><span>Li e aceito os <button type="button" class="legalInline" data-legal="termos">Termos de uso</button> e a <button type="button" class="legalInline" data-legal="privacidade">Política de privacidade</button>. </span></label>
   <div class="authMsg" id="authMsg" role="alert" aria-live="assertive"></div>
   <button class="btnPrimary accent" id="authSubmit" type="submit">${authMode==='signup'?'Criar conta grátis →':'Entrar →'}</button>
@@ -8667,9 +8732,6 @@ function vEntrada(){
   <nav class="landingNav" aria-label="Apresentação do Nexo">
    <span class="landingLogo"><img class="logoLock" src="logo-nexo.svg" alt="nexo"></span>
    <span class="landingNavLinks">
-    <button type="button" data-scrollto="como-funciona">Como funciona</button>
-    <button type="button" data-scrollto="funcoes">Funções</button>
-    <button type="button" data-scrollto="perguntas">Perguntas</button>
    </span>
    <button type="button" class="btnGhost" data-landing-auth="login">Entrar</button>
    <button type="button" class="btnCreate" data-landing-auth="signup">Criar conta grátis</button>
@@ -8684,7 +8746,7 @@ function vEntrada(){
      <button type="button" class="btnPrimary accent" data-landing-auth="signup">Criar conta grátis →</button>
      <button type="button" class="pill outline" data-landing-auth="login">Já tenho conta</button>
     </div>
-    <div class="landingProof"><span>Sem cartão</span><span>Privado</span></div>
+    
    </div>
    <div class="mockWrap planWrap landingIn" style="--i:1" role="img" aria-label="Plano de hoje do Nexo: próximo bloco de Matemática das 15h às 16h30, depois Português e revisão de Ciências">
     <div class="planStage" aria-hidden="true">
