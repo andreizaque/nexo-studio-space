@@ -5715,7 +5715,8 @@ body.dark .loaderMark .logoSym{filter:invert(1)}
  .loaderMark .logoSym{clip-path:none;animation:none!important}}
 
 /* ===== dashboard do início (26/12 noite): painel de carro, bonito =====
-   números, gráfico da semana, meta, próxima prova e atalhos.
+   números, gráfico da semana, meta e próxima prova. (30/12: grade de
+   atalhos cortada a pedido do André — duplicava a navegação.)
    Tudo acrílico (dashCard já entra no vidro global), fundo colorido
    atravessa, texto preto/branco. */
 .dashWrap{max-width:72rem;margin:0 auto;padding:0 .2rem}
@@ -5757,24 +5758,17 @@ body.dark .loaderMark .logoSym{filter:invert(1)}
 .goalMini span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .examDays{font-size:2.05rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:.35rem;font-variant-numeric:tabular-nums}
 .examDays small{font-size:.95rem;font-weight:700;opacity:.66;letter-spacing:0}
-.dashShortcuts{display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem;margin-top:.8rem}
-.dashShortcut{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1rem .4rem .85rem;
- border-radius:1.4rem;cursor:pointer;font:inherit;font-weight:700;font-size:.88rem;color:inherit;min-height:2.75rem}
-.dashShortcut .ic svg{width:1.55rem;height:1.55rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.dashShortcut:hover{transform:translateY(-2px)}
-.dashShortcut{transition:transform .25s var(--ease-out)}
 .dashClose{margin-top:.8rem!important;border-radius:1.4rem}
 .dashClose form{display:flex;flex-wrap:wrap;gap:.6rem}
 .dashClose input{flex:1;min-width:13rem}
 @media(max-width:900px){.dashMain{grid-template-columns:1fr}}
 @media(max-width:700px){
  .dashStats{grid-template-columns:repeat(2,1fr)}
- .dashShortcuts{grid-template-columns:repeat(3,1fr)}
  .dashHead .btnMainPill{width:100%;justify-content:center}
  .weekChart{height:8rem;gap:.35rem}
  .dashStat .dsNum,.metaPct,.examDays{font-size:1.7rem}
  .wcVal{display:none}.wcCol.today .wcVal{display:block}}
-@media(prefers-reduced-motion:reduce){.wcBar,.dashStat .dsBar i,.dashShortcut{transition:none}}
+@media(prefers-reduced-motion:reduce){.wcBar,.dashStat .dsBar i{transition:none}}
 
 
 /* ===== Animação bem feita (26/12/2026, skill animacao_bem_feita) =====
@@ -6215,6 +6209,26 @@ body.dark .saveSeal{background:linear-gradient(150deg,color-mix(in srgb,var(--si
  #headerSignup,#headerLogin{padding-inline:.55rem!important}
  body:has(#saveSeal:not([hidden])) .hbar .logo{display:none}
 }
+/* ===== + no fluxo (30/12/2026, pedido do André) =====
+   O + de personalização saiu do canto flutuante: agora mora no fim de
+   cada tela, discreto, sem cobrir card nem interceptar toque. Toque
+   útil de 44px, acrílico verde. O menu abre ancorado nele. */
+.addRow{display:flex;justify-content:flex-end;max-width:72rem;margin:1rem auto 0;padding:0 .2rem}
+#addBtn{position:static!important;width:auto!important;height:44px!important;min-height:44px;
+ display:inline-flex;align-items:center;gap:.45rem;padding:0 1.05rem 0 .85rem;border-radius:999px;
+ font-size:.95rem;font-weight:750;line-height:1;cursor:pointer;
+ background:color-mix(in srgb,var(--site-accent) 72%,transparent)!important;
+ color:var(--site-on-accent)!important;
+ border:1px solid color-mix(in srgb,var(--site-on-accent) 45%,transparent)!important;
+ box-shadow:0 8px 20px color-mix(in srgb,var(--site-accent) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.35)!important;
+ backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);
+ transition:transform .25s var(--ease-out),box-shadow .25s}
+#addBtn:hover{transform:translateY(-1px)}
+#addBtn:active{transform:scale(.97)}
+#addBtn .addPlus{font-size:1.3rem;font-weight:650;line-height:1;display:inline-block;transition:transform .3s var(--ease-out)}
+#addBtn.open .addPlus{transform:rotate(45deg)}
+#addMenu{left:auto;right:auto!important;bottom:auto!important;max-height:calc(100dvh - 7rem)}
+@media(prefers-reduced-motion:reduce){#addBtn,#addBtn .addPlus{transition:none}}
 </style></head><body data-color="green">
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div id="ldStage">
@@ -6267,7 +6281,6 @@ setTimeout(function(){if(el.parentNode)el.remove()},reduced?700:(seen?1400:1900)
 
 <div id="nexoSticker" aria-hidden="true"><img class="logoSym" src="logo-symbol.svg" alt="" aria-hidden="true"></div>
 <nav id="bottomNav" aria-label="Navegação principal"></nav>
-<button id="addBtn" type="button" aria-label="Adicionar bloco nesta tela" aria-expanded="false" aria-controls="addMenu" title="Adicionar aqui">+</button>
 <div id="addMenu" class="card" role="menu" aria-label="Adicionar nesta tela"><h3>Adicionar aqui</h3>
 <button type="button" data-add-block="text">✎&nbsp; Texto meu</button>
 <button type="button" data-add-block="formula">ƒx&nbsp; Fórmula</button>
@@ -7294,7 +7307,7 @@ function render(){
  if(mfaGate){app.innerHTML=`<section class="view on">${vMfaChallenge()}</section>`;bind();updateSyncUi();enhanceButtons();lastRenderedView=view;return}
  if(authGate){app.innerHTML=`<section class="view on">${vEntrada()}</section>`;bind();updateSyncUi();enhanceButtons();lastRenderedView=view;return}
  const fn=view.startsWith('pagina:')?()=>vPagina(view.slice(7)):{painel:vPainel,estudo:vEstudo,materias:vMaterias,notas:vNotas,flashcards:vFlash,planejamento:vPlanejamento,provas:vProvas,retrospectiva:vRetro,perfil:vPerfil,conta:vConta,config:vConfig,admin:vAdmin}[view];
- app.innerHTML=`<section class="view on${sameView?' noAnim':''}">${fn()}${blocksHtml(view)}</section>`;
+ app.innerHTML=`<section class="view on${sameView?' noAnim':''}">${fn()}${blocksHtml(view)}<div class="addRow"><button id="addBtn" type="button" aria-label="Adicionar bloco nesta tela" aria-expanded="false" aria-controls="addMenu" title="Adicionar aqui"><span class="addPlus" aria-hidden="true">+</span>adicionar aqui</button></div></section>`;
  $$('#app .hero,#app .card,#app .accountBanner,#app .syncBanner,#app .heroStat,#app .dashCard,#app .statCard,#app .dashAccount').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,9)));
  $$('#app .stackCard').forEach((el,i)=>el.style.setProperty('--stack-i',Math.min(i,4)));
  bind(); updateSyncUi(); enhanceButtons(); enhanceCylinders(); requestAnimationFrame(updateStack); maybeAutoGuide(); if(view==='painel'&&!sameView)countUpAll(); watchHeroMotion();
@@ -7599,7 +7612,7 @@ function helperWeekCard(context='painel'){
 
 function vPainel(){
  /* Dashboard do início (26/12 noite, pedido do André): painel de carro —
-    números de hoje, gráfico da semana, meta, próxima prova e atalhos.
+    números de hoje, gráfico da semana, meta e próxima prova.
     Bonito e minimalista: tudo acrílico, fundo colorido atravessa. */
  const t=S.sessions.filter(x=>x.date===today()), mins=t.reduce((a,x)=>a+(+x.minutes||0),0);
  const questions=t.reduce((a,x)=>a+(+x.questions||0),0);
@@ -7626,10 +7639,8 @@ function vPainel(){
    <span class="wcVal">${m?fmtMin(m):''}</span>
    <div class="wcBar" style="height:${h}%"></div>
    <span class="wcDay">${d===today()?'hoje':lbl}</span></div>`}).join('');
- const shortcuts=[['estudo','Estudo'],['planejamento','Plano'],['flashcards','Flashcards'],['notas','Notas'],['provas','Provas'],['retrospectiva','Retrospectiva']]
-  .map(([v,l])=>`<button type="button" class="dashShortcut" data-go="${v}"><span class="ic" aria-hidden="true">${ICONS[v]||''}</span>${l}</button>`).join('');
  /* Primeiro dia: sem sessão e sem meta escolhida, nada de 0/0/0/0 nem
-    % de 2h/10h padrão — só missão, essencial e atalhos. Com estudo
+    % de 2h/10h padrão — só missão e essencial. Com estudo
     real ou meta escolhida, números e % voltam como sempre foram. */
  const showNums=showDayNumbers();
  const statsHtml=showNums?`<div class="dashStats" aria-label="Números de hoje">
@@ -7685,7 +7696,6 @@ function vPainel(){
   ${weekHtml}
   ${closed?`<div class="dashCard dashClose"><p>Dia fechado ✓ ${closed.note?'<b>'+esc(closed.note)+'</b>':''}</p></div>`
    :mins>0?`<div class="dashCard dashClose"><form id="dayCloseForm"><input name="note" maxlength="300" placeholder="Onde você parou?" aria-label="Onde você parou"><button type="submit" class="pill dark">Fechar o dia ✓</button></form></div>`:''}
-  <nav class="dashShortcuts" aria-label="Atalhos">${shortcuts}</nav>
   ${cloudSession&&S.profile?.onboardingStatus!=='completed'?'<p class="mt" style="text-align:center"><button type="button" class="pill light" data-profile-start style="min-height:2.75rem" '+(initialCloudCheck==='checking'?'disabled aria-busy="true"':'')+'>'+(initialCloudCheck==='checking'?'Baixando seu perfil da nuvem…':initialCloudCheck==='blocked'?'Conferir meu perfil na nuvem':'Completar perfil')+'</button></p>':''}
  </div>`;
 }
@@ -8847,10 +8857,18 @@ function vPagina(id){
  if(!pg)return `<h2 class="mt">essa aba sumiu.</h2><button class="pill dark mt" data-go="painel">Voltar →</button>`;
  const mine=(S.blocks||[]).filter(b=>b.view==='pagina:'+id);
  return `<span class="eyebrow">minha aba</span><h2 class="mt">${esc(pg.title)}.</h2>
- <p class="muted mt" style="max-width:42rem">Sua parte do Nexo. Toca no <b>+</b> no canto pra escrever texto, colocar fórmula, hábito, meta ou o que quiser aqui.</p>
- ${mine.length?'':'<div class="card soft mt"><b>Ainda tá vazia.</b><p class="muted mt">Toca no + no canto e adiciona a primeira coisa.</p></div>'}
+ <p class="muted mt" style="max-width:42rem">Sua parte do Nexo. Toca em <b>+ adicionar aqui</b> no fim da tela pra escrever texto, colocar fórmula, hábito, meta ou o que quiser aqui.</p>
+ ${mine.length?'':'<div class="card soft mt"><b>Ainda tá vazia.</b><p class="muted mt">Toca em + adicionar aqui no fim da tela e adiciona a primeira coisa.</p></div>'}
  <div class="row mt"><button type="button" class="pill outline" data-page-rename="${pg.id}">✎ Renomear aba</button><button type="button" class="pill outline" data-page-del="${pg.id}">Excluir aba</button></div>`}
-function closeAddMenu(){const m=$('#addMenu'),b=$('#addBtn');if(m)m.classList.remove('open');if(b){b.setAttribute('aria-expanded','false');b.textContent='+'}}
+function closeAddMenu(){const m=$('#addMenu'),b=$('#addBtn');if(m)m.classList.remove('open');if(b){b.classList.remove('open');b.setAttribute('aria-expanded','false')}}
+function positionAddMenu(){const m=$('#addMenu'),b=$('#addBtn');if(!m||!b)return;
+ m.style.maxHeight='';const r=b.getBoundingClientRect(),mw=m.offsetWidth;
+ const above=r.top-22,below=innerHeight-r.bottom-22;
+ const useAbove=above>=below-90;const mh=Math.min(m.offsetHeight,useAbove?above:below);
+ m.style.maxHeight=mh+'px';
+ const left=Math.max(12,Math.min(r.right-mw,innerWidth-mw-12));
+ const top=useAbove?r.top-mh-10:r.bottom+10;
+ m.style.left=left+'px';m.style.top=Math.max(12,top)+'px'}
 function addBlock(type){
  closeAddMenu();
  if(!S.blocks)S.blocks=[];
@@ -8876,14 +8894,15 @@ document.addEventListener('click',e=>{
  if(cp){S.settings.color=cp.dataset.colorPreset;S.settings.colorChosen=1;save();applyCustom();if(view==='config')render();toast(cp.dataset.colorPreset==='green'?'Voltou ao verde padrão ✓':'Cor do site aplicada ✓');return}
  if(e.target.closest('[data-color-custom]')){const inp=$('#customColorInput');if(inp&&/^#[0-9a-f]{6}$/i.test(inp.value)){S.settings.customColor=inp.value.toLowerCase();S.settings.color='custom';S.settings.colorChosen=1;save();applyCustom();if(view==='config')render();toast('Cor personalizada aplicada ✓')}return}
  const ab=e.target.closest('#addBtn');
- if(ab){const m=$('#addMenu');const open=m.classList.toggle('open');ab.setAttribute('aria-expanded',open);ab.textContent=open?'×':'+';return}
+ if(ab){const m=$('#addMenu');const open=m.classList.toggle('open');ab.classList.toggle('open',open);ab.setAttribute('aria-expanded',open);if(open)positionAddMenu();return}
  if(e.target.closest('[data-add-block]')){addBlock(e.target.closest('[data-add-block]').dataset.addBlock);return}
  if(e.target.closest('[data-add-page]')){closeAddMenu();const name=prompt('Nome da sua nova aba:','Minhas coisas');if(!name||!name.trim())return;
-  if(!S.pages)S.pages=[];const pg={id:uid(),title:name.trim().slice(0,80)};S.pages.push(pg);save();buildNav();go('pagina:'+pg.id);toast('Aba criada ✓ toca no + pra escrever nela');return}
+  if(!S.pages)S.pages=[];const pg={id:uid(),title:name.trim().slice(0,80)};S.pages.push(pg);save();buildNav();go('pagina:'+pg.id);toast('Aba criada ✓ toca em + adicionar aqui pra escrever nela');return}
  if(e.target.closest('[data-toggle-shape]')){toggleSiteShape();if(view==='config')render();return}
  if(!e.target.closest('#addMenu'))closeAddMenu();
 });
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAddMenu()});
+addEventListener('resize',()=>{if($('#addMenu')?.classList.contains('open'))positionAddMenu()});
 
 
 function bind(){
