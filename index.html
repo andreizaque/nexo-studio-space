@@ -6294,6 +6294,172 @@ details{padding:.9rem 1rem!important;border-radius:1rem!important}
  .card,.dashCard,.subjCard,.day{padding:.95rem!important;border-radius:1.05rem!important}
  main.shell{padding-inline:.85rem!important}
 }
+
+/* ===== Mais minimalista ainda (30/12/2026 noite, ordem do André) =====
+   Segunda passada: uma coisa por tela em destaque, resto quieto.
+   Caixa só onde ela trabalha: próximo passo, formulário, diálogo.
+   Estatística, semana, meta e prova viram texto sobre o fundo. */
+main.shell{padding-top:.35rem!important}
+#app h2{font-size:clamp(1.45rem,3.2vw,1.9rem)!important;margin:.1rem 0 .55rem!important}
+#app h3{font-size:.98rem!important}
+.dashHead h1{font-size:clamp(1.5rem,3.6vw,2rem)!important;margin:0 0 .6rem!important}
+.card,.dashCard,.subjCard,.day,.emptyState{padding:.85rem .95rem!important;border-radius:1rem!important}
+.mt{margin-top:.55rem!important}
+.helperMission{font-size:clamp(1.35rem,3.4vw,1.9rem)!important;line-height:1.12!important}
+.energyLabels{display:none!important}
+.helperWhy{font-size:.92rem;opacity:.85}
+/* números do dia: sem caixa, só número e rótulo sobre o fundo */
+.dashStats{gap:.4rem!important;margin-top:.4rem!important}
+.dashStat,.dashMain .dashCard{background:transparent!important;background-image:none!important;
+ border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ padding:.45rem .35rem!important;border-radius:0!important}
+.dsNum,.sumNum{font-size:1.35rem!important}
+.dsLbl,.sumLbl{font-size:.64rem!important;opacity:.75}
+.metaPct{font-size:1.6rem!important}
+.dcTitle{font-size:.8rem!important;text-transform:lowercase;letter-spacing:.06em;opacity:.8}
+.weekChart{height:6.5rem!important}
+.examDays{font-size:1.8rem!important}
+/* estudo: timer sem bloco gigante, dígitos menores e sem caixa pesada */
+.timerCard{padding:.9rem 1rem!important}
+.flip{transform:scale(.82);transform-origin:left center;margin:-.4rem 0!important}
+@media(max-width:640px){.flip{transform:scale(.72)}}
+/* botão secundário vira texto discreto; principal continua pill */
+.pill.outline,.pill.light{background:transparent!important;background-image:none!important;
+ border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ padding:.5rem .55rem!important;font-weight:700;opacity:.9}
+.pill.outline:hover,.pill.light:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+/* formulários quietos: rótulo menor, campo sem brilho */
+label{font-size:.7rem!important;opacity:.85}
+input,select,textarea{border-radius:.8rem!important}
+/* listas sem divisória pesada */
+table th,table td{padding:.45rem .5rem!important;background:transparent!important;backdrop-filter:none!important}
+.habitRow,.goalRow,.subjRow,.reviewRow,.examRow{padding:.5rem .2rem!important}
+/* config/conta: seções sem caixa quando só agrupam botões */
+#app .card h3{margin-bottom:.45rem!important}
+/* landing mais quieta */
+.landingHero h1{font-size:clamp(2rem,5vw,3.4rem)!important}
+.landingHero{padding:1.6rem 0 1.2rem!important}
+.landing section{padding:1.3rem 0!important}
+.landing h2{font-size:clamp(1.5rem,3.4vw,2.1rem)!important}
+.featCard,.landingCard{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:.7rem .4rem!important}
+details{background:transparent!important;border:0!important;box-shadow:none!important;padding:.7rem .2rem!important}
+/* guia/calc/retro quietos */
+.guideCard{padding:1.1rem 1.1rem 1rem!important;border-radius:1.2rem!important}
+.guideIcon{width:2.6rem!important;height:2.6rem!important}
+.retroGiant{font-size:clamp(2.2rem,7vw,3.6rem)!important}
+.retroStage{padding:.9rem!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+/* lateral e topo mais quietos */
+#deskSide{border:0!important}
+.syncBanner{padding:.55rem .8rem!important}
+footer{padding:.9rem 0 6rem!important}
+@media(max-width:860px){
+ #app h2{font-size:1.5rem!important}
+ .card,.dashCard,.subjCard,.day{padding:.8rem!important}
+ .dashStats{grid-template-columns:repeat(4,1fr)!important}
+ .dsNum{font-size:1.15rem!important}
+}
+
+body[data-color] .dashStat,body[data-color] .dashMain .dashCard,body.dark[data-color] .dashStat,body.dark[data-color] .dashMain .dashCard{
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.helperWhy{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding-left:0!important}
+body[data-color] .pill.outline,body[data-color] .pill.light,body.dark[data-color] .pill.outline,body.dark[data-color] .pill.light{
+ background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+
+html body[data-color] .dashStats .dashStat,html body[data-color] .dashMain .dashCard{
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ border:0 solid transparent!important;outline:0!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important}
+
+/* ===== Legibilidade (31/12/2026): texto maior + contraste forte =====
+   Reclamação recorrente em apps de estudo: texto pequeno/pálido.
+   Escolha do aluno em Configurações > Leitura; padrão segue o de hoje.
+   Forte = muted mais firme + vidro mais opaco atrás do texto,
+   sem virar superfície sólida: o verde continua atravessando. */
+html[data-text-size=large]{font-size:18px}
+html[data-text-size=larger]{font-size:20px}
+html[data-text-size=large] input,html[data-text-size=large] select,html[data-text-size=large] textarea{font-size:18px!important}
+html[data-text-size=larger] input,html[data-text-size=larger] select,html[data-text-size=larger] textarea{font-size:20px!important}
+.readRow{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.readRow .readLbl{flex:0 0 4.6rem;font-weight:750;font-size:.9rem}
+.readRow .pill{min-height:2.75rem;flex:1 1 auto;white-space:normal}
+body[data-color][data-contrast=strong]{--muted:#24352a;--glass:rgba(255,255,255,.40);--glass2:rgba(255,255,255,.50);--glass-line:rgba(255,255,255,.80)}
+body.dark[data-color][data-contrast=strong]{--muted:#e9f2e9;--glass:rgba(8,16,10,.46);--glass2:rgba(8,16,10,.56);--glass-line:rgba(255,255,255,.52)}
+body[data-contrast=strong] .muted{color:var(--muted)!important;opacity:1!important}
+body[data-contrast=strong] label,body[data-contrast=strong] th{color:var(--fg)!important;opacity:1!important}
+body[data-contrast=strong] .helperWhy,body[data-contrast=strong] .dsLbl,body[data-contrast=strong] .sumLbl{opacity:1!important}
+body[data-color][data-contrast=strong] .card,body[data-color][data-contrast=strong] .dashCard,
+body[data-color][data-contrast=strong] .statCard,body[data-color][data-contrast=strong] .subjCard,
+body[data-color][data-contrast=strong] .cycleCard,body[data-color][data-contrast=strong] .myBlock,
+body[data-color][data-contrast=strong] .authCard,body[data-color][data-contrast=strong] #calc,
+body[data-color][data-contrast=strong] #addMenu,body[data-color][data-contrast=strong] #menuOverlay,
+body[data-color][data-contrast=strong] .legalSheet,body[data-color][data-contrast=strong] .syncBar,
+body[data-color][data-contrast=strong] .consentBar,body[data-color][data-contrast=strong] .toast,
+body[data-color][data-contrast=strong] .landingNav,body[data-color][data-contrast=strong] input,
+body[data-color][data-contrast=strong] select,body[data-color][data-contrast=strong] textarea{
+ background-color:rgba(255,255,255,.44)!important}
+body.dark[data-color][data-contrast=strong] .card,body.dark[data-color][data-contrast=strong] .dashCard,
+body.dark[data-color][data-contrast=strong] .statCard,body.dark[data-color][data-contrast=strong] .subjCard,
+body.dark[data-color][data-contrast=strong] .authCard,body.dark[data-color][data-contrast=strong] #calc,
+body.dark[data-color][data-contrast=strong] #addMenu,body.dark[data-color][data-contrast=strong] #menuOverlay,
+body.dark[data-color][data-contrast=strong] .legalSheet,body.dark[data-color][data-contrast=strong] .syncBar,
+body.dark[data-color][data-contrast=strong] .consentBar,body.dark[data-color][data-contrast=strong] .toast,
+body.dark[data-color][data-contrast=strong] input,body.dark[data-color][data-contrast=strong] select,
+body.dark[data-color][data-contrast=strong] textarea{
+ background-color:rgba(8,16,10,.50)!important}
+/* texto maior no celular: topo quebra em vez de estourar a largura */
+html[data-text-size=large],html[data-text-size=larger],
+body[data-text-size=large],body[data-text-size=larger]{overflow-x:clip}
+@media(max-width:640px){
+ html[data-text-size=large] .hbar,html[data-text-size=larger] .hbar{flex-wrap:wrap}
+ html[data-text-size=large] .accountActions,html[data-text-size=larger] .accountActions{
+  flex-wrap:wrap;justify-content:flex-end;min-width:0}
+ html[data-text-size=large] .dashStats,html[data-text-size=larger] .dashStats{
+  grid-template-columns:repeat(2,1fr)!important}
+ html[data-text-size=larger] #app .row{flex-wrap:wrap}
+ html[data-text-size=large] .syncBar,html[data-text-size=larger] .syncBar{flex-wrap:wrap}
+ html[data-text-size=large] .syncBar button,html[data-text-size=larger] .syncBar button{flex:none}
+ html[data-text-size=large] .syncBar>span:not(.syncDot),html[data-text-size=larger] .syncBar>span:not(.syncDot){min-width:9rem}
+}
+@media(prefers-reduced-transparency:reduce){
+ /* :not([data-color=__]) só pra empatar a especificidade da regra do vidro */
+ body[data-color]:not([data-color=__]) .card,body[data-color]:not([data-color=__]) .dashCard,
+ body[data-color]:not([data-color=__]) .statCard,body[data-color]:not([data-color=__]) .subjCard,
+ body[data-color]:not([data-color=__]) .cycleCard,body[data-color]:not([data-color=__]) .myBlock,
+ body[data-color]:not([data-color=__]) .authCard,body[data-color]:not([data-color=__]) #calc,
+ body[data-color]:not([data-color=__]) #addMenu,body[data-color]:not([data-color=__]) #menuOverlay,
+ body[data-color]:not([data-color=__]) .legalSheet,body[data-color]:not([data-color=__]) .syncBar,
+ body[data-color]:not([data-color=__]) .consentBar,body[data-color]:not([data-color=__]) .toast,
+ body[data-color]:not([data-color=__]) input,body[data-color]:not([data-color=__]) select,
+ body[data-color]:not([data-color=__]) textarea,#deskSide,#bottomNav{
+  background-color:rgba(255,255,255,.90)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ body.dark[data-color]:not([data-color=__]) .card,body.dark[data-color]:not([data-color=__]) .dashCard,
+ body.dark[data-color]:not([data-color=__]) .statCard,body.dark[data-color]:not([data-color=__]) .subjCard,
+ body.dark[data-color]:not([data-color=__]) .authCard,body.dark[data-color]:not([data-color=__]) #calc,
+ body.dark[data-color]:not([data-color=__]) #addMenu,body.dark[data-color]:not([data-color=__]) #menuOverlay,
+ body.dark[data-color]:not([data-color=__]) .legalSheet,body.dark[data-color]:not([data-color=__]) .syncBar,
+ body.dark[data-color]:not([data-color=__]) .consentBar,body.dark[data-color]:not([data-color=__]) .toast,
+ body.dark[data-color]:not([data-color=__]) input,body.dark[data-color]:not([data-color=__]) select,
+ body.dark[data-color]:not([data-color=__]) textarea,
+ body.dark #deskSide,body.dark #bottomNav{background-color:rgba(8,16,10,.92)!important}
+}
+/* ===== Toque 44px + Planejamento leve (31/12/2026) =====
+   Auditoria em todas as telas (390/320/desktop): botões ✕ de excluir
+   tinham 13px de largura e várias pills 40-43px de altura. Piso real
+   de 44px em px (rem encolhia junto). Lateral e toggle de tema mantêm
+   o visual minimalista e ganham área de toque via ::after. Calendário
+   de hábitos segue grade de 7 colunas (altura 46px; largura é da tela). */
+button{min-height:44px}
+.pill,.btnGhost,.btnCreate,.planSeg button,.dayChips button,.presetChips button,
+.miniFocus button,.flashAttempt,.readRow .pill,input,select,textarea{min-height:44px!important}
+[data-deltopic],[data-delexam],[data-delgoal],[data-cycle-up],[data-cycle-down],[data-cycle-del],
+[data-block-move],#menuClose{min-width:44px!important;min-height:44px!important}
+.habitCount button{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+#deskNav button,.themeToggle{position:relative}
+#deskNav button::after{content:"";position:absolute;inset:-3px}
+.themeToggle::after{content:"";position:absolute;inset:-7px 0}
+header .logo,.logo{min-width:44px!important;min-height:44px!important}
+.pill{min-width:44px!important}
 </style></head><body data-color="green">
 <div id="loader" role="status" aria-label="Carregando o Nexo">
 <div id="ldStage">
@@ -6395,7 +6561,7 @@ function defaultState(){return {v:2,subjects:[],sessions:[],grades:{},decks:[],s
 focusActivities:['Leitura','Exercício físico','Música','Desenho','Programação','Idiomas','Descanso ativo'].map(n=>({id:uid(),name:n,goalMin:0})),
 focusSessions:[],flashReviews:[],calcHistory:[],assistantLog:[],errorLog:[],dayCloses:[],assistantPlan:{date:'',mode:'normal',dismissed:[],weekKey:'',weekClosedAt:'',restDay:null,energy:'',energyDate:'',restTodayDate:''},planner:{habits:[],focusAreas:[],yearGoal:''},blocks:[],pages:[],
 cycle:{startTime:'15:00',breakMin:10,dailyMin:180,days:[0,1,2,3,4],blocks:[],cursor:0,reviewDays:[1,3,7,15,30]},reviews:[],community:{rulesAccepted:false,presenceOptIn:false,rankingOptIn:false,duoOptIn:false,joinedRooms:[],blocked:[],localPosts:[],localAnswers:[]},
-settings:{approval:6,theme:'light',color:'green',colorChosen:0,customColor:'#22c55e',pomodoro:25,dailyGoalMin:120,weeklyGoalMin:600,goalChosen:0,breakMin:10,studyStart:'15:00',studyEnd:'18:30'},
+settings:{approval:6,theme:'light',color:'green',colorChosen:0,customColor:'#22c55e',textSize:'normal',contrast:'normal',pomodoro:25,dailyGoalMin:120,weeklyGoalMin:600,goalChosen:0,breakMin:10,studyStart:'15:00',studyEnd:'18:30'},
 custom:{density:'normal',radius:'round',font:'normal',clock:'normal',mini:'normal',sticker:'off',stickerShape:'round',painelOrder:[],plannerOrder:[],hidden:{}},
 cloud:{...DEFAULT_CLOUD,email:'',lastSync:''},profile:{name:'',email:'',displayName:'',educationLevel:'',gradeYear:'',goal:'',hardSubjects:[],studyGoal:'',schoolType:'',city:'',state:'',visibility:'private',shareStats:false,onboardingStatus:'pending',guideStatus:'',onboardedAt:'',updatedAt:'',avatarData:'',ageBand:'',guardianConfirmedAt:''}}}
 function normalizeState(x){
@@ -6509,7 +6675,7 @@ function normalizeState(x){
  o.settings={approval:num(st.approval,6,0,10),theme:st.theme==='dark'?'dark':'light',color:st.colorChosen&&['mono','green','blue','purple','pink','orange','custom'].includes(st.color)?st.color:'green',colorChosen:st.colorChosen?1:0,customColor:/^#[0-9a-f]{6}$/i.test(st.customColor||'')?st.customColor.toLowerCase():'#22c55e',pomodoro:num(st.pomodoro,25,5,120),
   dailyGoalMin:num(st.dailyGoalMin,120,10,1440),weeklyGoalMin:num(st.weeklyGoalMin,600,30,10080),goalChosen:st.goalChosen?1:0,
   breakMin:[5,10,15].includes(+st.breakMin)?+st.breakMin:10,studyStart:timeOk(st.studyStart,'15:00'),
-  studyEnd:timeOk(st.studyEnd,'18:30'),includeSaturday:!!st.includeSaturday};
+  studyEnd:timeOk(st.studyEnd,'18:30'),includeSaturday:!!st.includeSaturday,textSize:['large','larger'].includes(st.textSize)?st.textSize:'normal',contrast:st.contrast==='strong'?'strong':'normal'};
  const cu=x.custom&&typeof x.custom==='object'&&!Array.isArray(x.custom)?x.custom:{};
  const oneC=(v,list,d)=>list.includes(v)?v:d;
  const orderC=v=>arr(v,20).map(z=>str(z,40)).filter(z=>/^[a-z]+$/.test(z)).filter((z,i,a)=>a.indexOf(z)===i);
@@ -7157,7 +7323,7 @@ $('#bottomNav').innerHTML=BOTTOM.map(([k,n])=>`<button data-go="${k}" aria-label
  +`<button type="button" data-bottom-menu aria-haspopup="dialog" aria-expanded="false" aria-controls="menuOverlay" aria-label="Abrir menu: Matérias, Notas, Provas, Configurações e Conta" title="Menu"><span class="ic" aria-hidden="true">${ICONS.menu}</span>Menu</button>`;enhanceScrollFades();}
 buildNav();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.auth)authMode=b.dataset.auth;if(b.dataset.section)planSection=b.dataset.section;go(b.dataset.go,b)}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-plan-sec]');if(!b)return;planSection=b.dataset.planSec;$$('[data-plan-sec]').forEach(x=>{const on=x.dataset.planSec===planSection;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$$('[data-plan-panel]').forEach(x=>{x.hidden=x.dataset.planPanel!==planSection})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-plan-sec]');if(!b)return;if(planSection===b.dataset.planSec&&view==='planejamento')return;planSection=b.dataset.planSec;if(view!=='planejamento')view='planejamento';render()});
 /* 1 Clip-path reveal a partir do elemento tocado; navegação não espera */
 function clipReveal(el){
  if(!el)return;document.getElementById('clipReveal')?.remove();
@@ -8426,14 +8592,16 @@ function communityImportCycle(post){
 function vPlanejamento(){
  const secs=[['ciclo','Ciclo e revisões'],['semana','Semana'],['habitos','Hábitos']];
  const strip=(html,heads)=>{let h=html;for(const x of heads)h=h.replace(x,'');return h};
- const ciclo=strip(vCiclo(),['<span class="eyebrow">ciclo</span><h2 class="mt">ciclo.</h2>']);
- const semana=strip(vCron(),['<span class="eyebrow">semana</span><h2 class="mt">semana.</h2>']);
- const habitos=strip(vPlanner(),['<span class="eyebrow">hábitos</span><h2 class="mt">hábitos.</h2>']);
- const panel=(k,html)=>`<div data-plan-panel="${k}" ${planSection===k?'':'hidden'}>${html}</div>`;
+ /* só a aba ativa renderiza (31/12): antes as três montavam juntas,
+    ~550 nós com 2/3 escondidos a cada abertura/troca de tela. */
+ const ativa={ciclo:()=>strip(vCiclo(),['<span class="eyebrow">ciclo</span><h2 class="mt">ciclo.</h2>']),
+  semana:()=>strip(vCron(),['<span class="eyebrow">semana</span><h2 class="mt">semana.</h2>']),
+  habitos:()=>strip(vPlanner(),['<span class="eyebrow">hábitos</span><h2 class="mt">hábitos.</h2>'])}[planSection]||(()=>strip(vCiclo(),['<span class="eyebrow">ciclo</span><h2 class="mt">ciclo.</h2>']));
+ const panel=(k,html)=>`<div data-plan-panel="${k}">${html}</div>`;
  return `<span class="eyebrow">planejamento</span><h2 class="mt">planejar.</h2>
  <div class="planSeg mt" role="group" aria-label="Parte do planejamento">${secs.map(([k,n])=>`<button type="button" data-plan-sec="${k}" class="${planSection===k?'on':''}" aria-pressed="${planSection===k}">${n}</button>`).join('')}</div>
  ${S.subjects.length?helperWeekCard('planejamento'):''}
- ${panel('ciclo',ciclo)}${panel('semana',semana)}${panel('habitos',habitos)}`;
+ ${panel(planSection,ativa())}`;
 }
 let plannerDate=today();
 function miniFocusText(){const sec=Math.max(0,Math.floor(elapsed()));const m=String(Math.floor(sec/60)).padStart(2,'0'),x=String(sec%60).padStart(2,'0');return m+':'+x}
@@ -8650,6 +8818,9 @@ function customOrder(list,saved){const ids=list.map(w=>w[0]);const ord=(saved||[
 function applyCustom(){
  if(!S.custom)S.custom={density:'normal',radius:'round',font:'normal',clock:'normal',mini:'normal',sticker:'off',stickerShape:'round',painelOrder:[],plannerOrder:[],hidden:{}};
  const c=S.custom,b=document.body;
+ const ts=['large','larger'].includes(S.settings.textSize)?S.settings.textSize:'normal';
+ const ct=S.settings.contrast==='strong'?'strong':'normal';
+ document.documentElement.dataset.textSize=ts;b.dataset.textSize=ts;b.dataset.contrast=ct;
  b.dataset.density=c.density;b.dataset.radius=c.radius;b.dataset.font=c.font;
  b.dataset.clock=c.clock;b.dataset.mini=c.mini;b.dataset.sticker=c.sticker;b.dataset.stickerShape=c.stickerShape;
  const PRESETS={green:'#15803d',blue:'#2563eb',purple:'#7c3aed',pink:'#db2777',orange:'#c2410c'};
@@ -8673,11 +8844,11 @@ function colorSettingsHtml(){
  const opts=[['green','Verde (padrão)','#15803d'],['mono','Preto e branco','linear-gradient(135deg,#0a0a0a 50%,#ffffff 50%)'],['blue','Azul','#2563eb'],['purple','Roxo','#7c3aed'],['pink','Rosa','#db2777'],['orange','Laranja','#c2410c']];
  return `<div class="card mt" id="colorCard"><h3>Cores</h3>
  <div class="colorSwatches" role="group" aria-label="Cor do site">${opts.map(([k,n,c])=>`<button type="button" class="colorSwatch" data-color-preset="${k}" aria-pressed="${cur===k}"><i style="background:${c}"></i>${n}${cur===k?' ✓':''}</button>`).join('')}</div>
- <div class="colorCustomRow"><label for="customColorInput" style="margin:0">Outra cor</label><input id="customColorInput" type="color" value="${esc(custom)}" aria-label="Escolher cor personalizada"><button type="button" class="pill dark" data-color-custom="1">Usar esta cor</button>${cur!=='green'?'<button type="button" class="pill outline" data-color-preset="green">Voltar ao verde padrão</button>':''}</div>
+ <div class="colorCustomRow"><label for="customColorInput" style="margin:0">Outra cor</label><input id="customColorInput" type="color" value="${esc(custom)}" aria-label="Escolher cor personalizada"><button type="button" class="pill dark" data-color-custom="1">Usar</button>${cur!=='green'?'<button type="button" class="pill outline" data-color-preset="green">Voltar ao verde padrão</button>':''}</div>
  </div>`;
 }
 function vConfig(){
- return `<span class="eyebrow">configurações</span><h2 class="mt">configurações.</h2>${colorSettingsHtml()}<div class="card mt" id="cfgGuia"><h3>Guia e botão +</h3><div class="row mt"><button type="button" class="pill dark" data-guide-open="1">Ver guia de novo</button><button type="button" class="pill dark" data-toggle-shape="1">Forma: redondo/quadrado</button></div></div><div class="card mt" id="cfgTema"><h3>Tema e estudo</h3><div class="row mt" role="group" aria-label="Tema"><button type="button" class="pill ${S.settings.theme!=='dark'?'dark':'light'}" data-theme-set="light" aria-pressed="${S.settings.theme!=='dark'}">☀ Claro</button><button type="button" class="pill ${S.settings.theme==='dark'?'dark':'light'}" data-theme-set="dark" aria-pressed="${S.settings.theme==='dark'}">☾ Escuro</button></div><form class="inline mt" id="cfgForm"><div class="cols">
+ return `<span class="eyebrow">configurações</span><h2 class="mt">configurações.</h2>${colorSettingsHtml()}<div class="card mt" id="cfgLeitura"><h3>Leitura</h3><div class="row mt readRow" role="group" aria-label="Tamanho do texto"><span class="readLbl">Texto</span>${[['normal','Normal'],['large','Grande'],['larger','Maior']].map(([v,l])=>`<button type="button" class="pill ${(S.settings.textSize||'normal')===v?'dark':'light'}" data-text-size-set="${v}" aria-pressed="${(S.settings.textSize||'normal')===v}" aria-label="Texto ${l.toLowerCase()}">${l}</button>`).join('')}</div><div class="row mt readRow" role="group" aria-label="Contraste"><span class="readLbl">Contraste</span>${[['normal','Normal'],['strong','Forte']].map(([v,l])=>`<button type="button" class="pill ${(S.settings.contrast||'normal')===v?'dark':'light'}" data-contrast-set="${v}" aria-pressed="${(S.settings.contrast||'normal')===v}" aria-label="Contraste ${l.toLowerCase()}">${l}</button>`).join('')}</div></div><div class="card mt" id="cfgGuia"><div class="row mt"><button type="button" class="pill dark" data-guide-open="1">Guia</button><button type="button" class="pill dark" data-toggle-shape="1">Forma do +</button></div></div><div class="card mt" id="cfgTema"><div class="row mt" role="group" aria-label="Tema"><button type="button" class="pill ${S.settings.theme!=='dark'?'dark':'light'}" data-theme-set="light" aria-pressed="${S.settings.theme!=='dark'}">☀ Claro</button><button type="button" class="pill ${S.settings.theme==='dark'?'dark':'light'}" data-theme-set="dark" aria-pressed="${S.settings.theme==='dark'}">☾ Escuro</button></div><form class="inline mt" id="cfgForm"><div class="cols">
  <div><label>Média de aprovação</label><input name="approval" type="number" step="0.1" min="0" max="10" value="${S.settings.approval}"></div>
  <div><label>Pomodoro (minutos)</label><input name="pomodoro" type="number" min="5" max="120" value="${S.settings.pomodoro}"></div>
  <div><label>Tema</label><select name="theme"><option value="light" ${S.settings.theme==='light'?'selected':''}>Claro</option><option value="dark" ${S.settings.theme==='dark'?'selected':''}>Escuro</option></select></div></div>
@@ -8952,6 +9123,10 @@ function toggleSiteShape(){
  S.custom.radius=S.custom.radius==='square'?'round':'square';save();applyCustom();closeAddMenu();
  toast(S.custom.radius==='square'?'Site quadradinho ▢':'Site redondo ◯')}
 document.addEventListener('click',e=>{
+ const tsb=e.target.closest('[data-text-size-set]');
+ if(tsb){S.settings.textSize=tsb.dataset.textSizeSet;save();applyCustom();$$('[data-text-size-set]').forEach(b=>{const on=b===tsb;b.setAttribute('aria-pressed',on);b.classList.toggle('dark',on);b.classList.toggle('light',!on)});return}
+ const ctb=e.target.closest('[data-contrast-set]');
+ if(ctb){S.settings.contrast=ctb.dataset.contrastSet;save();applyCustom();$$('[data-contrast-set]').forEach(b=>{const on=b===ctb;b.setAttribute('aria-pressed',on);b.classList.toggle('dark',on);b.classList.toggle('light',!on)});return}
  const cp=e.target.closest('[data-color-preset]');
  if(cp){S.settings.color=cp.dataset.colorPreset;S.settings.colorChosen=1;save();applyCustom();if(view==='config')render();toast(cp.dataset.colorPreset==='green'?'Voltou ao verde padrão ✓':'Cor do site aplicada ✓');return}
  if(e.target.closest('[data-color-custom]')){const inp=$('#customColorInput');if(inp&&/^#[0-9a-f]{6}$/i.test(inp.value)){S.settings.customColor=inp.value.toLowerCase();S.settings.color='custom';S.settings.colorChosen=1;save();applyCustom();if(view==='config')render();toast('Cor personalizada aplicada ✓')}return}
@@ -9645,7 +9820,7 @@ const cloudReady=()=>!!(S.cloud.url&&S.cloud.anonKey);
 const cloudIsDefault=()=>S.cloud.url===DEFAULT_CLOUD.url;
 const cloudStatus=()=>{
  if(!cloudReady())return 'Banco na nuvem sem configuração — dados só neste navegador.';
- const where=cloudIsDefault()?'Banco na nuvem conectado ao projeto do Nexo (Supabase, São Paulo).':'Banco na nuvem conectado ao projeto configurado abaixo.';
+ const where=cloudIsDefault()?'Nuvem conectada.':'Nuvem conectada.';
  if(!cloudSession)return where+' Você ainda não entrou na sua conta: crie a conta ou entre aqui embaixo. Seus dados locais continuam neste navegador.';
  return where+' Você está na sua conta: '+(cloudSession.email||S.cloud.email||'usuário')+'. '+syncStatusText();
 };
